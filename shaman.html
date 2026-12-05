@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enhancement Gear 20–30</title>
+<title>Enhancement Shaman Gear 10–39</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -95,12 +95,12 @@ td.lvl{font:700 16px Cinzel,serif;white-space:nowrap;width:90px}
 <body>
 <header class="top"><div class="band">
   <div>
-    <h1>Enhancement Shaman gear, levels 20–30</h1>
-    <p class="lead">Alliance-practical picks per level bracket: Deadmines, Stockade, Blackfathom Deeps, Excavation Site, Gnomeregan and City of Dalaran, plus Leatherworking crafts and Merchant's Favor patterns. Hover an item (tap on a phone) for its WoW Forever tooltip. Click it to open Wowhead.</p>
+    <h1>Enhancement Shaman gear, levels 10–39</h1>
+    <p class="lead">Alliance-practical picks for levels 10–39: Hall of Thanes, Deadmines, Stockade, Blackfathom Deeps, Excavation Site, City of Dalaran, Gnomeregan, Scarlet Monastery and The Drowned City, plus quests, plus Leatherworking crafts and Merchant's Favor patterns. Hover an item (tap on a phone) for its WoW Forever tooltip. Click it to open Wowhead.</p>
     <nav class="tabs" role="tablist">
       <button role="tab" id="t-arm" aria-selected="false">Armory</button>
       <button role="tab" id="t-mine" aria-selected="true">My plan by level</button>
-      <button role="tab" id="t-enh" aria-selected="false">By level, 20–30</button>
+      <button role="tab" id="t-enh" aria-selected="false">By level</button>
       <button role="tab" id="t-dg" aria-selected="false">By dungeon</button>
       <button role="tab" id="t-rot" aria-selected="false">Rotations</button>
       <button role="tab" id="t-tal" aria-selected="false">Talents</button>
@@ -124,6 +124,86 @@ td.lvl{font:700 16px Cinzel,serif;white-space:nowrap;width:90px}
 <script>
 {
 const I={
+872:["Rockslicer", 3, "Two-Hand", "Axe", "52 - 78 Damage|Speed 3.30|(19.70 damage per second)", ["+7 Strength", "+7 Nature Resistance"], ["Use: Slice open and gather from a target Copper, Tin, Silver, or Iron Vein (does not require Mining)."], 18],
+1302:["Black Whelp Gloves", 2, "Hands", "Leather", "46 Armor", ["+2 Strength", "+3 Agility"], [], 0],
+1310:["Smith's Trousers", 2, "Legs", "Leather", "68 Armor", ["+4 Strength", "+4 Agility"], [], 0],
+1319:["Ring of Iron Will", 2, "Finger", "", "", ["+4 Stamina", "+2 Spirit"], [], 0],
+1436:["Frontier Britches", 2, "Legs", "Leather", "64 Armor", ["+3 Strength", "+3 Agility"], [], 0],
+2169:["Buzzer Blade", 3, "Main Hand", "Dagger", "9 - 18 Damage|Speed 1.50|(9.00 damage per second)", [], ["Equip: Increases damage and healing done by magical spells and effects by up to 22.", "Equip: Increases damage done to Elementals by magical spells and effects by up to 9."], 16],
+2262:["Mark of Kern", 3, "Finger", "", "", ["+4 Stamina"], ["Equip: +20 Attack Power."], 31],
+2907:["Dwarven Tree Chopper", 2, "Two-Hand", "Axe", "34 - 52 Damage|Speed 3.30|(13.03 damage per second)", [], ["Equip: Reduces chance to be Dodged or Parried by 0.6%."], 0],
+3431:["Bone-studded Leather", 2, "Chest", "Leather", "86 Armor", ["+6 Strength", "+1 Agility", "+5 Stamina"], [], 0],
+3561:["Resilient Poncho", 2, "Back", "", "20 Armor", ["+5 Stamina"], [], 0],
+4107:["Tiger Hunter Gloves", 2, "Hands", "Leather", "65 Armor", ["+7 Strength", "+8 Agility"], [], 0],
+4109:["Excelsior Boots", 2, "Feet", "Leather", "77 Armor", ["+7 Strength", "+9 Agility"], [], 0],
+4114:["Darktide Cape", 2, "Back", "", "28 Armor", ["+6 Agility", "+7 Stamina"], [], 0],
+4124:["Cap of Harmony", 2, "Head", "Leather", "90 Armor", ["+11 Stamina", "+10 Spirit"], [], 0],
+4724:["Humbert's Helm", 2, "Head", "Leather", "76 Armor", ["+7 Agility", "+8 Stamina"], [], 25],
+4983:["Rock Pulverizer", 2, "Two-Hand", "Mace", "92 - 139 Damage|Speed 3.70|(31.22 damage per second)", [], ["Equip: +34 Attack Power."], 0],
+5187:["Rhahk'Zor's Hammer", 3, "Two-Hand", "Mace", "47 - 71 Damage|Speed 3.20|(18.44 damage per second)", ["+8 Stamina"], ["Equip: Increases damage and healing done by magical spells and effects by up to 8."], 16],
+5201:["Emberstone Staff", 3, "Two-Hand", "Staff", "34 - 51 Damage|Speed 3.00|(14.17 damage per second)", ["+8 Stamina", "+8 Fire Resistance"], ["Equip: Increases damage and healing done by magical spells and effects by up to 24."], 17],
+5444:["Miner's Cape", 3, "Back", "", "20 Armor", ["+5 Stamina"], ["Equip: Increased Mining +2.", "Equip: +4 Attack Power.", "Equip: +6 Attack Power against Elementals."], 17],
+5613:["Staff of the Purifier", 2, "Two-Hand", "Staff", "33 - 50 Damage|Speed 3.70|(11.22 damage per second)", ["+8 Spirit"], ["Equip: Increases damage and healing done by magical spells and effects by up to 16.", "Use: Purifies the friendly target, removing 1 disease effect and 1 poison effect. (5 Min Cooldown)"], 0],
+6093:["Orc Crusher", 2, "Two-Hand", "Mace", "52 - 79 Damage|Speed 3.60|(18.19 damage per second)", ["+8 Strength", "+4 Stamina"], [], 0],
+6830:["Bonebiter", 3, "Two-Hand", "Axe", "105 - 159 Damage|Speed 3.40|(38.82 damage per second)", ["+20 Strength", "+10 Stamina"], [], 0],
+7686:["Ironspine's Eye", 3, "Finger", "", "", ["+4 Strength", "+9 Agility"], [], 30],
+7690:["Ebon Vise", 3, "Hands", "Leather", "70 Armor", ["+4 Strength", "+6 Agility", "+8 Stamina"], [], 30],
+7710:["Loksey's Training Stick", 3, "Two-Hand", "Staff", "77 - 117 Damage|Speed 3.10|(31.29 damage per second)", [], ["Equip: +28 Attack Power.", "Chance on hit: Discipline the target, dealing 91 Physical damage. Canines and Hyenas are Stunned and sit for 3 sec."], 31],
+7713:["Illusionary Rod", 3, "Two-Hand", "Staff", "70 - 105 Damage|Speed 3.40|(25.74 damage per second)", ["+10 Stamina", "+6 Intellect", "+7 Spirit"], ["Equip: Improves your chance to get a critical strike by 1.0%.", "Equip: Increases damage and healing done by magical spells and effects by up to 44."], 34],
+7714:["Hypnotic Blade", 3, "Main Hand", "Dagger", "17 - 32 Damage|Speed 1.40|(17.50 damage per second)", ["+8 Intellect", "+3 Spirit"], ["Equip: Increases damage and healing done by magical spells and effects by up to 44."], 34],
+7717:["Ravager", 3, "Two-Hand", "Axe", "104 - 157 Damage|Speed 3.50|(37.29 damage per second)", [], ["Chance on hit: Attack all nearby enemies, dealing weapon damage plus 5 every 3 sec for 9 sec, and reducing your own movement speed by 80%."], 37],
+7721:["Hand of Righteousness", 3, "Main Hand", "Mace", "37 - 70 Damage|Speed 2.70|(19.81 damage per second)", ["+7 Stamina", "+8 Spirit"], ["Equip: Increases healing done by up to 94 and damage done by up to 31 for all magical spells and effects."], 39],
+7722:["Triune Amulet", 3, "Neck", "", "", ["+7 Stamina", "+7 Spirit"], ["Equip: Increases damage and healing done by magical spells and effects by up to 8."], 39],
+7723:["Mograine's Might", 3, "Two-Hand", "Mace", "105 - 159 Damage|Speed 3.40|(38.82 damage per second)", ["+8 Strength", "+14 Stamina", "+16 Intellect"], [], 39],
+7731:["Ghostshard Talisman", 3, "Neck", "", "", ["+9 Stamina"], ["Equip: +14 Attack Power.", "Equip: +12 Attack Power against Undead."], 30],
+7755:["Flintrock Shoulders", 3, "Shoulder", "Leather", "88 Armor", ["+5 Strength", "+10 Agility", "+10 Stamina"], [], 33],
+7756:["Dog Training Gloves", 3, "Hands", "Leather", "71 Armor", [], ["Equip: +24 Attack Power.", "Equip: +21 Attack Power against Beasts."], 31],
+7760:["Warchief Kilt", 3, "Legs", "Leather", "105 Armor", ["+5 Strength", "+6 Intellect", "+14 Spirit"], ["Equip: Increases healing done by up to 24 and damage done by up to 8 for all magical spells and effects."], 34],
+9457:["Royal Diplomatic Scepter", 3, "Main Hand", "Mace", "24 - 46 Damage|Speed 2.30|(15.22 damage per second)", ["+3 Stamina", "+7 Spirit"], ["Equip: Increases healing done by up to 75 and damage done by up to 25 for all magical spells and effects."], 30],
+9459:["Thermaplugg's Left Arm", 3, "Two-Hand", "Axe", "67 - 102 Damage|Speed 2.70|(31.30 damage per second)", ["+17 Strength", "+5 Stamina", "+4 Intellect"], [], 31],
+9687:["Grappler's Belt", 2, "Waist", "Leather", "55 Armor", ["+7 Strength", "+5 Stamina"], [], 0],
+10400:["Blackened Defias Leggings", 3, "Legs", "Leather", "73 Armor", ["+6 Strength", "+6 Agility", "+5 Arcane Resistance"], [], 14],
+10401:["Blackened Defias Gloves", 3, "Hands", "Leather", "52 Armor", ["+6 Strength", "+2 Stamina", "+5 Arcane Resistance"], [], 14],
+10402:["Blackened Defias Boots", 3, "Feet", "Leather", "59 Armor", ["+6 Agility", "+4 Stamina", "+5 Arcane Resistance"], [], 15],
+15456:["Lightstep Leggings", 2, "Legs", "Leather", "92 Armor", ["+13 Agility", "+5 Stamina"], [], 0],
+19508:["Branded Leather Bracers", 3, "Wrist", "Leather", "55 Armor", ["+6 Stamina"], ["Equip: +20 Attack Power."], 37],
+252431:["Totemic Leather Belt", 3, "Waist", "Leather", "45 Armor", ["+4 Strength", "+3 Stamina"], ["Equip: Increases damage and healing done by magical spells and effects by up to 4."], 12],
+252435:["Totemic Leather Armor", 3, "Chest", "Leather", "85 Armor", ["+7 Strength", "+3 Stamina", "+3 Intellect"], ["Equip: Increases damage and healing done by magical spells and effects by up to 6."], 15],
+252497:["Totemic Leather Gloves", 3, "Hands", "Leather", "53 Armor", ["+4 Strength", "+3 Stamina"], ["Equip: Increases damage and healing done by magical spells and effects by up to 5."], 15],
+252524:["Prowler's Leather Gloves", 3, "Hands", "Leather", "76 Armor", ["+10 Strength", "+9 Agility", "+7 Stamina"], [], 35],
+270019:["Loch Walkers", 2, "Feet", "Leather", "58 Armor", ["+4 Agility", "+3 Spirit"], [], 0],
+270052:["Swamp Ring", 2, "Finger", "", "", ["+2 Agility"], ["Equip: +14 Attack Power."], 0],
+270057:["Stromgarde Operative Pants", 2, "Legs", "Leather", "92 Armor", ["+8 Strength", "+9 Agility", "+6 Stamina"], [], 0],
+270066:["Tower Boots", 2, "Feet", "Leather", "75 Armor", ["+9 Strength", "+6 Stamina"], [], 0],
+270067:["Wild Headdress", 2, "Head", "Leather", "88 Armor", ["+11 Intellect"], ["Equip: Increases damage and healing done by magical spells and effects by up to 12."], 0],
+270071:["Dark Hearted Hammer", 2, "Two-Hand", "Mace", "88 - 132 Damage|Speed 3.80|(28.95 damage per second)", ["+12 Strength", "+8 Stamina"], [], 0],
+270076:["Tidal Bracers", 2, "Wrist", "Leather", "48 Armor", ["+5 Strength", "+5 Agility", "+3 Stamina"], [], 0],
+270080:["Arathi Armbands", 2, "Wrist", "Leather", "48 Armor", ["+7 Strength", "+5 Agility"], [], 0],
+270089:["Ironforge Agent's Gloves", 2, "Hands", "Leather", "76 Armor", ["+7 Strength", "+11 Agility"], [], 0],
+270227:["Ephemeral Choker", 3, "Neck", "", "", ["+5 Spirit"], [], 13],
+270228:["Golemheart Stave", 3, "Two-Hand", "Staff", "30 - 46 Damage|Speed 3.20|(11.88 damage per second)", ["+9 Fire Resistance"], ["Equip: Increases damage and healing done by magical spells and effects by up to 18."], 13],
+270231:["Flamefist Grips", 3, "Hands", "Leather", "51 Armor", ["+5 Agility", "+5 Spirit"], [], 13],
+270260:["Direhammer Leggings", 3, "Legs", "Leather", "72 Armor", ["+4 Agility", "+7 Stamina"], [], 13],
+271097:["Spiritwraith Drape", 3, "Back", "", "17 Armor", ["+3 Agility", "+4 Spirit"], [], 13],
+273049:["Archmagister's Faceted Pendant", 3, "Neck", "", "", ["+6 Intellect"], ["Equip: +12 Attack Power.", "Use: Increase experience gained from slaying Undead by 10% for 5 min. (6 Hrs Cooldown)"], 30],
+274295:["Band of Crimson Light", 3, "Finger", "", "", [], ["Equip: Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects.", "Equip: Your spells pierce 3 Magical Resistance."], 37],
+274599:["Oathbound Bracers", 3, "Wrist", "Leather", "52 Armor", ["+6 Agility"], ["Equip: Improves your chance to hit by 0.9%."], 34],
+274602:["Brinebelly Leggings", 3, "Legs", "Leather", "106 Armor", ["+15 Agility", "+11 Stamina", "+9 Spirit"], [], 35],
+274606:["Bloodspine Staff", 3, "Two-Hand", "Staff", "71 - 108 Damage|Speed 3.30|(27.12 damage per second)", ["+12 Stamina", "+11 Intellect", "+12 Spirit"], ["Equip: Increases damage and healing done by magical spells and effects by up to 46."], 36],
+274610:["Ritual-Binder's Gloves", 3, "Hands", "Leather", "79 Armor", ["+13 Agility", "+6 Spirit"], ["Equip: Increases damage and healing done by magical spells and effects by up to 8."], 37],
+274612:["Waterlogged Burial Shroud", 3, "Back", "", "29 Armor", ["+7 Stamina"], ["Equip: Improves your chance to get a critical strike by 0.5%.", "Equip: +12 Attack Power."], 35],
+274613:["Priestess Cloak", 3, "Back", "", "29 Armor", ["+9 Intellect"], ["Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects."], 35],
+274614:["Knucklebone Ring", 3, "Finger", "", "", ["+7 Stamina"], ["Equip: +2 Weapon Damage."], 36],
+274615:["Heart of the Primeval", 3, "Trinket", "", "", ["+18 Frost Resistance"], ["Use: Increases damage and healing done by magical spells and effects by up to 19 for 30 sec. (6 Min Cooldown)"], 35],
+279840:["Renewing Footpads", 3, "Feet", "Leather", "78 Armor", ["+5 Stamina", "+11 Intellect"], ["Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects."], 0],
+279870:["Tarnished Locket", 2, "Neck", "", "", ["+6 Stamina"], [], 0],
+279879:["Rune-Etched Epaulets", 3, "Shoulder", "Leather", "93 Armor", ["+11 Agility", "+12 Stamina"], ["Equip: Increased Defense +4."], 0],
+279895:["Ironforge Greathammer", 3, "Two-Hand", "Mace", "39 - 60 Damage|Speed 3.10|(15.97 damage per second)", [], ["Chance on hit: Blasts a target for 42 Fire damage."], 0],
+279899:["Catacomb Cloak", 2, "Back", "", "15 Armor", ["+2 Stamina"], ["Equip: +3 Attack Power.", "Equip: +4 Attack Power against Humanoids."], 0],
+280505:["Old Leather Jacket", 2, "Chest", "Leather", "109 Armor", ["+15 Strength", "+2 Agility", "+2 Stamina"], [], 0],
+281302:["Whelpscale Necklace", 2, "Neck", "", "", ["+7 Strength", "+7 Spirit"], [], 0],
+286999:["Deathcrawler's Chest", 3, "Chest", "Leather", "121 Armor", ["+7 Strength", "+11 Agility", "+12 Stamina"], ["Equip: Increased Defense +5."], 35],
+287000:["Skin-Flayed Footguards", 3, "Feet", "Leather", "82 Armor", ["+9 Agility", "+6 Stamina"], ["Equip: +13 Attack Power.", "Equip: +13 Attack Power against Undead."], 34],
 252447:["Defender's Leather Hood",3,"Head","Leather","76 Armor",["+8 Strength","+10 Stamina"],[],20],
 252455:["Defender's Leather Helm",3,"Head","Leather","84 Armor",["+12 Strength","+13 Stamina"],[],25],
 273804:["Executioner Mantle",3,"Shoulder","Leather","72 Armor",["+9 Spirit"],["Equip: +10 Attack Power."],21],
@@ -202,6 +282,7 @@ raptorbane:["Raptorbane Armor",2,"Chest","Leather","92 Armor",["+3 Stamina"],["E
 };
 const MF='<span class="tag">30 Favor</span>';
 const SRC={
+271097:"Hall of Thanes (new, 13–18, under Ironforge): Faldrim Anvilmar",270227:"Hall of Thanes (new, 13–18, under Ironforge): Faldrim Anvilmar",270231:"Hall of Thanes (new, 13–18, under Ironforge): Magmatus",270228:"Hall of Thanes (new, 13–18, under Ironforge): Plunder",270260:"Hall of Thanes (new, 13–18, under Ironforge): Durgen Dirgehammer",279895:"Hall of Thanes (new, 13–18, under Ironforge) quest: Old Ironforge Incursion (level 9+)",5187:"Deadmines: Rhahk'Zor",872:"Deadmines: Rhahk'Zor",2169:"Deadmines: Sneed's Shredder",5201:"Deadmines: Captain Greenskin",5444:"Deadmines: Miner Johnson (rare)",10400:"Deadmines: Defias mobs (random drop, also on the Auction House)",10401:"Deadmines: Defias mobs (random drop, also on the Auction House)",10402:"Deadmines: Defias Strip Miner (random drop)",2041:"Deadmines quest: The Defias Brotherhood. Take it over the Staff if you aren't healing",279870:"Duskwood quest: Remember That I Love You",3561:"Wetlands quest: Apprentice's Duties",3431:"Redridge quest: Missing In Action",1302:"Redridge quest: Underbelly Scales",1310:"Redridge quest: The Everstill Bridge",1319:"Redridge quest: Howling in the Hills",6093:"Redridge quest: Tharil'zun",270019:"Loch Modan quest: WANTED: Chok'sul",2907:"Loch Modan quest: A Dark Threat Looms",5613:"Darkshore quest: The Tower of Althalaxx",252431:"Craft: Leatherworking 60. Pattern: 30 Merchant's Favor from Daniel Stitchsong, Three Corners (Redridge)",252435:"Craft: Leatherworking 75. The pattern is a rare drop (under 1%) from Deadmines bosses such as Sneed and Cookie",252497:"Craft: Leatherworking 75. Pattern: 30 Merchant's Favor from Daniel Stitchsong, Three Corners (Redridge)",252524:"Craft: Leatherworking 175. The pattern is sold by a vendor (which one not confirmed yet)",7686:"Scarlet Monastery Graveyard: Ironspine (rare)",7731:"Scarlet Monastery Graveyard: Azshir the Sleepless (rare)",7690:"Scarlet Monastery Graveyard: Fallen Champion (rare)",7710:"Scarlet Monastery Library: Houndmaster Loksey",7756:"Scarlet Monastery Library: Houndmaster Loksey",7713:"Scarlet Monastery Library: Arcanist Doan",7714:"Scarlet Monastery Library: Arcanist Doan",7717:"Scarlet Monastery Armory: Herod",19508:"Scarlet Monastery Cathedral: High Inquisitor Fairbanks",7723:"Scarlet Monastery Cathedral: Scarlet Commander Mograine",7721:"Scarlet Monastery Cathedral: High Inquisitor Whitemane",7722:"Scarlet Monastery Cathedral: High Inquisitor Whitemane",7755:"Scarlet Monastery: random drop from mobs (Bind on Equip, so check the Auction House)",2262:"Scarlet Monastery: random drop from mobs (Bind on Equip, so check the Auction House)",7760:"Scarlet Monastery: random drop from mobs (Bind on Equip, so check the Auction House)",6830:"Scarlet Monastery quest: In the Name of the Light (Alliance, from Southshore). Kill Whitemane, Mograine, Herod and Loksey",9459:"Gnomeregan: Mekgineer Thermaplugg",9457:"Gnomeregan: Dark Iron Ambassador (rare)",273049:"City of Dalaran: Shade of the Archmage",274599:"The Drowned City (new, 35–40, off Stranglethorn): Zul'Alai",274602:"The Drowned City (new, 35–40, off Stranglethorn): Var'Taka",274613:"The Drowned City (new, 35–40, off Stranglethorn): Var'Taka",274612:"The Drowned City (new, 35–40, off Stranglethorn): Primeval Elemental",274606:"The Drowned City (new, 35–40, off Stranglethorn): Deathless Marrow",274614:"The Drowned City (new, 35–40, off Stranglethorn): Deathless Marrow",274610:"The Drowned City (new, 35–40, off Stranglethorn): Min'loth the Serpent",286999:"The Drowned City (new, 35–40, off Stranglethorn): trash drop",287000:"The Drowned City (new, 35–40, off Stranglethorn): trash drop",274295:"Scarlet Monastery Armory: Herod",4124:"Stranglethorn quest: Return to Corporal Kaleb",270067:"Arathi quest: WANTED: Marez Cowl",281302:"Dustwallow quest: Whelps are the Worst!",279879:"Alterac quest: The Web of Magic",4114:"Stranglethorn quest: Keep An Eye Out",280505:"Arathi quest: Ground to Keep",270080:"Arathi quest: WANTED: Otto and Falconcrest",270076:"Stranglethorn quest: The Curse of the Tides",270089:"Badlands quest: An Ambassador of Evil",9687:"Desolace quest: Return to Vahlarriel",270057:"Arathi quest: Stromgarde Badges",15456:"Hillsbrad quest: Hints of a New Plague?",270066:"Arathi quest: Malin's Request",4109:"Stranglethorn quest: Excelsior",270052:"Dustwallow quest: Jarl Needs a Blade",270071:"Stranglethorn quest: Colonel Kurzen",4983:"Badlands quest: Murdaloc",4724:"Hillsbrad Foothills: drops from Dun Garok Riflemen (Bind on Equip, so check the Auction House)",4107:"Stranglethorn quest: Tiger Mastery chain",279840:"City of Dalaran quest: Heart of Disruption (same reward choice as the weapon)",274615:"The Drowned City: Primeval Elemental. On-use spell power for 30 seconds",1436:"Loch Modan quest: In Defense of the King's Lands",279899:"Hall of Thanes quest: An Ancient Grudge",
 7230:"Deadmines: Mr. Smite",284715:"Deadmines: Mr. Smite",10403:"Deadmines: Captain Greenskin",1156:"Deadmines: Gilnid",5193:"Deadmines: Edwin VanCleef",10399:"Deadmines: Edwin VanCleef",5194:"Deadmines: Sneed",
 270015:"Deadmines quest: Underground Assault, from Shoni the Shilent (Stormwind, Dwarven District)",2036:"Deadmines quest: Collecting Memories",2042:"Deadmines quest: The Defias Brotherhood. Pick it over the Tunic",
 252446:"Craft: Leatherworking 100. The pattern is a rare drop (under 1%) from Deadmines and Stockade bosses, so only if you see it",
@@ -214,6 +295,20 @@ const SRC={
 277226:"Redridge: WANTED: Incinerator Gar'im, near the Three Corners Merchant's Favor camp",
 252424:"You already have it. Keep it for healing",5630:"You already have it. Keep it for healing"};
 const ENH=[
+{t:"Wear at 10–19 and 30–39",d:"",rows:[
+{s:"Neck",q:[279870, 281302],h:[270227, 7722],d:[7731, 273049]},
+{s:"Back",d:[271097, 5444, 274612],q:[3561, 4114, 279899],h:[274613]},
+{s:"Chest",q:[2041, 3431, 280505],c:[252435],d:[286999]},
+{s:"Hands",d:[10401, 270231, 7756, 7690],q:[1302, 270089, 4107],c:[252497, 252524],h:[274610]},
+{s:"Waist",c:[252431],q:[9687]},
+{s:"Legs",d:[10400, 270260, 274602],q:[1310, 270057, 15456, 1436],h:[7760]},
+{s:"Feet",d:[10402, 287000],q:[270019, 270066, 4109],h:[279840]},
+{s:"Rings",q:[1319, 270052],d:[7686, 2262, 274614],h:[274295]},
+{s:"Weapon",d:[5187, 872, 7710, 9459, 7717, 7723],q:[279895, 2907, 6093, 6830, 270071, 4983],h:[270228, 5201, 2169, 5613, 9457, 7721, 274606, 7713, 7714]},
+{s:"Head",q:[4124, 4724],h:[270067]},
+{s:"Shoulder",d:[7755],q:[279879]},
+{s:"Wrist",d:[19508, 274599],q:[270080, 270076]},
+{s:"Trinket",d:[274615]}]},
 {t:"Wear up to level 23",d:"Deadmines, then the Stockade and Blackfathom Deeps. Start your first Merchant's Favor patterns now.",rows:[
 {s:"Head",c:[252447]},
 {s:"Shoulder",d:[273804]},
@@ -246,15 +341,25 @@ const ENH=[
 {s:"Rings",q:[282283,2933],h:[9447]},
 {s:"Weapon",d:[9449],q:[279841]}]}];
 const DG=[
-{t:"Deadmines",lv:"17–26 · Westfall · bosses in run order",rows:[
+{t:"Hall of Thanes",lv:"13–18 · new in Forever · under Ironforge, Dun Morogh · boss order not confirmed",rows:[
+{b:"Faldrim Anvilmar",e:[271097],h:[270227]},
+{b:"Magmatus",e:[270231]},
+{b:"Plunder",h:[270228]},
+{b:"Durgen Dirgehammer",e:[270260]},
+{b:"Quest: Old Ironforge Incursion",e:[279895],n:"You already have the Ironforge Greathammer from this one"}]},
+{t:"Deadmines",lv:"15–26 · Westfall · bosses in run order",rows:[
+{b:"Rhahk'Zor",e:[5187,872]},
+{b:"Miner Johnson (rare)",e:[5444]},
+{b:"Sneed's Shredder",h:[2169]},
 {b:"Sneed",h:[5194]},
 {b:"Gilnid",e:[1156]},
 {b:"Mr. Smite",e:[7230,284715]},
-{b:"Captain Greenskin",e:[10403]},
+{b:"Captain Greenskin",e:[10403],h:[5201]},
 {b:"Edwin VanCleef",e:[5193,10399],c:[252451],n:"Loot the Unsent Letter: starts the Seal of Wrynn chain, which finishes through the Stockade"},
 {b:"Quest: Underground Assault",e:[270015]},
 {b:"Quest: Collecting Memories",e:[2036],c:[252494]},
-{b:"Quest: The Defias Brotherhood",h:[2042],n:"Take the Staff over the Tunic of Westfall"},
+{b:"Quest: The Defias Brotherhood",h:[2042],q:[2041],n:"Take the Staff over the Tunic of Westfall if you heal. Below 18, the Tunic is the damage pick"},
+{b:"Defias mobs (random drops)",e:[10400,10401,10402]},
 {b:"Any boss (rare pattern)",e:[252446],c:[252458]}]},
 {t:"The Stockade",lv:"22–30 · Stormwind · usual run order",rows:[
 {b:"Targorr the Dread",e:[273804,273805],c:[252451]},
@@ -276,13 +381,38 @@ const DG=[
 {t:"City of Dalaran",lv:"28–33 · new in Forever · boss order not confirmed",rows:[
 {b:"Unstable Sentinel",e:[273047]},
 {b:"Atrexis the Grave Knight",e:[273032],q:[2933,282283]},
-{b:"Quest: Heart of Disruption",e:[279841]}]},
+{b:"Quest: Heart of Disruption",e:[279841]},
+{b:"Shade of the Archmage",e:[273049]}]},
 {t:"Gnomeregan",lv:"29–38 · Dun Morogh · bosses in run order",rows:[
 {b:"Grubbis",e:[274042],c:[252459],n:"Prowler's Belt is the stronger pick if you can make it at 30"},
 {b:"Electrocutioner 6000",h:[9447]},
 {b:"Crowd Pummeler 9-60",e:[274068,9449],h:[9450],q:[279841]},
 {b:"Quest: A Fine Mess",e:[270042]},
-{b:"Quest: Gyrodrillmatic Excavationators",e:[270045]}]}];
+{b:"Quest: Gyrodrillmatic Excavationators",e:[270045]},
+{b:"Mekgineer Thermaplugg",e:[9459]},
+{b:"Dark Iron Ambassador (rare)",h:[9457]}]},
+{t:"Scarlet Monastery: Graveyard",lv:"28–32 · Tirisfal Glades · the rares are not always up",rows:[
+{b:"Ironspine (rare)",e:[7686]},
+{b:"Azshir the Sleepless (rare)",e:[7731]},
+{b:"Fallen Champion (rare)",e:[7690]}]},
+{t:"Scarlet Monastery: Library",lv:"30–36 · Tirisfal Glades",rows:[
+{b:"Houndmaster Loksey",e:[7710,7756],q:[6830],n:"Also one of the four kills for In the Name of the Light"},
+{b:"Arcanist Doan",h:[7713,7714]}]},
+{t:"Scarlet Monastery: Armory",lv:"32–38 · Tirisfal Glades",rows:[
+{b:"Herod",e:[7717],h:[274295],q:[6830],n:"Bonebiter from the quest is better than Ravager"}]},
+{t:"Scarlet Monastery: Cathedral",lv:"35–42 · Tirisfal Glades · bosses in run order",rows:[
+{b:"High Inquisitor Fairbanks",e:[19508]},
+{b:"Scarlet Commander Mograine",e:[7723]},
+{b:"High Inquisitor Whitemane",h:[7721,7722]},
+{b:"Quest: In the Name of the Light",e:[6830],n:"Alliance chain that ends with Raleigh the Devout in Southshore. Kill Whitemane, Mograine, Herod and Loksey"},
+{b:"Any wing (random drops)",e:[7755,2262],h:[7760]}]},
+{t:"The Drowned City",lv:"35–40 · new in Forever · off the coast of Stranglethorn Vale · boss order not confirmed",rows:[
+{b:"Zul'Alai",e:[274599]},
+{b:"Var'Taka",e:[274602],h:[274613]},
+{b:"Primeval Elemental",e:[274612,274615]},
+{b:"Deathless Marrow",e:[274614],h:[274606]},
+{b:"Min'loth the Serpent",e:[274610]},
+{b:"Trash",e:[286999,287000]}]}];
 const PLAN={checked:"Dec 3, 2026",level:24,zones:"Ashenvale, then Wetlands",next:"Deadmines",bags:"10 · 8 · 6 · 6",
 now:"Ironforge Greathammer (16.0 DPS) · empty head · Bard's Belt · empty 2nd ring · Lupine Vest · Light Leather Bracers · Windfelt Gloves · Deerhide Pants · Black Whelp Slippers · Serpent's Shoulders · Scouting Cloak · Snake Eye Kaleidoscope",
 prof:"Leatherworking 113/150 · Skinning 179/225 · Cooking 135/150 · First Aid 63/150 · Fishing 52/75"};
@@ -346,7 +476,39 @@ const STEPS=[
 ["First Aid",6450,"Train at First Aid 100"],
 ["Bags",4245,"Tailor: 10-slot, replaces your last small bag. Ask for a Mageweave Bag (12-slot) once they reach Tailoring 225"]]},
 {lv:"31",t:"Level 31",rows:[
-["Gear",2933,"Finish the Unsent Letter chain: The Stockade Riots, then An Audience with the King"]]}];
+["Gear",2933,"Finish the Unsent Letter chain: The Stockade Riots, then An Audience with the King"]]},
+{lv:"32",t:"Levels 30–33: Scarlet Monastery Graveyard and Library, and Arathi Highlands",rows:[
+["Gear",7710,"SM Library: Houndmaster Loksey. Replaces your 20s two-hander"],
+["Gear",9459,"Gnomeregan: Mekgineer Thermaplugg. Same damage as Loksey's Stick, so take whichever drops first"],
+["Gear",270057,"Arathi quest: Stromgarde Badges"],
+["Gear",270080,"Arathi quest: WANTED: Otto and Falconcrest"],
+["Gear",270066,"Arathi quest: Malin's Request"],
+["Gear",280505,"Arathi quest: Ground to Keep (32)"],
+["Gear",279879,"Alterac quest: The Web of Magic"],
+["Gear",7756,"SM Library: Houndmaster Loksey"],
+["Gear",7686,"SM Graveyard rare: Ironspine"],
+["Gear",7731,"SM Graveyard rare: Azshir the Sleepless"],
+["Healing",9457,"Gnomeregan rare: Dark Iron Ambassador"]]},
+{lv:"34",t:"Levels 34–35: Bonebiter and The Drowned City",rows:[
+["Gear",6830,"Biggest weapon upgrade of the 30s: Alliance quest In the Name of the Light. Clear all four Scarlet Monastery wings"],
+["Gear",286999,"Drowned City trash drop"],
+["Gear",274602,"Drowned City: Var'Taka"],
+["Gear",270089,"Badlands quest: An Ambassador of Evil"],
+["Gear",287000,"Drowned City trash drop"],
+["Gear",274612,"Drowned City: Primeval Elemental"],
+["Leatherworking",252524,"Prowler's Leather Gloves, if you find the pattern"],
+["Healing",274606,"Drowned City: Deathless Marrow"]]},
+{lv:"36",t:"Levels 36–37: Scarlet Monastery Armory and Cathedral",rows:[
+["Gear",274614,"Drowned City: Deathless Marrow"],
+["Gear",19508,"SM Cathedral: High Inquisitor Fairbanks"],
+["Gear",4114,"Stranglethorn quest: Keep An Eye Out"],
+["Gear",274610,"Drowned City: Min'loth the Serpent"],
+["Healing",274295,"SM Armory: Herod"]]},
+{lv:"38",t:"Levels 38–39: Mograine and Whitemane. At 40 you can wear mail",rows:[
+["Gear",7723,"SM Cathedral: Scarlet Commander Mograine. Same damage as Bonebiter, so only for the Intellect"],
+["Gear",281302,"Dustwallow quest: Whelps are the Worst!"],
+["Healing",7721,"SM Cathedral: High Inquisitor Whitemane"],
+["Healing",7722,"SM Cathedral: High Inquisitor Whitemane"]]}];
 const IC={
   totemic:"Your Totemic Tunic, Leggings and Boots already add healing power through their spell power, so they work in both sets."
 };
@@ -358,9 +520,9 @@ const table=b=>{const L={};for(const r of b.rows)for(const k of ['d','q','c','h'
 const cl=a=>a.length?a.map(([id,s])=>`<span class="it"><span class="sl">${s}</span> ${link(id)}${badge(id)}<br><span class="src">${SRC[id]||RV[id]||''}</span></span>`).join(''):'<span class="src">—</span>';
 return `<section class="bracket"><div class="bh"><h2>${b.t}</h2><p>${b.d}</p></div><table class="stack five"><thead><tr><th>Wear at</th><th>Dungeon</th><th>Quest</th><th>Craft</th><th>Healing bonus</th></tr></thead><tbody>${Object.keys(L).map(Number).sort((a,b)=>a-b).map(v=>`<tr><td class="slot">${v?'Level '+v:'Already yours'}</td><td>${cl(L[v].d)}</td><td class="riv">${cl(L[v].q)}</td><td class="riv">${cl(L[v].c)}</td><td class="heal">${cl(L[v].h)}</td></tr>`).join('')}</tbody></table></section>`};
 const ids=a=>a.length?a.map(id=>`<span class="it">${link(id)}${badge(id)} <span class="src">${esc(I[id][2])}</span></span>`).join(''):'<span class="src">—</span>';
-const PL={273032:28,1264:24,252424:0,5630:0,2933:31,282283:30,raptorbane:29,270045:30,270042:30,271766:26,279841:30,1264:24,270015:18,2036:18,2042:18,270031:27,277226:25};
+const PL={279895:0,2041:14,279870:15,3561:18,3431:19,1302:14,1310:15,1319:15,6093:18,270019:17,2907:16,5613:13,4124:32,270067:30,281302:39,279879:30,4114:37,280505:32,270080:30,270076:32,270089:35,9687:30,270057:30,15456:30,270066:30,4109:31,270052:30,270071:30,4983:30,6830:34,1436:10,4107:35,279840:30,279899:10,273032:28,1264:24,252424:0,5630:0,2933:31,282283:30,raptorbane:29,270045:30,270042:30,271766:26,279841:30,1264:24,270015:18,2036:18,2042:18,270031:27,277226:25};
 const wl=id=>(id in PL?PL[id]:I[id][7])||'';
-const OWN=new Set(['252424','5630']);
+const OWN=new Set(['252424','5630','279895']);
 const badge=id=>{if(OWN.has(String(id)))return ' <span class="lv">Owned</span>';const v=wl(id);return v?` <span class="lv">Lv ${v}</span>`:''};
 const minLv=r=>Math.min(...[...(r.e||[]),...(r.h||[])].map(id=>wl(id)||99));
 const RV={
@@ -394,7 +556,7 @@ return `<div class="callout"><b>${esc(ARM.name)}</b>, mirrored from the Blizzard
 <div class="bot">${armSlot('weapon','Main hand')}${armSlot('offhand','Off hand')}${armSlot('ranged','Ranged / relic')}</div>
 </div><div class="stats"><div><b>${f(st.health)}</b><span>Health</span></div><div><b>${f(st.mana)}</b><span>Mana</span></div><div><b>${f(st.strength)}</b><span>Strength</span></div><div><b>${f(st.agility)}</b><span>Agility</span></div><div><b>${f(st.stamina)}</b><span>Stamina</span></div><div><b>${f(st.intellect)}</b><span>Intellect</span></div><div><b>${f(st.armor)}</b><span>Armor</span></div><div><b>${f(st.ap)}</b><span>Attack power</span></div><div><b>${f(st.sp)}</b><span>Spell power</span></div><div><b>${f(st.crit,1)}</b><span>Crit</span></div><div><b>${f(st.dodge,1)}</b><span>Dodge</span></div><div><b>${f(st.block,1)}</b><span>Block</span></div></div>
 <div class="bh" style="border-top:1px solid var(--line);border-bottom:0"><p><b>Professions:</b> ${ARM.prof.map(esc).join(' · ')}</p><p><b>Talents:</b> ${esc(ARM.spec)}</p></div></section>`};
-const GRP=[["Head to wrist",["Head","Neck","Shoulder","Back","Chest","Wrist"]],["Hands to feet",["Hands","Waist","Legs","Feet"]],["Weapon, off-hand and rings",["Weapon","Shield","Off-hand","Ring","Rings"]]];
+const GRP=[["Head to wrist",["Head","Neck","Shoulder","Back","Chest","Wrist"]],["Hands to feet",["Hands","Waist","Legs","Feet"]],["Weapon, off-hand, rings and trinkets",["Weapon","Shield","Off-hand","Ring","Rings","Trinket"]]];
 const TAGS={d:"Dungeon",q:"Quest",c:"Craft",h:"Healing"};
 const table2=(rows,title,desc)=>{const L={};for(const r of rows)for(const k of ['d','q','c','h'])for(const id of (r[k]||[])){const v=wl(id)||0;const lv=(L[v]=L[v]||{});const key=r.s+'|'+id;(lv[key]=lv[key]||{id,s:r.s,t:[]}).t.push(k)}
 window.lvr=b=>{try{localStorage.setItem('lvr',b)}catch(e){}render('enh')};
@@ -440,6 +602,12 @@ pre.mine=``;pre.arm='';pre.prof='';const _old=`<div class="callout"><b>Myfickle 
 const CATS={"Gear":"#4aa3ff","Healing":"#3be02a","Leatherworking":"#f0c25a","Cooking":"#ff9a52","First Aid":"#ff6b6b","From your group":"#c08bff","Bags":"#9fb3c8"};
 const GROUPS=[["Gear",["Gear"]],["Healing",["Healing"]],["Bags",["Bags"]],["Leatherworking",["Leatherworking"]],["Cooking & First Aid",["Cooking","First Aid"]],["From your group",["From your group"]]];
 const ROT=[
+{lv:"10–19",t:"Rockbiter, shocks and Searing Totem",nw:"Talents: Thundering Strikes (10–14), Mental Dexterity (15–17), Ancestral Knowledge (18–19). Spells: Searing Totem at 10, Earth Shock and Stoneskin Totem from 4.",b:{
+"Before the pull":["Lightning Shield","Rockbiter Weapon until you learn Flametongue Weapon","In the duo, let the Paladin pull and hit first"],
+"Single target":["Earth Shock on cooldown, or save it to interrupt a caster","Auto-attack between shocks","Searing Totem on anything that takes more than a few swings"],
+"Multiple mobs":["Searing Totem near the pack","Stoneskin Totem when you pull more than one","Earthbind Totem if one breaks off toward you"],
+"Mana":["Shocks cost a lot at this level: one per mob is usually enough","Drink between pulls instead of healing yourself to full"],
+"If solo":["Open with Lightning Bolt (rank 1)","Healing Wave between fights, not during them","Use the slowest two-hander you can find: it hits harder with Rockbiter"]}},
 {lv:"20–24",t:"Shocks and totems",nw:"Talents: Shamanistic Focus (20), Elemental Weapons (21–23), Ancestral Knowledge (24). Spells: Mana Spring Totem and Ghost Wolf (20), Frost Shock.",b:{
 "Before the pull":["Lightning Shield","Flametongue Weapon. Your Paladin partner is tanking, so you don't need Rockbiter's threat. Elemental Weapons boosts whichever imbue you use","Let the Paladin pull. Wait for the first Consecration tick before you hit anything"],
 "Single target":["Flame Shock to open, after the Paladin's first hit","Earth Shock on cooldown, or save it to interrupt a caster or healer","Auto-attack between shocks. Shamanistic Focus makes shocks much cheaper after a crit"],
@@ -515,7 +683,7 @@ const talTable=()=>`<div class="callout"><b>Your talent order</b> from Tiqqle's 
 const ROTG=["Before the pull","Single target","Multiple mobs","Totems for the duo","Mana","If solo"];
 const rotTable=()=>`<div class="callout"><b>Assumes you're grouped with a Protection Paladin partner</b>, who pulls and holds threat, and you stay on damage. The last box in each level range only lists what changes when you play solo. Talent levels follow your build plan.</div>`+ROT.map(r=>`<section class="bracket"><div class="bh"><h2>Levels ${r.lv}: ${r.t}</h2><p>New: ${r.nw}</p></div><div class="boxes">${ROTG.map(g=>`<div class="box ${g==='If solo'?'riv':(g==='Mana'?'heal':'')}"><h3>${g}</h3><ol class="rot">${(r.b[g]||[]).map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('')}</div></section>`).join('')+`<p class="note">Sources: Icy Veins' WoW Forever Enhancement leveling and rotation pages, Nicktew's Shaman leveling guide on Mobalytics, and the Nov 12 Shaman hotfix notes.</p>`;
 const mineTable=()=>`<div class="callout"><b>Myfickle Pickle · level ${PLAN.level}</b>, armory checked ${PLAN.checked}. Questing: <b>${PLAN.zones}</b>. Next dungeon: <b>${PLAN.next}</b>.<div class="note">Wearing: ${PLAN.now}</div><div class="note">Professions: ${PLAN.prof}</div><div class="note">Bags: ${PLAN.bags}</div></div>`+STEPS.map(st=>`<section class="bracket"><div class="bh"><h2>Level ${st.lv}</h2><p>${st.t}</p></div><div class="boxes">${GROUPS.map(([g,ts])=>{const rs=st.rows.filter(r=>ts.includes(r[0])).sort((x,y)=>ts.length>1?0:sord(x[1])-sord(y[1]));return `<div class="box ${g==='Healing'?'heal':(g==='Gear'?'':'riv')}"><h3>${g}</h3>${rs.length?rs.map(r=>`<span class="it">${ts.length>1?`<span class="sl">${r[0]}</span> `:slchip(r[1])}${link(r[1])}${badge(r[1])}<br><span class="src">${r[2]}</span></span>`).join(''):'<span class="src">—</span>'}</div>`}).join('')}</div></section>`).join('');
-const render=k=>{main.innerHTML=pre[k]+(k==='mine'?mineTable():k==='rot'?rotTable():k==='tal'?talTable():k==='arm'?armTable():k==='prof'?profTable():k==='enh'?table2(ENH.flatMap(b=>b.rows),'Levels 15–31, by the level you can wear it','Columns group the gear slots. Each item is tagged Dungeon, Quest, Craft or Healing.'):DG.map(dtable).join(''));try{localStorage.setItem('gtab',k)}catch(e){}};
+const render=k=>{main.innerHTML=pre[k]+(k==='mine'?mineTable():k==='rot'?rotTable():k==='tal'?talTable():k==='arm'?armTable():k==='prof'?profTable():k==='enh'?table2(ENH.flatMap(b=>b.rows),'Gear by the level you can wear it','Columns group the gear slots. Each item is tagged Dungeon, Quest, Craft or Healing.'):DG.map(dtable).join(''));try{localStorage.setItem('gtab',k)}catch(e){}};
 const tabs={prof:document.getElementById('t-prof'),arm:document.getElementById('t-arm'),mine:document.getElementById('t-mine'),rot:document.getElementById('t-rot'),tal:document.getElementById('t-tal'),enh:document.getElementById('t-enh'),dg:document.getElementById('t-dg')};
 const pick=k=>{for(const [n,b] of Object.entries(tabs))b.setAttribute('aria-selected',n===k);render(k)};
 tabs.arm.onclick=()=>pick('arm');tabs.prof.onclick=()=>pick('prof');tabs.mine.onclick=()=>pick('mine');tabs.rot.onclick=()=>pick('rot');tabs.tal.onclick=()=>pick('tal');tabs.enh.onclick=()=>pick('enh');tabs.dg.onclick=()=>pick('dg');
