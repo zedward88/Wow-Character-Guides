@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WoW Forever guide request</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f7,#0f1622);--card:light-dark(#fff,#172234);--ink:light-dark(#14202f,#e6edf7);--mute:light-dark(#5b6b80,#9fb0c6);--line:light-dark(#d5deea,#2b3a52);--acc:#f0c25a;--blue:#3d64a3}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 -apple-system,"Segoe UI",Inter,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#0f2a52,#1b4a8a);color:#eef4ff;padding:36px 20px 30px}
+header div,main{max-width:760px;margin:0 auto}h1{font:700 34px/1.15 Georgia,serif;margin:0 0 8px}header p{margin:0 0 6px;color:#c9d8ef}
+main{padding:22px 20px 60px}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 16px}
+h2{font:700 20px Georgia,serif;margin:0 0 4px}.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.f{margin:0 0 16px}.f:last-child{margin-bottom:0}label.q{display:block;font-weight:600;margin:0 0 6px}.hint{font-weight:400;color:var(--mute);font-size:13px;display:block}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:light-dark(#fbfcfe,#0f1828);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info{background:light-dark(#f4f7fb,#0f1828);border-left:4px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+button{font:600 16px inherit;font-family:inherit;min-height:46px;padding:0 22px;border-radius:8px;border:0;background:var(--acc);color:#14202f;cursor:pointer;margin-right:8px}
+button.sec{background:transparent;border:1px solid var(--blue);color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.req{color:#d9534f}#out{display:none}#out pre{white-space:pre-wrap;background:light-dark(#f4f7fb,#0f1828);border:1px solid var(--line);border-radius:8px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;margin:0 0 12px}
+.err{color:#d9534f;font-weight:600;margin:10px 0 0}.ok{color:light-dark(#1f7a3a,#6fd08c);font-weight:600}
+@media(max-width:560px){.row{grid-template-columns:1fr}h1{font-size:28px}}
+</style></head><body>
+<header><div><h1>Get your own WoW Forever leveling guide</h1><p>Gear for every level up to 40, dungeon loot, a personal plan, rotations, talents and professions. Takes about 2 minutes.</p></div></header>
+<main>
+<form id="f" novalidate>
+<section><h2>1. Your character</h2><div class="f"><label class="q" for="char">Character name <span class="req">*</span></label><input type="text" id="char" autocomplete="off" required aria-describedby="armnote"></div>
+<div class="info" id="armnote">Your guide pulls the rest from your character's public page on the WoW Forever Armory (worldofwarcraft.blizzard.com), so you don't need to type any of this:
+<ul style="margin:6px 0 0;padding-left:20px"><li>Region (US or EU) and ruleset (Normal or PvP)</li><li>Level, race, class and faction</li><li>Current talents and spec</li><li>Equipped gear in every slot</li><li>Professions and skill levels (including Cooking, First Aid and Fishing)</li><li>Stats such as health, armor, attack power and spell power</li><li>Guild</li></ul></div>
+</section>
+
+<section><h2>2. How you play</h2><p class="sub">All optional.</p>
+<div class="f"><label class="q" for="spec">Spec you want to level as <span class="hint">Leave on "Use my current talents" if you're happy with them. Pick "Not sure, suggest one" and we'll recommend a spec based on your class, how you play and who you play with, then check with you before the guide is built.</span></label><select id="spec"></select></div>
+<div class="f"><label class="q" for="role">Role in groups</label><select id="role"><option>Not sure</option><option>Tank</option><option>Healer</option><option>Damage</option></select></div>
+<div class="row"><div class="f"><label class="q" for="group">Who do you usually level with?</label><select id="group"><option>Not sure</option><option>Solo</option><option>Duo</option><option>Small group (3–5)</option><option>Mostly dungeon groups</option></select></div>
+<div class="f"><label class="q" for="partner">Your partner's or group's classes <span class="hint">e.g. "Protection Paladin"</span></label><input type="text" id="partner"></div></div>
+<div class="f"><label class="q" for="offset">Want a second set of gear picks?</label><select id="offset"><option>No</option><option>Healing</option><option>Tanking</option><option>Damage</option><option>Not sure</option></select></div>
+<div class="row"><div class="f"><label class="q" for="favor">Merchant's Favor <span class="hint">How much you have, if any</span></label><input type="number" id="favor" min="0"></div>
+<div class="f"><label class="q" for="bags">Bag sizes <span class="hint">e.g. 10, 8, 6, 6</span></label><input type="text" id="bags"></div></div>
+<div class="info">Dungeons follow our group's list: Hall of Thanes, Deadmines, the Stockade, Blackfathom Deeps, Excavation Site, City of Dalaran, Gnomeregan, Scarlet Monastery and The Drowned City.</div>
+</section>
+
+<section><h2>3. Anything else?</h2>
+<div class="f"><label class="q" for="notes">Anything else you'd like your guide to cover? <span class="hint">e.g. a mount at 40, a profession route, PvP, a specific dungeon or item</span></label><textarea id="notes"></textarea></div>
+<button type="submit">Show my answers</button><p class="err" id="err" role="alert"></p>
+</section>
+</form>
+
+<section id="out" aria-live="polite"><h2>Your answers</h2><p class="sub">Nothing on this page is saved or sent anywhere. Copy your answers and send them to the person who shared this link.</p>
+<div class="info"><b>What happens next</b><ol style="margin:6px 0 0;padding-left:20px"><li>Send your answers to the person who shared this link.</li><li>Your character is looked up on the WoW Forever Armory.</li><li>If you asked for a spec suggestion, or anything is unclear, you'll get a quick message to confirm first.</li><li>You get a link to your guide. It opens in any browser, no account needed, and updates as you level.</li></ol></div>
+<pre id="txt"></pre><button id="copy" type="button">Copy answers</button><button id="edit" type="button" class="sec">Edit answers</button><span class="ok" id="ok"></span></section>
+</main>
+<script>
+const SPECS={Druid:["Balance","Feral (cat)","Feral (bear tank)","Restoration"],Hunter:["Beast Mastery","Marksmanship","Survival"],Mage:["Arcane","Fire","Frost"],Paladin:["Holy","Protection","Retribution"],Priest:["Discipline","Holy","Shadow"],Rogue:["Assassination","Combat","Subtlety"],Shaman:["Elemental","Enhancement","Restoration"],Warlock:["Affliction","Demonology","Destruction"],Warrior:["Arms","Fury","Protection"]};
+const $=id=>document.getElementById(id);
+$('spec').innerHTML='<option>Use my current talents</option><option>Not sure, suggest one</option>'+Object.entries(SPECS).map(([c,a])=>`<optgroup label="${c}">${a.map(s=>`<option>${c} – ${s}</option>`).join('')}</optgroup>`).join('');
+const v=id=>$(id).value.trim();
+$('f').onsubmit=e=>{e.preventDefault();
+ if(!v('char')){$('err').textContent='Still needed: character name.';$('char').focus();return}$('err').textContent='';
+ const L=[['Character',v('char')],['Spec to level as',v('spec')],['Role',v('role')],['Levels with',v('group')],['Partner / group',v('partner')],['Second gear set',v('offset')],["Merchant's Favor",v('favor')],['Bags',v('bags')],['Anything else',v('notes')]];
+ $('txt').textContent='WoW Forever guide request\n'+L.map(([k,x])=>`${k}: ${x||'—'}`).join('\n');
+ $('f').style.display='none';$('out').style.display='block';$('ok').textContent='';window.scrollTo(0,0)};
+$('edit').onclick=()=>{$('out').style.display='none';$('f').style.display='block'};
+$('copy').onclick=async()=>{const t=$('txt').textContent;try{await navigator.clipboard.writeText(t);$('ok').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('ok').textContent='Selected: press Cmd+C or Ctrl+C'}};
+</script>
+</body></html>
