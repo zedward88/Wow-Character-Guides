@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhancement Gear 20–30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field kit — terse, practical, for a player mid-session.
+   IDEA: the in-game character sheet + item tooltip, laid out as a leveling checklist.
+   PICTURE: real WoW-style tooltips on every item; a slot grid per level bracket.
+   COLOUR and TYPE: deep storm blue, quality blue/green item names, gold accent; Cinzel titles, Inter body.
+   LAYOUT: tabs Enhancement / Healing bonus; brackets stacked; table stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f7,#0b1220);--panel:light-dark(#ffffff,#121c2e);--ink:light-dark(#14202f,#e6ecf5);--mute:light-dark(#566577,#93a3b8);--line:light-dark(#d5dde8,#22304a);--gold:light-dark(#9a6b00,#f0c25a);--q3:light-dark(#0059b8,#4aa3ff);--q2:light-dark(#1d7a12,#3be02a);--hdr:light-dark(#16325c,#0f2a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.top{background:linear-gradient(160deg,#0f2a52,#173d73 60%,#1d4f8f);color:#eef4ff}
+header.top .band{display:grid;gap:18px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+h1{font:700 clamp(30px,4.2vw,46px)/1.05 Cinzel,serif;margin:0 0 10px;text-wrap:balance}
+h2{font:600 22px/1.2 Cinzel,serif;margin:0 0 4px}
+.lead{margin:0;max-width:62ch;color:#c9d8f2}
+.keys{display:grid;gap:8px;font-size:14px;color:#dbe6fa}
+.keys b{color:#f0c25a;font-weight:600}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+nav.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #3d64a3;background:transparent;color:#eef4ff;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:#f0c25a;color:#14202f;border-color:#f0c25a}
+nav.tabs button:focus-visible,a:focus-visible{outline:3px solid #f0c25a;outline-offset:2px}
+.bracket{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 22px;overflow:hidden}
+.bracket .bh{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:4px 16px;flex-wrap:wrap;align-items:baseline}
+.bracket .bh p{margin:0;color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 18px;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+thead th{border-top:0;font-size:13px;color:var(--mute);font-weight:600}
+td.slot{font-weight:600;width:150px}
+tr.cur td{background:light-dark(#fff6dc,#2a2410)}
+td.heal{background:light-dark(#f3faf1,#0f1f19)}
+table.three td:nth-child(2){width:46%}
+td.riv{background:light-dark(#f6f3ea,#1a1a12)}
+table.five td{font-size:14px}
+
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.box{padding:12px 16px;background:var(--panel)}.box.heal{background:light-dark(#f3faf1,#0f1f19)}.box.riv{background:light-dark(#f6f3ea,#1a1a12)}
+.rot{margin:0;padding-left:20px;font-size:14px}.rot li{margin:0 0 6px}
+.box h3{font:600 14px/1.3 Inter,sans-serif;margin:0 0 8px;color:var(--mute)}.box .it{margin:0 0 10px;font-size:14px}
+@media(max-width:760px){.boxes{grid-template-columns:minmax(0,1fr)}}
+table.plan{min-width:1100px}table.plan td{font-size:13px;min-width:140px}
+@media(max-width:600px){table.plan{min-width:0}}
+.five .it{margin:0 0 4px}
+.it{display:block;margin:0 0 6px}.it:last-child{margin:0}
+a.item{font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor}
+a.q3{color:var(--q3)}a.q2{color:var(--q2)}
+.src{color:var(--mute);font-size:14px}
+.lv{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;background:light-dark(#e3ebf7,#1d2c47);color:var(--ink);white-space:nowrap}
+.sl{font-size:12px;font-weight:600;color:var(--mute);margin-right:2px}
+.cat{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--c);color:light-dark(#14202f,var(--c))}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--gold);margin-left:6px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:4px 0 0}
+.callout{background:var(--panel);border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px;margin:0 0 22px;font-size:15px}
+.callout ul{margin:6px 0 0;padding-left:20px}
+footer{color:var(--mute);font-size:14px}
+footer a{color:var(--q3)}
+
+/* armory + by-level */
+.sl{display:inline-block;font:700 12px/1.6 Inter,sans-serif;padding:0 8px;border-radius:4px;background:light-dark(#e8eef8,#1f2c45);color:light-dark(#2b4a7a,#c9dbf7);border:1px solid light-dark(#c9d6ea,#34476a);margin-right:4px;letter-spacing:.02em}
+.st{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:99px;margin-left:4px;border:1px solid currentColor;white-space:nowrap}
+.st.d{color:light-dark(#0b5cad,#6fb3ff)}.st.q{color:light-dark(#8a5a00,#f0c25a)}.st.c{color:light-dark(#6b3fa0,#c08bff)}.st.h{color:light-dark(#1d7a12,#5fe04a)}
+td.lvl{font:700 16px Cinzel,serif;white-space:nowrap;width:90px}
+.arm{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px) minmax(0,1fr);gap:16px;align-items:start;padding:18px}
+.arm .col{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center;padding:8px 10px;border-radius:8px;border:2px solid var(--qc,var(--line));background:light-dark(#f7f9fc,#0e1627);min-height:52px}
+.slot .sl{grid-row:span 2}.slot .nm{font-weight:600;font-size:14px}.slot .ex{font-size:12px;color:var(--mute)}
+.slot.q1{--qc:light-dark(#9aa4b2,#c8c8c8)}.slot.q2{--qc:var(--q2)}.slot.q3{--qc:var(--q3)}.slot.q4{--qc:#a335ee}.slot.em .nm{color:var(--mute);font-weight:400;font-style:italic}
+.fig2{text-align:center;background:radial-gradient(circle at 50% 70%,light-dark(#e6ecf5,#1a2740),transparent 70%);border-radius:12px;padding:8px}
+.fig2 img{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig2 h2{margin:6px 0 0}.fig2 p{margin:0;color:var(--mute);font-size:14px}
+.bot{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.stats div{background:var(--panel);padding:10px 14px}.stats b{display:block;font-size:18px}.stats span{font-size:12px;color:var(--mute)}
+@media(max-width:760px){.arm{grid-template-columns:minmax(0,1fr)}.fig2{order:-1}.bot{grid-template-columns:minmax(0,1fr)}}
+/* in-game tooltip */
+#tt{position:fixed;z-index:9;pointer-events:none;max-width:320px;background:#070d1c;color:#fff;border:1px solid #6b7b99;border-radius:5px;padding:8px 10px;font:13px/1.45 Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none}
+#tt .n{font-weight:700;font-size:15px}#tt .n.q3{color:#2a8cff}#tt .n.q2{color:#1eff00}
+#tt .r{display:flex;justify-content:space-between;gap:16px}
+#tt .g{color:#1eff00}#tt .y{color:#ffd100}#tt .d{color:#c8c8c8}
+@media(max-width:780px){header.top .band{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}td.slot{width:auto}}
+@media(prefers-reduced-motion:no-preference){#tt{transition:opacity .08s}}
+.lvtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 18px}.lvtabs button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid light-dark(#c9d6ea,#34476a);background:light-dark(#f6f9fd,#16203a);color:light-dark(#2b4a7a,#c9dbf7);cursor:pointer}.lvtabs button[aria-selected=true]{background:light-dark(#2b4a7a,#c9dbf7);color:light-dark(#fff,#14202f);border-color:transparent}.lvtabs .n{font-weight:500;opacity:.7;margin-left:4px}.lvtabs button:focus-visible{outline:3px solid #f0c25a;outline-offset:2px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="band">
+  <div>
+    <h1>Enhancement Shaman gear, levels 20–30</h1>
+    <p class="lead">Alliance-practical picks per level bracket: Deadmines, Stockade, Blackfathom Deeps, Excavation Site, Gnomeregan and City of Dalaran, plus Leatherworking crafts and Merchant's Favor patterns. Hover an item (tap on a phone) for its WoW Forever tooltip. Click it to open Wowhead.</p>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="t-arm" aria-selected="false">Armory</button>
+      <button role="tab" id="t-mine" aria-selected="true">My plan by level</button>
+      <button role="tab" id="t-enh" aria-selected="false">By level, 20–30</button>
+      <button role="tab" id="t-dg" aria-selected="false">By dungeon</button>
+      <button role="tab" id="t-rot" aria-selected="false">Rotations</button>
+      <button role="tab" id="t-tal" aria-selected="false">Talents</button>
+      <button role="tab" id="t-prof" aria-selected="false">Professions</button>
+    </nav>
+  </div>
+  <div class="keys">
+    <div><b>Leather only.</b> Shamans can't wear mail until 40.</div>
+    <div><b>Priority:</b> Strength = Attack Power &gt; Intellect &gt; Spell Power = Agility.</div>
+    <div><b>Merchant's Favor:</b> each Leatherworking pattern costs 30 from Daniel Stitchsong, Three Corners (Redridge).</div>
+  </div>
+</div></header>
+
+<main class="band" id="main"></main>
+
+<footer class="band">
+  Stats come from Wowhead's WoW Forever item database, checked Dec 3, 2026. Slot picks are cross-checked against Timesaver's Forever Enhancement gear planner and dungeon loot pages, Icy Veins' Forever Enhancement leveling guide, and Nicktew's Shaman leveling guide on Mobalytics. Patterns and their 30-Favor cost come from Wowhead's "Sold by" data. Shadowfang Keep, Razorfen Kraul and Wailing Caverns picks from the guides are left out as not practical for Alliance. No trinket in this range is worth chasing.
+</footer>
+<div id="tt" role="tooltip"></div>
+
+<script>
+{
+const I={
+252447:["Defender's Leather Hood",3,"Head","Leather","76 Armor",["+8 Strength","+10 Stamina"],[],20],
+252455:["Defender's Leather Helm",3,"Head","Leather","84 Armor",["+12 Strength","+13 Stamina"],[],25],
+273804:["Executioner Mantle",3,"Shoulder","Leather","72 Armor",["+9 Spirit"],["Equip: +10 Attack Power."],21],
+273047:["Unstable Crystalline Shoulderpads",3,"Shoulder","Leather","81 Armor",["+9 Agility","+6 Stamina"],["Equip: Restores 2 mana per 5 sec."],28],
+274068:["Thermaplugg Medal of Honor",3,"Neck","","",["+6 Stamina","+6 Spirit"],["Equip: +10 Attack Power."],29],
+5193:["Cape of the Brotherhood",3,"Back","","21 Armor",["+5 Agility","+3 Stamina"],[],19],
+252451:["Totemic Leather Tunic",3,"Chest","Leather","98 Armor",["+8 Strength","+6 Stamina","+5 Intellect"],["Equip: Increases damage and healing done by magical spells and effects by up to 7."],22],
+273805:["Blackrock Harness",3,"Chest","Leather","96 Armor",["+8 Stamina"],["Equip: Increased Defense +4.","Equip: +14 Attack Power."],21],
+273026:["Garb of Florid Feathers",3,"Chest","Leather","105 Armor",["+9 Agility","+15 Intellect"],[],26],
+6902:["Bands of Serra'kis",3,"Wrist","Leather","43 Armor",["+6 Strength","+3 Stamina"],[],22],
+270042:["Technician's Bracers",2,"Wrist","Leather","42 Armor",["+4 Strength","+4 Stamina","+4 Intellect"],[],0],
+888:["Naga Battle Gloves",3,"Hands","Leather","61 Armor",["+4 Strength","+4 Stamina"],["Equip: Increases healing done by up to 15 and damage done by up to 5 for all magical spells and effects."],22],
+270045:["Operator's Gloves",2,"Hands","Leather","60 Armor",["+6 Strength","+4 Stamina","+4 Spirit"],[],0],
+10403:["Blackened Defias Belt",3,"Waist","Leather","50 Armor",[],["Equip: +18 Attack Power."],17],
+273807:["Demolition Girdle",3,"Waist","Leather","57 Armor",["+8 Strength"],["Equip: Increases damage done by magical spells and effects by up to 9."],24],
+252459:["Prowler's Leather Belt",3,"Waist","Leather","63 Armor",["+9 Strength","+6 Agility","+6 Stamina","+4 Intellect"],[],30],
+252446:["Totemic Leather Pants",3,"Legs","Leather","82 Armor",["+9 Strength","+4 Stamina","+4 Intellect"],["Equip: Increases damage and healing done by magical spells and effects by up to 7."],20],
+252458:["Totemic Leather Leggings",3,"Legs","Leather","90 Armor",["+9 Strength","+7 Stamina","+6 Intellect"],["Equip: Increases damage and healing done by magical spells and effects by up to 8."],25],
+273022:["Supple Bellyskin Leggings",3,"Legs","Leather","92 Armor",["+6 Strength","+14 Stamina"],[],26],
+252442:["Totemic Leather Boots",3,"Feet","Leather","61 Armor",["+5 Strength","+4 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 6."],17],
+277226:["Disjointed Shoes",2,"Feet","Leather","62 Armor",[],["Equip: Increases damage and healing done by magical spells and effects by up to 5.","Equip: +12 Attack Power."],0],
+284715:["First Mate Band",3,"Finger","","",["+4 Strength","+5 Stamina"],[],17],
+2933:["Seal of Wrynn",3,"Finger","","",["+3 Strength","+3 Agility","+4 Stamina","+4 Intellect","+3 Spirit"],[],0],
+273032:["Bonebinder's Signet",3,"Finger","","",["+5 Strength","+6 Spirit","+40 Armor"],[],25],
+6905:["Reef Axe",3,"Two-Hand","Axe","59 - 89 Damage|Speed 3.30|(22.42 damage per second)",["+8 Strength"],["Equip: Increases healing done by up to 24 and damage done by up to 8 for all magical spells and effects."],22],
+1264:["Headbasher",3,"Two-Hand","Mace","43 - 66 Damage|Speed 2.30|(23.70 damage per second)",["+9 Strength","+5 Stamina","+10 Intellect"],[],0],
+273817:["Graverobber's Shovel",3,"Two-Hand","Mace","68 - 102 Damage|Speed 3.70|(22.97 damage per second)",["+10 Stamina"],["Equip: +12 Attack Power, doubled against Undead targets.","Use: Dig up a grave (Raven Hill Cemetery, Scarlet Monastery)."],23],
+271766:["Heavehammer",3,"Two-Hand","Mace","73 - 110 Damage|Speed 3.30|(27.73 damage per second)",["+60 Armor"],["Equip: +32 Attack Power."],0],
+9449:["Manual Crowd Pummeler",3,"Two-Hand","Mace","46 - 70 Damage|Speed 2.00|(29.00 damage per second)",["+16 Strength","+5 Agility"],["Use: Increases your attack speed by 50% for 30 sec. (3 Min Cooldown) — 3 charges"],29],
+270031:["Dark Ritual Leggings",3,"Legs","Leather","88 Armor",["+9 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 14."],0],
+6901:["Glowing Thresher Cape",3,"Back","","23 Armor",["+8 Spirit"],["Equip: Increases healing done by up to 7 and damage done by up to 3 for all magical spells and effects."],24],
+273825:["Red Wool Cloak",3,"Back","","24 Armor",[],["Equip: Restores 3 mana per 5 sec.","Equip: Increases healing done by up to 9 and damage done by up to 3 for all magical spells and effects."],26],
+252456:["Totemic Leather Helm",3,"Head","Leather","84 Armor",["+13 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 12."],25],
+9450:["Gnomebot Operating Boots",3,"Feet","Leather","76 Armor",["+12 Stamina"],["Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects."],29],
+9447:["Electrocutioner Lagnut",3,"Finger","","",["+4 Stamina","+7 Spirit"],["Equip: Increases healing done by up to 9 and damage done by up to 3 for all magical spells and effects."],29],
+2042:["Staff of Westfall",3,"Two-Hand","Staff","36 - 55 Damage|Speed 3.00|(15.17 damage per second)",["+5 Intellect","+6 Spirit"],["Equip: Increases healing done by up to 48 and damage done by up to 16 for all magical spells and effects.","Equip: Movement speed +2% in Elwynn, Westfall, Redridge and the Deadmines."],0],
+279841:["Defender of Dalaran",3,"Two-Hand","Mace","82 - 124 Damage|Speed 3.30|(31.21 damage per second)",["+9 Strength","+13 Stamina","+9 Intellect"],[],0],
+282283:["Malignant Root",3,"Finger","","",["+7 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 4.","Equip: +8 Attack Power."],0],
+252424:["Black Whelp Slippers",3,"Feet","Leather","53 Armor",["+4 Intellect"],["Equip: Increases healing done by up to 9 and damage done by up to 3 for all magical spells and effects."],10],
+5630:["Windfelt Gloves",2,"Hands","Leather","48 Armor",["+3 Intellect"],["Equip: Increases damage and healing done by magical spells and effects by up to 4."],0],
+252494:["Brawler's Leather Gloves",3,"Hands","Leather","53 Armor",["+4 Strength","+4 Agility","+3 Stamina"],["Craft: Leatherworking 75. Pattern drops from mobs (not sold by a vendor)"],15],
+274042:["Skullduggery Belt",3,"Waist","Leather","62 Armor",["+7 Spirit"],["Equip: +16 Attack Power."],29],
+3726:["Big Bear Steak",1,"Food","","",[],["Use: Restores 295 health over 21 sec. Well fed: +3 Strength for 15 min and +5% kill XP."],5],
+16072:["Expert Cookbook",1,"Book","","",[],["Use: Teaches you how to be an Expert Cook, allowing a maximum of 225 cooking skill.","Requires Cooking (125)"],0],
+3734:["Recipe: Big Bear Steak",1,"Recipe","","",[],["Requires Cooking (110)","Makes Big Bear Steak: well fed +3 Strength for 15 min and +5% kill XP. Big Bear Meat + Hot Spices"],0],
+3683:["Recipe: Gooey Spider Cake",1,"Recipe","","",[],["Requires Cooking (110)","Makes Gooey Spider Cake: well fed +5 Stamina and +5% kill XP. 2 Gooey Spider Leg + Hot Spices"],0],
+3530:["Wool Bandage",1,"Bandage","","",[],["Requires First Aid (50)","Use: Heals 203 damage over 7 sec."],0],
+3531:["Heavy Wool Bandage",1,"Bandage","","",[],["Requires First Aid (75)","Use: Heals 378 damage over 7 sec."],0],
+6450:["Silk Bandage",1,"Bandage","","",[],["Requires First Aid (100)","Use: Heals 504 damage over 8 sec."],0],
+3241:["Heavy Weightstone",1,"Consumable","","",[],["Use: Increase the damage of a blunt weapon by 4 for 30 minutes."],15],
+7965:["Solid Weightstone",1,"Consumable","","",[],["Use: Increase the damage of a blunt weapon by 6 for 30 minutes."],25],
+3391:["Elixir of Ogre Strength",1,"Elixir","","",[],["Use: Increases Strength by 8 for 1 hour."],20],
+3390:["Elixir of Lesser Agility",1,"Elixir","","",[],["Use: Increases Agility by 8 for 1 hour."],18],
+3385:["Lesser Mana Potion",1,"Potion","","",[],["Use: Restores 280 to 360 mana. (2 Min Cooldown)"],14],
+3827:["Mana Potion",1,"Potion","","",[],["Use: Restores 455 to 585 mana. (2 Min Cooldown)"],22],
+5763:["Red Woolen Bag",1,"Bag","","",["10 Slot Bag"],[],0],
+4241:["Green Woolen Bag",1,"Bag","","",["10 Slot Bag"],[],0],
+4245:["Small Silk Pack",1,"Bag","","",["10 Slot Bag"],[],0],
+252437:["Forceful Medium Armor Kit",2,"Armor kit","","16 Armor",[],["Use: Permanently increase the Attack Power value by 4 and the armor value by 16 of an item worn on the chest, legs, hands, or feet."],15],
+252453:["Forceful Heavy Armor Kit",2,"Armor kit","","24 Armor",[],["Use: Permanently increase the Attack Power value by 6 and the armor value by 24 of an item worn on the chest, legs, hands, or feet."],30],
+5815:["Glacial Stone",2,"Two-Hand","Mace","60 - 91 Damage|Speed 3.60|(20.97 damage per second)",[],["Chance on hit: Blasts a target for 75 Frost damage."],0],
+s7745:["Enchant 2H Weapon - Minor Impact",1,"Enchant","","",[],["Permanently enchant a two-handed melee weapon to do 4 additional points of damage."],0,"https://www.wowhead.com/forever/spell=7745"],
+s13529:["Enchant 2H Weapon - Lesser Impact",1,"Enchant","","",[],["Permanently enchant a two-handed melee weapon to do 5 additional points of damage."],0,"https://www.wowhead.com/forever/spell=13529"],
+s7782:["Enchant Bracer - Minor Strength",1,"Enchant","","",[],["Permanently enchant bracers so they increase the wearer's Strength by 3."],0,"https://www.wowhead.com/forever/spell=7782"],
+s13536:["Enchant Bracer - Lesser Strength",1,"Enchant","","",[],["Permanently enchant a bracer so it increases the wearer's Strength by 4."],0,"https://www.wowhead.com/forever/spell=13536"],
+dmf:["Darkmoon Storage Box (14-slot bag)",3,"Bag","","",["14 Slot Bag"],["Darkmoon Faire: 50 tickets"],0,"https://www.wowhead.com/forever/search?q=Darkmoon+Storage+Box"],
+raptorbane:["Raptorbane Armor",2,"Chest","Leather","92 Armor",["+3 Stamina"],["Equip: +16 Attack Power.","Equip: +15 Attack Power against Beasts."],0,"https://www.wowhead.com/forever/search?q=Raptorbane+Armor"],
+7230:["Smite's Mighty Hammer",3,"Two-Hand","Mace","55 - 83 Damage|Speed 3.50|(19.71 damage per second)",["+11 Strength","+4 Agility"],[],18],
+2041:["Tunic of Westfall",3,"Chest","Leather","92 Armor",["+11 Agility","+5 Stamina"],[],0],
+270015:["Bravo's Armbands",2,"Wrist","Leather","35 Armor",["+3 Strength","+3 Agility"],[],0],
+2036:["Dusty Mining Gloves",2,"Hands","Leather","46 Armor",["+3 Strength","+2 Agility"],[],0],
+1156:["Lavishly Jeweled Ring",3,"Finger","","",["+2 Agility","+6 Intellect"],[],17],
+5194:["Taskmaster Axe",3,"Two-Hand","Axe","31 - 48 Damage|Speed 2.70|(14.63 damage per second)",["+8 Stamina","+8 Spirit"],["Equip: Increases healing done by up to 45 and damage done by up to 15 for all magical spells and effects."],18],
+10399:["Blackened Defias Armor",3,"Chest","Leather","89 Armor",["+4 Strength","+3 Agility","+10 Stamina"],["Set (with Defias Belt): +5 Arcane Resistance"],17],
+271767:["Healer's Staff",3,"Two-Hand","Staff","43 - 65 Damage|Speed 2.60|(20.77 damage per second)",["+12 Stamina"],["Equip: Restores 5 mana per 5 sec.","Equip: Increases healing done by up to 67 and damage done by up to 22 for all magical spells and effects."],0]
+};
+const MF='<span class="tag">30 Favor</span>';
+const SRC={
+7230:"Deadmines: Mr. Smite",284715:"Deadmines: Mr. Smite",10403:"Deadmines: Captain Greenskin",1156:"Deadmines: Gilnid",5193:"Deadmines: Edwin VanCleef",10399:"Deadmines: Edwin VanCleef",5194:"Deadmines: Sneed",
+270015:"Deadmines quest: Underground Assault, from Shoni the Shilent (Stormwind, Dwarven District)",2036:"Deadmines quest: Collecting Memories",2042:"Deadmines quest: The Defias Brotherhood. Pick it over the Tunic",
+252446:"Craft: Leatherworking 100. The pattern is a rare drop (under 1%) from Deadmines and Stockade bosses, so only if you see it",
+273804:"Stockade: Targorr the Dread",273805:"Stockade: Targorr the Dread",273807:"Stockade: Kam Deepfury",273817:"Stockade: Dextren Ward",273825:"Stockade: Bazil Thredd",
+1264:"Stockade quest: The Fury Runs Deep",252455:"Craft: Leatherworking 125. The pattern is a rare Stockade boss drop",252456:"Craft: Leatherworking 125. Same rare Stockade pattern drop",
+6905:"Blackfathom Deeps: Gelihast",6902:"Blackfathom Deeps: Old Serra'kis",6901:"Blackfathom Deeps: Old Serra'kis",888:"Blackfathom Deeps: Lady Sarevess",270031:"Blackfathom Deeps quest: Blackfathom Villainy",
+273026:"Excavation Site: Shadetooth",273022:"Excavation Site: Saltspine",271766:"Excavation Site quest: Prehistoric Prism. Pick it over the Healer's Staff",
+273047:"City of Dalaran: Unstable Sentinel",273032:"City of Dalaran: Atrexis the Grave Knight",
+274068:"Gnomeregan: Crowd Pummeler 9-60",9449:"Gnomeregan: Crowd Pummeler 9-60",9450:"Gnomeregan: Crowd Pummeler 9-60",274042:"Gnomeregan: Grubbis",9447:"Gnomeregan: Electrocutioner 6000",
+277226:"Redridge: WANTED: Incinerator Gar'im, near the Three Corners Merchant's Favor camp",
+252424:"You already have it. Keep it for healing",5630:"You already have it. Keep it for healing"};
+const ENH=[
+{t:"Wear up to level 23",d:"Deadmines, then the Stockade and Blackfathom Deeps. Start your first Merchant's Favor patterns now.",rows:[
+{s:"Head",c:[252447]},
+{s:"Shoulder",d:[273804]},
+{s:"Back",d:[5193]},
+{s:"Chest",d:[10399,273805],c:[252451]},
+{s:"Wrist",d:[6902],q:[270015]},
+{s:"Hands",d:[888],q:[2036],c:[252494],h:[888,5630]},
+{s:"Waist",d:[10403]},
+{s:"Legs",c:[252446]},
+{s:"Feet",c:[252442],h:[252424]},
+{s:"Ring",d:[284715,1156]},
+{s:"Weapon",d:[7230,6905,273817],h:[5194,2042,6905]}]},
+{t:"Wear at 24–28",d:"Excavation Site: Wetlands (new, 24–29) and the back half of the Stockade. Totemic Leggings also raise Leatherworking from 125 to 150.",rows:[
+{s:"Head",c:[252455],h:[252456]},
+{s:"Back",h:[6901,273825]},
+{s:"Chest",d:[273026]},
+{s:"Waist",d:[273807]},
+{s:"Legs",d:[273022],c:[252458],h:[270031]},
+{s:"Feet",q:[277226]},
+{s:"Shoulder",d:[273047]},
+{s:"Ring",d:[273032]},
+{s:"Weapon",q:[1264,271766]}]},
+{t:"Wear at 29–31",d:"Gnomeregan, City of Dalaran, the end of the Wetlands chains and the Seal of Wrynn.",rows:[
+{s:"Neck",d:[274068]},
+{s:"Chest",q:["raptorbane"]},
+{s:"Wrist",q:[270042]},
+{s:"Hands",q:[270045]},
+{s:"Waist",d:[274042],c:[252459]},
+{s:"Feet",h:[9450]},
+{s:"Rings",q:[282283,2933],h:[9447]},
+{s:"Weapon",d:[9449],q:[279841]}]}];
+const DG=[
+{t:"Deadmines",lv:"17–26 · Westfall · bosses in run order",rows:[
+{b:"Sneed",h:[5194]},
+{b:"Gilnid",e:[1156]},
+{b:"Mr. Smite",e:[7230,284715]},
+{b:"Captain Greenskin",e:[10403]},
+{b:"Edwin VanCleef",e:[5193,10399],c:[252451],n:"Loot the Unsent Letter: starts the Seal of Wrynn chain, which finishes through the Stockade"},
+{b:"Quest: Underground Assault",e:[270015]},
+{b:"Quest: Collecting Memories",e:[2036],c:[252494]},
+{b:"Quest: The Defias Brotherhood",h:[2042],n:"Take the Staff over the Tunic of Westfall"},
+{b:"Any boss (rare pattern)",e:[252446],c:[252458]}]},
+{t:"The Stockade",lv:"22–30 · Stormwind · usual run order",rows:[
+{b:"Targorr the Dread",e:[273804,273805],c:[252451]},
+{b:"Kam Deepfury",e:[273807]},
+{b:"Dextren Ward",e:[273817],q:[271766]},
+{b:"Bazil Thredd",h:[273825]},
+{b:"Quest: The Fury Runs Deep",e:[1264],q:[271766]},
+{b:"Quest chain: The Stockade Riots → An Audience with the King",e:[2933],n:"Needs the Unsent Letter from VanCleef first. Kill Bazil Thredd here at 29, then finish in Stormwind at 31"},
+{b:"Any boss (rare patterns)",e:[252455],h:[252456],c:[252447]}]},
+{t:"Blackfathom Deeps",lv:"22–28 · Ashenvale · bosses in run order",rows:[
+{b:"Lady Sarevess",e:[888],h:[888],c:[252494]},
+{b:"Gelihast",e:[6905],h:[6905],q:[271766]},
+{b:"Old Serra'kis",e:[6902],h:[6901]},
+{b:"Quest: Blackfathom Villainy",h:[270031],c:[252458]}]},
+{t:"Excavation Site: Wetlands",lv:"24–29 · new in Forever · boss order not confirmed",rows:[
+{b:"Shadetooth",e:[273026],q:["raptorbane"],c:[252451]},
+{b:"Saltspine",e:[273022],c:[252458]},
+{b:"Quest: Prehistoric Prism",e:[271766],q:[279841],n:"Same reward choice as the Healer's Staff, so pick Heavehammer"}]},
+{t:"City of Dalaran",lv:"28–33 · new in Forever · boss order not confirmed",rows:[
+{b:"Unstable Sentinel",e:[273047]},
+{b:"Atrexis the Grave Knight",e:[273032],q:[2933,282283]},
+{b:"Quest: Heart of Disruption",e:[279841]}]},
+{t:"Gnomeregan",lv:"29–38 · Dun Morogh · bosses in run order",rows:[
+{b:"Grubbis",e:[274042],c:[252459],n:"Prowler's Belt is the stronger pick if you can make it at 30"},
+{b:"Electrocutioner 6000",h:[9447]},
+{b:"Crowd Pummeler 9-60",e:[274068,9449],h:[9450],q:[279841]},
+{b:"Quest: A Fine Mess",e:[270042]},
+{b:"Quest: Gyrodrillmatic Excavationators",e:[270045]}]}];
+const PLAN={checked:"Dec 3, 2026",level:24,zones:"Ashenvale, then Wetlands",next:"Deadmines",bags:"10 · 8 · 6 · 6",
+now:"Ironforge Greathammer (16.0 DPS) · empty head · Bard's Belt · empty 2nd ring · Lupine Vest · Light Leather Bracers · Windfelt Gloves · Deerhide Pants · Black Whelp Slippers · Serpent's Shoulders · Scouting Cloak · Snake Eye Kaleidoscope",
+prof:"Leatherworking 113/150 · Skinning 179/225 · Cooking 135/150 · First Aid 63/150 · Fishing 52/75"};
+const s=k=>k;
+const STEPS=[
+{lv:"24",t:"Right now: Deadmines run and Ashenvale questing",rows:[
+["Bags",5763,"Tailor: replace both 6-slot bags first. Two of these give you 8 more slots. The Green Woolen Bag is the same size"],
+["Bags","dmf","Darkmoon Faire, Dec 7–13 (Mulgore): replaces your 8-slot bag"],
+["Gear",7230,"Deadmines: Mr. Smite. Biggest upgrade: replaces your 16 DPS Greathammer"],
+["Gear",10403,"Deadmines: Captain Greenskin. Replaces Bard's Belt"],
+["Gear",284715,"Deadmines: Mr. Smite. Fills your empty ring slot"],
+["Gear",1156,"Deadmines: Gilnid. Replaces the Clergy Ring"],
+["Gear",270015,"Deadmines quest: Underground Assault. Replaces Light Leather Bracers"],
+["Gear",2036,"Deadmines quest: Collecting Memories. Small glove upgrade"],
+["Healing",5194,"Deadmines: Sneed. Healing weapon for family runs"],
+["Healing",2042,"Deadmines quest: The Defias Brotherhood. Pick it over the Tunic"],
+["Leatherworking",252447,"Make now (needs 100, you have 113). Fills your empty head slot, so buy this pattern first. Pattern: 30 Favor, Daniel Stitchsong"],
+["Leatherworking",252451,"Make now (needs 110). Replaces Lupine Vest. Pattern: 30 Favor"],
+["Leatherworking",252442,"Make now (needs 85). Pattern: 30 Favor. Keep the Whelp Slippers for healing"],
+["Cooking",16072,"Buy now: you're 135 of a 150 cap. Shandrina, Silverwind Refuge, Ashenvale (49.6, 67.0)"],
+["Cooking",3734,"Buy from Ulthaan, Silverwind Refuge (50, 66.4). Ashenvale bears drop Big Bear Meat while you quest. Strength food"],
+["Cooking",3683,"Buy from Kendor Kabonka, Stormwind, on the way to Deadmines. Ashenvale's Wildthorn spiders drop Gooey Spider Legs (about 35–39%)"],
+["First Aid",3530,"Train now (needs 50, you have 63). Ashenvale furbolgs and satyrs drop Wool Cloth"],
+["From your group",s('s7745'),"Enchanter: put it on Smite's Hammer when you get it"],
+["From your group",s('s7782'),"Enchanter: on your new bracers"],
+["From your group",3241,"Blacksmith: +4 damage on a mace for 30 minutes. Cheap"],
+["From your group",3391,"Alchemist: +8 Strength for an hour, worth it for dungeons"],
+["From your group",3385,"Alchemist: for when you're healing"],
+]},
+{lv:"25",t:"Level 25",rows:[
+["Leatherworking",252458,"Make at Leatherworking 125. Also levels Leatherworking from 125 to 150. Pattern: 30 Favor"],
+["Leatherworking",252437,"+4 Attack Power on chest, legs, hands or feet. Check your trainer for the pattern (source not confirmed)"],
+["Gear",252455,"Craft only if the pattern drops (rare Stockade boss drop)"],
+["From your group",7965,"Blacksmith: +6 damage, replaces the Heavy Weightstone"],
+["First Aid",3531,"Train at First Aid 75"]]},
+{lv:"26",t:"Levels 26–27: Blackfathom Deeps is in Ashenvale, and the Excavation Site opens",rows:[
+["Gear",6905,"Blackfathom Deeps: Gelihast. Slow 3.30 axe, also heals"],
+["Gear",6902,"Blackfathom Deeps: Old Serra'kis"],
+["Gear",888,"Blackfathom Deeps: Lady Sarevess. Works for damage and healing"],
+["Gear",271766,"Excavation Site quest: Prehistoric Prism. Your best weapon until 30"],
+["Gear",273022,"Excavation Site: Saltspine (if you skip the Totemic Leggings)"],
+["Healing",6901,"Blackfathom Deeps: Old Serra'kis"],
+["Healing",270031,"Blackfathom Deeps quest: Blackfathom Villainy"],
+["From your group",s('s13529'),"Enchanter: put it on Heavehammer"],
+["From your group",s('s13536'),"Enchanter: upgrade from Minor Strength"]]},
+{lv:"28",t:"Levels 28–29: City of Dalaran and Gnomeregan",rows:[
+["Gear",273032,"City of Dalaran: Atrexis the Grave Knight"],
+["Gear",274068,"Gnomeregan: Crowd Pummeler 9-60. Replaces Snake Eye Kaleidoscope"],
+["Gear","raptorbane","Wetlands chain from Ormer Ironbraid (last step 29)"],
+["Healing",9450,"Gnomeregan: Crowd Pummeler 9-60"],
+["Cooking",3726,"Giant Ashenvale Bears (29–30, east Ashenvale) are the best Big Bear Meat farm"]]},
+{lv:"30",t:"Level 30",rows:[
+["Gear",279841,"City of Dalaran quest: Heart of Disruption. Best weapon at 30"],
+["Gear",5815,"Ashenvale chain: Raene's Cleansing (quest level 30). Slow 3.60 mace, the backup if Dalaran is slow"],
+["Leatherworking",252459,"Make at Leatherworking 150. Pattern: Granny Finespindle, Ironforge"],
+["Gear",282283,"Wetlands elite: Nightveiled Rotheap → Rethiel the Greenwarden"],
+["Gear",270045,"Gnomeregan quest from Shoni the Shilent"],
+["Gear",270042,"Gnomeregan quest: A Fine Mess"],
+["Leatherworking",252453,"+6 Attack Power armor kit (requires level 30)"],
+["From your group",3827,"Alchemist: bigger mana potion for healing"],
+["First Aid",6450,"Train at First Aid 100"],
+["Bags",4245,"Tailor: 10-slot, replaces your last small bag. Ask for a Mageweave Bag (12-slot) once they reach Tailoring 225"]]},
+{lv:"31",t:"Level 31",rows:[
+["Gear",2933,"Finish the Unsent Letter chain: The Stockade Riots, then An Audience with the King"]]}];
+const IC={
+  totemic:"Your Totemic Tunic, Leggings and Boots already add healing power through their spell power, so they work in both sets."
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=id=>{const x=I[id];return `<a class="item q${x[1]}" data-id="${id}" href="${x[8]||'https://www.wowhead.com/forever/item='+id}" target="_blank" rel="noopener">${esc(x[0])}</a>`};
+const opts=a=>a.length?a.map(o=>`<span class="it">${link(o[0])}<br><span class="src">${o[1]}</span></span>`).join(''):'<span class="src">—</span>';
+const cell=a=>a&&a.length?[...a].sort((x,y)=>(wl(x)||0)-(wl(y)||0)).map(id=>`<span class="it">${link(id)}${badge(id)}<br><span class="src">${SRC[id]||RV[id]||''}</span></span>`).join(''):'<span class="src">—</span>';
+const table=b=>{const L={};for(const r of b.rows)for(const k of ['d','q','c','h'])for(const id of (r[k]||[])){const v=wl(id)||0;(L[v]=L[v]||{d:[],q:[],c:[],h:[]})[k].push([id,r.s])}
+const cl=a=>a.length?a.map(([id,s])=>`<span class="it"><span class="sl">${s}</span> ${link(id)}${badge(id)}<br><span class="src">${SRC[id]||RV[id]||''}</span></span>`).join(''):'<span class="src">—</span>';
+return `<section class="bracket"><div class="bh"><h2>${b.t}</h2><p>${b.d}</p></div><table class="stack five"><thead><tr><th>Wear at</th><th>Dungeon</th><th>Quest</th><th>Craft</th><th>Healing bonus</th></tr></thead><tbody>${Object.keys(L).map(Number).sort((a,b)=>a-b).map(v=>`<tr><td class="slot">${v?'Level '+v:'Already yours'}</td><td>${cl(L[v].d)}</td><td class="riv">${cl(L[v].q)}</td><td class="riv">${cl(L[v].c)}</td><td class="heal">${cl(L[v].h)}</td></tr>`).join('')}</tbody></table></section>`};
+const ids=a=>a.length?a.map(id=>`<span class="it">${link(id)}${badge(id)} <span class="src">${esc(I[id][2])}</span></span>`).join(''):'<span class="src">—</span>';
+const PL={273032:28,1264:24,252424:0,5630:0,2933:31,282283:30,raptorbane:29,270045:30,270042:30,271766:26,279841:30,1264:24,270015:18,2036:18,2042:18,270031:27,277226:25};
+const wl=id=>(id in PL?PL[id]:I[id][7])||'';
+const OWN=new Set(['252424','5630']);
+const badge=id=>{if(OWN.has(String(id)))return ' <span class="lv">Owned</span>';const v=wl(id);return v?` <span class="lv">Lv ${v}</span>`:''};
+const minLv=r=>Math.min(...[...(r.e||[]),...(r.h||[])].map(id=>wl(id)||99));
+const RV={
+282283:"Wetlands, no quest: kill Nightveiled Rotheap (31–32 elite), turn the Rotheap Innards in to Rethiel the Greenwarden (56.3, 40.5). No level requirement",
+2933:"Stormwind chain: VanCleef's Unsent Letter → Baros Alexston, City Hall (49, 30). Runs through the Stockade and ends with An Audience with the King (quest level 31)",
+raptorbane:"Wetlands: Ormer Ironbraid at Whelgar's Excavation Site. 3-part chain from level 24, final step 29 (kill Sarltooth)",
+270045:"Shoni the Shilent, Dwarven District, Stormwind (62.6, 34.2). Needs level 20. Bring 24 Robo-mechanical Guts from Gnomeregan (quest level 30)",
+270042:"Gnomeregan: A Fine Mess. Starts inside the dungeon",
+271766:"Excavation Site: Wetlands dungeon quest. Pick it up at the dungeon",
+279841:"City of Dalaran dungeon quest, can be picked up from level 24 (quest level 33)",
+252459:"Craft: Leatherworking 150, wear at 30. Buy the pattern from Granny Finespindle, Ironforge",
+252451:"Craft: Leatherworking 110, wear at 22. Buy the pattern for 30 Favor from Daniel Stitchsong, Three Corners (Redridge)",
+252458:"Craft: Leatherworking 125, wear at 25. Buy the pattern for 30 Favor from Daniel Stitchsong, Three Corners (Redridge)",
+252447:"Craft: Leatherworking 100, wear at 20. Buy the pattern for 30 Favor from Daniel Stitchsong, Three Corners (Redridge)",
+252494:"Craft: Leatherworking 75, wear at 15. No vendor: the pattern drops from mobs"
+};
+const rids=a=>a.length?a.map(id=>`<span class="it">${link(id)}${badge(id)}<br><span class="src">${RV[id]||esc(I[id][2])}</span></span>`).join(''):'<span class="src">—</span>';
+const dtable=d=>{const it=a=>a&&a.length?[...a].sort((x,y)=>sord(x)-sord(y)).map(id=>`<span class="it">${slchip(id)}${link(id)}${badge(id)}${I[id][3]?`<br><span class="src">${esc(I[id][3])}</span>`:''}</span>`).join(''):'<span class="src">—</span>';
+return `<section class="bracket"><div class="bh"><h2>${d.t}</h2><p>${d.lv}</p></div><table class="stack five"><thead><tr><th>Boss or quest</th><th>Enhancement</th><th>Healing bonus</th><th>Quest rival</th><th>Craft rival</th></tr></thead><tbody>${d.rows.map(r=>`<tr><td class="slot">${r.b}${r.n?`<div class="note">${r.n}</div>`:''}</td><td>${it(r.e)}</td><td class="heal">${it(r.h)}</td><td class="riv">${rids(r.q||[])}</td><td class="riv">${rids(r.c||[])}</td></tr>`).join('')}</tbody></table></section>`};
+
+const ARM={"name": "Myfickle Pickle", "level": 24, "race": "Dwarf", "cls": "Shaman", "guild": "FUFT", "prof": ["Leatherworking 113/150", "Skinning 179/225", "Cooking 135/150", "Fishing 52/75", "First Aid 63/150"], "spec": "Enhancement (15): Thundering Strikes 5, Ancestral Knowledge 3, Mental Dexterity 3, Elemental Weapons 3, Shamanistic Focus 1", "stats": {"health": 764, "mana": 1051, "strength": 56, "agility": 33, "stamina": 54, "intellect": 57, "armor": 491, "ap": 197, "sp": 7, "crit": 10, "dodge": 4.92, "parry": 0, "block": 4.92}, "gear": {"back": ["Scouting Cloak of the Gorilla", 2, "Back", "Cloth", "17 Armor", ["+2 Intellect", "+2 Strength"], [], 15, 6585], "chest": ["Lupine Vest of the Gorilla", 2, "Chest", "Leather", "78 Armor", ["+4 Intellect", "+4 Strength"], [], 15, 15018], "foot": ["Black Whelp Slippers", 3, "Feet", "Leather", "53 Armor", ["+4 Intellect", "+3 Spell Damage", "+9 Spell Healing"], ["Enchanted: Stamina +1 and Armor +8"], 10, 252424], "hand": ["Windfelt Gloves", 2, "Hands", "Leather", "48 Armor", ["+3 Intellect", "+4 Spell Power"], ["Enchanted: Stamina +1 and Armor +8"], 0, 5630], "leftFinger": ["Clergy Ring", 2, "Finger", "", "", ["+1 Stamina", "+3 Spirit"], [], 0, 5622], "leg": ["Deerhide Pants", 2, "Legs", "Leather", "68 Armor", ["+5 Strength", "+3 Stamina"], ["Enchanted: Stamina +1 and Armor +8"], 0, 270014], "neck": ["Snake Eye Kaleidoscope", 3, "Neck", "", "", ["+1 Strength", "+1 Agility", "+1 Stamina", "+1 Intellect", "+1 Spirit", "+1 to All Resistances"], [], 17, 273088], "ranged": ["Totem of Charged Flames", 2, "Relic", "Totem", "", [], ["Equip: Reduces the mana cost of Flame Shock and Lightning Bolt by 5 Mana."], 0, 263412], "shirt": ["Primitive Mantle", 1, "Shirt", "", "", [], [], 0, 154], "shoulder": ["Serpent's Shoulders", 3, "Shoulder", "Leather", "68 Armor", ["+5 Agility", "+7 Spirit"], [], 18, 5404], "waist": ["Bard's Belt of Nature's Wrath", 2, "Waist", "Leather", "39 Armor", ["+4 Nature Damage"], [], 10, 6558], "weapon": ["Ironforge Greathammer", 3, "Two-Hand", "Mace", "39 - 60 Damage|Speed 3.10|(16.0 damage per second)", [], ["Chance on hit: Blasts a target for 42 Fire damage."], 0, 279895], "wrist": ["Light Leather Bracers", 2, "Wrist", "Leather", "30 Armor", ["+1 Agility", "+1 Strength"], [], 9, 7281]}};
+const ARM_IMG="data:image/webp;base64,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";
+for(const [k,g] of Object.entries(ARM.gear))I['arm_'+k]=[g[0],g[1],g[2],g[3],g[4],g[5],g[6],g[7],'https://www.wowhead.com/forever/item='+g[8]];
+const armSlot=(k,label)=>{const g=ARM.gear[k];if(!g)return `<div class="slot em"><span class="sl">${label}</span><span class="nm">Empty</span><span class="ex">&nbsp;</span></div>`;const x=I['arm_'+k];return `<div class="slot q${g[1]}"><span class="sl">${label}</span><span class="nm">${link('arm_'+k)}</span><span class="ex">${esc([g[3],g[5].slice(0,2).join(', ')].filter(Boolean).join(' · '))}</span></div>`};
+const trk=Object.keys(ARM.gear).filter(k=>/rinket/i.test(k));
+const armTable=()=>{const st=ARM.stats,f=(v,p)=>v==null?'—':(p?v.toFixed(1)+'%':Math.round(v));
+return `<div class="callout"><b>${esc(ARM.name)}</b>, mirrored from the Blizzard armory on ${PLAN.checked||'today'}. Hover an item (tap on a phone) for its tooltip. Click it for Wowhead.</div><section class="bracket"><div class="arm">
+<div class="col">${armSlot('head','Head')}${armSlot('neck','Neck')}${armSlot('shoulder','Shoulder')}${armSlot('back','Back')}${armSlot('chest','Chest')}${armSlot('shirt','Shirt')}${armSlot('tabard','Tabard')}${armSlot('wrist','Wrist')}</div>
+<div class="fig2"><img src="${ARM_IMG}" alt="${esc(ARM.name)}, level ${ARM.level} ${esc(ARM.race)} ${esc(ARM.cls)}"><h2>${esc(ARM.name)}</h2><p>Level ${ARM.level} ${esc(ARM.race)} ${esc(ARM.cls)}${ARM.guild?' · &lt;'+esc(ARM.guild)+'&gt;':''}</p></div>
+<div class="col">${armSlot('hand','Hands')}${armSlot('waist','Waist')}${armSlot('leg','Legs')}${armSlot('foot','Feet')}${armSlot('leftFinger','Ring')}${armSlot('rightFinger','Ring')}${armSlot(trk[0]||'trinket1','Trinket')}${armSlot(trk[1]||'trinket2','Trinket')}</div>
+<div class="bot">${armSlot('weapon','Main hand')}${armSlot('offhand','Off hand')}${armSlot('ranged','Ranged / relic')}</div>
+</div><div class="stats"><div><b>${f(st.health)}</b><span>Health</span></div><div><b>${f(st.mana)}</b><span>Mana</span></div><div><b>${f(st.strength)}</b><span>Strength</span></div><div><b>${f(st.agility)}</b><span>Agility</span></div><div><b>${f(st.stamina)}</b><span>Stamina</span></div><div><b>${f(st.intellect)}</b><span>Intellect</span></div><div><b>${f(st.armor)}</b><span>Armor</span></div><div><b>${f(st.ap)}</b><span>Attack power</span></div><div><b>${f(st.sp)}</b><span>Spell power</span></div><div><b>${f(st.crit,1)}</b><span>Crit</span></div><div><b>${f(st.dodge,1)}</b><span>Dodge</span></div><div><b>${f(st.block,1)}</b><span>Block</span></div></div>
+<div class="bh" style="border-top:1px solid var(--line);border-bottom:0"><p><b>Professions:</b> ${ARM.prof.map(esc).join(' · ')}</p><p><b>Talents:</b> ${esc(ARM.spec)}</p></div></section>`};
+const GRP=[["Head to wrist",["Head","Neck","Shoulder","Back","Chest","Wrist"]],["Hands to feet",["Hands","Waist","Legs","Feet"]],["Weapon, off-hand and rings",["Weapon","Shield","Off-hand","Ring","Rings"]]];
+const TAGS={d:"Dungeon",q:"Quest",c:"Craft",h:"Healing"};
+const table2=(rows,title,desc)=>{const L={};for(const r of rows)for(const k of ['d','q','c','h'])for(const id of (r[k]||[])){const v=wl(id)||0;const lv=(L[v]=L[v]||{});const key=r.s+'|'+id;(lv[key]=lv[key]||{id,s:r.s,t:[]}).t.push(k)}
+window.lvr=b=>{try{localStorage.setItem('lvr',b)}catch(e){}render('enh')};
+const ord=s=>GRP.flatMap(g=>g[1]).indexOf(s);
+const cl=(lv,slots)=>{const a=Object.values(lv).filter(x=>slots.includes(x.s)).sort((x,y)=>ord(x.s)-ord(y.s));return a.length?a.map(x=>`<span class="it"><span class="sl">${x.s}</span> ${link(x.id)}${badge(x.id)}${x.t.map(t=>`<span class="st ${t}">${TAGS[t]}</span>`).join('')}<br><span class="src">${SRC[x.id]||RV[x.id]||''}</span></span>`).join(''):'<span class="src">—</span>'};
+const keys=Object.keys(L).map(Number).sort((a,b)=>a-b);const B=[...new Set(keys.filter(v=>v).map(v=>Math.floor(v/10)))];const cur=Math.floor((ARM.level||0)/10);const ob=B.includes(cur)?cur:B[0];let sel=NaN;try{sel=parseInt(localStorage.getItem('lvr'))}catch(e){}if(!B.includes(sel))sel=ob;const inR=v=>v?Math.floor(v/10)===sel:sel===ob;const cnt=b=>keys.filter(v=>v&&Math.floor(v/10)===b).reduce((n,v)=>n+Object.keys(L[v]).length,0);const bar=`<nav class="lvtabs" role="tablist" aria-label="Level range">${B.map(b=>`<button role="tab" aria-selected="${b===sel}" onclick="lvr(${b})">Levels ${b*10}–${b*10+9} <span class="n">${cnt(b)}</span></button>`).join('')}</nav>`;return `<section class="bracket"><div class="bh"><h2>${title}</h2><p>${desc}</p></div>${bar}<table class="stack five"><thead><tr><th>Wear at</th>${GRP.map(g=>`<th>${g[0]}</th>`).join('')}</tr></thead><tbody>${keys.filter(inR).map(v=>`<tr><td class="lvl">${v?'Level '+v:'Owned'}</td>${GRP.map(g=>`<td>${cl(L[v],g[1])}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`};
+const SORD=["Head","Neck","Shoulder","Back","Chest","Shirt","Tabard","Wrist","Hands","Waist","Legs","Feet","Ring","Trinket","Weapon","Off hand","Shield","Relic"];
+const slab=id=>{const x=I[id];if(!x)return '';const s=x[2];const m={"Finger":"Ring","Main Hand":"Weapon","One-Hand":"Weapon","Two-Hand":"Weapon","Off Hand":x[3]==='Shield'?'Shield':'Off hand'};const l=m[s]||s;return SORD.includes(l)?l:''};
+const sord=id=>{const i=SORD.indexOf(slab(id));return i<0?99:i};
+const slchip=id=>{const l=slab(id);return l?`<span class="sl">${l}</span> `:''};
+const PROF=[{"k": "lw", "n": "Leatherworking", "cur": 113, "cap": 150, "rows": [["T", "Apprentice", "up to 75", 10], ["1-30", 1600, [[33, "Light Leather", 2318, 1, ""], ["n", "Trainer", 0], [100, "Ruined Leather Scraps", 2934, 1, ""]]], ["30-55", 4478, [[27, "Cured Light Hide", 4231, 1, ""], ["n", "Trainer", 50], [27, "Light Hide", 783, 1, ""], [27, "Salt", 4289, 1, "From a vendor"]]], ["55-75", 1470, [[21, "Embossed Leather Gloves", 4239, 2, ""], ["n", "Trainer", 150], [63, "Light Leather", 2318, 1, "made in earlier steps: 33"], [42, "Coarse Thread", 2320, 1, "From a vendor"]]], ["T", "Journeyman", "up to 150", 500], ["75-80", 1460, [[8, "Medium Leather", 2319, 1, ""], ["n", "Trainer", 500], [32, "Light Leather", 2318, 1, ""]]], ["80-90", 3940, [[10, "Cured Medium Hide", 4233, 1, ""], ["n", "Trainer", 200], [10, "Medium Hide", 4232, 1, ""], [10, "Salt", 4289, 1, "From a vendor"]]], ["90-100", 4100, [[19, "Fine Leather Belt", 4246, 2, ""], ["n", "Trainer", 300], [114, "Light Leather", 2318, 1, ""], [38, "Coarse Thread", 2320, 1, "From a vendor"]]], ["100-115", 9928, [[24, "Light Leather Pants", 7282, 2, ""], ["n", "Trainer", 400], [240, "Light Leather", 2318, 1, ""], [24, "Cured Light Hide", 4231, 1, "made in earlier steps: 24"], [24, "Fine Thread", 2321, 1, ""]]], ["115-125", 5830, [[10, "Dark Leather Belt", 4249, 2, ""], ["n", "Trainer", 400], [10, "Fine Leather Belt", 4246, 2, "made in earlier steps: 10"], [10, "Cured Medium Hide", 4233, 1, "made in earlier steps: 10"], [20, "Fine Thread", 2321, 1, ""], [10, "Gray Dye", 4340, 1, ""]]], ["125-130", 3430, [[7, "Heavy Leather", 4234, 1, ""], ["n", "Trainer", 1000], [35, "Medium Leather", 2319, 1, "made in earlier steps: 8"]]], ["130-140", 21900, [[20, "Cured Heavy Hide", 4236, 1, ""], ["n", "Trainer", 500], [20, "Heavy Hide", 4235, 1, ""], [60, "Salt", 4289, 1, "From a vendor"]]], ["140-155", 33460, [[20, "Hillman's Leather Gloves", 4247, 2, ""], ["n", "Trainer", 500], [280, "Medium Leather", 2319, 1, ""], [80, "Fine Thread", 2321, 1, ""]]], ["T", "Expert", "up to 225", 5000], ["155-165", 18496, [[10, "Barbaric Shoulders", 5964, 2, ""], ["n", "Trainer", 1080], [80, "Heavy Leather", 4234, 1, "made in earlier steps: 7"], [10, "Cured Heavy Hide", 4236, 1, "made in earlier steps: 10"], [20, "Fine Thread", 2321, 1, ""]]], ["165-175", 15640, [[10, "Guardian Gloves", 5966, 2, ""], ["n", "Trainer", 2160], [40, "Heavy Leather", 4234, 1, ""], [10, "Cured Heavy Hide", 4236, 1, "made in earlier steps: 10"], [10, "Silken Thread", 4291, 1, "From a vendor"]]], ["175-180", 17760, [["cf"], [6, "Cured Heavy Hide", 4236, 1, ""], [6, "Heavy Hide", 4235, 1, ""], [18, "Salt", 4289, 1, "From a vendor"], [6, "Barbaric Shoulders", 5964, 2, ""], ["n", "Trainer", 0], [48, "Heavy Leather", 4234, 1, ""], [6, "Cured Heavy Hide", 4236, 1, "made in earlier steps: 6"], [12, "Fine Thread", 2321, 1, ""]]], ["180-186", 29952, [["cf"], [16, "Cured Heavy Hide", 4236, 1, ""], [16, "Heavy Hide", 4235, 1, ""], [48, "Salt", 4289, 1, "From a vendor"], [8, "Green Leather Bracers", 4259, 2, ""], ["n", "Trainer", 1080], [16, "Cured Heavy Hide", 4236, 1, "made in earlier steps: 16"], [48, "Heavy Leather", 4234, 1, ""], [8, "Green Dye", 2605, 1, "From a vendor"], [8, "Fine Thread", 2321, 1, ""]]], ["186-190", 28755, [[5, "Dusky Bracers", 7378, 2, ""], ["n", "Trainer", 1800], [80, "Heavy Leather", 4234, 1, ""], [5, "Black Dye", 2325, 1, ""], [10, "Silken Thread", 4291, 1, "From a vendor"]]], ["190-200", 38688, [["cf"], [16, "Cured Heavy Hide", 4236, 1, ""], [16, "Heavy Hide", 4235, 1, ""], [48, "Salt", 4289, 1, "From a vendor"], [16, "Guardian Gloves", 5966, 2, ""], ["n", "Trainer", 0], [64, "Heavy Leather", 4234, 1, ""], [16, "Cured Heavy Hide", 4236, 1, "made in earlier steps: 16"], [16, "Silken Thread", 4291, 1, "From a vendor"]]], ["200-205", 26460, [[6, "Thick Armor Kit", 8173, 1, ""], ["n", "Trainer", 1800], [30, "Thick Leather", 4304, 1, ""], [6, "Silken Thread", 4291, 1, "From a vendor"]]], ["205-210", 30360, [[6, "Nightscape Headband", 8176, 2, ""], ["n", "Trainer", 2700], [30, "Thick Leather", 4304, 1, ""], [12, "Silken Thread", 4291, 1, "From a vendor"]]], ["210-225", 185620, [[15, "Nightscape Pants", 8193, 2, ""], ["n", "Trainer", 4000], [210, "Thick Leather", 4304, 1, ""], [60, "Silken Thread", 4291, 1, "From a vendor"]]], ["T", "Artisan", "up to 300", 50000], ["225-229", 56590, [[5, "Turtle Scale Gloves", 8187, 2, ""], ["n", "Vendor", 3500], [30, "Thick Leather", 4304, 1, ""], [40, "Turtle Scale", 8167, 1, ""], [5, "Heavy Silken Thread", 8343, 1, ""]]], ["229-230", 15814, [[1, "Turtle Scale Breastplate", 8189, 2, ""], ["n", "Trainer", 3000], [6, "Thick Leather", 4304, 1, ""], [12, "Turtle Scale", 8167, 1, ""], [1, "Heavy Silken Thread", 8343, 1, ""]]], ["230-233", 48432, [[4, "Nightscape Pants", 8193, 2, ""], ["n", "Trainer", 0], [56, "Thick Leather", 4304, 1, ""], [16, "Silken Thread", 4291, 1, "From a vendor"]]], ["233-235", 38442, [[3, "Turtle Scale Breastplate", 8189, 2, ""], ["n", "Trainer", 0], [18, "Thick Leather", 4304, 1, ""], [36, "Turtle Scale", 8167, 1, ""], [3, "Heavy Silken Thread", 8343, 1, ""]]], ["235-249", 541400, [[35, "Nightscape Boots", 8197, 2, ""], ["n", "Trainer", 4500], [560, "Thick Leather", 4304, 1, ""], [70, "Heavy Silken Thread", 8343, 1, ""]]], ["249-250", 215352, [[4, "Forceful Rugged Armor Kit", 252488, 2, ""], ["n", "Vendor", 5500], [4, "Rugged Armor Kit", 15564, 1, ""], [8, "Dream Dust", 11176, 1, ""], [8, "Elixir of Greater Strength", 9206, 1, ""], [4, "Pristine Scale", 249429, 2, ""], [4, "Fel Hide", 248824, 1, ""]]], ["250-255", 304164, [["cf"], [24, "Cured Thick Hide", 8172, 1, ""], [24, "Thick Hide", 8169, 1, ""], [24, "Deeprock Salt", 8150, 1, ""], [6, "Feathered Breastplate", 8349, 3, ""], ["n", "Trainer", 9000], [240, "Thick Leather", 4304, 1, ""], [240, "Jet Black Feather", 8168, 1, ""], [12, "Black Pearl", 7971, 2, ""], [24, "Cured Thick Hide", 8172, 1, "made in earlier steps: 24"], [24, "Heavy Silken Thread", 8343, 1, ""]]], ["255-260", 133248, [[6, "Heavy Scorpid Bracers", 15077, 2, ""], ["n", "Vendor", 12000], [24, "Rugged Leather", 8170, 1, ""], [24, "Heavy Scorpid Scale", 15408, 1, ""], [6, "Rune Thread", 14341, 1, ""]]], ["260-265", 136218, [[6, "Wicked Leather Gauntlets", 15083, 2, ""], ["n", "Vendor", 12000], [48, "Rugged Leather", 8170, 1, ""], [6, "Black Dye", 2325, 1, ""], [6, "Rune Thread", 14341, 1, ""]]], ["265-274", 297852, [[14, "Chimeric Gloves", 15074, 2, ""], ["n", "Vendor", 12000], [84, "Rugged Leather", 8170, 1, ""], [84, "Chimera Leather", 15423, 1, ""], [14, "Rune Thread", 14341, 1, ""]]], ["274-275", 85896, [[2, "Living Shoulders", 15061, 3, ""], ["n", "Vendor", 14000], [24, "Rugged Leather", 8170, 1, ""], [8, "Living Essence", 12803, 2, ""], [2, "Rune Thread", 14341, 1, ""]]], ["275-286", 439054, [[19, "Frostsaber Boots", 15071, 2, ""], ["n", "Vendor", 16000], [76, "Rugged Leather", 8170, 1, ""], [114, "Frostsaber Leather", 15422, 1, ""], [19, "Rune Thread", 14341, 1, ""]]], ["286-290", 400420, [[5, "Warbear Woolies", 15065, 3, ""], ["n", "Vendor", 20000], [120, "Rugged Leather", 8170, 1, ""], [70, "Warbear Leather", 15419, 1, ""], [5, "Rune Thread", 14341, 1, ""]]], ["290-300", 597872, [[16, "Runic Leather Headband", 15094, 2, ""], ["n", "Vendor", 22000], [224, "Rugged Leather", 8170, 1, ""], [160, "Runecloth", 14047, 1, ""], [16, "Rune Thread", 14341, 1, ""]]]], "v": {"Turtle Scale Gloves": "Vendor: Pratt McGrubben, Feralas", "Heavy Scorpid Bracers": "Vendor: Zannok Hidepiercer, Silithus", "Wicked Leather Gauntlets": "Vendor: Leonard Porter, Western Plaguelands", "Chimeric Gloves": "Vendor: Blimo Gadgetspring, Azshara", "Living Shoulders": "Vendor: Pratt McGrubben, Feralas", "Frostsaber Boots": "Vendor: Qia, Winterspring", "Warbear Woolies": "Vendor: Meilosh, Felwood", "Runic Leather Headband": "Vendor: Jase Farlane, Eastern Plaguelands", "Forceful Rugged Armor Kit": "Merchant's Favor vendor (Forever recipe)"}, "tr": {"Apprentice": "Randal Worth, Stormwind", "Journeyman": "Simon Tanner, Stormwind, or Aayndia Floralwind, Ashenvale", "Expert": "Telonis, Darnassus (from 125)", "Artisan": "Drakk Stonehand, The Hinterlands (from 200)"}, "g": [["110-125", 252451, "Your Totemic Leather Tunic (Merchant's Favor pattern) gives skill-ups here and you'll wear it, so make it before the Dark Leather Belts", [[10, "Medium Leather", 2319, 1, "Skin it"], [3, "Cured Medium Hide", 4233, 1, "Craft it from Medium Hide"], [6, "Pristine Leather", 249427, 2, "Skinning, rare"], [3, "Fine Thread", 2321, 1, "Vendor"], [6, "Sulfuric Acid", 249410, 2, "Alchemist or Auction House"]]], ["125-150", 252458, "Totemic Leather Leggings (pattern 30 Favor): make these in place of some Hillman's Gloves. You wear them at 25, and they level you from 125 to 150", [[12, "Medium Leather", 2319, 1, "Skin it"], [4, "Cured Medium Hide", 4233, 1, "Craft it from Medium Hide"], [8, "Pristine Leather", 249427, 2, "Skinning, rare"], [3, "Fine Thread", 2321, 1, "Vendor"], [8, "Sulfuric Acid", 249410, 2, "Alchemist or Auction House"]]]], "tips": [[100, "Icy Veins: if you still have Fine Leather Belts from 90–100, keep 10 for the Dark Leather Belts at 115."], [130, "Icy Veins: if Heavy Hide is expensive on your server, make Heavy Armor Kits to 160, then 15 Dusky Bracers to 175. Either way, save 20 Cured Heavy Hides (10 for shoulders, 10 for gloves)."], [165, "wow-professions.com: Guardian Gloves stay orange until 185, so keep making them if you have spare Cured Heavy Hides."], [175, "Icy Veins goes Thick Armor Kit 175–195, Nightscape Headband 195–210, Nightscape Pants 210–225 instead."], [235, "wow-professions.com's 235–300 instead: Wicked Leather Gauntlets to 265, then Runic Leather Headband to 300 (fewer vendors to visit)."]], "alts": [{"at": 100, "out": "Light Hide (no Cured Light Hide)", "steps": [["100-120", "Dark Leather Pants", 5961, 2, 90, [[12, "Medium Leather", 2319, 1], [1, "Gray Dye", 4340, 1], [1, "Fine Thread", 2321, 1]], "Probably yellow by 110, so expect a few extra crafts"]], "src": "wow.gg recipe data"}, {"at": 115, "out": "Medium Hide (no Cured Medium Hide for the belts)", "steps": [["113-120", "Dark Leather Pants", 5961, 2, 90, [[12, "Medium Leather", 2319, 1], [1, "Gray Dye", 4340, 1], [1, "Fine Thread", 2321, 1]], "About 10 crafts from 113, until they turn green"], ["120-125", "Hillman's Leather Gloves", 4247, 2, 120, [[14, "Medium Leather", 2319, 1], [4, "Fine Thread", 2321, 1]], "Orange at 120, so 5 crafts = 5 points"]], "src": "wow-professions.com"}, {"at": 130, "out": "Heavy Hide (no Cured Heavy Hide)", "steps": [["130-150", "Hillman's Leather Gloves", 4247, 2, 120, [[14, "Medium Leather", 2319, 1], [4, "Fine Thread", 2321, 1]], "About 21 crafts"], ["150-160", "Heavy Armor Kit", 4265, 1, 135, [[5, "Heavy Leather", 4234, 1], [1, "Fine Thread", 2321, 1]], "Or start these at 135 if Medium Leather runs short"], ["160-175", "Dusky Bracers", 7378, 2, 155, [[16, "Heavy Leather", 4234, 1], [1, "Black Dye", 2325, 1], [2, "Silken Thread", 4291, 1]], "About 15 crafts"]], "src": "wow-professions.com and Icy Veins"}, {"at": 155, "out": "Cured Heavy Hide for the shoulders", "steps": [["155-165", "Barbaric Leggings", 5963, 2, 145, [[10, "Heavy Leather", 4234, 1], [2, "Fine Thread", 2321, 1], [1, "Moss Agate", 1206, 2]], "Pattern from Lardan, Ashenvale, or Hammon Karwn, Arathi Highlands. Moss Agate from the Auction House"]], "src": "wow-professions.com"}, {"at": 165, "out": "Cured Heavy Hide for the gloves", "steps": [["165-185", "Barbaric Harness", 5739, 2, 165, [[14, "Heavy Leather", 4234, 1], [2, "Fine Thread", 2321, 1], [1, "Iron Buckle", 7071, 1]], "Iron Buckles from a blacksmith or the Auction House"], ["165-175", "Dusky Bracers", 7378, 2, 155, [[16, "Heavy Leather", 4234, 1], [1, "Black Dye", 2325, 1], [2, "Silken Thread", 4291, 1]], "If there are no Iron Buckles"]], "src": "wow-professions.com"}, {"at": 175, "out": "Heavy Hide (the next steps all start with Cured Heavy Hide)", "steps": [["175-195", "Thick Armor Kit", 8173, 1, 185, [[5, "Thick Leather", 4304, 1], [1, "Silken Thread", 4291, 1]], "Icy Veins starts these at 175. wow.gg lists them as orange from 185, so fill 175–185 with Barbaric Harness or Dusky Bracers"]], "src": "Icy Veins"}]}, {"k": "skinning", "n": "Skinning", "cur": 179, "cap": 225, "gath": [["1-25", "Light Leather (beasts 1–12)", "", "Elwynn Forest · Dun Morogh · Teldrassil"], ["25-75", "Light Leather (beasts 12–17)", "At 50 learn Journeyman (cap 150).", "Westfall 10–20 · Loch Modan 10–20 · Darkshore 10–20"], ["75-100", "Light Leather (beasts 17–20)", "", "Redridge Mountains 15–25 · Darkshore 10–20 · Ashenvale 18–30"], ["100-150", "Medium Leather (beasts 20–30)", "At 125 learn Expert (cap 225).", "Wetlands 20–30 · Duskwood 18–30 · Redridge 15–25 · Hillsbrad 20–30 · Ashenvale 18–30"], ["150-185", "Heavy Leather (beasts 30–37)", "", "Arathi Highlands 30–40 · Alterac Mountains 30–40 · Desolace 30–40 · Stranglethorn Vale 30–45"], ["185-225", "Thick Leather (beasts 37–45)", "At 200 learn Artisan (cap 300).", "Stranglethorn Vale 30–45 · Badlands 35–45 · Swamp of Sorrows 35–45 · Dustwallow Marsh 35–45"], ["225-260", "Thick Leather (beasts 45–52)", "", "Feralas 40–50 · Tanaris 40–50 · The Hinterlands 40–50 · Azshara 45–55 · Un'Goro 48–55"], ["260-300", "Rugged Leather (beasts 52–60)", "", "Un'Goro 48–55 · Felwood 48–55 · Western/Eastern Plaguelands 51–60 · Winterspring 53–60"]], "note": "You're ahead of Leatherworking, so skin everything in Ashenvale and Wetlands for Medium and Heavy Leather."}, {"k": "cook", "n": "Cooking", "cur": 135, "cap": 150, "rows": [["T", "Apprentice", "up to 75", 100], ["1-50", 1210, [[55, "Brilliant Smallfish", 6290, 1], ["n", "Vendor", 0], [55, "Raw Brilliant Smallfish", 6291, 1]]], ["50-100", 110, [[55, "Longjaw Mud Snapper", 4592, 1], ["n", "Vendor", 0], [55, "Raw Longjaw Mud Snapper", 6289, 1]]], ["T", "Journeyman", "up to 150", 500], ["100-130", 240, [[30, "Bristle Whisker Catfish", 4593, 1], ["n", "Vendor", 0], [30, "Raw Bristle Whisker Catfish", 6308, 1]]], ["130-150", 200, [[25, "Bristle Whisker Catfish", 4593, 1], ["n", "Vendor", 0], [25, "Raw Bristle Whisker Catfish", 6308, 1]]], ["T", "Expert", "up to 225", 0], ["150-175", 3825, [[25, "Curiously Tasty Omelet", 3665, 1], ["n", "Vendor", 0], [25, "Raptor Egg", 3685, 1], [25, "Hot Spices", 2692, 1, "From a vendor"]]], ["175-225", 3450, [[50, "Mithril Head Trout", 8364, 1], ["n", "Vendor", 0], [50, "Raw Mithril Head Trout", 8365, 1]]], ["T", "Artisan", "up to 300", 0], ["225-245", 2967, [[43, "Mithril Head Trout", 8364, 1], ["n", "Vendor", 0], [43, "Raw Mithril Head Trout", 8365, 1]]], ["245-300", 23100, [[100, "Undermine Clam Chowder", 16766, 1], ["n", "Vendor", 3000], [200, "Zesty Clam Meat", 7974, 1], [100, "Hot Spices", 2692, 1, "From a vendor"], [100, "Ice Cold Milk", 1179, 1, "From a vendor"]]]], "v": {"Brilliant Smallfish": "Vendor: Catherine Leland, Stormwind", "Longjaw Mud Snapper": "Vendor: Tharynn Bouden, Elwynn Forest", "Bristle Whisker Catfish": "Vendor: Catherine Leland, Stormwind", "Curiously Tasty Omelet": "Vendor: Kendor Kabonka, Stormwind", "Mithril Head Trout": "Vendor: Heldan Galesong, Darkshore", "Undermine Clam Chowder": "Vendor: Jabbey, Tanaris"}, "tr": {"Apprentice": "Stephen Ryback, Stormwind", "Journeyman": "Stephen Ryback, Stormwind, or Daryl Riknussun, Ironforge", "Expert": "Expert Cookbook from Shandrina, Ashenvale (at 125)", "Artisan": "Quest Clamlette Surprise, Dirge Quikcleave, Gadgetzan (Cooking 225, level 35)"}, "g": [["125-150", 3683, "Gooey Spider Cakes (Wildthorn spiders, Ashenvale) also give skill-ups at 135 and feed you both, so cook these before buying fish", [[2, "Gooey Spider Leg", 2251, 1, "Drop: Wildthorn spiders, Ashenvale"], [1, "Hot Spices", 2692, 1, "Vendor"]]]], "tips": [], "alts": [{"at": 130, "out": "Raw Bristle Whisker Catfish", "steps": [["130-150", "Gooey Spider Cake", 3666, 1, 110, [[2, "Gooey Spider Leg", 2251, 1], [1, "Hot Spices", 2692, 1]], "Wildthorn spiders in Ashenvale. +5 Stamina food too"], ["130-150", "Big Bear Steak", 3726, 1, 110, [[1, "Big Bear Meat", 3730, 1], [1, "Hot Spices", 2692, 1]], "Ashenvale bears"]], "src": "Ashenvale drops"}]}, {"k": "fa", "n": "First Aid", "cur": 63, "cap": 150, "rows": [["T", "Apprentice", "up to 75", 100], ["1-75", 4636, [[81, "Minor Healing Potion", 118, 1], ["n", "Trainer", 100], [81, "Peacebloom", 2447, 1], [81, "Mild Spices", 2678, 1, "From a vendor"], [81, "Empty Vial", 3371, 1, "From a vendor"]]], ["T", "Journeyman", "up to 150", 500], ["75-80", 724, [[12, "Heavy Linen Bandage", 2581, 1], ["n", "Trainer", 100], [24, "Linen Cloth", 2589, 1]]], ["80-115", 6700, [[50, "Wool Bandage", 3530, 1], ["n", "Trainer", 250], [50, "Wool Cloth", 2592, 1]]], ["115-150", 13900, [[50, "Heavy Wool Bandage", 3531, 1], ["n", "Trainer", 1000], [100, "Wool Cloth", 2592, 1]]], ["T", "Expert", "up to 225", 0], ["150-180", 13316, [[42, "Silk Bandage", 6450, 1], ["n", "Trainer", 5000], [42, "Silk Cloth", 4306, 1]]], ["180-210", 18216, [[46, "Heavy Silk Bandage", 6451, 1], ["n", "Vendor", 0], [92, "Silk Cloth", 4306, 1]]], ["210-225", 8398, [[17, "Mageweave Bandage", 8544, 1], ["n", "Vendor", 0], [17, "Mageweave Cloth", 4338, 1]]], ["T", "Artisan", "up to 300", 0], ["225-240", 11856, [[24, "Mageweave Bandage", 8544, 1], ["n", "Vendor", 0], [24, "Mageweave Cloth", 4338, 1]]], ["240-260", 24700, [[25, "Heavy Mageweave Bandage", 8545, 1], ["n", "Trainer", 0], [50, "Mageweave Cloth", 4338, 1]]], ["260-290", 21462, [[42, "Runecloth Bandage", 14529, 1], ["n", "Trainer", 0], [42, "Runecloth", 14047, 1]]], ["290-300", 11242, [[11, "Heavy Runecloth Bandage", 14530, 1], ["n", "Trainer", 0], [22, "Runecloth", 14047, 1]]]], "v": {"Heavy Silk Bandage": "Vendor: Deneb Walker, Arathi Highlands", "Mageweave Bandage": "Vendor: Deneb Walker, Arathi Highlands"}, "tr": {"Apprentice": "Shaina Fuller, Stormwind", "Journeyman": "Shaina Fuller, Stormwind, or Nissa Firestone, Ironforge", "Expert": "Book Expert First Aid - Under Wraps, Deneb Walker, Arathi Highlands (at 125)", "Artisan": "Quest Triage, Doctor Gustaf VanHowzen, Theramore (First Aid 225, level 35)"}, "g": [], "tips": []}, {"k": "fishing", "n": "Fishing", "cur": 52, "cap": 75, "gath": [["1-75", "Raw Brilliant Smallfish", "At 50 learn Journeyman (cap 150).", "Elwynn Forest · Dun Morogh · Teldrassil"], ["75-150", "Raw Bristle Whisker Catfish", "At 125 learn Expert from the book Expert Fishing - The Bass and You (Old Man Heming, Booty Bay).", "Westfall 10–20 · Loch Modan 10–20 · Darkshore 10–20"], ["150-225", "Raw Mithril Head Trout", "Cook these for Cooking 175–245 too.", "Redridge 15–25 · Duskwood 18–30 · Wetlands 20–30 · Ashenvale 18–30 · Hillsbrad 20–30"], ["225-300", "Raw Spotted Yellowtail", "At 225: Artisan quest from Nat Pagle, Dustwallow Marsh.", "Arathi Highlands 30–40 · Alterac 30–40 · Stranglethorn 30–45 · Dustwallow 35–45"]], "note": "Catch Raw Bristle Whisker Catfish in Ashenvale while you quest; it feeds Cooking 100–150."}];
+const CRATE_MINE=["leather", "hide"];const CRATE_NOTE="Best for you: Journeyman Fabrics, 2 Cured Medium Hide for 20 Favor, then Journeyman Textiles, 20 Medium Leather for 10. Each Leatherworking pattern costs 30.";
+
+const CRATES=[
+["Apprentice",10,[["Ore","20 Copper Ore or 20 Tin Ore",5,"ore"],["Ingots","20 Copper Bar, 20 Tin Bar or 10 Bronze Bar",10,"bar"],["Herbs","20 Peacebloom, 20 Silverleaf, or 10 Earthroot, Mageroyal or Briarthorn",5,""],["Parts","16 Handful of Copper Bolts, 16 Copper Tube or 4 Copper Modulator",10,""],["Textiles","40 Linen Cloth or 20 Light Leather",5,"leather"],["Fabrics","2 Cured Light Hide or 20 Bolt of Linen Cloth",10,"hide"],["Curiosities","20 Strange Dust, 4 Greater Magic Essence, 6 Small Glimmering Shard or 2 Large Glimmering Shard",5,""]]],
+["Journeyman",10,[["Ore","10 Silver Ore or 20 Iron Ore",10,"ore"],["Ingots","10 Silver Bar or 20 Iron Bar",20,"bar"],["Herbs","10 Stranglekelp, Bruiseweed, Wild Steelbloom, Grave Moss or Kingsblood",10,""],["Parts","8 Bronze Tube, 7 Whirring Bronze Gizmo, 4 Bronze Framework or 45 Gold Power Core",20,""],["Textiles","20 Wool Cloth, 40 Silk Cloth or 20 Medium Leather",10,"leather"],["Fabrics","6 Bolt of Woolen Cloth, 10 Bolt of Silk Cloth or 2 Cured Medium Hide",20,"hide"],["Curiosities","20 Soul Dust, 4 Greater Astral Essence, 6 Small Glowing Shard or 2 Large Glowing Shard",10,""]]],
+["Expert",20,[["Ore","10 Gold Ore or 20 Mithril Ore",15,"ore"],["Ingots","20 Mithril Bar, 15 Steel Bar or 10 Gold Bar",30,"bar"],["Earthly Herbs","20 Liferoot, or 10 Fadeleaf, Goldthorn or Khadgar's Whisker",15,""],["Flowering Herbs","10 Wintersbite, 10 Firebloom, 20 Purple Lotus or 10 Arthas' Tears",15,""],["Parts","8 Iron Strut, 5 Mithril Tube, 12 Unstable Trigger or 5 Mithril Casing",30,""],["Textiles","40 Mageweave Cloth or 20 Heavy Leather",15,"leather"],["Fabrics","8 Bolt of Mageweave or 2 Cured Heavy Hide",30,"hide"],["Curiosities","20 Vision Dust, 4 Greater Mystic Essence, 6 Small Radiant Shard or 2 Large Radiant Shard",15,""]]],
+["Artisan",35,[["Ore","10 Truesilver Ore, 20 Thorium Ore or 20 Dark Iron Ore","20 (expected)","ore"],["Ingots","2 Dark Iron Bar, 10 Truesilver Bar or 20 Thorium Bar","40 (expected)","bar"],["Earthly Herbs","10 Golden Sansam, 20 Sungrass, 10 Blindweed, 10 Ghost Mushroom or 10 Gromsblood","20 (expected)",""],["Flowering Herbs","20 Dreamfoil, Mountain Silversage, Plaguebloom or Icecap","20 (expected)",""],["Parts","5 Thorium Widget, 5 Truesilver Transformer or 2 Thorium Tube","40 (expected)",""],["Textiles","40 Runecloth, 20 Thick Leather or 20 Rugged Leather","20 (expected)","leather"],["Fabrics","8 Bolt of Runecloth or 2 Cured Thick Hide","40 (expected)","hide"],["Curiosities","20 Dream Dust, 4 Greater Nether Essence, 6 Small Brilliant Shard or 2 Large Brilliant Shard","20 (expected)",""]]]];
+const crateTable=()=>{const mine=new Set(CRATE_MINE);return `<section class="bracket"><div class="bh"><h2>Waylaid Crates: Merchant's Favor</h2><p>Crates drop from mobs and chests (or buy them on the Auction House). Fill one with any single option, then hand it to Marcy Baker at the Azeroth Commerce Authority, Three Corners, Redridge. ${esc(CRATE_NOTE)}</p></div><div class="bh" style="display:block"><p><b>Reputation:</b> no guide lists reputation for regular crates, and players report they give Merchant's Favor only. Your first hand-in gives a Shipping Label quest worth <b>50 Favor and 2,000 reputation</b>. After that, reputation comes from Craftsman's Writs (craft an item and deliver it; they drop from mobs, with a cooldown); no guide lists their amount yet. Crafted crates pay about twice what gathered ones do. A Legacy perk, Performance Bonus, gives a 15% chance of double Favor.</p></div><table class="stack"><thead><tr><th>Tier</th><th>Crate</th><th>Fill with one of</th><th>Favor</th></tr></thead><tbody>${CRATES.map(([t,lv,rows])=>rows.map((r,i)=>`<tr class="${mine.has(r[3])?'cur':''}"><td class="lvl">${i?'':t+' <span class="lv">Lv '+lv+'</span>'}</td><td><b>${esc(t+' '+r[0])}</b>${mine.has(r[3])?' <span class="st c">Fits your professions</span>':''}</td><td class="src">${esc(r[1])}</td><td><b>${esc(String(r[2]))}</b></td></tr>`).join('')).join('')}</tbody></table></section>`};
+
+const gsc=c=>{c=Math.round(c);const g=Math.floor(c/10000),sv=Math.floor(c%10000/100),cp=c%100;return g?`${g}g ${sv}s`:sv?`${sv}s ${cp?cp+'c':''}`.trim():`${cp}c`};
+const pkey=t=>{if(!t[2])return null;const k='p'+t[2];if(!I[k])I[k]=[t[1],t[3],'Profession','','',[],[],0,'https://www.wowhead.com/forever/item='+t[2]];return k};
+const plink=t=>{const k=pkey(t);return k?link(k):esc(t[1])};
+const rng=r=>r.split('-').map(Number);
+const profTable=()=>{let h=`<div class="callout"><b>Cheapest route to 300</b> from wow.gg's WoW Forever leveling calculator, using US Normal Alliance Auction House prices from Nov 22, so treat the gold as a rough guide. Where a craft from your gear plan also gives skill-ups, it's swapped in (marked <span class="st c">Gear</span>). Tips from Icy Veins' and wow-professions.com's Forever guides are marked <span class="st q">Other guides</span>, and backup crafts for when a material runs out are marked <span class="st h">If you're out of…</span>. Up to 225 the guides mostly agree; after 225 they split. Your current skill row is highlighted. Hover an item for its tooltip.</div>`;
+for(const p of PROF){for(const x of [...(p.g||[]),...(p.tips||[]),...(p.alts||[])])x.shown=0;h+=`<section class="bracket"><div class="bh"><h2>${p.n} · ${p.cur} / ${p.cap}</h2>`;
+if(p.gath){h+=`<p>${esc(p.note)}</p></div><table class="stack"><thead><tr><th>Skill</th><th>Gather</th><th>Where (Alliance-friendly zones)</th><th>Note</th></tr></thead><tbody>${p.gath.map(g=>{const [a,b]=rng(g[0]);const cur=p.cur>=a&&p.cur<b;const done=p.cur>=b;return `<tr class="${cur?'cur':''}" style="${done?'opacity:.55':''}"><td class="lvl">${g[0]}${done?' <span class="lv">Done</span>':cur?' <span class="lv">You</span>':''}</td><td><b>${esc(g[1])}</b></td><td class="src">${esc(g[3])}</td><td class="src">${esc(g[2])}</td></tr>`}).join('')}</tbody></table></section>`;continue}
+let rem=0,tier='',shop={};const made=new Set();for(const r of p.rows){if(r[0]==='T')continue;const [a,b]=rng(r[0]);if(p.cur>=b||a>=p.cap)continue;let cf=false;for(const t of r[2]){if(t[0]==='cf'){cf=true;continue}if(t[0]==='n')break;if(typeof t[0]==='number'){made.add(t[1]);if(!cf)break}}}
+let body='',doneTo=0;
+for(const r of p.rows){if(r[0]==='T'){tier=r[1];if(+(r[2].match(/\d+/)||[0])[0]<=p.cur)continue;body+=`<tr><td colspan="5" class="riv"><b>Train ${r[1]}</b> (${esc(r[2])}) · ${esc(p.tr[r[1]]||'trainer')}${r[3]?' · '+gsc(r[3]):''}</td></tr>`;continue}
+const [a,b]=rng(r[0]);const done=p.cur>=b;const cur=p.cur>=a&&p.cur<b;if(done){doneTo=b;continue}
+const frac=cur?(b-p.cur)/(b-a):1;rem+=r[1]*frac;
+let craftT=null,learn='',mats=[],cf=false,pre=[];for(const t of r[2]){if(t[0]==='cf'){cf=true;continue}if(t[0]==='n'){if(cf&&!craftT)craftT=pre.pop();learn=t[1]+(t[2]?' · '+gsc(t[2]):'');continue}if(cf&&!learn){pre.push(t);continue}if(!craftT){craftT=t;continue}mats.push(t)}
+const vend=craftT&&p.v[craftT[1]];
+for(const t of [...pre,...mats]){if(made.has(t[1]))continue;const n=Math.ceil(t[0]*frac);shop[t[1]]=shop[t[1]]||[0,t];if(b<=p.cap||a<p.cap)if(a<p.cap)shop[t[1]][0]+=n}
+const one=craftT?mats.map(t=>{const q=t[0]/craftT[0];return `${Number.isInteger(q)?q:q.toFixed(1)}× ${esc(t[1])}`}).join(', '):'';body+=`<tr class="${cur?'cur':''}"><td class="lvl">${r[0]}${cur?' <span class="lv">You</span>':''}</td><td>${craftT?`<b>${plink(craftT)}</b> ×${craftT[0]}`:''}${one?`<div class="note"><b>Each one:</b> ${one}</div>`:''}${pre.length?`<div class="note">Craft first: ${pre.map(t=>t[0]+'× '+plink(t)).join(', ')}</div>`:''}</td><td class="src">${mats.map(t=>`${t[0]}× ${plink(t)}${t[4]?` <span class="note" style="display:inline">(${esc(t[4])})</span>`:''}`).join('<br>')}</td><td class="src">${esc(vend||learn.replace(/ · .*/,'')||'Trainer')}${learn.includes('·')?' · '+learn.split(' · ')[1]:''}</td><td class="src" style="white-space:nowrap">${gsc(r[1]*frac)}</td></tr>`;for(const g of p.g){const [ga]=rng(g[0]);if(ga<b&&!g.shown){g.shown=1;body+=`<tr><td class="lvl">${g[0]}</td><td colspan="4"><span class="st c">Gear</span> ${link(g[1])}${badge(g[1])}<br><span class="src">${g[2]}</span>${g[3]?`<div class="note"><b>Each one:</b> ${g[3].map(t=>`${t[0]}× ${plink(t)} <span class="src" style="font-size:12px">(${esc(t[4])})</span>`).join(' · ')}</div>`:''}</td></tr>`}}for(const al of (p.alts||[])){if(al.at<b&&!al.shown){al.shown=1;body+=`<tr class="alt"><td class="lvl"></td><td colspan="4"><span class="st h">If you're out of ${esc(al.out)}</span> <span class="src">(${esc(al.src)})</span>${al.steps.map(x=>{const k=pkey([0,x[1],x[2],x[3]]);return `<div style="margin-top:6px"><b>${x[0]}:</b> ${k?link(k):esc(x[1])} <span class="lv">Orange at ${x[4]}</span><div class="note"><b>Each one:</b> ${x[5].map(t=>`${t[0]}× ${plink(t)}`).join(', ')}${x[6]?' · '+esc(x[6]):''}</div></div>`}).join('')}</td></tr>`}}for(const tp of (p.tips||[])){if(tp[0]<b&&!tp.shown){tp.shown=1;body+=`<tr><td class="lvl"></td><td colspan="4" class="src"><span class="st q">Other guides</span> ${esc(tp[1])}</td></tr>`}}}
+const sl=Object.values(shop).filter(x=>x[0]>0);
+h+=`<p>Estimated cost from ${p.cur} to 300: <b>${gsc(rem)}</b>${doneTo?` · skill 1–${doneTo} already done`:''}</p></div>${sl.length?`<div class="bh" style="display:block"><p><b>Shopping list to ${p.cap}:</b> ${sl.map(x=>`${x[0]}× ${plink(x[1])}`).join(' · ')}</p></div>`:''}<table class="stack"><thead><tr><th>Skill</th><th>Craft</th><th>Materials</th><th>Learn from</th><th>Est. cost</th></tr></thead><tbody>${body}</tbody></table></section>`}
+return h+crateTable()+`<p class="note">Sources: Waylaid Crate fills from Method.gg; Favor per crate from outof.games (US Normal); Shipping Label from Mobalytics. Icy Veins and wow-professions.com WoW Forever leveling guides for the notes; wow.gg WoW Forever profession guides and leveling calculator (Leatherworking, Blacksmithing, Cooking, First Aid, Skinning, Mining, Fishing). Trainer and vendor names are Alliance picks from those pages; "limited stock" vendors restock slowly.</p>`};
+const main=document.getElementById('main');
+const pre={enh:`<div class="callout"><b>Weapon first:</b> Icy Veins and Nicktew both call your weapon the most important item. Pick the highest damage, slowest two-hander you can get (about 3.3–3.8 speed), because slow swings make Windfury and Stormstrike hit harder.</div><div class="callout"><b>Healing column:</b> only free pickups from runs and crafts you're doing anyway. ${IC.totemic}</div><div class="callout"><b>Merchant's Favor shopping list:</b> 4 patterns = 120 Favor (Defender's Hood, Totemic Tunic, Boots and Leggings). Each is Bind on Pickup and needs <b>Pristine Leather</b> (from skinning, scarce). The Totemic pieces also need <b>Sulfuric Acid</b> (made by alchemists, so buy it on the AH), and the Defender's Hood needs <b>Elixir of Minor Fortitude</b> instead.</div>`,rot:'',tal:'',dg:`<div class="callout">Dungeons in level order, with bosses in the order you'll usually meet them and quest turn-ins after. Every item shows the level you can wear it. A dash in a rival column means no quest or craft at that level competes with the drop. Quest and craft rivals only show when you can use them around the same level as the drop. If you already have the rival, you can pass on the drop. A dash means nothing outside the dungeon competes.</div>`};
+pre.mine=``;pre.arm='';pre.prof='';const _old=`<div class="callout"><b>Myfickle Pickle, level 24.</b> This is ranked by how much each slot gains, read from your armory on Dec 3. <b>Deadmines checklist:</b> Mr. Smite (hammer and ring), Captain Greenskin (belt), Gilnid (ring), Sneed (Taskmaster Axe for your healing kit), VanCleef (loot the <b>Unsent Letter</b>), and the quests Underground Assault, Collecting Memories and The Defias Brotherhood. For The Defias Brotherhood, take the <b>Staff of Westfall</b> as a healing weapon. The Tunic of Westfall's Agility does less for you than your current vest.</div>`;
+const CATS={"Gear":"#4aa3ff","Healing":"#3be02a","Leatherworking":"#f0c25a","Cooking":"#ff9a52","First Aid":"#ff6b6b","From your group":"#c08bff","Bags":"#9fb3c8"};
+const GROUPS=[["Gear",["Gear"]],["Healing",["Healing"]],["Bags",["Bags"]],["Leatherworking",["Leatherworking"]],["Cooking & First Aid",["Cooking","First Aid"]],["From your group",["From your group"]]];
+const ROT=[
+{lv:"20–24",t:"Shocks and totems",nw:"Talents: Shamanistic Focus (20), Elemental Weapons (21–23), Ancestral Knowledge (24). Spells: Mana Spring Totem and Ghost Wolf (20), Frost Shock.",b:{
+"Before the pull":["Lightning Shield","Flametongue Weapon. Your Paladin partner is tanking, so you don't need Rockbiter's threat. Elemental Weapons boosts whichever imbue you use","Let the Paladin pull. Wait for the first Consecration tick before you hit anything"],
+"Single target":["Flame Shock to open, after the Paladin's first hit","Earth Shock on cooldown, or save it to interrupt a caster or healer","Auto-attack between shocks. Shamanistic Focus makes shocks much cheaper after a crit"],
+"Multiple mobs":["Searing Totem in the middle of the pack","Fire Nova when 3+ mobs are near your fire totem","Flame Shock a second mob, then Earth Shock","Frost Shock instead of Earth Shock if you pull aggro"],
+"Totems for the duo":["Searing Totem every pull","Strength of Earth for both of you, or Stoneskin on big pulls for the tank","Mana Spring Totem on long fights or when you're healing"],
+"Mana":["Front-load your shocks, then auto-attack. Spirit regen pauses for 5 seconds after any spell","Fire Nova is your most mana-efficient spell on 3+ targets","Lesser Healing Wave on the Paladin only if they drop under half health"],
+"If solo":["You pull: Lightning Bolt (rank 1) or Flame Shock","Rockbiter Weapon for more damage and threat","Skip totems except Searing. Use Earthbind and Frost Shock to kite"]}},
+{lv:"25–29",t:"Stormstrike",nw:"Talents: Stormstrike (25), Flurry (26–29, in place of Improved Ghost Wolf).",b:{
+"Before the pull":["Lightning Shield, Flametongue Weapon","Let the Paladin establish threat first"],
+"Single target":["Stormstrike on cooldown (8 seconds)","Earth Shock right after Stormstrike: the debuff adds 20% to it","Flame Shock if the mob will live 12+ seconds","Auto-attack. Crits now trigger Flurry for faster swings"],
+"Multiple mobs":["Searing Totem, or Magma Totem if 3+ mobs will live 15+ seconds","Fire Nova when 3+ mobs are near the fire totem","Stormstrike the mob the Paladin is focusing on","Flame Shock on a second mob"],
+"Totems for the duo":["Searing or Magma Totem","Strength of Earth or Stoneskin","Mana Spring Totem"],
+"Mana":["Magma Totem is very expensive. Only drop it on big pulls"],
+"If solo":["Same, but you pull with Flame Shock","Skip Magma Totem. Solo pulls rarely have 3+ mobs alive long enough"]}},
+{lv:"30–36",t:"Windfury and Improved Stormstrike",nw:"Talents: Improved Stormstrike (30–31), Tidal Focus (32–36, +hit). Spells: Windfury Weapon and the Air Totem quest (30), Windfury Totem (32).",b:{
+"Before the pull":["Lightning Shield","Duo: Windfury Totem for both of you, plus Flametongue Weapon on yours. The totem and Windfury Weapon don't stack, and the totem helps the Paladin too","Solo: Windfury Weapon"],
+"Single target":["Stormstrike on cooldown, and again right away when a dodge or parry resets it","Earth Shock after Stormstrike","Flame Shock on longer fights","Auto-attack"],
+"Multiple mobs":["Magma Totem when 3+ mobs will live 15+ seconds, otherwise Searing","Fire Nova on cooldown with 3+ mobs","Stormstrike the Paladin's main target","Flame Shock spread across 2 mobs"],
+"Totems for the duo":["Windfury Totem (from 32)","Fire: Magma or Searing","Earth: Strength of Earth or Stoneskin","Water: Mana Spring Totem"],
+"Mana":["Improved Stormstrike gives 50% mana regen while casting for 15 seconds, so keep Stormstrike rolling","Windfury Totem is mana-heavy. If you're drinking every pull, go back to Windfury Weapon"],
+"If solo":["Windfury Weapon, not the totem","Totems mostly not worth the mana, except Searing"]}},
+{lv:"37–41",t:"Mindfulness and dual spec",nw:"Talents: Mindfulness (37–39), Totemic Focus (40–41). At 40: dual spec (50g) and mail armor.",b:{
+"Before the pull":["Same setup as 30–36","Set up a Restoration second spec at 40 for family dungeons"],
+"Single target":["Same priority as 30–36"],
+"Multiple mobs":["Same as 30–36. Totemic Focus makes totems cheaper, so Magma Totem is easier to afford"],
+"Totems for the duo":["Windfury, Magma, Strength of Earth or Stoneskin, Mana Spring"],
+"Mana":["With 2/2 Improved Stormstrike and 3/3 Mindfulness you regenerate mana at full rate in combat. The 5-second rule barely matters now"],
+"If solo":["Same as 30–36"]}},
+{lv:"42–45",t:"Water Shield",nw:"Talents: Water Shield (42), Mental Quickness (43–44), Flurry (45).",b:{
+"Before the pull":["Water Shield instead of Lightning Shield, and keep it up in combat","Windfury Totem plus Flametongue (duo), or Windfury Weapon (solo)"],
+"Single target":["Stormstrike on cooldown","Earth Shock after Stormstrike","Flame Shock on longer fights"],
+"Multiple mobs":["Magma Totem, then Fire Nova on cooldown","Flame Shock on 2–3 mobs","Stormstrike the Paladin's target"],
+"Totems for the duo":["Windfury, Magma, Strength of Earth, Mana Spring"],
+"Mana":["Each Water Shield globe gives back 2% of your max mana when used up"],
+"If solo":["Same priority. Magma Totem only on 3+ mob pulls"]}},
+{lv:"46–50",t:"Maelstrom Weapon",nw:"Talents: Maelstrom Weapon (46–50).",b:{
+"Before the pull":["Water Shield, Windfury setup as above"],
+"Single target":["Stormstrike on cooldown","Lightning Bolt at 5 Maelstrom Weapon stacks, when it's instant. Never cast it below 5, because it resets your swing","Earth Shock after Stormstrike","Flame Shock on longer fights"],
+"Multiple mobs":["Magma Totem, Fire Nova on cooldown","Flame Shock spread","Stormstrike, and Lightning Bolt at 5 stacks"],
+"Totems for the duo":["Windfury, Magma, Strength of Earth, Mana Spring"],
+"Mana":["Each Maelstrom stack also makes the next Lightning Bolt 20% cheaper"],
+"If solo":["Same priority"]}},
+{lv:"51–60",t:"Rage of the Farseer and Spirit Weapons",nw:"Talents: Rage of the Farseer (51), Spirit Weapons (52), Improved Ghost Wolf (53–54), Ancestral Knowledge (55–56), Concussion (57–60).",b:{
+"Before the pull":["Water Shield, Windfury setup as above","Spirit Weapons cuts your threat by 30% while you're not using Rockbiter, which helps the Paladin keep aggro"],
+"Single target":["Rage of the Farseer on elites and dangerous fights: +30% attack and cast speed for 25 seconds","Stormstrike","Lightning Bolt at 5 Maelstrom stacks","Earth Shock","Flame Shock"],
+"Multiple mobs":["Rage of the Farseer on big pulls","Magma Totem, then Fire Nova on cooldown","Flame Shock spread, Stormstrike, Lightning Bolt at 5 stacks"],
+"Totems for the duo":["Windfury, Magma, Strength of Earth, Mana Spring"],
+"Mana":["Mostly a non-issue by now"],
+"If solo":["Save Rage of the Farseer for emergencies and elites"]}}];
+const TAL=[
+["10–14","Thundering Strikes",5,"Enhancement","Crit chance, up to 5%, for both attacks and spells"],
+["15–17","Mental Dexterity",3,"Enhancement","Turns Intellect into Attack Power: 33/66/100% after the Nov 12 hotfix"],
+["18–19","Ancestral Knowledge",2,"Enhancement","More Intellect, up to 10% at 5/5"],
+["20","Shamanistic Focus",1,"Enhancement","Shocks and Lightning Shield cost 45% less mana after a crit"],
+["21–23","Elemental Weapons",3,"Enhancement","Stronger weapon imbues"],
+["24","Ancestral Knowledge",1,"Enhancement","3/5"],
+["25","Stormstrike",1,"Enhancement","100% weapon damage, 8-second cooldown. Its debuff adds 20% to your next Lightning Bolt, Chain Lightning or Earth Shock on the target"],
+["26–29","Flurry",4,"Enhancement","Faster attacks after a crit. You're skipping Improved Ghost Wolf, so these 2 extra points land early"],
+["30–31","Improved Stormstrike",2,"Enhancement","50% mana regen while casting for 15 seconds after Stormstrike, and a dodge or parry can reset its cooldown"],
+["32–36","Tidal Focus",5,"Restoration","Up to 5% hit chance for spells and attacks"],
+["37–39","Mindfulness",3,"Restoration","Keeps up to 50% of your mana regen going while casting"],
+["40–41","Totemic Focus",2,"Restoration","Cheaper totems"],
+["42","Water Shield",1,"Restoration","3 globes for 10 minutes. Each one used gives back 2% of max mana. Replaces Lightning Shield while active"],
+["43–44","Mental Quickness",2,"Enhancement","Turns part of your Intellect into spell damage and healing"],
+["45","Flurry",1,"Enhancement","5/5"],
+["46–50","Maelstrom Weapon",5,"Enhancement","Melee hits build up to 5 stacks. Each makes your next Lightning Bolt 20% faster and cheaper, and it's instant at 5"],
+["51","Rage of the Farseer",1,"Enhancement","+30% melee attack speed and spell casting speed for 25 seconds"],
+["52","Spirit Weapons",1,"Enhancement","Lets you parry. Cuts your threat 30% without Rockbiter, or raises it 30% with Rockbiter"],
+["53–54","Improved Ghost Wolf",2,"Enhancement","Instant Ghost Wolf, usable indoors. These are the 2 points you moved from 26–27 into Flurry, which is already 5/5 by now"],
+["55–56","Ancestral Knowledge",2,"Enhancement","5/5"],
+["57–60","Concussion",4,"Elemental","More shock and Lightning Bolt damage"]];
+const talTable=()=>`<div class="callout"><b>Your talent order</b> from Tiqqle's Mobalytics leveling build (Nov 22), with one change: Flurry instead of Improved Ghost Wolf at 26–27. You're level ${PLAN.level}, so your next point is highlighted.</div><section class="bracket"><table class="stack"><thead><tr><th>Level</th><th>Talent</th><th>Points</th><th>Tree</th><th>What it does</th></tr></thead><tbody>${TAL.filter(t=>t[2]).map(t=>{const [a,b]=t[0].split('–').map(Number);const cur=PLAN.level>=a&&PLAN.level<=(b||a);const done=PLAN.level>(b||a);return `<tr class="${cur?'cur':''}"><td class="slot">${t[0]}${done?' <span class="lv">Done</span>':cur?' <span class="lv">Next</span>':''}</td><td><b>${t[1]}</b></td><td>${t[2]}</td><td class="src">${t[3]}</td><td class="src">${t[4]}</td></tr>`}).join('')}</tbody></table></section><p class="note">Descriptions from Conquest Capped's Forever talent comparison, Kami Labs' talent calculator and the Nov 12 hotfix notes. Elemental Weapons, Totemic Focus and Concussion are summarized from their Classic versions, since Forever text for them wasn't available.</p>`;
+const ROTG=["Before the pull","Single target","Multiple mobs","Totems for the duo","Mana","If solo"];
+const rotTable=()=>`<div class="callout"><b>Assumes you're grouped with a Protection Paladin partner</b>, who pulls and holds threat, and you stay on damage. The last box in each level range only lists what changes when you play solo. Talent levels follow your build plan.</div>`+ROT.map(r=>`<section class="bracket"><div class="bh"><h2>Levels ${r.lv}: ${r.t}</h2><p>New: ${r.nw}</p></div><div class="boxes">${ROTG.map(g=>`<div class="box ${g==='If solo'?'riv':(g==='Mana'?'heal':'')}"><h3>${g}</h3><ol class="rot">${(r.b[g]||[]).map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('')}</div></section>`).join('')+`<p class="note">Sources: Icy Veins' WoW Forever Enhancement leveling and rotation pages, Nicktew's Shaman leveling guide on Mobalytics, and the Nov 12 Shaman hotfix notes.</p>`;
+const mineTable=()=>`<div class="callout"><b>Myfickle Pickle · level ${PLAN.level}</b>, armory checked ${PLAN.checked}. Questing: <b>${PLAN.zones}</b>. Next dungeon: <b>${PLAN.next}</b>.<div class="note">Wearing: ${PLAN.now}</div><div class="note">Professions: ${PLAN.prof}</div><div class="note">Bags: ${PLAN.bags}</div></div>`+STEPS.map(st=>`<section class="bracket"><div class="bh"><h2>Level ${st.lv}</h2><p>${st.t}</p></div><div class="boxes">${GROUPS.map(([g,ts])=>{const rs=st.rows.filter(r=>ts.includes(r[0])).sort((x,y)=>ts.length>1?0:sord(x[1])-sord(y[1]));return `<div class="box ${g==='Healing'?'heal':(g==='Gear'?'':'riv')}"><h3>${g}</h3>${rs.length?rs.map(r=>`<span class="it">${ts.length>1?`<span class="sl">${r[0]}</span> `:slchip(r[1])}${link(r[1])}${badge(r[1])}<br><span class="src">${r[2]}</span></span>`).join(''):'<span class="src">—</span>'}</div>`}).join('')}</div></section>`).join('');
+const render=k=>{main.innerHTML=pre[k]+(k==='mine'?mineTable():k==='rot'?rotTable():k==='tal'?talTable():k==='arm'?armTable():k==='prof'?profTable():k==='enh'?table2(ENH.flatMap(b=>b.rows),'Levels 15–31, by the level you can wear it','Columns group the gear slots. Each item is tagged Dungeon, Quest, Craft or Healing.'):DG.map(dtable).join(''));try{localStorage.setItem('gtab',k)}catch(e){}};
+const tabs={prof:document.getElementById('t-prof'),arm:document.getElementById('t-arm'),mine:document.getElementById('t-mine'),rot:document.getElementById('t-rot'),tal:document.getElementById('t-tal'),enh:document.getElementById('t-enh'),dg:document.getElementById('t-dg')};
+const pick=k=>{for(const [n,b] of Object.entries(tabs))b.setAttribute('aria-selected',n===k);render(k)};
+tabs.arm.onclick=()=>pick('arm');tabs.prof.onclick=()=>pick('prof');tabs.mine.onclick=()=>pick('mine');tabs.rot.onclick=()=>pick('rot');tabs.tal.onclick=()=>pick('tal');tabs.enh.onclick=()=>pick('enh');tabs.dg.onclick=()=>pick('dg');
+let start='mine';try{start=localStorage.getItem('gtab')||'mine'}catch(e){}
+pick(tabs[start]?start:'mine');
+const tt=document.getElementById('tt');
+const tip=id=>{const x=I[id];const [n,q,slot,type,arm,stats,eq,req]=x;let h=`<div class="n q${q}">${esc(n)}</div><div>Binds when picked up</div><div class="r"><span>${slot}</span><span>${type}</span></div>`;
+ if(arm.includes('|')){const p=arm.split('|');h+=`<div class="r"><span>${p[0]}</span><span>${p[1]}</span></div><div>${p[2]}</div>`}else if(arm)h+=`<div>${arm}</div>`;
+ h+=stats.map(s=>`<div>${s}</div>`).join('');if(req)h+=`<div>Requires Level ${req}</div>`;h+=eq.map(s=>`<div class="g">${esc(s)}</div>`).join('');h+=`<div class="d" style="margin-top:4px">Click for Wowhead</div>`;return h};
+const place=(e)=>{const pad=14,w=tt.offsetWidth,h=tt.offsetHeight;let x=e.clientX+pad,y=e.clientY+pad;if(x+w>innerWidth-8)x=e.clientX-w-pad;if(y+h>innerHeight-8)y=innerHeight-h-8;tt.style.left=Math.max(8,x)+'px';tt.style.top=Math.max(8,y)+'px'};
+let pinned=null;
+main.addEventListener('mouseover',e=>{const a=e.target.closest('a.item');if(!a)return;tt.innerHTML=tip(a.dataset.id);tt.style.display='block';place(e)});
+main.addEventListener('mousemove',e=>{if(tt.style.display==='block'&&e.target.closest('a.item'))place(e)});
+main.addEventListener('mouseout',e=>{if(e.target.closest('a.item')&&!pinned)tt.style.display='none'});
+main.addEventListener('touchstart',e=>{const a=e.target.closest('a.item');if(!a)return;if(pinned!==a){e.preventDefault();pinned=a;tt.innerHTML=tip(a.dataset.id).replace('Click for Wowhead','Tap again for Wowhead');tt.style.display='block';const r=a.getBoundingClientRect();place({clientX:r.left,clientY:r.bottom})}},{passive:false});
+document.addEventListener('touchstart',e=>{if(!e.target.closest('a.item')){pinned=null;tt.style.display='none'}});
+addEventListener('scroll',()=>{if(!pinned)tt.style.display='none'},{passive:true});
+}
+</script>
+</body>
+</html>

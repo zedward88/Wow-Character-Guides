@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protection Paladin Gear 15–31</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field kit — terse, practical, for a player mid-session.
+   IDEA: the in-game character sheet + item tooltip, laid out as a leveling checklist.
+   PICTURE: real WoW-style tooltips on every item; a slot grid per level bracket.
+   COLOUR and TYPE: deep plum (Paladin), quality blue/green item names, gold accent; Cinzel titles, Inter body.
+   LAYOUT: tabs plan / level / dungeon / rotation / talents; brackets stacked; table stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f7,#0b1220);--panel:light-dark(#ffffff,#121c2e);--ink:light-dark(#14202f,#e6ecf5);--mute:light-dark(#566577,#93a3b8);--line:light-dark(#d5dde8,#22304a);--gold:light-dark(#9a6b00,#f0c25a);--q3:light-dark(#0059b8,#4aa3ff);--q2:light-dark(#1d7a12,#3be02a);--hdr:light-dark(#16325c,#0f2a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.top{background:linear-gradient(160deg,#3a1030,#5e1d4a 60%,#7a2a5c);color:#eef4ff}
+header.top .band{display:grid;gap:18px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+h1{font:700 clamp(30px,4.2vw,46px)/1.05 Cinzel,serif;margin:0 0 10px;text-wrap:balance}
+h2{font:600 22px/1.2 Cinzel,serif;margin:0 0 4px}
+.lead{margin:0;max-width:62ch;color:#f0d6e6}
+.keys{display:grid;gap:8px;font-size:14px;color:#f6e3ee}
+.keys b{color:#f0c25a;font-weight:600}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+nav.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #b06a96;background:transparent;color:#eef4ff;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:#f0c25a;color:#14202f;border-color:#f0c25a}
+nav.tabs button:focus-visible,a:focus-visible{outline:3px solid #f0c25a;outline-offset:2px}
+.bracket{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 22px;overflow:hidden}
+.bracket .bh{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:4px 16px;flex-wrap:wrap;align-items:baseline}
+.bracket .bh p{margin:0;color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 18px;border-top:1px solid var(--line);vertical-align:top;font-size:15px}
+thead th{border-top:0;font-size:13px;color:var(--mute);font-weight:600}
+td.slot{font-weight:600;width:150px}
+tr.cur td{background:light-dark(#fff6dc,#2a2410)}
+td.heal{background:light-dark(#f3faf1,#0f1f19)}
+table.three td:nth-child(2){width:46%}
+td.riv{background:light-dark(#f6f3ea,#1a1a12)}
+table.five td{font-size:14px}
+
+.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.box{padding:12px 16px;background:var(--panel)}.box.heal{background:light-dark(#f3faf1,#0f1f19)}.box.riv{background:light-dark(#f6f3ea,#1a1a12)}
+.rot{margin:0;padding-left:20px;font-size:14px}.rot li{margin:0 0 6px}
+.box h3{font:600 14px/1.3 Inter,sans-serif;margin:0 0 8px;color:var(--mute)}.box .it{margin:0 0 10px;font-size:14px}
+@media(max-width:760px){.boxes{grid-template-columns:minmax(0,1fr)}}
+table.plan{min-width:1100px}table.plan td{font-size:13px;min-width:140px}
+@media(max-width:600px){table.plan{min-width:0}}
+.five .it{margin:0 0 4px}
+.it{display:block;margin:0 0 6px}.it:last-child{margin:0}
+a.item{font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor}
+a.q3{color:var(--q3)}a.q2{color:var(--q2)}
+.src{color:var(--mute);font-size:14px}
+.lv{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;background:light-dark(#e3ebf7,#1d2c47);color:var(--ink);white-space:nowrap}
+.sl{font-size:12px;font-weight:600;color:var(--mute);margin-right:2px}
+.cat{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--c);color:light-dark(#14202f,var(--c))}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--gold);margin-left:6px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:4px 0 0}
+.callout{background:var(--panel);border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px;margin:0 0 22px;font-size:15px}
+.callout ul{margin:6px 0 0;padding-left:20px}
+footer{color:var(--mute);font-size:14px}
+footer a{color:var(--q3)}
+.copy{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #f0c25a;background:#f0c25a;color:#14202f;cursor:pointer}.copy:focus-visible{outline:3px solid #fff;outline-offset:2px}.copied{color:#f0c25a;font-size:13px;margin-left:6px;word-break:break-all}
+
+/* armory + by-level */
+.sl{display:inline-block;font:700 12px/1.6 Inter,sans-serif;padding:0 8px;border-radius:4px;background:light-dark(#e8eef8,#1f2c45);color:light-dark(#2b4a7a,#c9dbf7);border:1px solid light-dark(#c9d6ea,#34476a);margin-right:4px;letter-spacing:.02em}
+.st{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:99px;margin-left:4px;border:1px solid currentColor;white-space:nowrap}
+.st.d{color:light-dark(#0b5cad,#6fb3ff)}.st.q{color:light-dark(#8a5a00,#f0c25a)}.st.c{color:light-dark(#6b3fa0,#c08bff)}.st.h{color:light-dark(#1d7a12,#5fe04a)}
+td.lvl{font:700 16px Cinzel,serif;white-space:nowrap;width:90px}
+.arm{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px) minmax(0,1fr);gap:16px;align-items:start;padding:18px}
+.arm .col{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center;padding:8px 10px;border-radius:8px;border:2px solid var(--qc,var(--line));background:light-dark(#f7f9fc,#0e1627);min-height:52px}
+.slot .sl{grid-row:span 2}.slot .nm{font-weight:600;font-size:14px}.slot .ex{font-size:12px;color:var(--mute)}
+.slot.q1{--qc:light-dark(#9aa4b2,#c8c8c8)}.slot.q2{--qc:var(--q2)}.slot.q3{--qc:var(--q3)}.slot.q4{--qc:#a335ee}.slot.em .nm{color:var(--mute);font-weight:400;font-style:italic}
+.fig2{text-align:center;background:radial-gradient(circle at 50% 70%,light-dark(#e6ecf5,#1a2740),transparent 70%);border-radius:12px;padding:8px}
+.fig2 img{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig2 h2{margin:6px 0 0}.fig2 p{margin:0;color:var(--mute);font-size:14px}
+.bot{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.stats div{background:var(--panel);padding:10px 14px}.stats b{display:block;font-size:18px}.stats span{font-size:12px;color:var(--mute)}
+@media(max-width:760px){.arm{grid-template-columns:minmax(0,1fr)}.fig2{order:-1}.bot{grid-template-columns:minmax(0,1fr)}}
+/* in-game tooltip */
+#tt{position:fixed;z-index:9;pointer-events:none;max-width:320px;background:#070d1c;color:#fff;border:1px solid #6b7b99;border-radius:5px;padding:8px 10px;font:13px/1.45 Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none}
+#tt .n{font-weight:700;font-size:15px}#tt .n.q3{color:#2a8cff}#tt .n.q2{color:#1eff00}
+#tt .r{display:flex;justify-content:space-between;gap:16px}
+#tt .g{color:#1eff00}#tt .y{color:#ffd100}#tt .d{color:#c8c8c8}
+@media(max-width:780px){header.top .band{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}td.slot{width:auto}}
+@media(prefers-reduced-motion:no-preference){#tt{transition:opacity .08s}}
+.lvtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 18px}.lvtabs button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid light-dark(#c9d6ea,#34476a);background:light-dark(#f6f9fd,#16203a);color:light-dark(#2b4a7a,#c9dbf7);cursor:pointer}.lvtabs button[aria-selected=true]{background:light-dark(#2b4a7a,#c9dbf7);color:light-dark(#fff,#14202f);border-color:transparent}.lvtabs .n{font-weight:500;opacity:.7;margin-left:4px}.lvtabs button:focus-visible{outline:3px solid #f0c25a;outline-offset:2px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="band">
+  <div>
+    <h1>Protection Paladin gear, levels 15–31</h1>
+    <p class="lead">Tanking with a one-hander and shield, duoing with an Enhancement Shaman. Alliance-practical picks from the Deadmines, Stockade, Blackfathom Deeps, Excavation Site, City of Dalaran and Gnomeregan, plus Blacksmithing crafts. Hover an item (tap on a phone) for its WoW Forever tooltip. Click it to open Wowhead.</p>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="t-arm" aria-selected="false">Armory</button>
+      <button role="tab" id="t-mine" aria-selected="true">Plan by level</button>
+      <button role="tab" id="t-enh" aria-selected="false">By level</button>
+      <button role="tab" id="t-dg" aria-selected="false">By dungeon</button>
+      <button role="tab" id="t-rot" aria-selected="false">Rotations</button>
+      <button role="tab" id="t-tal" aria-selected="false">Talents</button>
+      <button role="tab" id="t-prof" aria-selected="false">Professions</button>
+    </nav>
+  </div>
+  <div class="keys">
+    <div><b>Mail until 40,</b> then plate. Leather is fine if it's the better piece.</div>
+    <div><b>Priority:</b> Stamina &gt; Spell Power &gt; Strength &gt; Block &gt; Hit &gt; Defense.</div>
+    <div><b>Weapon:</b> one-hander and shield for questing too. Fast swings and spell power both feed Seal of Fury.</div>
+    <div><button id="copy" class="copy" type="button">Copy link to this page</button> <span id="copied" class="copied" role="status"></span></div>
+  </div>
+</div></header>
+
+<main class="band" id="main"></main>
+
+<footer class="band">
+  Stats come from Wowhead's WoW Forever item database, checked Dec 3, 2026. Picks are cross-checked against Timesaver's Forever Protection Paladin leveling gear and dungeon loot pages, Whiter's Protection Paladin leveling guide on Mobalytics (Nov 27), Icy Veins' Forever Protection Paladin leveling guide, and the City of Dalaran loot lists from Warcraft Wiki and Conquest Capped. Shadowfang Keep, Razorfen Kraul and Ruins of Lordaeron picks from the guides are left out, since you're sticking to Alliance-side dungeons after Wailing Caverns. No trinket in this range is worth chasing.
+</footer>
+<div id="tt" role="tooltip"></div>
+
+<script>
+{
+const SHARE_URL="https://claude.ai/artifact/WizdRjLPBttVehmGCMHE3R";
+const I={
+5763:["Red Woolen Bag",1,"Bag","","",["10 Slot Bag"],[],0],
+4245:["Small Silk Pack",1,"Bag","","",["10 Slot Bag"],[],0],
+dmf:["Darkmoon Storage Box (14-slot bag)",3,"Bag","","",["14 Slot Bag"],["Darkmoon Faire: 50 tickets"],0,"https://www.wowhead.com/forever/search?q=Darkmoon+Storage+Box"],
+"e13378":["Enchant Shield - Minor Stamina",1,"Enchant","","",[],["Permanently enchant a shield so that it increases the Stamina of the bearer by 3.","Requires Enchanting (130) · Trainer","Reagents: Lesser Astral Essence, Strange Dust"],0,"https://www.wowhead.com/forever/spell=13378"],
+"e13631":["Enchant Shield - Lesser Stamina",1,"Enchant","","",[],["Permanently enchant a shield to give 5 Stamina.","Requires Enchanting (175) · Trainer","Reagents: Lesser Mystic Essence"],0,"https://www.wowhead.com/forever/spell=13631"],
+"e13817":["Enchant Shield - Stamina",1,"Enchant","","",[],["Permanently enchant a shield to give +7 Stamina.","Requires Enchanting (210) · Formula","Reagents: Vision Dust (2)"],0,"https://www.wowhead.com/forever/spell=13817"],
+"e13501":["Enchant Bracer - Lesser Stamina",1,"Enchant","","",[],["Permanently enchant a bracer so it increases the wearer's Stamina by 4.","Requires Enchanting (155) · Trainer","Reagents: Soul Dust"],0,"https://www.wowhead.com/forever/spell=13501"],
+"e13648":["Enchant Bracer - Stamina",1,"Enchant","","",[],["Permanently enchant bracers to give +5 Stamina.","Requires Enchanting (190) · Trainer","Reagents: Soul Dust (3)"],0,"https://www.wowhead.com/forever/spell=13648"],
+"e7857":["Enchant Chest - Stamina",1,"Enchant","","",[],["Permanently enchant a piece of chest armor to increase the Stamina of the wearer by 4.","Requires Enchanting (145) · Trainer","Reagents: Strange Dust (2), Lesser Astral Essence"],0,"https://www.wowhead.com/forever/spell=7857"],
+"e13640":["Enchant Chest - Greater Stamina",1,"Enchant","","",[],["Permanently enchant a piece of chest armor to give +6 Stamina.","Requires Enchanting (180) · Trainer","Reagents: Soul Dust (2)"],0,"https://www.wowhead.com/forever/spell=13640"],
+"e7863":["Enchant Boots - Minor Stamina",1,"Enchant","","",[],["Permanently enchant a pair of boots so they increase the wearer's Stamina by 3.","Requires Enchanting (125) · Formula","Reagents: Strange Dust (4)"],0,"https://www.wowhead.com/forever/spell=7863"],
+"e13644":["Enchant Boots - Lesser Stamina",1,"Enchant","","",[],["Permanently enchant boots to give +4 Stamina.","Requires Enchanting (190) · Trainer","Reagents: Soul Dust (2)"],0,"https://www.wowhead.com/forever/spell=13644"],
+"e13635":["Enchant Cloak - Defense",1,"Enchant","","",[],["Permanently enchant a cloak to give 30 additional armor.","Requires Enchanting (175) · Trainer","Reagents: Small Glowing Shard, Soul Dust"],0,"https://www.wowhead.com/forever/spell=13635"],
+"e13746":["Enchant Cloak - Greater Defense",1,"Enchant","","",[],["Permanently enchant a cloak to give 60 additional armor.","Requires Enchanting (225) · Trainer","Reagents: Vision Dust"],0,"https://www.wowhead.com/forever/spell=13746"],
+"e1248760":["Enchant Weapon - Recovery",1,"Enchant","","",[],["Permanently enchant a melee weapon to trigger Recovery when you are parried or dodged, healing you for 5% of your maximum health. Cannot occur more often than once every 10 sec.","Requires Enchanting (140) · Formula · New in Forever","Reagents: Soul Dust (6), Large Glimmering Shard (4), Greater Astral Essence (6), Pyrite (4), Silver Ore (4)"],0,"https://www.wowhead.com/forever/spell=1248760"],
+7967:["Mithril Shield Spike",2,"Consumable","","",[],["Requires Blacksmithing (215)","Use: Attaches a Mithril Spike to your shield that deals damage every time you block with it."],0],
+16072:["Expert Cookbook",1,"Book","","",[],["Use: Teaches you how to be an Expert Cook, allowing a maximum of 225 cooking skill.","Requires Cooking (125)"],0],
+3683:["Recipe: Gooey Spider Cake",1,"Recipe","","",[],["Requires Cooking (110)","Makes Gooey Spider Cake: well fed +5 Stamina and +5% kill XP. 2 Gooey Spider Leg + Hot Spices"],0],
+3734:["Recipe: Big Bear Steak",1,"Recipe","","",[],["Requires Cooking (110)","Makes Big Bear Steak: well fed +3 Strength for 15 min and +5% kill XP. Big Bear Meat + Hot Spices"],0],
+3530:["Wool Bandage",1,"Bandage","","",[],["Requires First Aid (50)","Use: Heals 203 damage over 7 sec."],0],
+3531:["Heavy Wool Bandage",1,"Bandage","","",[],["Requires First Aid (75)","Use: Heals 378 damage over 7 sec."],0],
+6450:["Silk Bandage",1,"Bandage","","",[],["Requires First Aid (100)","Use: Heals 504 damage over 8 sec."],0],
+273293:["Bandsaw Wristbands",3,"Wrist","Mail","82 Armor",["+5 Stamina"],["Equip: Deals 5 to 7 Physical damage every time you block."],16],
+273297:["Goblin Hammer",3,"Main Hand","Mace","21 - 40 Damage|Speed 2.00|(15.25 damage per second)",["+4 Stamina","+20 Armor"],[],18],
+284715:["First Mate Band",3,"Finger","","",["+4 Strength","+5 Stamina"],[],17],
+5196:["Smite's Reaver",3,"One-Hand","Axe","18 - 35 Damage|Speed 1.90|(13.95 damage per second)",["+3 Strength","+3 Spirit"],[],17],
+5443:["Gold-plated Buckler",3,"Off Hand","Shield","509 Armor, 10 Block",["+2 Agility","+5 Stamina"],["Equip: After entering combat, reduce the next instance of Physical damage taken within 20 sec by 15."],17],
+10399:["Blackened Defias Armor",3,"Chest","Leather","89 Armor",["+4 Strength","+3 Agility","+10 Stamina"],[],17],
+5193:["Cape of the Brotherhood",3,"Back","","21 Armor",["+5 Agility","+3 Stamina"],[],19],
+1943:["Goblin Mail Leggings",2,"Legs","Mail","144 Armor",["+4 Strength","+3 Stamina"],[],14],
+6087:["Chausses of Westfall",3,"Legs","Mail","173 Armor",["+11 Strength","+5 Stamina"],[],14],
+7606:["Polar Gauntlets",2,"Hands","Mail","109 Armor",["+4 Strength","+2 Spirit"],[],15],
+2037:["Tunneler's Boots",2,"Feet","Mail","111 Armor",["+3 Stamina","+2 Spirit"],[],14],
+270005:["Monastic Hammer",2,"Main Hand","Mace","9 - 18 Damage|Speed 2.10|(6.43 damage per second)",["+2 Intellect"],["Equip: Increases damage and healing done by magical spells and effects by up to 12."],14],
+273806:["Dark Horde Band",3,"Finger","","",["+6 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 6."],21],
+3228:["Jimmied Handcuffs",3,"Wrist","Mail","92 Armor",["+3 Strength","+8 Stamina"],[],23],
+273810:["Ogre Grips",3,"Hands","Mail","136 Armor",["+4 Strength","+10 Stamina"],[],25],
+273811:["Repurposed Rack",3,"Off Hand","Shield","661 Armor, 14 Block",["+6 Strength"],["Equip: Increases damage and healing done by magical spells and effects by up to 7."],25],
+273827:["Debt Collector",3,"Main Hand","Sword","21 - 39 Damage|Speed 2.30|(13.04 damage per second)",[],["Equip: Increases damage and healing done by magical spells and effects by up to 34.","Equip: Grants 6 health and 2 mana every 5 sec for 15 sec when one of your spells is resisted."],26],
+2906:["Darkshire Mail Leggings",2,"Legs","Mail","168 Armor",["+7 Strength","+7 Spirit"],[],22],
+2933:["Seal of Wrynn",3,"Finger","","",["+3 Strength","+3 Agility","+4 Stamina","+4 Intellect","+3 Spirit"],[],0],
+273839:["Spiked Shell Band",3,"Finger","","",["+5 Stamina"],["Equip: When struck in combat, inflicts 2 Nature damage to the attacker."],22],
+6907:["Tortoise Armor",3,"Chest","Mail","208 Armor",["+40 Armor"],["Equip: Spell Damage received is reduced by 5."],22],
+11121:["Darkwater Talwar",3,"Main Hand","Sword","26 - 49 Damage|Speed 2.20|(17.05 damage per second)",[],["Chance on hit: Sends a shadowy bolt at the enemy causing 28 Shadow damage."],22],
+6906:["Algae Fists",3,"Hands","Mail","132 Armor",["+8 Strength","+5 Stamina","+5 Nature Resistance"],[],23],
+273842:["Treacherous Treads",3,"Feet","Mail","145 Armor",["+5 Strength","+7 Stamina"],["Equip: Increases all threat generated by 1%."],23],
+273846:["Twilight Lord Girdle",3,"Waist","Mail","123 Armor",["+8 Strength","+6 Block Value","+5 Shadow Resistance"],[],25],
+6911:["Moss Cinch",3,"Waist","Leather","58 Armor",["+5 Stamina"],["Equip: Increases damage done by magical spells and effects by up to 12."],25],
+7002:["Arctic Buckler",3,"Off Hand","Shield","642 Armor, 13 Block",["+8 Stamina","+3 Spirit","+5 Frost Resistance"],[],18],
+6743:["Sustaining Ring",2,"Finger","","",["+4 Stamina","Restores +4 health per 5 sec."],[],18],
+270025:["Silvered Gauntlets",2,"Hands","Mail","118 Armor",["+5 Stamina"],["Equip: Increases healing done by up to 9 and damage done by up to 3 for all magical spells and effects."],20],
+273025:["Raptorclaw Greaves",3,"Feet","Mail","152 Armor",["+7 Strength","+7 Stamina","+6 Intellect"],[],26],
+273023:["Saltscale Girdle",3,"Waist","Mail","124 Armor",["+9 Strength","+9 Intellect"],[],26],
+273028:["Reliquary Mantle",3,"Shoulder","Mail","171 Armor",["+12 Stamina"],["Equip: Improves your chance to hit by 0.4%."],28],
+273030:["Ring of Power Regulation",3,"Finger","","",["Restores +3 mana per 5 sec."],["Equip: Increases damage and healing done by magical spells and effects by up to 6."],28],
+271664:["Hornbeam Heft",2,"One-Hand","Axe","19 - 36 Damage|Speed 2.40|(11.46 damage per second)",["+6 Strength"],["Equip: Increases damage and healing done by magical spells and effects by up to 26."],24],
+271670:["Curl of Life",2,"Finger","","",["+5 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 5."],24],
+271768:["Songblade Stabilizer",2,"Waist","Mail","117 Armor",["+6 Stamina"],["Equip: Increases your chance to Dodge an attack by 0.4%."],24],
+273035:["Mana-Warped Chain Shirt",3,"Chest","Mail","225 Armor",["+12 Strength","+8 Stamina","Restores +3 mana per 5 sec."],[],27],
+273042:["Manascale Treads",3,"Feet","Mail","157 Armor",["+7 Strength","+7 Intellect"],["Equip: Improves your chance to get a critical strike by 0.5%."],28],
+273055:["Bonepile Gaze",3,"Off Hand","Shield","718 Armor, 15 Block",["+5 Strength","+5 Stamina","+8 Block Value"],[],28],
+273048:["Refractory Scaleguards",3,"Legs","Mail","199 Armor",["+12 Strength","+100 Armor","+5 Arcane Resistance"],[],28],
+273032:["Bonebinder's Signet",3,"Finger","","",["+5 Strength","+6 Spirit","+40 Armor"],[],25],
+9446:["Electrocutioner Leg",3,"Main Hand","Sword","26 - 49 Damage|Speed 1.70|(22.06 damage per second)",[],["Chance on hit: Blasts a target for 19 to 37 Nature damage. Mechanical targets take 2x damage."],29],
+9458:["Thermaplugg's Central Core",3,"Off Hand","Shield","776 Armor, 17 Block",["+3 Spirit"],["Equip: When struck in combat has a 5% chance of inflicting 65 to 121 Nature damage to the attacker."],31],
+9625:["Dual Reinforced Leggings",3,"Legs","Mail","211 Armor",["+12 Strength","+120 Armor"],["Equip: Increased Defense +5."],25],
+9450:["Gnomebot Operating Boots",3,"Feet","Leather","76 Armor",["+12 Stamina"],["Equip: Increases healing done by up to 11 and damage done by up to 4 for all magical spells and effects."],29],
+9457:["Royal Diplomatic Scepter",3,"Main Hand","Mace","24 - 46 Damage|Speed 2.30|(15.22 damage per second)",["+3 Stamina","+7 Spirit"],["Equip: Increases healing done by up to 75 and damage done by up to 25 for all magical spells and effects."],30],
+279870:["Tarnished Locket",2,"Neck","","",["+6 Stamina"],[],0],
+6189:["Durable Chain Shoulders",2,"Shoulder","Mail","135 Armor",["+6 Stamina"],[],0],
+281320:["Rune-Etched Ring",3,"Finger","","",["+10 Stamina"],[],0],
+282283:["Malignant Root",3,"Finger","","",["+7 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 4.","Equip: +8 Attack Power."],0],
+250515:["Protector's Chain Belt",3,"Waist","Mail","98 Armor",["+4 Stamina"],["Equip: Increased Defense +2.","Equip: Increases damage and healing done by magical spells and effects by up to 5."],12],
+250517:["Crusader's Chain Belt",3,"Waist","Mail","98 Armor",["+3 Strength","+4 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 5."],12],
+250490:["Protector's Chain Shirt",3,"Chest","Mail","184 Armor",["+7 Stamina"],["Equip: Increased Defense +3.","Equip: Increases damage and healing done by magical spells and effects by up to 5."],15],
+250492:["Crusader's Chain Shirt",3,"Chest","Mail","184 Armor",["+4 Strength","+5 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 9."],15],
+250510:["Protector's Gloves",3,"Hands","Mail","115 Armor",["+5 Stamina"],["Equip: Increased Defense +3.","Equip: Increases damage and healing done by magical spells and effects by up to 5."],15],
+250512:["Crusader's Gloves",3,"Hands","Mail","115 Armor",["+3 Strength","+5 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 5."],15],
+250505:["Protector's Boots",3,"Feet","Mail","131 Armor",["+5 Stamina"],["Equip: Increased Defense +4.","Equip: Increases damage and healing done by magical spells and effects by up to 6."],17],
+250507:["Crusader's Boots",3,"Feet","Mail","131 Armor",["+4 Strength","+5 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 6."],17],
+250495:["Protector's Chain Leggings",3,"Legs","Mail","176 Armor",["+9 Stamina"],["Equip: Increased Defense +5.","Equip: Increases damage and healing done by magical spells and effects by up to 6."],20],
+250497:["Crusader's Chain Leggings",3,"Legs","Mail","176 Armor",["+3 Strength","+7 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 11."],20],
+250530:["Protector's Silvered Chain Helm",3,"Head","Mail","163 Armor",["+9 Stamina"],["Equip: Increased Defense +7."],20],
+250532:["Crusader's Silvered Chain Helm",3,"Head","Mail","163 Armor",["+9 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 11."],20],
+250520:["Protector's Silvered Chain Shirt",3,"Chest","Mail","208 Armor",["+10 Stamina"],["Equip: Increased Defense +7.","Equip: Increases damage and healing done by magical spells and effects by up to 7."],22],
+250522:["Crusader's Silvered Chain Shirt",3,"Chest","Mail","208 Armor",["+6 Strength","+7 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 12."],22],
+250500:["Protector's Chain Helm",3,"Head","Mail","177 Armor",["+11 Stamina"],["Equip: Increased Defense +7."],25],
+250502:["Crusader's Chain Helm",3,"Head","Mail","177 Armor",["+11 Strength"],["Equip: Increases damage and healing done by magical spells and effects by up to 14."],25],
+250525:["Protector's Silvered Chain Leggings",3,"Legs","Mail","191 Armor",["+11 Stamina"],["Equip: Increased Defense +8.","Equip: Increases damage and healing done by magical spells and effects by up to 8."],25],
+250527:["Crusader's Silvered Chain Leggings",3,"Legs","Mail","191 Armor",["+7 Strength","+8 Stamina"],["Equip: Increases damage and healing done by magical spells and effects by up to 13."],25]
+};
+const SRC={
+273293:"Deadmines: Sneed",273297:"Deadmines: Gilnid. 2.0 speed",284715:"Deadmines: Mr. Smite",5196:"Deadmines: Mr. Smite. Fast 1.9 speed",5443:"Deadmines: Miner Johnson (rare spawn)",
+10399:"Deadmines: Edwin VanCleef. Leather, but the guides' Prot pick at 20 for the Stamina",5193:"Deadmines: Edwin VanCleef",1943:"Deadmines: Goblin Shipbuilders (trash)",
+6087:"Deadmines quest: The Defias Brotherhood, from Gryan Stoutmantle (Sentinel Hill)",7606:"Deadmines quest: Underground Assault, from Shoni the Shilent (Stormwind)",
+2037:"Deadmines quest: Collecting Memories, from Wilder Thistlenettle (Stormwind)",270005:"Deadmines quest: Red Silk Bandanas, from Scout Riell (Sentinel Hill)",
+273806:"Stockade: Targorr the Dread",3228:"Stockade: Bruegal Ironknuckle (rare spawn)",273810:"Stockade: Hamhock",273811:"Stockade: Hamhock",273827:"Stockade: Bazil Thredd",
+2906:"Stockade quest: Crime and Punishment, from Councilman Millstipe (Darkshire)",
+273839:"Blackfathom Deeps: Ghamoo-ra",6907:"Blackfathom Deeps: Ghamoo-ra",11121:"Blackfathom Deeps: Lady Sarevess. 2.2 speed",6906:"Blackfathom Deeps: Gelihast",
+273842:"Blackfathom Deeps: Lorgus Jett",273846:"Blackfathom Deeps: Twilight Lord Kelris",6911:"Blackfathom Deeps: Aku'mai. Leather",
+7002:"Blackfathom Deeps quest: Blackfathom Villainy. Take it over the Dark Ritual Leggings",6743:"Blackfathom Deeps quest: Knowledge in the Deeps, from Gerrig Bonegrip (Ironforge)",
+270025:"Blackfathom Deeps quest: Twilight Falls, from Argent Guard Manados (Darnassus)",
+273025:"Excavation Site: Shadetooth",273023:"Excavation Site: Saltspine",273028:"Excavation Site: Relic Guardian",273030:"Excavation Site: Relic Guardian",
+273035:"City of Dalaran: Arcane Anomaly",273042:"City of Dalaran: Mana Devourer. Easy to skip by accident",273055:"City of Dalaran: Lyn the Ignored (secret boss)",
+273048:"City of Dalaran. Boss not confirmed",273032:"City of Dalaran: Atrexis the Grave Knight",
+9446:"Gnomeregan: Electrocutioner 6000. Fast 1.7 speed",9458:"Gnomeregan: Mekgineer Thermaplugg",9450:"Gnomeregan: Crowd Pummeler 9-60. Leather",9457:"Gnomeregan: Dark Iron Ambassador (rare). Healing weapon"};
+const BS='Plans: Stondry Darkhammer, Three Corners (Redridge), for Merchant\'s Favor';
+const RV={
+271664:"Excavation Site quest: Horrors in the Highland (Alliance). Same reward choice as Curl of Life",
+271670:"Excavation Site quest: Horrors in the Highland. Same choice as Hornbeam Heft",
+271768:"Excavation Site quest: Fallen in the Fen, from Daewyn Songblade",
+9625:"Gnomeregan quest: The Grand Betrayal, the end of the Alliance chain",
+279870:"Alliance quest: Remember That I Love You. The letter is in the Ruins of Lordaeron graveyard → Orphan Matron Nightingale (Stormwind) → Avette Fellwood (Duskwood)",
+6189:"Loch Modan quest: WANTED: Chok'sul (elite, about level 19)",
+281320:"Wetlands quest: Gleaning Our Future from Prospector Whelgar (level 32 elite, needs 24)",
+282283:"Wetlands, no quest: kill Nightveiled Rotheap (31–32 elite), give the Rotheap Innards to Rethiel the Greenwarden (56.3, 40.5). No level requirement",
+2933:"Stormwind chain: VanCleef's Unsent Letter → Baros Alexston, City Hall. Runs through the Stockade and ends with An Audience with the King (quest level 31)",
+250515:"Blacksmithing 45. "+BS,250517:"Blacksmithing 45. "+BS,
+250490:"Blacksmithing 80. "+BS,250492:"Blacksmithing 80. "+BS,
+250510:"Blacksmithing. "+BS,250512:"Blacksmithing. "+BS,
+250505:"Blacksmithing 85. "+BS,250507:"Blacksmithing 85. "+BS,
+250495:"Blacksmithing 100. Taught by the trainer",250497:"Blacksmithing 100. Taught by the trainer",
+250530:"Blacksmithing 95. The plans are listed as a drop as well as a vendor item",250532:"Blacksmithing 95. The plans are listed as a drop as well as a vendor item",
+250520:"Blacksmithing. "+BS,250522:"Blacksmithing. "+BS,
+250500:"Blacksmithing. "+BS,250502:"Blacksmithing. "+BS,
+250525:"Blacksmithing. "+BS,250527:"Blacksmithing. "+BS};
+const PL={279870:20,6189:19,281320:30,282283:30,2933:31,9625:30,6087:14,7606:15,2037:14,270005:14,7002:18,6743:18,270025:20,2906:22,271664:24,271670:24,271768:24};
+const wl=id=>(id in PL?PL[id]:I[id][7])||'';
+const badge=id=>{const v=wl(id);return v?` <span class="lv">Lv ${v}</span>`:''};
+const ENH=[
+{s:"Head",q:[],c:[250530,250500],h:[250532,250502]},
+{s:"Shoulder",d:[273028],q:[6189]},
+{s:"Back",d:[5193]},
+{s:"Chest",d:[10399,6907,273035],c:[250490,250520],h:[250492,250522]},
+{s:"Wrist",d:[273293,3228]},
+{s:"Hands",d:[6906,273810],q:[7606],c:[250510],h:[270025,250512]},
+{s:"Waist",d:[273846,273023],q:[271768],c:[250515],h:[6911,250517]},
+{s:"Legs",d:[1943,273048],q:[6087,2906,9625],c:[250495,250525],h:[250497,250527]},
+{s:"Feet",d:[273842,273025,273042],q:[2037],c:[250505],h:[250507,9450]},
+{s:"Rings",d:[284715,273839,273032],q:[6743,281320,282283,2933],h:[273806,271670,273030]},
+{s:"Weapon",d:[5196,273297,11121,9446],h:[270005,271664,273827,9457]},
+{s:"Shield",d:[5443,273055,9458],q:[7002],h:[273811]}];
+const DG=[
+{t:"Deadmines",lv:"17–26 · Westfall · bosses in run order",rows:[
+{b:"Sneed",e:[273293]},
+{b:"Gilnid",e:[273297],h:[270005]},
+{b:"Mr. Smite",e:[5196,284715]},
+{b:"Miner Johnson (rare)",e:[5443],q:[7002]},
+{b:"Edwin VanCleef",e:[10399,5193],c:[250490],n:"Loot the Unsent Letter: starts the Seal of Wrynn chain"},
+{b:"Quest: The Defias Brotherhood",e:[6087],c:[250495]},
+{b:"Quest: Underground Assault",e:[7606],c:[250510]},
+{b:"Quest: Collecting Memories",e:[2037],c:[250505]},
+{b:"Quest: Red Silk Bandanas",h:[270005],n:"Spell power weapon, but very low damage. Only until Hornbeam Heft or Debt Collector"}]},
+{t:"The Stockade",lv:"22–30 · Stormwind · usual run order",rows:[
+{b:"Targorr the Dread",h:[273806],q:[6743]},
+{b:"Hamhock",e:[273810],h:[273811],c:[250510]},
+{b:"Bazil Thredd",h:[273827],q:[271664]},
+{b:"Bruegal Ironknuckle (rare)",e:[3228]},
+{b:"Quest: Crime and Punishment",e:[2906],c:[250495]},
+{b:"Quest chain: The Stockade Riots → An Audience with the King",e:[2933],n:"Needs the Unsent Letter from VanCleef first. Finish in Stormwind at 31"}]},
+{t:"Blackfathom Deeps",lv:"22–28 · Ashenvale · bosses in run order",rows:[
+{b:"Ghamoo-ra",e:[273839,6907],c:[250520]},
+{b:"Lady Sarevess",e:[11121]},
+{b:"Gelihast",e:[6906],c:[250510]},
+{b:"Lorgus Jett",e:[273842],q:[2037],c:[250505]},
+{b:"Twilight Lord Kelris",e:[273846],q:[271768],c:[250515]},
+{b:"Aku'mai",h:[6911]},
+{b:"Quest: Blackfathom Villainy",e:[7002],n:"Take the Arctic Buckler over the Dark Ritual Leggings"},
+{b:"Quest: Knowledge in the Deeps",e:[6743]},
+{b:"Quest: Twilight Falls",h:[270025]}]},
+{t:"Excavation Site: Wetlands",lv:"24–28 · new in Forever · boss order not confirmed",rows:[
+{b:"Shadetooth",e:[273025],c:[250505]},
+{b:"Saltspine",e:[273023],q:[271768]},
+{b:"Relic Guardian",e:[273028],h:[273030],q:[6189]},
+{b:"Quest: Horrors in the Highland",h:[271664,271670],n:"Same reward choice: take Hornbeam Heft unless you already have Debt Collector"},
+{b:"Quest: Fallen in the Fen",e:[271768]}]},
+{t:"City of Dalaran",lv:"28–33 · new in Forever · Alterac Mountains",rows:[
+{b:"Atrexis the Grave Knight",e:[273032],q:[281320,282283]},
+{b:"Arcane Anomaly",e:[273035],c:[250520]},
+{b:"Mana Devourer",e:[273042],c:[250505]},
+{b:"Lyn the Ignored (secret boss)",e:[273055],n:"Needs an unlock from another dungeon. Best shield before Gnomeregan's end boss"},
+{b:"Boss not confirmed",e:[273048],q:[9625],c:[250525]}]},
+{t:"Gnomeregan",lv:"29–38 · Dun Morogh · bosses in run order",rows:[
+{b:"Electrocutioner 6000",e:[9446],n:"Whiter's weapon pick: fast 1.7 speed"},
+{b:"Crowd Pummeler 9-60",h:[9450]},
+{b:"Dark Iron Ambassador (rare)",h:[9457]},
+{b:"Mekgineer Thermaplugg",e:[9458],q:[7002]},
+{b:"Quest: The Grand Betrayal",e:[9625],c:[250525]}]}];
+const PLAN={bags:"10 · 8 · 6 · 6",level:24,checked:"Dec 3, 2026",zones:"Ashenvale with your Shaman partner",next:"Deadmines",now:"Heavy Bronze Mace (2.8 speed, 12.9 DPS) · Kresh's Back · empty head · empty neck · Outrunner's Pauldrons · Wrangler's Cloak of Intellect · Mutant Scale Breastplate · Patterned Bronze Bracers · Dagmire Gauntlets · Runed Copper Belt · Fortified Leggings of Stamina · Rough Bronze Boots · Clergy Ring · Quartz Ring of the Whale",prof:"Blacksmithing 110/150 · Mining 127/150 · First Aid 98/150 · Cooking 59/75",spec:"Benediction 5, Conviction 3, Improved Judgement 2, Vindication 2, Pursuit of Justice 2, Seal of Command 1"};
+const STEPS=[
+{lv:"24",nw:`<b>Respec to Protection now</b>: your 15 Retribution points become Redoubt 5, Precision 3, Sacred Duty 2, Shield Specialization 2, Templar's Bulwark 1 and Toughness 2, Whiter's order. Then one point per level down the Talents tab. Templar's Bulwark absorbs damage equal to your health for 8 seconds and shares Forbearance with Divine Shield`,t:"Right now: Deadmines and Ashenvale",rows:[
+["Bags",5763,"Tailor: replace both 6-slot bags first. Two of these give you 8 more slots. The Green Woolen Bag is the same size"],
+["Bags","dmf","Darkmoon Faire, Dec 7–13 (Mulgore): replaces your 8-slot bag"],
+["Gear",273293,"Deadmines: Sneed. Replaces Patterned Bronze Bracers: Stamina, and it hits back on every block"],
+["Gear",284715,"Deadmines: Mr. Smite. Replaces the Clergy Ring"],
+["Gear",6087,"Deadmines quest: The Defias Brotherhood. Replaces Fortified Leggings until you can make the Protector's pair"],
+["Gear",6189,"Loch Modan quest, if you pass through: replaces Outrunner's Pauldrons, which have no stats"],
+["Weapon & shield",273297,"Deadmines: Gilnid. Replaces the Heavy Bronze Mace: faster (2.0 vs 2.8) and more damage"],
+["Weapon & shield",271664,"Excavation Site quest at 24: big spell power for Consecration and Seal of Fury"],
+["Gear",273806,"Spell power pick. Stockade: Targorr. Replaces the Quartz Ring"],
+["Blacksmithing",250530,"First plan to get: your head slot is empty. You have the skill (95 needed, you have 110). Needs 30 Merchant's Favor, or check your trainer first"],
+["Blacksmithing",250495,"Make now: taught by the trainer, no Merchant's Favor needed. Replaces Fortified Leggings. Skill 100, needs 4 Tigerseye"],
+["Blacksmithing",250515,"Third: replaces Runed Copper Belt. Skill 45"],
+["Blacksmithing",250505,"Fourth: replaces Rough Bronze Boots. Skill 85"],
+["From your group","e13501","+4 Stamina on the Bandsaw Wristbands"],
+["From your group","e13635","+30 armor on your cloak"],
+["From your group","e13378","+3 Stamina on Kresh's Back. Cheap, since you swap shields at 25"],
+["Cooking & First Aid",6450,"You're at First Aid 98: two more Heavy Wool Bandages and you can train Silk at 100"],
+["Cooking & First Aid",3683,"+5 Stamina food. Needs Cooking 110 and you're at 59, so your Shaman partner (Cooking 135) cooks these for both of you. Wildthorn spiders in Ashenvale drop the legs"]]},
+{lv:"25",nw:`<b>Swift Judgement</b>: A second taunt`,t:"Level 25: Swift Judgement and the Stockade",rows:[
+["Gear",273810,"Stockade: Hamhock. Replaces the Dagmire Gauntlets: +10 Stamina"],
+["Weapon & shield",273811,"Stockade: Hamhock. Replaces Kresh's Back: more armor and block, plus spell power"],
+["Blacksmithing",250525,"Later upgrade over the Protector's Chain Leggings. Skill not confirmed, and it needs more Favor"],
+["From your group","e13631","+5 Stamina on the Repurposed Rack. Enchanting 175, from the trainer"]]},
+{lv:"26",nw:`<b>Improved Righteous Fury</b>: Talent, 26–28: more threat`,t:"Levels 26–27: Blackfathom Deeps and the Excavation Site",rows:[
+["Cooking & First Aid",3734,"Your Shaman partner cooks this one too. Stamina food is better for a tank, so this is a backup"],
+["Gear",273842,"Blackfathom Deeps: Lorgus Jett. +1% threat"],
+["Gear",6906,"Blackfathom Deeps: Gelihast"],
+["Gear",273846,"Blackfathom Deeps: Twilight Lord Kelris. Block value"],
+["Gear",273025,"Excavation Site: Shadetooth"],
+["Gear",273035,"City of Dalaran: Arcane Anomaly (wear at 27)"],
+["Weapon & shield",7002,"Blackfathom Deeps quest: Blackfathom Villainy"],
+["Weapon & shield",273827,"Stockade: Bazil Thredd. Best spell power weapon in this range"],
+["Gear",6911,"Spell power pick. Blackfathom Deeps: Aku'mai"],
+["From your group","e1248760","New in Forever, and the enchant Whiter recommends: when you dodge or parry, it heals 5% of your max health, at most once every 10 seconds. Enchanting 140, needs the formula. Put it on Debt Collector, the weapon you'll keep longest"],
+["From your group","e13640","+6 Stamina on the Mana-Warped Chain Shirt (27). Enchanting 180, from the trainer"]]},
+{lv:"28",nw:`<b>Anticipation</b>: Talent, 29–30: more Defense`,t:"Levels 28–29: City of Dalaran and Gnomeregan",rows:[
+["Gear",273028,"Excavation Site: Relic Guardian"],
+["Gear",273048,"City of Dalaran"],
+["Gear",273042,"City of Dalaran: Mana Devourer"],
+["Weapon & shield",273055,"City of Dalaran: Lyn the Ignored (secret boss)"],
+["Weapon & shield",9446,"Gnomeregan: Electrocutioner 6000 (29). Fast weapon"],
+["Gear",273030,"Spell power pick. Excavation Site: Relic Guardian"],
+["From your group","e13817","+7 Stamina on Bonepile Gaze. Needs Vision Dust, a higher-level material, so buy it on the Auction House"],
+["From your group","e13648","+5 Stamina, up from +4. Enchanting 190, from the trainer"],
+["From your group","e13644","+4 Stamina, up from +3. Enchanting 190, from the trainer"]]},
+{lv:"30",nw:`<b>Consecration rank 2, Seal of Light</b>: Train at 30 · <b>Holy Shield</b>: Talent at 31. Keep it up on every pull`,t:"Levels 30–31: Holy Shield",rows:[
+["Bags",4245,"Tailor: 10-slot, replaces your last small bag. Ask for a Mageweave Bag (12-slot) once your tailor reaches 225"],
+["Gear",281320,"Wetlands quest: Gleaning Our Future"],
+["Gear",282283,"Wetlands: Malignant Root from Rethiel"],
+["Gear",9625,"Gnomeregan quest: The Grand Betrayal"],
+["Gear",2933,"Seal of Wrynn chain, finished at 31"],
+["Weapon & shield",9458,"Gnomeregan: Mekgineer Thermaplugg (31)"],
+["From your group","e13746","+60 armor, up from +30. Needs Vision Dust (Auction House)"],
+["From your group",7967,"Blacksmith, not enchanter: damages attackers when you block. Whiter's pick once your blacksmith can make it"]]}];
+const CATS=["Gear","Weapon & shield","Bags","Blacksmithing","Cooking & First Aid","From your group"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=id=>{const x=I[id];return `<a class="item q${x[1]}" data-id="${id}" href="${x[8]||'https://www.wowhead.com/forever/item='+id}" target="_blank" rel="noopener">${esc(x[0])}</a>`};
+const note=id=>SRC[id]||RV[id]||'';
+const table=rows=>{const L={};for(const r of rows)for(const k of ['d','q','c','h'])for(const id of (r[k]||[])){const v=wl(id)||0;(L[v]=L[v]||{d:[],q:[],c:[],h:[]})[k].push([id,r.s])}
+const cl=a=>a.length?a.map(([id,s])=>`<span class="it"><span class="sl">${s}</span> ${link(id)}${badge(id)}<br><span class="src">${note(id)}</span></span>`).join(''):'<span class="src">—</span>';
+return `<section class="bracket"><div class="bh"><h2>Levels 12–31, by the level you can wear it</h2><p>Every pick in one list. Each row is a level, split by where the item comes from.</p></div><table class="stack five"><thead><tr><th>Wear at</th><th>Dungeon</th><th>Quest</th><th>Blacksmithing</th><th>Spell power (tank + heal)</th></tr></thead><tbody>${Object.keys(L).map(Number).sort((a,b)=>a-b).map(v=>`<tr><td class="slot">Level ${v}</td><td>${cl(L[v].d)}</td><td class="riv">${cl(L[v].q)}</td><td class="riv">${cl(L[v].c)}</td><td class="heal">${cl(L[v].h)}</td></tr>`).join('')}</tbody></table></section>`};
+const rids=a=>a&&a.length?a.map(id=>`<span class="it">${link(id)}${badge(id)}<br><span class="src">${RV[id]||SRC[id]||esc(I[id][2])}</span></span>`).join(''):'<span class="src">—</span>';
+const it=a=>a&&a.length?[...a].sort((x,y)=>sord(x)-sord(y)).map(id=>`<span class="it">${slchip(id)}${link(id)}${badge(id)}${I[id][3]?`<br><span class="src">${esc(I[id][3])}</span>`:''}</span>`).join(''):'<span class="src">—</span>';
+const dtable=d=>`<section class="bracket"><div class="bh"><h2>${d.t}</h2><p>${d.lv}</p></div><table class="stack five"><thead><tr><th>Boss or quest</th><th>Tank pick</th><th>Spell power</th><th>Quest rival</th><th>Craft rival</th></tr></thead><tbody>${d.rows.map(r=>`<tr><td class="slot">${r.b}${r.n?`<div class="note">${r.n}</div>`:''}</td><td>${it(r.e)}</td><td class="heal">${it(r.h)}</td><td class="riv">${rids(r.q)}</td><td class="riv">${rids(r.c)}</td></tr>`).join('')}</tbody></table></section>`;
+const ROTG=["Before the pull","Single target","Multiple mobs","Duo with the Shaman","Mana","If solo"];
+const ROT=[
+{lv:"20–24",t:"Consecration",nw:"Talents: Shield Specialization (20–21), Templar's Bulwark (22), Toughness (23–24). Spells: Consecration and Blessing of Kings (20), Seal of Justice (22).",b:{
+"Before the pull":["Seal of Fury and Righteous Fury on","Retribution Aura","Blessing of Kings on both of you","Shield on, always"],
+"Single target":["Judgement as you pull. It's off the global cooldown, so pair it with a Holy Strike","Holy Strike on cooldown","Re-seal Seal of Fury after each Judgement","Skip Consecration on a single mob: not worth the mana"],
+"Multiple mobs":["Pull up to 4 mobs: Consecration's first 4 targets take extra damage","Back to a wall so they stack in front of you","Consecration, then Holy Strike and Judgement together","Hammer of Justice on a caster or runner"],
+"Duo with the Shaman":["Your Shaman waits for your first Consecration tick before swinging","Ask for Stoneskin Totem on big pulls, Mana Spring on long fights","Your Shaman can Lesser Healing Wave you below half health"],
+"Mana":["Every block returns 4% max mana (at most every 3 seconds) with Shield Specialization, so more mobs hitting your shield means more mana","Drink between big pulls, not between single mobs"],
+"If solo":["Same seal and aura","Pull 2–3 mobs at most, and only Consecrate with 2+","Templar's Bulwark is your panic button. It shares Forbearance with Divine Shield"]}},
+{lv:"25–30",t:"Swift Judgement",nw:"Talents: Swift Judgement (25), Improved Righteous Fury (26–28), Anticipation (29–30). Spells: Consecration rank 2 and Seal of Light (30).",b:{
+"Before the pull":["Seal of Fury, Righteous Fury, Retribution Aura, Kings"],
+"Single target":["Judgement and Holy Strike together, then Holy Strike on cooldown","Swift Judgement gives you a second taunt for a loose mob"],
+"Multiple mobs":["Pull 4, stack them on a wall","Consecration, then Holy Strike and Judgement","Taunt anything that runs to the Shaman"],
+"Duo with the Shaman":["Your Shaman drops Magma Totem on big packs from 26. Gather the pack on it","Improved Righteous Fury makes it easier to hold threat off the Shaman's Stormstrikes"],
+"Mana":["Consecration rank 2 at 30 costs more. Use rank 1 on easy packs"],
+"If solo":["Same as 20–24"]}},
+{lv:"31–39",t:"Holy Shield",nw:"Talents: Holy Shield (31), Reckoning (32–34), Iron Creed (35–37), Anticipation (38–39). Spells: Seal of Wisdom (38).",b:{
+"Before the pull":["Holy Shield right before the pull","Seal of Fury, Righteous Fury, Retribution Aura, Kings"],
+"Single target":["Keep Holy Shield up","Judgement and Holy Strike on cooldown"],
+"Multiple mobs":["Holy Shield, Consecration, Holy Strike, Judgement","More blocks from Holy Shield also mean more mana from Shield Specialization"],
+"Duo with the Shaman":["Windfury Totem from 32 helps your swings too, so stand close to the Shaman's totems","Kings on your Shaman, or Might if your mana is fine"],
+"Mana":["Seal of Wisdom at 38 when you're drinking every pull, then swap back to Seal of Fury"],
+"If solo":["Holy Shield makes 3-mob pulls comfortable"]}},
+{lv:"40–50",t:"Shieldsworn, plate and dual spec",nw:"Talents: Shieldsworn (40), Divine Strength (41–45), Improved Seals (46–50). At 40: plate armor and dual spec.",b:{
+"Before the pull":["Swap to plate as soon as you can","Set up a second spec at 40 (see Talents)"],
+"Single target":["Shieldsworn drops Holy Strike's cooldown to 6 seconds and it hits with your shield","Holy Strike on cooldown, Judgement on cooldown"],
+"Multiple mobs":["Holy Shield, Consecration, Holy Strike, Judgement"],
+"Duo with the Shaman":["Same totem setup. Your Shaman can now heal in a Restoration spec for harder dungeons"],
+"Mana":["Shield Specialization and Seal of Wisdom cover most of it"],
+"If solo":["Same priority"]}},
+{lv:"51–60",t:"Holy Conduit",nw:"Talents: Holy Conduit (51–52), Anticipation 5/5 (53), Deflection (54–58), Improved Judgement (59–60).",b:{
+"Before the pull":["Same setup"],
+"Single target":["Same priority. Improved Judgement shortens its cooldown"],
+"Multiple mobs":["Holy Conduit makes Consecration 40% cheaper, so use it on every pack"],
+"Duo with the Shaman":["Same totem setup"],
+"Mana":["Mostly a non-issue by now"],
+"If solo":["Same priority"]}}];
+const TAL=[
+["10–14","Redoubt",5,"Protection","More block chance after being hit (Classic version)"],
+["15–17","Precision",3,"Protection","Up to 3% more melee hit"],
+["18–19","Sacred Duty",2,"Protection","New or changed in Forever, details not confirmed here"],
+["20–21","Shield Specialization",2,"Protection","Each block returns 4% of max mana, at most every 3 seconds"],
+["22","Templar's Bulwark",1,"Protection","Absorbs damage equal to 100% of your health for 8 seconds. Causes Forbearance"],
+["23–24","Toughness",2,"Protection","More armor from items (2/5)"],
+["25","Swift Judgement",1,"Protection","A second taunt"],
+["26–28","Improved Righteous Fury",3,"Protection","More threat from Righteous Fury"],
+["29–30","Anticipation",2,"Protection","More Defense (2/5)"],
+["31","Holy Shield",1,"Protection","More block chance, and blocks deal Holy damage"],
+["32–34","Reckoning",3,"Protection","Chance for extra attacks after being crit (Classic version)"],
+["35–37","Iron Creed",3,"Protection","New in Forever, details not confirmed here"],
+["38–39","Anticipation",2,"Protection","4/5"],
+["40","Shieldsworn",1,"Protection","Holy Strike's cooldown drops to 6 seconds and it hits with your shield"],
+["41–45","Divine Strength",5,"Holy","More Strength"],
+["46–50","Improved Seals",5,"Holy","New or changed in Forever, details not confirmed here"],
+["51–52","Holy Conduit",2,"Holy","Consecration costs 40% less mana"],
+["53","Anticipation",1,"Protection","5/5"],
+["54–58","Deflection",5,"Retribution","More parry chance"],
+["59–60","Improved Judgement",2,"Retribution","Shorter Judgement cooldown"]];
+
+const ARM={"name": "She Tickle", "level": 24, "race": "Human", "cls": "Paladin", "guild": "FUFT", "prof": ["Mining 127/150", "Blacksmithing 110/150", "Cooking 59/75", "First Aid 98/150"], "spec": "Retribution (15): Benediction 5, Improved Judgement 2, Conviction 3, Vindication 2, Seal of Command 1, Pursuit of Justice 2", "stats": {"health": 987, "mana": 830, "strength": 76, "agility": 36, "stamina": 68, "intellect": 39, "armor": 1498, "ap": 204, "sp": 0, "crit": 11.59, "dodge": 4.71, "parry": 5.04, "block": 5.04}, "gear": {"back": ["Wrangler's Cloak of Intellect", 2, "Back", "Cloth", "18 Armor", ["+4 Intellect"], [], 17, 15333], "chest": ["Mutant Scale Breastplate", 3, "Chest", "Mail", "194 Armor", ["+10 Strength", "+4 Stamina"], [], 18, 6627], "foot": ["Rough Bronze Boots", 2, "Feet", "Mail", "111 Armor", ["+2 Strength", "+3 Stamina"], ["Enchanted: Stamina +1 and Armor +8"], 13, 6350], "hand": ["Dagmire Gauntlets", 2, "Hands", "Mail", "110 Armor", ["+2 Agility", "+5 Strength"], [], 0, 6481], "leftFinger": ["Clergy Ring", 2, "Finger", "", "", ["+1 Stamina", "+3 Spirit"], [], 0, 5622], "leg": ["Fortified Leggings of Stamina", 2, "Legs", "Mail", "160 Armor", ["+9 Stamina"], [], 20, 9815], "offhand": ["Kresh's Back", 3, "Off Hand", "Shield", "528 Armor, 10 Block", ["+5 Defense"], [], 18, 13245], "rightFinger": ["Quartz Ring of the Whale", 2, "Finger", "", "", ["+2 Stamina", "+2 Spirit"], [], 15, 11965], "shirt": ["Common Brown Shirt", 1, "Shirt", "", "", [], [], 0, 16059], "shoulder": ["Outrunner's Pauldrons", 1, "Shoulder", "Mail", "126 Armor", [], [], 18, 15505], "waist": ["Runed Copper Belt", 2, "Waist", "Mail", "91 Armor", ["+3 Strength", "+2 Stamina"], [], 13, 2857], "weapon": ["Heavy Bronze Mace", 2, "One-Hand", "Mace", "25 - 47 Damage|Speed 2.80|(12.9 damage per second)", ["+4 Strength"], [], 20, 3491], "wrist": ["Patterned Bronze Bracers", 2, "Wrist", "Mail", "80 Armor", ["+5 Strength"], [], 20, 2868]}};
+const ARM_IMG="data:image/webp;base64,UklGRjQgAABXRUJQVlA4WAoAAAAwAAAAoAAAFwEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIbRQAAAHwhm3baqfZth1jTIv7DEETgoUQKE5wimtLU6QUd2rIdZULt9Rwd3dooFwVNDRA0bZ4nCSQQDwhMiWZNsZ5/sicY5zD5u+ImACQRUrVZOneWUP7fLy+0HJnUpgK3E5Nw8HpLMZ2G4MxxvaTvQNoN0PdZXsBi7naHi2MVLkV6qjd7xHmWfBDqDtBR6zOYTBflPUJ7Ub4TXvpwPxtZ+u5D6r2CVZMMidO5Tb4zH6LiVovtKTcBCrigI0Mrpzt4SZoP8lBhFBCIzdB/xODSReNVrsHEWcxcceZAPeg3d/k0Lsh7kG3HHKYfejtDlBDsJDZbdwBz1mC5H/kDgRvEKR8vjvgu1gQ8253QPWJII4/fNwAGCQIet7d7SlaqHFzsHF3gLtj/T3G3WEzJqvdHFyxKUzxPGcKVHupg+I1PCcQ+3QkrXB0bLZAuGBpiMJp4yqEYm/G0srmv75WKPTPCJ2iUdGPkVA4daK3ommmFmLB8+YHKJrPrlrhSleFKFrHe0gEKxWNWlSFha/4PlSpND4hLcdexyK0HYmklEgb3HT48r2/ZZrEgB9PbRHkqVYYyrffqp+fl9YwWJw1GRdXTR/dxUdRwqZfK7UgLGJL2dvspBXj+7fUKISmw/a0Wix+e0X23+cmBimCz8SkahZLEjG1GZuiFUC/OI/B0mUrz3bXyhxdf5cNS5u9PcyHkjPVB2etWPKFSyI9KNnSxfwfy6Hh9KhgWqYChp9lZAE7/v2qMSVLofMe2LFMOjKmqORIN+WZHcum46BejhrvN2AZTe0rR20SauSkeqpahjr+bpETywKdDPW+ZZMT0xyNDA1/ytSx5L9n5aA4jpahcVkYYyZ944JHjBw8jgX5VU/NxTh1TdfQVjdk4Xg9GQpdlZs1PsyTolo+QjLArtfKEHiE+dEAQEUnYynby4qNdhYXzVbJkUsqJkVSphODZxz+p/L5UFrGNMNfS6pyVwSl6bBmRTNKxrxXVkqqZE0oAKX1VYOMB5+0S0/mqaaJ2N1pc8ft6XDf3aH7PXN3VKNfSat8Q0PZU39ZJi3j4Rbyt9YmrZozrWUv6CCWNnOzs+xFXZMY/nugSu4Gv5Za9lw/maPHvpda9dYGMuexyCK1mgMRlLzVO4mk5kiIpuWtdSaWOvqzp1rWVKNtksNZkz1lzXMHlr5xma+Thp7y5HdHBvCBRk7mLQ9Wy1FwkRz83paqs61kfayHDH1glYN/+jjZbn3/y6gg+Znv4GTNY6XxbrSTNVZkuvtlI5XcXEOcHq+vkUbtNLrOjBqMrRkbolXy4pGDudbMif5HGmhfwzozazDGbNnFvmpZCS/g9KqrdiwjCVw+GCBoeQHCde23RnrJyYAKLuy6YKp9ljRssz2jf7Vj18Xz9TQlG7OMXN6M1kG9E9Jg1wb1eoE44IqtfSL1wb4+njqtmqakRR+3cbkZqwbfeGngm1GRZxkuuDbj4pb1/100d0pc3ygvadV/zHJAF2JUQE+XSOlI/8VVnOoik7GiOPvhDxGSose+Q1yONKMAJkmkJj6w60PEx+WvbSSl32/CHB2b6wPAOIs0HH+E+x+yy5B6bDLDpXRRAACMei8NlD5IN69chpocNGKuTz/2BPBdUSsNbNzo3+IFIpPU14OSjOe4Jw4u6EonFdDdnmGJsjeitAfsZMoSPg2lJUK1OV6NudpPNgcI3WmVCk4fqZpgIoNr74z0kIh2xL8sJ+OuJkCNL8SSNa7xjqwkhPPn+EokZHUx5lz+Q31ocpWRDkqM8SwnZb4xtzEtBfqD3xluhcv06s0GLOGiMeSQNf/Kx2oJeE55hbm/mubT7B9WStb/+BHDGDnKbuvFF/hTDY/kOJ/4Cizp3fUFqJv7bYSWEhXV4w7m+bBX7G27tNI6CITt9ydH6GgR6RZaeDhudJuezUoLT8sTCLP5B+MiteIJ2oB5mo60XVyEJX7sd6EwtqTtHRiqEUuTI3zKv++y1yC1JzuFw9h0b10fP0oczc7wKVg4LNEqulIrD9NmMWBH+dWhHuJon8gD5cyZ+QqJLqmYB3NKFBgXfO0rjr7JPOx3Rn+bj0X/JB/xOCcO9Hc/jTgGZPKo/Cl6TbH4sp87eGwVh+VkExDnGDM39Gx4+LYK8aWtNEmhIl4vkomYu/1UWNRJs/iyB7/msd0sirdTvSWROYbudM0hvqL+Z3gceCeK1P4qKdQeC4DYv7D4S/vO44Yys8RguxgF4tTM5vY6Dvy/eiOByn5duGHzKzFUTtWIJGwHJ8tJf2i40yQBNEp/lJvhnhjSBlMSQDmj1XTrszYpjPeZZuNUmSiGW51BpPV3cqk52oTSDvsHSzHeu/trbjdFgPbUF0vECQ4oY6Qa/JZUSuKMb5NTiEvVXyIwfK0RS0wSB+ZcU4DwI6wkHgd4z6rkYrwrgicDQKwdHnEwLtYB1fMBlmRZsKbvAy5VZ4RjT0WIher+gsOTHgBUXKE0qtvSLU8gDpUHhLN85yUWVf9sV8zpAIDg7+zSMA2F4CXlosqdBKIZkOPKHK8Ful8alqb5U/AY9VhM6Fpb0ahHFLrK/ZACry9sEqmdD3RMgkNEtkMhotF9VuGCueoPEH4aScSyCqDRpkoxXelGiyVwpcmFZQUF2hG5WKK2/QBBC/JEhCrPdhRLg8MWF8ZhAMHra6TiOAeg/ei5q/dbBMPI9EusWhxRT5CLEh+gIq44pILTAajOV2wuiicJh7H9SX+1KGKSscttatAMzsGSzaYBGvz03kX5XDFg+5VuWhGoB2S5MDQBCN1lls7bpgDec/OQs6rlosC2K711wmlHvXZxVw9010dYumVjAdRjUlhn1fHiwOyvPb0F043JdbHGC+hhqRKqnAdA9Ui0OzOfEAmuvf65YN5zi5wZBqhANfmthGr3AUDYLrOz2stiwShdMJ8FJc5uRlKgmlciIfslFYBqQYkz613RYFYwvxXvne0IBVAvM0nIcc0PAD5Nd8bkl4rmhWCBW4xOmNWBAF7bsZCoxIgEYW7pAaDvI+QEVz0Ui2EaAcqjQSN/laug7WYntv/4AYRfEIQ99g8jBKq+1AgAYhKdoYpbIrHuDiHgPXz3wUmB/Oyr6lHQ4a4wJ/4VhLkzxBcAwn91hg3PxYEexdL8NB9erzaebcWPTVo6tvead8L8lsIK4UjQUQDQ8JILpkYceV/5A286+rgR4/u9XOlP2pxgS0nm/QKHMH9kI0F+hrocRMpcjFHxC46vRBinjHAV9it2iVgHwoKi0losgkYiYy+356eZW4ExxrnjOPzuSoQIC8o+ctIhSVz4bi81H7pdHq5bOVsSQmc7mZaHxYxKlgQC35A87NSw2MsZFXldNl7V8VxnEJVhT2OKVx+bM8vJVs7UHz6RC/Y+AFAdfrWKyXq7vxb40puRM8ef3ZxpPk6XC8dZCkA9No0VEUqeEQC8g1Kwc5QyQk3V0c7MlwvbfgDwmv0GiQcVLNED/w9LXODiXZ+10gCA50qTXFhWA4B+dQkWb/mmcIoX5b3W6Io1F+xtTgMVssUiF7ULAaDdRYt4rL+0VwFPutHn6184XGGMy35qpP9syzNGLszjAKDXAyQa5uUEHfBUN1+WYmExZ1S07UCWBWERs0gQYz8A6PiHDbNIFOzrxfUoHpr2G7LsmC9bWYtFjQprBaluDQBRx034Xb5DBKhkZysauHv1P1XEYMHZvNT3grB/lQlSVQ8AWh0zoaNby0Vg/2uQDlxTYcOH9YtLNCBMHFlMbB1z/PjxNwRhDrwW5LY/AHS+Zncs7HLUIoLbPYBj2O+ZGamvLJi8+Y9ZY/cXYObRtCCt3w5h4tMFOeYNoB31DFumeE+sEg7lztBwmGBDCCFM3PF8Wj2t2r//yo/CNACaH1khcibfZoXY5AXgPTkDm0ZQoyuFw+YzrThkYmFZ86sdc1qH6QN1FACovygVInPCLSHQSJWz5O7QNwUJhsyXu1CusBiR+c2Nj70AQDWnWIir/ZOEsA6hAbSjnqEDjaCPcKj8fDc1iApjXDjPt87410Kc63SVEaCkOwUAHX4pnUyJoXh9J+BaxIoja6I3AND9Xwixo3GCQ4B3neoEj4/vJAaUEAycF91Oec8IZn+fOMwDAKiODwSwLgs8bxcgMxoAgPLVewD0yxAK3wnl5td21Oa3gjgMbx+cXvtpE1Wd6NsC5I/3OWgT4HZEHafq8UXYiIR5/zk3oDTtkshZkq/vXTGtR31fHQ11G18T4FE7zyU1AhzSc2hwuBb/ahHGcsiHG0DzK4gIMlxfPn94+yANBRwDE1hi6JKvbo5JgB/8XNG9MlHRmGt2Qdj0ODWP+tsNRMq2dKGBt098NTH7YZ12ulGAOSpX3vPLmDONeycyQmDzsSY8dINu2fk58rdHqYC/bmI+sZrNGvXgKnLmMeCS6pZkr5il1Qx77iDEmA2G6pIr/Wlu4Dclg5ft2ZIoLRCkO6cTM6ykqOhycm8GuAreUuW40pYCv0n3GR5MyYOzBw4c2PVjfPy6pVNjVDyoBuureNhufl5fBSSpFvdZUiXTACJSyN3/wIVmZrYtZ6oHABU48SnDic3bOKCpXq8PCQoMDPT30VI8gI65wHCr/taHBrLhVxykXvcFaJhILqGRC/qre4t6B1MAQAVPT0Vcqg/HaCkQUtXjL26Vs4F02AkbqaeBAIGbiaGd3i7Aq54nDU6poP8WcWCef6IGgb0X5xisyFX6KGJ+S0yE0ANPAL9VxOyrgexHmcgF+2YGBUJT+r4TtuQjFy+GEvOYWE3IslkHoJtI7HF3Qt1u2F0YDzcDUXqet7m4E0uMis0nVPM/DYD6I0SIvRRMKDbRBfNnOxDpWpOLq+2IQfR9QtWjVQDQ1UjIstdTqLcD1WL5uMwZOhtOrtFRQuX9aABocZtQ1SqdQJXLQLRNM5Gzvf7kgtYhMkVtKAAIv0CocKpGGMv+MPGovjj9dxWLMVpPk/Oe7yDztiEAQNAPhDJjaWHufECJB6Bx3y+PpRakTAPy2okWMv8PqqMaSwY9agxCoLTPPEDcqvDBn49uLAA1oorMci8nnzJErAcChUCl60JB9JRGSwsA3ZPJDFLVoUdWE6mYqCPV4Tcbrvm5g1p8Qjc/T8QYA0765xLJ660i1exoLfNwtBfIre9KIm9aOaF6vCSS3JYiFX6gpvibYEp26OlWErfDnUX/RuREAxBgbwQNskvFFZL4taGz5qeJTNSS2/9HVxpkaOBLEjtDnIDPEhLFPYHc959SIEddb5FY4e9ikYXAo3bkQiJ0IMstzpH4Lox24jkxl8Du+uRku+V5EkmzmtJ1tCOe8UOLvN0Ca9am8DrqHjf5VY1TKQ3VMZEERgWLdACgav9/xCtzlEZpvOaWEsHMgx4AQLc5z/B6f36KnlIU7YCHmLBlewiliVqZyvLCOGeqp6IErGBJ4bRPPNtcKkaYoOPXSEpJGhzAxK0X286wY7J5kzVKEnWLHC5ZeRwTthwNVZLOeQI4svJIoewxCqKNqxQAswwp7NgXpBw+XxuFEDKjt3KEHrBKAy/1UowGP9sl8iJGKajIJEYixqkahaA7PEMSwVdDFUI7/i2WavkQhfBZVy0Z2x6FCExgJYNeNlIG341GyWDDcrUieH5VIh3mTn1l+FpCKK2Pu4NLv3V7ak+GKIF2dK6EHPf7KgHVNlVCbNpnlBJEJ0sI5c1VhNYvJITLlqiUoMV9VkJVW/QKAOFXHBIyn2ujBA3O2CRU+0t7JQjeVCshx8OBSuD9pVFCOCNOCTQjK6WUOYZSAOjyTko5U7VKEHVHSrnzvJWgyWnpINP14TolCFkvGVRx6MMgSgk8hiYapOF4MCNcTYESUprgntsyrOKrvdBYS4Fy0l7dLhQYkKjKx6lBaVWNp1cSQojMCT0osP+fZBhjLRF2q6cSab90EDE+ySFSvZBSIqpHGZHCk0kMiZSBoEitnpJgM9ccNBBAf4QpEoQcJME8m/m/fAK2Q17KpJ5lJWC71ntSBgFDvIcywYc5BMz79IMfMvxKv9QqVMsbBEqXqlodNfJ7PVilUPVOIV4ofTT4LMpHvF62pBTKczuBhx1BNSGN5WO/oAeFpj7L5cUmNgRq+L8MH8smf6WCmLu8mIsqgDaXrHwME3WK5XWa4fN+CQDoNhv5lI/UKJbHBhOfjFgAgNlvEY83PVSKpf2mlAebBHV7P+GT3o5SLPWINzxsCU4iklgeD5uDYlNRjxE3y3En3hccPA6GKRfoz9u5mXc6oeOreHzlrWA+S8zcDGudQI9MbvYhlIKpBxdxq1rizDOJ5ZTfHRSc7pzFrWSCMzht5fSsg5JB89vcCoe52GTidD1K0QK/4zHUxYIKTgmRiqYey618jou4Yk6nwhUNBnOrXumidS6njXpl657PbbULfTan+CBl65RCxmePlcvqAGXrmMzJ8J2r/VyQ0sXc5VSzlwiOD1K21tc5WU+R+U7ZPCfkc7L/QhHZWk/JqOgbLCf0FxA5Fa5kvssrMfcHZM43VTBt35eIx+NgIgmRyuXR84wZ88z6kEhStGJ5Df21GvF5O5bIiw5K1WTunRrMO/cTIimdlEkdd/yNDfN/2dJ9aLQsrYbFBB+pXezjlBerQB4jbhhYTJK5Cs71qYgLM5hSGEoTsfQVg8kafnAxqABzXheoLKqwcddtmDDKHuaMWl3NbV89RaEj1xchTBYx77f6Ogu55uB2J1JRvGaWYLKG4qy/93agnWhnF2LuL1spSsh2CwlH2ZM9i8f2a6qDulSHPx1K5r+kjB8yP4jv1TBAS4NTKmJbOVYyusVRIx9r8q4hISrgqJmYxioaaGJ+TK1FTpDdVJ79+NDH9VXAOWBFCeab/gGlKAChY0+9TM/OzX2d8tvaaR/1C1cBz5aHDbzyeqsUBjxa9Og1ctz4T3pFB2toCvhS/e8zvMrjtEpTV+PhoaWAqHZcGuZtmOahRAJ6z8jiVz1e51boxiUjPsxfbWm3gvKfmcpwq/4xUgXSBgBWUDgg0AkAAJBEAJ0BKqEAGAE+sVKiTCclIyqo9GqBUBYJZ27yitRKxkOML5uAFi7KmT/3r/67+4tNBvz3PikO/Xic5yduJ4KpgJLk1pUmCDgF8DHkdwvLPTToNPCHaBuKM7AyKaFbU4v2gCXhrxE9Lal085z7hwSUDWhnDT6kQQPu56gLxzAVa8rdtIzj42HR4VnZWJmEiC6CK+mygb3A+LIk+JCPRFwSWEmvQyvd+33fYepsePEjXj5xZ1YoZRKwJobX1t1fcCq8fyChJIP6sZiowRHhY9ZZ5zBBURROgQNw4d6gMJRJVTw4yZDDkWzadFlpxxeCBRce7t7ozBxEO86gGpkNAqsZqzqlw+TYEo8i+qkCHMEKBJ6eMLWW5HywqpgolKTtTL8FnVp7a0h4c8eldTn7fdlmeiTv3aTZS6vro+O1LGxbpysd8M0tMnW76nDEZBK895oRSNixKnBKbU7C3HDf0138XvUm07YCzgtrRBAVgRkSLVcprdOdmzRGqhzUXNDjH6F52cW3O4FM439RKBh7CYZrN/VkuclUVzsuTyU/1WFegIFxpDVkR6ALL1uURBhZRauO2aoCm6AHewd4W6mYbO0jfcliZ0dUdZHxtdo8BumWZxZ5DkpqZ0BpWlAj0CJJgZfBm+41PCC+oBGY0N4WrASjPMjLck09yu/BuSVKUX0Y/38fS8EJfuSXI7I6WyqnWBhGRaLTEcRNNlHcBfH3uiDaNI2dcXBm/KHGPHwAAP78/wAJjoiO3+s9YPIiRFAylITmg0m7pWBr0eLTNp/7Y+6LibLOBouPFTUQLmXh+v9UMQVsgWeRQN+jxjATk35RqPYbVUY0Pbe87FshrOUTOT0IGTIQTygptsGx1PJu3Qy4cgDcFDYrDz4OKR7rwBz9IOC/kRI7lXyiwWv2d4zSNtcuq+WvzXeRTu+4HmYROk59Q+NY2EUU2D1vZpM1lEKLUTpDOoBojzUstzOrvOPNijgWk5dzNmWFue9HGySq0JMYK1Wp5kxI9ItwfIGICcxHso/hAw81vaxo/H1Dm582t/MXcj4xmqPsadojaujFZgYEbvu6CQELh0sh2b2bCyCXW57gA33rsrhn2BAkcW8OcytFxfUPaLM6kH9pkIBUdtfVrAqTAAWUl0ZpBVPTWR+T5R4oPatZeP0y5uD80WG2DQxt3yt2cCpdD94PTXScp+qSp6SgeDX0ZazKBgax9TWqaTnZrsW1A1eeuhjhlQDrDbXHeaHq+6l9+OU3tDlBE8OqsZpB1xCaO6UQmc2vBtnqo/+dfHkW+rrN6hdafxqQbf3/AAEIIUI6aqTNvSKOBUTNLQB7t97WkQodjtY/z0JGX8PcNvHQAHqDXQ0zd2VpqWAmxag5cr4bNbndW8ShdAqUz1QR86rlNph7m8szDrkA92m8+XMIhQgZZr3inU3lFZIci0XFaimMlgCY5E1f/sfxuOw+o27gHH4LJqaQrwIBeDGTjswTXYSNW3cVyUIcUJg5FNC+U6NTb2ZADKE9T5mT2VQktBJU+OCjuGe09F2+sPb03qWwujMxpaO8X4mwqlG2veh1VTm3/6XVq/CI7gj0LkAbI1mpSZQcpJWJ0LOf7g16JrvyT2OHfGhV2ab6lyISQz2PRe6KojcRvqILM6G2Pf+fX7UqOiuWoMZp5u6PwenCAHtPqTuif/oVOD/uDwHyZyR6Sckri42Sa5a7jWeFvcsn8XTO4PTai9ajApHXpFpcc/lIz0R8NOnlm7Ps8UyDH5q0f6gVyEp+5b57g9e7DWtjk88f4rg5RdCnc6VpqnXTpyK3w2/k6TEe+WTEYVya6TMW8jkdsdhHTLUi3pmz0vc3epAxcOUhKbusiFddivSo3rHuMStyYKdTklVTEeawE8I5EUpoBaFkCFZJbiU23O9hcFgwtFer3Iwy0bJ20gYKMrqoJiULbBtazXlupdkdpp6CkYdVfFE2kZnRm/Z7YXddkENIl93v3xjRtUrkImHAEHeyi4wh3yLthBAxdnseu0ijHhuFB5RA1IZrBNRHvmvOgmChd6vUoteIuUEmOyKeZN3oLZf0aYejncLihfEuxWe/pErJFqV5HzrIxZSpAB0TxTLgt0A+odRhuKZFgl4GHPjhEr3SDYvxI2Qd+MEa0U0JYH1ckgy2kfeOiYEJoKEWmdSzCO4LF+LQokuLfB2nhKOmGBuKulzsDGNBvjvw6jPa3wAAAn2mGz7VdhOYv450McyUipQU2dz7sq1CXSGJZzapYxWkWMHBxuedAcQyXhF7NRKHOziA3WhLkcCwU5fCgIPOUvJgE7bVH1ghYlu9VC77mL56vI6WpQQXJD4r2pY/iWgGhVFi7JDTBGwV6nispqFc4stEXCQ7ciDepkIzHocWRB8ctDs7YwsYfhkMbd4+ST13QfRCxnP6jFOwYWbuF+cAyJYi/GLj0GZO59us02q0Ln4sZ3EUOMk8IfP91VemUINguXX1CiHYCwg7w1Cz/5yu40ZsGdD9aSnF0eN1Xsra827S7lEjSwY0pQB1gIeF1mKNyWmj7TMxbc5vwqF1o+NVrg5ln/H6yUiZVIxku8SX/XtdxJzZXiuPVgvq+Aik3vcBKnjTRSKB8SlJfYcpLQFaVKIS2Vnwi7R1Skg31PhyAf62w+gSf6FS64M7WbWhKAOlV5zL2Stgkw35WCRtJf9BvJ20mB5FCkyfVm2ejxKTh++fXy+Ttd4caGtLX2FIUypxBd3mgToGU1Zax8YJ8WPwtuPsaVs+9AMw/DEQLaZGvshAcGOqH66caCaGB58wZcynZRbsEyS/exYNKGsbFM/FMwu3gsjp1ZlH8qu2Mp088rh0tHY+qIhYGNDMEwv87nEU/e4czHOy60k+5XeZ9LNhUKtkZH+Ak9oJwzVYJptQIrsKz+9VYNKzvb/4Lx/LNx9s1cNtx13smeZxPZQfIR9aiGmSGwIR47kkas84UUVpYv5SNN0+CkfUkfoPNcx63LarwcsHlJgQEn4rEhEVQ+3o5N0hhOD3ZG7rCDbANw4blxxf8zsk8EYFZv4hGyPCzyTvoW5VUXofAHoHwK/9QBLcQXoMWpGLw7oC4MCc8HmDgxYFLSqsnuMRdpvfvLyWCZcZOMi73rOP2M1D3XdsENfl5KbkjC9fbkB4CcdbSzzitq90A/tsygrrUQU+7hJFyU4gs/mmYJDpar4E6CkUPzX0RpVrN8Lk1dw3heGB3PNUykRHSHkHbSoWVT4rWz1KPb0XduarE7aIqfyiSzSY5g9fBrLPXNUapNgAOGLrYOXn9DJ88ILAtgUB+31Qp2WHazc3eE10GaISxgkecpz9C7Si0IgHaBEQYoAACfoeMbxQB1iZuITlKJMAAAA=";
+for(const [k,g] of Object.entries(ARM.gear))I['arm_'+k]=[g[0],g[1],g[2],g[3],g[4],g[5],g[6],g[7],'https://www.wowhead.com/forever/item='+g[8]];
+const armSlot=(k,label)=>{const g=ARM.gear[k];if(!g)return `<div class="slot em"><span class="sl">${label}</span><span class="nm">Empty</span><span class="ex">&nbsp;</span></div>`;const x=I['arm_'+k];return `<div class="slot q${g[1]}"><span class="sl">${label}</span><span class="nm">${link('arm_'+k)}</span><span class="ex">${esc([g[3],g[5].slice(0,2).join(', ')].filter(Boolean).join(' · '))}</span></div>`};
+const trk=Object.keys(ARM.gear).filter(k=>/rinket/i.test(k));
+const armTable=()=>{const st=ARM.stats,f=(v,p)=>v==null?'—':(p?v.toFixed(1)+'%':Math.round(v));
+return `<div class="callout"><b>${esc(ARM.name)}</b>, mirrored from the Blizzard armory on ${PLAN.checked||'today'}. Hover an item (tap on a phone) for its tooltip. Click it for Wowhead.</div><section class="bracket"><div class="arm">
+<div class="col">${armSlot('head','Head')}${armSlot('neck','Neck')}${armSlot('shoulder','Shoulder')}${armSlot('back','Back')}${armSlot('chest','Chest')}${armSlot('shirt','Shirt')}${armSlot('tabard','Tabard')}${armSlot('wrist','Wrist')}</div>
+<div class="fig2"><img src="${ARM_IMG}" alt="${esc(ARM.name)}, level ${ARM.level} ${esc(ARM.race)} ${esc(ARM.cls)}"><h2>${esc(ARM.name)}</h2><p>Level ${ARM.level} ${esc(ARM.race)} ${esc(ARM.cls)}${ARM.guild?' · &lt;'+esc(ARM.guild)+'&gt;':''}</p></div>
+<div class="col">${armSlot('hand','Hands')}${armSlot('waist','Waist')}${armSlot('leg','Legs')}${armSlot('foot','Feet')}${armSlot('leftFinger','Ring')}${armSlot('rightFinger','Ring')}${armSlot(trk[0]||'trinket1','Trinket')}${armSlot(trk[1]||'trinket2','Trinket')}</div>
+<div class="bot">${armSlot('weapon','Main hand')}${armSlot('offhand','Off hand')}${armSlot('ranged','Ranged / relic')}</div>
+</div><div class="stats"><div><b>${f(st.health)}</b><span>Health</span></div><div><b>${f(st.mana)}</b><span>Mana</span></div><div><b>${f(st.strength)}</b><span>Strength</span></div><div><b>${f(st.agility)}</b><span>Agility</span></div><div><b>${f(st.stamina)}</b><span>Stamina</span></div><div><b>${f(st.intellect)}</b><span>Intellect</span></div><div><b>${f(st.armor)}</b><span>Armor</span></div><div><b>${f(st.ap)}</b><span>Attack power</span></div><div><b>${f(st.sp)}</b><span>Spell power</span></div><div><b>${f(st.crit,1)}</b><span>Crit</span></div><div><b>${f(st.dodge,1)}</b><span>Dodge</span></div><div><b>${f(st.block,1)}</b><span>Block</span></div></div>
+<div class="bh" style="border-top:1px solid var(--line);border-bottom:0"><p><b>Professions:</b> ${ARM.prof.map(esc).join(' · ')}</p><p><b>Talents:</b> ${esc(ARM.spec)}</p></div></section>`};
+const GRP=[["Head to wrist",["Head","Neck","Shoulder","Back","Chest","Wrist"]],["Hands to feet",["Hands","Waist","Legs","Feet"]],["Weapon, off-hand and rings",["Weapon","Shield","Off-hand","Ring","Rings"]]];
+const TAGS={d:"Dungeon",q:"Quest",c:"Craft",h:"Spell power"};
+const table2=(rows,title,desc)=>{const L={};for(const r of rows)for(const k of ['d','q','c','h'])for(const id of (r[k]||[])){const v=wl(id)||0;const lv=(L[v]=L[v]||{});const key=r.s+'|'+id;(lv[key]=lv[key]||{id,s:r.s,t:[]}).t.push(k)}
+window.lvr=b=>{try{localStorage.setItem('lvr',b)}catch(e){}render('enh')};
+const ord=s=>GRP.flatMap(g=>g[1]).indexOf(s);
+const cl=(lv,slots)=>{const a=Object.values(lv).filter(x=>slots.includes(x.s)).sort((x,y)=>ord(x.s)-ord(y.s));return a.length?a.map(x=>`<span class="it"><span class="sl">${x.s}</span> ${link(x.id)}${badge(x.id)}${x.t.map(t=>`<span class="st ${t}">${TAGS[t]}</span>`).join('')}<br><span class="src">${SRC[x.id]||RV[x.id]||''}</span></span>`).join(''):'<span class="src">—</span>'};
+const keys=Object.keys(L).map(Number).sort((a,b)=>a-b);const B=[...new Set(keys.filter(v=>v).map(v=>Math.floor(v/10)))];const cur=Math.floor((ARM.level||0)/10);const ob=B.includes(cur)?cur:B[0];let sel=NaN;try{sel=parseInt(localStorage.getItem('lvr'))}catch(e){}if(!B.includes(sel))sel=ob;const inR=v=>v?Math.floor(v/10)===sel:sel===ob;const cnt=b=>keys.filter(v=>v&&Math.floor(v/10)===b).reduce((n,v)=>n+Object.keys(L[v]).length,0);const bar=`<nav class="lvtabs" role="tablist" aria-label="Level range">${B.map(b=>`<button role="tab" aria-selected="${b===sel}" onclick="lvr(${b})">Levels ${b*10}–${b*10+9} <span class="n">${cnt(b)}</span></button>`).join('')}</nav>`;return `<section class="bracket"><div class="bh"><h2>${title}</h2><p>${desc}</p></div>${bar}<table class="stack five"><thead><tr><th>Wear at</th>${GRP.map(g=>`<th>${g[0]}</th>`).join('')}</tr></thead><tbody>${keys.filter(inR).map(v=>`<tr><td class="lvl">${v?'Level '+v:'Owned'}</td>${GRP.map(g=>`<td>${cl(L[v],g[1])}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`};
+const SORD=["Head","Neck","Shoulder","Back","Chest","Shirt","Tabard","Wrist","Hands","Waist","Legs","Feet","Ring","Trinket","Weapon","Off hand","Shield","Relic"];
+const slab=id=>{const x=I[id];if(!x)return '';const s=x[2];const m={"Finger":"Ring","Main Hand":"Weapon","One-Hand":"Weapon","Two-Hand":"Weapon","Off Hand":x[3]==='Shield'?'Shield':'Off hand'};const l=m[s]||s;return SORD.includes(l)?l:''};
+const sord=id=>{const i=SORD.indexOf(slab(id));return i<0?99:i};
+const slchip=id=>{const l=slab(id);return l?`<span class="sl">${l}</span> `:''};
+const PROF=[{"k": "bs", "n": "Blacksmithing", "cur": 110, "cap": 150, "rows": [["T", "Apprentice", "up to 75", 10], ["1-25", 120, [[30, "Rough Sharpening Stone", 2862, 1], ["n", "Trainer", 0], [30, "Rough Stone", 2835, 1]]], ["25-50", 340, [[30, "Rough Grinding Stone", 3470, 1], ["n", "Trainer", 100], [60, "Rough Stone", 2835, 1]]], ["50-67", 5578, [[36, "Coarse Grinding Stone", 3478, 1], ["n", "Trainer", 250], [72, "Coarse Stone", 2836, 1]]], ["67-75", 1380, [[8, "Runed Copper Gauntlets", 3472, 2], ["n", "Trainer", 100], [64, "Copper Bar", 2840, 1], [16, "Rough Grinding Stone", 3470, 1, "made in earlier steps: 16"]]], ["T", "Journeyman", "up to 150", 500], ["75-80", 1200, [[5, "Runed Copper Belt", 2857, 2], ["n", "Trainer", 200], [50, "Copper Bar", 2840, 1]]], ["80-95", 16860, [[15, "Rough Bronze Leggings", 2865, 2], ["n", "Trainer", 300], [90, "Bronze Bar", 2841, 1]]], ["95-100", 5100, [[5, "Patterned Bronze Bracers", 2868, 2], ["n", "Trainer", 500], [25, "Bronze Bar", 2841, 1], [10, "Coarse Grinding Stone", 3478, 1, "made in earlier steps: 10"]]], ["100-112", 22540, [[20, "Heavy Grinding Stone", 3486, 1], ["n", "Trainer", 1000], [60, "Heavy Stone", 2838, 1]]], ["112-125", 11960, [[13, "Patterned Bronze Bracers", 2868, 2], ["n", "Trainer", 0], [65, "Bronze Bar", 2841, 1], [26, "Coarse Grinding Stone", 3478, 1, "made in earlier steps: 26"]]], ["125-140", 36200, [[24, "Bronze Shortsword", 2850, 2], ["n", "Trainer", 200], [120, "Bronze Bar", 2841, 1], [96, "Weak Flux", 2880, 1, "From a vendor"], [48, "Medium Leather", 2319, 1]]], ["140-150", 35840, [[10, "Bronze Warhammer", 7956, 2], ["n", "Trainer", 250], [80, "Bronze Bar", 2841, 1], [10, "Strong Flux", 3466, 1], [10, "Medium Leather", 2319, 1]]], ["T", "Expert", "up to 225", 5000], ["150-165", 67621, [[19, "Bronze Warhammer", 7956, 2], ["n", "Trainer", 0], [152, "Bronze Bar", 2841, 1], [19, "Strong Flux", 3466, 1], [19, "Medium Leather", 2319, 1]]], ["165-175", 29500, [[15, "Green Iron Bracers", 3835, 2], ["n", "Trainer", 1000], [90, "Iron Bar", 3575, 1], [15, "Green Dye", 2605, 1, "From a vendor"]]], ["175-185", 42750, [[10, "Golden Scale Bracers", 6040, 2], ["n", "Trainer", 1000], [50, "Steel Bar", 3859, 1], [20, "Heavy Grinding Stone", 3486, 1, "made in earlier steps: 20"]]], ["185-215", 494456, [[36, "Mithril Plate Pants", 7920, 2], ["n", "Trainer", 5000], [432, "Mithril Bar", 3860, 1]]], ["215-225", 196280, [[10, "Heavy Mithril Breastplate", 7930, 2], ["n", "Trainer", 15000], [160, "Mithril Bar", 3860, 1]]], ["T", "Artisan", "up to 300", 50000], ["225-230", 108440, [[10, "Golden Scale Coif", 3837, 2], ["n", "Vendor", 4400], [80, "Steel Bar", 3859, 1], [20, "Gold Bar", 3577, 2], [20, "Heavy Grinding Stone", 3486, 1]]], ["230-235", 101553, [[6, "Mithril Coif", 7931, 2], ["n", "Trainer", 15789], [60, "Mithril Bar", 3860, 1], [36, "Mageweave Cloth", 4338, 1]]], ["235-246", 377302, [[19, "Heavy Mithril Boots", 7933, 2], ["n", "Trainer", 21052], [266, "Mithril Bar", 3860, 1], [76, "Thick Leather", 4304, 1]]], ["246-250", 328591, [["cf"], [14, "Solid Grinding Stone", 7966, 1], [56, "Solid Stone", 7912, 1], [14, "Big Black Mace", 7945, 2], ["n", "Trainer", 15789], [224, "Mithril Bar", 3860, 1], [14, "Black Pearl", 7971, 2], [56, "Shadowgem", 1210, 2], [14, "Solid Grinding Stone", 7966, 1, "made in earlier steps: 14"], [28, "Thick Leather", 4304, 1]]], ["250-255", 370236, [["cf"], [36, "Solid Grinding Stone", 7966, 1], [144, "Solid Stone", 7912, 1], [6, "Blight", 7959, 3], ["n", "Trainer", 13500], [168, "Mithril Bar", 3860, 1], [60, "Ichor of Undeath", 7972, 1], [60, "Truesilver Bar", 6037, 2], [36, "Solid Grinding Stone", 7966, 1, "made in earlier steps: 36"], [36, "Thick Leather", 4304, 1]]], ["255-275", 1412908, [["cf"], [39, "Solid Grinding Stone", 7966, 1], [156, "Solid Stone", 7912, 1], [39, "Ebon Shiv", 7947, 2], ["n", "Vendor", 10000], [468, "Mithril Bar", 3860, 1], [234, "Truesilver Bar", 6037, 2], [78, "Star Ruby", 7910, 2], [39, "Solid Grinding Stone", 7966, 1, "made in earlier steps: 39"], [78, "Thick Leather", 4304, 1]]], ["275-290", 1777938, [["cf"], [46, "Dense Grinding Stone", 12644, 1], [184, "Dense Stone", 12365, 1], [23, "Ornate Thorium Handaxe", 12773, 2], ["n", "Vendor", 16000], [460, "Thorium Bar", 12359, 1], [46, "Large Opal", 12799, 2], [46, "Dense Grinding Stone", 12644, 1, "made in earlier steps: 46"], [92, "Rugged Leather", 8170, 1]]], ["290-300", 1895024, [[16, "Girdle of the Dawn", 19051, 3], ["n", "Vendor", 22000], [128, "Thorium Bar", 12359, 1], [96, "Truesilver Bar", 6037, 2], [16, "Righteous Orb", 12811, 2]]]], "v": {"Golden Scale Coif": "Vendor: Krinkle Goodsteel, Tanaris", "Ebon Shiv": "Vendor: Magnus Frostwake, Western Plaguelands", "Ornate Thorium Handaxe": "Vendor: Magnus Frostwake, Western Plaguelands", "Girdle of the Dawn": "Vendor: Argent Quartermaster (Lightspark, Western Plaguelands)"}, "tr": {"Apprentice": "Gelman Stonehand, Stormwind", "Journeyman": "Therum Deepforge, Stormwind, or Rotgath Stonebeard, Ironforge", "Expert": "Bengus Deepforge, Ironforge (from 125)", "Artisan": "Brikk Keencraft, Booty Bay (from 200)"}, "g": [["95-140", 250530, "Protector's Silvered Chain Helm still gives skill-ups at your 110 (orange to 125, yellow to 140) and fills your empty head slot. Make it first once you have the plan (30 Merchant's Favor from Stondry Darkhammer, Three Corners, or check the trainer)", [[15, "Bronze Bar", 2841, 1, "Mine and smelt (Copper + Tin)"], [6, "Coarse Grinding Stone", 3478, 1, "Craft it from Coarse Stone"], [4, "Silver Bar", 2842, 2, "Mine and smelt"], [4, "Pristine Leather", 249427, 2, "Your Shaman partner skins it, or Auction House"], [6, "Tigerseye", 818, 2, "Mining Tin veins, or Auction House"]]], ["95-100", 250495, "Protector's Chain Leggings: your tank pants, taught by the trainer, so no Merchant's Favor needed. Probably gray for skill at 110, so make them for the gear, not the points", [[6, "Bronze Bar", 2841, 1, "Mine and smelt (Copper + Tin)"], [2, "Coarse Grinding Stone", 3478, 1, "Craft it from Coarse Stone"], [4, "Tigerseye", 818, 2, "Mining Tin veins, or Auction House"]]]], "tips": [[100, "wow-professions.com: make 30 Heavy Grinding Stones and keep them all for the Golden Scale Bracers at 185."], [125, "wow-professions.com: Silvered Bronze Boots and Gauntlets for 126–140 if Silver Bar is cheap. Mining 165 lets you smelt your own Steel Bars for the Golden Scale Bracers."], [140, "wow-professions.com does Green Iron Bracers all the way from 140 to 175 instead."], [225, "Icy Veins has no 225–300 route yet. wow-professions.com's instead: Radiant plans (world drops, buy on the Auction House) or Imperial Plate from Derotain Mudsipper, Tanaris (level 50)."]], "alts": [{"at": 100, "out": "Heavy Stone", "steps": [["105-125", "Silvered Bronze Boots", 3482, 2, 105, [[6, "Bronze Bar", 2841, 1], [1, "Silver Bar", 2842, 2], [2, "Coarse Grinding Stone", 3478, 1]], "Orange from 105, so these work at 110"], ["110-125", "Silvered Bronze Gauntlets", 3483, 2, 110, [[8, "Bronze Bar", 2841, 1], [1, "Silver Bar", 2842, 2], [2, "Coarse Grinding Stone", 3478, 1]], "Orange from 110"]], "src": "wow.gg recipe data"}, {"at": 112, "out": "Bronze Bar", "steps": [["112-120", "Heavy Grinding Stone", 3486, 1, 100, [[3, "Heavy Stone", 2838, 1]], "Yellow by now, but cheap if you're mining Heavy Stone. Keep the stones for the Golden Scale Bracers at 175"]], "src": "wow.gg recipe data"}, {"at": 125, "out": "Medium Leather or Weak Flux", "steps": [["126-136", "Silvered Bronze Boots", 3482, 2, 105, [[6, "Bronze Bar", 2841, 1], [1, "Silver Bar", 2842, 2], [2, "Coarse Grinding Stone", 3478, 1]], "No leather needed"], ["136-140", "Silvered Bronze Gauntlets", 3483, 2, 110, [[8, "Bronze Bar", 2841, 1], [1, "Silver Bar", 2842, 2], [2, "Coarse Grinding Stone", 3478, 1]], ""]], "src": "wow-professions.com"}, {"at": 140, "out": "Bronze Bar", "steps": [["140-175", "Green Iron Bracers", 3835, 2, 140, [[6, "Iron Bar", 3575, 1], [1, "Green Dye", 2605, 1]], "Needs Expert Blacksmithing (from 125 and level 20). About 40 crafts"]], "src": "wow-professions.com"}, {"at": 175, "out": "Steel Bar", "steps": [["175-180", "Solid Grinding Stone", 7966, 1, 175, [[4, "Solid Stone", 7912, 1]], "Keep them for later recipes"], ["180-185", "Solid Sharpening Stone", 7964, 1, 175, [[1, "Solid Stone", 7912, 1]], "Green, so make a few extra"]], "src": "wow-professions.com"}, {"at": 185, "out": "Mithril Bar (the pants take 12 each)", "steps": [["185-200", "Heavy Mithril Gauntlet", 7919, 2, 180, [[6, "Mithril Bar", 3860, 1], [4, "Mageweave Cloth", 4338, 1]], "Half the Mithril per craft"]], "src": "Icy Veins"}]}, {"k": "mining", "n": "Mining", "cur": 127, "cap": 150, "gath": [["1-65", "Copper Ore", "At 50 learn Journeyman (cap 150). Smelting what you mine also gives points until the recipe turns gray.", "Westfall 10–20 · Loch Modan 10–20 · Duskwood 18–30 · Redridge Mountains 15–25"], ["65-125", "Tin Ore, Silver Ore", "Smelting also gives points until gray.", "Wetlands 20–30 · Duskwood 18–30 · Arathi Highlands 30–40 · Loch Modan 10–20"], ["125-175", "Iron Ore, Gold Ore", "At 125 learn Expert (cap 225).", "Arathi Highlands 30–40 · Alterac Mountains 30–40 · Stranglethorn Vale 30–45 · Duskwood 18–30"], ["175-245", "Mithril Ore, Truesilver Ore", "At 200 learn Artisan (cap 300).", "Badlands 35–45 · The Hinterlands 40–50 · Alterac Mountains 30–40 · Searing Gorge 43–50"], ["245-300", "Thorium Ore", "Smelting also gives points until gray.", "Winterspring 53–60 · Azshara 45–55 · Swamp of Sorrows 35–45 · Blasted Lands 45–55"]], "note": "Mine Tin and Silver in Wetlands and Duskwood now, Iron from 125. Smelting your own bars gives points too, and feeds Blacksmithing."}, {"k": "cook", "n": "Cooking", "cur": 59, "cap": 75, "rows": [["T", "Apprentice", "up to 75", 100], ["1-50", 1210, [[55, "Brilliant Smallfish", 6290, 1], ["n", "Vendor", 0], [55, "Raw Brilliant Smallfish", 6291, 1]]], ["50-100", 110, [[55, "Longjaw Mud Snapper", 4592, 1], ["n", "Vendor", 0], [55, "Raw Longjaw Mud Snapper", 6289, 1]]], ["T", "Journeyman", "up to 150", 500], ["100-130", 240, [[30, "Bristle Whisker Catfish", 4593, 1], ["n", "Vendor", 0], [30, "Raw Bristle Whisker Catfish", 6308, 1]]], ["130-150", 200, [[25, "Bristle Whisker Catfish", 4593, 1], ["n", "Vendor", 0], [25, "Raw Bristle Whisker Catfish", 6308, 1]]], ["T", "Expert", "up to 225", 0], ["150-175", 3825, [[25, "Curiously Tasty Omelet", 3665, 1], ["n", "Vendor", 0], [25, "Raptor Egg", 3685, 1], [25, "Hot Spices", 2692, 1, "From a vendor"]]], ["175-225", 3450, [[50, "Mithril Head Trout", 8364, 1], ["n", "Vendor", 0], [50, "Raw Mithril Head Trout", 8365, 1]]], ["T", "Artisan", "up to 300", 0], ["225-245", 2967, [[43, "Mithril Head Trout", 8364, 1], ["n", "Vendor", 0], [43, "Raw Mithril Head Trout", 8365, 1]]], ["245-300", 23100, [[100, "Undermine Clam Chowder", 16766, 1], ["n", "Vendor", 3000], [200, "Zesty Clam Meat", 7974, 1], [100, "Hot Spices", 2692, 1, "From a vendor"], [100, "Ice Cold Milk", 1179, 1, "From a vendor"]]]], "v": {"Brilliant Smallfish": "Vendor: Catherine Leland, Stormwind", "Longjaw Mud Snapper": "Vendor: Tharynn Bouden, Elwynn Forest", "Bristle Whisker Catfish": "Vendor: Catherine Leland, Stormwind", "Curiously Tasty Omelet": "Vendor: Kendor Kabonka, Stormwind", "Mithril Head Trout": "Vendor: Heldan Galesong, Darkshore", "Undermine Clam Chowder": "Vendor: Jabbey, Tanaris"}, "tr": {"Apprentice": "Stephen Ryback, Stormwind", "Journeyman": "Stephen Ryback, Stormwind, or Daryl Riknussun, Ironforge", "Expert": "Expert Cookbook from Shandrina, Ashenvale (at 125)", "Artisan": "Quest Clamlette Surprise, Dirge Quikcleave, Gadgetzan (Cooking 225, level 35)"}, "g": [], "tips": [], "alts": [{"at": 130, "out": "Raw Bristle Whisker Catfish", "steps": [["130-150", "Gooey Spider Cake", 3666, 1, 110, [[2, "Gooey Spider Leg", 2251, 1], [1, "Hot Spices", 2692, 1]], "Wildthorn spiders in Ashenvale. +5 Stamina food too"], ["130-150", "Big Bear Steak", 3726, 1, 110, [[1, "Big Bear Meat", 3730, 1], [1, "Hot Spices", 2692, 1]], "Ashenvale bears"]], "src": "Ashenvale drops"}]}, {"k": "fa", "n": "First Aid", "cur": 98, "cap": 150, "rows": [["T", "Apprentice", "up to 75", 100], ["1-75", 4636, [[81, "Minor Healing Potion", 118, 1], ["n", "Trainer", 100], [81, "Peacebloom", 2447, 1], [81, "Mild Spices", 2678, 1, "From a vendor"], [81, "Empty Vial", 3371, 1, "From a vendor"]]], ["T", "Journeyman", "up to 150", 500], ["75-80", 724, [[12, "Heavy Linen Bandage", 2581, 1], ["n", "Trainer", 100], [24, "Linen Cloth", 2589, 1]]], ["80-115", 6700, [[50, "Wool Bandage", 3530, 1], ["n", "Trainer", 250], [50, "Wool Cloth", 2592, 1]]], ["115-150", 13900, [[50, "Heavy Wool Bandage", 3531, 1], ["n", "Trainer", 1000], [100, "Wool Cloth", 2592, 1]]], ["T", "Expert", "up to 225", 0], ["150-180", 13316, [[42, "Silk Bandage", 6450, 1], ["n", "Trainer", 5000], [42, "Silk Cloth", 4306, 1]]], ["180-210", 18216, [[46, "Heavy Silk Bandage", 6451, 1], ["n", "Vendor", 0], [92, "Silk Cloth", 4306, 1]]], ["210-225", 8398, [[17, "Mageweave Bandage", 8544, 1], ["n", "Vendor", 0], [17, "Mageweave Cloth", 4338, 1]]], ["T", "Artisan", "up to 300", 0], ["225-240", 11856, [[24, "Mageweave Bandage", 8544, 1], ["n", "Vendor", 0], [24, "Mageweave Cloth", 4338, 1]]], ["240-260", 24700, [[25, "Heavy Mageweave Bandage", 8545, 1], ["n", "Trainer", 0], [50, "Mageweave Cloth", 4338, 1]]], ["260-290", 21462, [[42, "Runecloth Bandage", 14529, 1], ["n", "Trainer", 0], [42, "Runecloth", 14047, 1]]], ["290-300", 11242, [[11, "Heavy Runecloth Bandage", 14530, 1], ["n", "Trainer", 0], [22, "Runecloth", 14047, 1]]]], "v": {"Heavy Silk Bandage": "Vendor: Deneb Walker, Arathi Highlands", "Mageweave Bandage": "Vendor: Deneb Walker, Arathi Highlands"}, "tr": {"Apprentice": "Shaina Fuller, Stormwind", "Journeyman": "Shaina Fuller, Stormwind, or Nissa Firestone, Ironforge", "Expert": "Book Expert First Aid - Under Wraps, Deneb Walker, Arathi Highlands (at 125)", "Artisan": "Quest Triage, Doctor Gustaf VanHowzen, Theramore (First Aid 225, level 35)"}, "g": [], "tips": []}];
+const CRATE_MINE=["ore", "bar"];const CRATE_NOTE="Best for you: Journeyman Ingots, 10 Silver Bar or 20 Iron Bar for 20 Favor, or Apprentice Ingots, 10 Bronze Bar for 10. Each Blacksmithing plan costs 30.";
+
+const CRATES=[
+["Apprentice",10,[["Ore","20 Copper Ore or 20 Tin Ore",5,"ore"],["Ingots","20 Copper Bar, 20 Tin Bar or 10 Bronze Bar",10,"bar"],["Herbs","20 Peacebloom, 20 Silverleaf, or 10 Earthroot, Mageroyal or Briarthorn",5,""],["Parts","16 Handful of Copper Bolts, 16 Copper Tube or 4 Copper Modulator",10,""],["Textiles","40 Linen Cloth or 20 Light Leather",5,"leather"],["Fabrics","2 Cured Light Hide or 20 Bolt of Linen Cloth",10,"hide"],["Curiosities","20 Strange Dust, 4 Greater Magic Essence, 6 Small Glimmering Shard or 2 Large Glimmering Shard",5,""]]],
+["Journeyman",10,[["Ore","10 Silver Ore or 20 Iron Ore",10,"ore"],["Ingots","10 Silver Bar or 20 Iron Bar",20,"bar"],["Herbs","10 Stranglekelp, Bruiseweed, Wild Steelbloom, Grave Moss or Kingsblood",10,""],["Parts","8 Bronze Tube, 7 Whirring Bronze Gizmo, 4 Bronze Framework or 45 Gold Power Core",20,""],["Textiles","20 Wool Cloth, 40 Silk Cloth or 20 Medium Leather",10,"leather"],["Fabrics","6 Bolt of Woolen Cloth, 10 Bolt of Silk Cloth or 2 Cured Medium Hide",20,"hide"],["Curiosities","20 Soul Dust, 4 Greater Astral Essence, 6 Small Glowing Shard or 2 Large Glowing Shard",10,""]]],
+["Expert",20,[["Ore","10 Gold Ore or 20 Mithril Ore",15,"ore"],["Ingots","20 Mithril Bar, 15 Steel Bar or 10 Gold Bar",30,"bar"],["Earthly Herbs","20 Liferoot, or 10 Fadeleaf, Goldthorn or Khadgar's Whisker",15,""],["Flowering Herbs","10 Wintersbite, 10 Firebloom, 20 Purple Lotus or 10 Arthas' Tears",15,""],["Parts","8 Iron Strut, 5 Mithril Tube, 12 Unstable Trigger or 5 Mithril Casing",30,""],["Textiles","40 Mageweave Cloth or 20 Heavy Leather",15,"leather"],["Fabrics","8 Bolt of Mageweave or 2 Cured Heavy Hide",30,"hide"],["Curiosities","20 Vision Dust, 4 Greater Mystic Essence, 6 Small Radiant Shard or 2 Large Radiant Shard",15,""]]],
+["Artisan",35,[["Ore","10 Truesilver Ore, 20 Thorium Ore or 20 Dark Iron Ore","20 (expected)","ore"],["Ingots","2 Dark Iron Bar, 10 Truesilver Bar or 20 Thorium Bar","40 (expected)","bar"],["Earthly Herbs","10 Golden Sansam, 20 Sungrass, 10 Blindweed, 10 Ghost Mushroom or 10 Gromsblood","20 (expected)",""],["Flowering Herbs","20 Dreamfoil, Mountain Silversage, Plaguebloom or Icecap","20 (expected)",""],["Parts","5 Thorium Widget, 5 Truesilver Transformer or 2 Thorium Tube","40 (expected)",""],["Textiles","40 Runecloth, 20 Thick Leather or 20 Rugged Leather","20 (expected)","leather"],["Fabrics","8 Bolt of Runecloth or 2 Cured Thick Hide","40 (expected)","hide"],["Curiosities","20 Dream Dust, 4 Greater Nether Essence, 6 Small Brilliant Shard or 2 Large Brilliant Shard","20 (expected)",""]]]];
+const crateTable=()=>{const mine=new Set(CRATE_MINE);return `<section class="bracket"><div class="bh"><h2>Waylaid Crates: Merchant's Favor</h2><p>Crates drop from mobs and chests (or buy them on the Auction House). Fill one with any single option, then hand it to Marcy Baker at the Azeroth Commerce Authority, Three Corners, Redridge. ${esc(CRATE_NOTE)}</p></div><div class="bh" style="display:block"><p><b>Reputation:</b> no guide lists reputation for regular crates, and players report they give Merchant's Favor only. Your first hand-in gives a Shipping Label quest worth <b>50 Favor and 2,000 reputation</b>. After that, reputation comes from Craftsman's Writs (craft an item and deliver it; they drop from mobs, with a cooldown); no guide lists their amount yet. Crafted crates pay about twice what gathered ones do. A Legacy perk, Performance Bonus, gives a 15% chance of double Favor.</p></div><table class="stack"><thead><tr><th>Tier</th><th>Crate</th><th>Fill with one of</th><th>Favor</th></tr></thead><tbody>${CRATES.map(([t,lv,rows])=>rows.map((r,i)=>`<tr class="${mine.has(r[3])?'cur':''}"><td class="lvl">${i?'':t+' <span class="lv">Lv '+lv+'</span>'}</td><td><b>${esc(t+' '+r[0])}</b>${mine.has(r[3])?' <span class="st c">Fits your professions</span>':''}</td><td class="src">${esc(r[1])}</td><td><b>${esc(String(r[2]))}</b></td></tr>`).join('')).join('')}</tbody></table></section>`};
+
+const gsc=c=>{c=Math.round(c);const g=Math.floor(c/10000),sv=Math.floor(c%10000/100),cp=c%100;return g?`${g}g ${sv}s`:sv?`${sv}s ${cp?cp+'c':''}`.trim():`${cp}c`};
+const pkey=t=>{if(!t[2])return null;const k='p'+t[2];if(!I[k])I[k]=[t[1],t[3],'Profession','','',[],[],0,'https://www.wowhead.com/forever/item='+t[2]];return k};
+const plink=t=>{const k=pkey(t);return k?link(k):esc(t[1])};
+const rng=r=>r.split('-').map(Number);
+const profTable=()=>{let h=`<div class="callout"><b>Cheapest route to 300</b> from wow.gg's WoW Forever leveling calculator, using US Normal Alliance Auction House prices from Nov 22, so treat the gold as a rough guide. Where a craft from your gear plan also gives skill-ups, it's swapped in (marked <span class="st c">Gear</span>). Tips from Icy Veins' and wow-professions.com's Forever guides are marked <span class="st q">Other guides</span>, and backup crafts for when a material runs out are marked <span class="st h">If you're out of…</span>. Up to 225 the guides mostly agree; after 225 they split. Your current skill row is highlighted. Hover an item for its tooltip.</div>`;
+for(const p of PROF){for(const x of [...(p.g||[]),...(p.tips||[]),...(p.alts||[])])x.shown=0;h+=`<section class="bracket"><div class="bh"><h2>${p.n} · ${p.cur} / ${p.cap}</h2>`;
+if(p.gath){h+=`<p>${esc(p.note)}</p></div><table class="stack"><thead><tr><th>Skill</th><th>Gather</th><th>Where (Alliance-friendly zones)</th><th>Note</th></tr></thead><tbody>${p.gath.map(g=>{const [a,b]=rng(g[0]);const cur=p.cur>=a&&p.cur<b;const done=p.cur>=b;return `<tr class="${cur?'cur':''}" style="${done?'opacity:.55':''}"><td class="lvl">${g[0]}${done?' <span class="lv">Done</span>':cur?' <span class="lv">You</span>':''}</td><td><b>${esc(g[1])}</b></td><td class="src">${esc(g[3])}</td><td class="src">${esc(g[2])}</td></tr>`}).join('')}</tbody></table></section>`;continue}
+let rem=0,tier='',shop={};const made=new Set();for(const r of p.rows){if(r[0]==='T')continue;const [a,b]=rng(r[0]);if(p.cur>=b||a>=p.cap)continue;let cf=false;for(const t of r[2]){if(t[0]==='cf'){cf=true;continue}if(t[0]==='n')break;if(typeof t[0]==='number'){made.add(t[1]);if(!cf)break}}}
+let body='',doneTo=0;
+for(const r of p.rows){if(r[0]==='T'){tier=r[1];if(+(r[2].match(/\d+/)||[0])[0]<=p.cur)continue;body+=`<tr><td colspan="5" class="riv"><b>Train ${r[1]}</b> (${esc(r[2])}) · ${esc(p.tr[r[1]]||'trainer')}${r[3]?' · '+gsc(r[3]):''}</td></tr>`;continue}
+const [a,b]=rng(r[0]);const done=p.cur>=b;const cur=p.cur>=a&&p.cur<b;if(done){doneTo=b;continue}
+const frac=cur?(b-p.cur)/(b-a):1;rem+=r[1]*frac;
+let craftT=null,learn='',mats=[],cf=false,pre=[];for(const t of r[2]){if(t[0]==='cf'){cf=true;continue}if(t[0]==='n'){if(cf&&!craftT)craftT=pre.pop();learn=t[1]+(t[2]?' · '+gsc(t[2]):'');continue}if(cf&&!learn){pre.push(t);continue}if(!craftT){craftT=t;continue}mats.push(t)}
+const vend=craftT&&p.v[craftT[1]];
+for(const t of [...pre,...mats]){if(made.has(t[1]))continue;const n=Math.ceil(t[0]*frac);shop[t[1]]=shop[t[1]]||[0,t];if(b<=p.cap||a<p.cap)if(a<p.cap)shop[t[1]][0]+=n}
+const one=craftT?mats.map(t=>{const q=t[0]/craftT[0];return `${Number.isInteger(q)?q:q.toFixed(1)}× ${esc(t[1])}`}).join(', '):'';body+=`<tr class="${cur?'cur':''}"><td class="lvl">${r[0]}${cur?' <span class="lv">You</span>':''}</td><td>${craftT?`<b>${plink(craftT)}</b> ×${craftT[0]}`:''}${one?`<div class="note"><b>Each one:</b> ${one}</div>`:''}${pre.length?`<div class="note">Craft first: ${pre.map(t=>t[0]+'× '+plink(t)).join(', ')}</div>`:''}</td><td class="src">${mats.map(t=>`${t[0]}× ${plink(t)}${t[4]?` <span class="note" style="display:inline">(${esc(t[4])})</span>`:''}`).join('<br>')}</td><td class="src">${esc(vend||learn.replace(/ · .*/,'')||'Trainer')}${learn.includes('·')?' · '+learn.split(' · ')[1]:''}</td><td class="src" style="white-space:nowrap">${gsc(r[1]*frac)}</td></tr>`;for(const g of p.g){const [ga]=rng(g[0]);if(ga<b&&!g.shown){g.shown=1;body+=`<tr><td class="lvl">${g[0]}</td><td colspan="4"><span class="st c">Gear</span> ${link(g[1])}${badge(g[1])}<br><span class="src">${g[2]}</span>${g[3]?`<div class="note"><b>Each one:</b> ${g[3].map(t=>`${t[0]}× ${plink(t)} <span class="src" style="font-size:12px">(${esc(t[4])})</span>`).join(' · ')}</div>`:''}</td></tr>`}}for(const al of (p.alts||[])){if(al.at<b&&!al.shown){al.shown=1;body+=`<tr class="alt"><td class="lvl"></td><td colspan="4"><span class="st h">If you're out of ${esc(al.out)}</span> <span class="src">(${esc(al.src)})</span>${al.steps.map(x=>{const k=pkey([0,x[1],x[2],x[3]]);return `<div style="margin-top:6px"><b>${x[0]}:</b> ${k?link(k):esc(x[1])} <span class="lv">Orange at ${x[4]}</span><div class="note"><b>Each one:</b> ${x[5].map(t=>`${t[0]}× ${plink(t)}`).join(', ')}${x[6]?' · '+esc(x[6]):''}</div></div>`}).join('')}</td></tr>`}}for(const tp of (p.tips||[])){if(tp[0]<b&&!tp.shown){tp.shown=1;body+=`<tr><td class="lvl"></td><td colspan="4" class="src"><span class="st q">Other guides</span> ${esc(tp[1])}</td></tr>`}}}
+const sl=Object.values(shop).filter(x=>x[0]>0);
+h+=`<p>Estimated cost from ${p.cur} to 300: <b>${gsc(rem)}</b>${doneTo?` · skill 1–${doneTo} already done`:''}</p></div>${sl.length?`<div class="bh" style="display:block"><p><b>Shopping list to ${p.cap}:</b> ${sl.map(x=>`${x[0]}× ${plink(x[1])}`).join(' · ')}</p></div>`:''}<table class="stack"><thead><tr><th>Skill</th><th>Craft</th><th>Materials</th><th>Learn from</th><th>Est. cost</th></tr></thead><tbody>${body}</tbody></table></section>`}
+return h+crateTable()+`<p class="note">Sources: Waylaid Crate fills from Method.gg; Favor per crate from outof.games (US Normal); Shipping Label from Mobalytics. Icy Veins and wow-professions.com WoW Forever leveling guides for the notes; wow.gg WoW Forever profession guides and leveling calculator (Leatherworking, Blacksmithing, Cooking, First Aid, Skinning, Mining, Fishing). Trainer and vendor names are Alliance picks from those pages; "limited stock" vendors restock slowly.</p>`};
+const main=document.getElementById('main');
+const pre={
+enh:`<div class="callout"><b>Two-hander for questing?</b> No. Almost every Protection talent you take before 40 needs a shield: Redoubt, Shield Specialization (your mana comes from blocking), Holy Shield and Shieldsworn. Seal of Fury adds a flat Holy hit per swing, so a faster one-hander does as much as a slow two-hander, and Consecration and Retribution Aura scale with spell power, not weapon damage. A two-hander only makes sense in a Retribution spec, which can be your second spec at 40.</div><div class="callout"><b>Blacksmithing:</b> you're the blacksmith (110), so the crafted Protector's (tank) and Crusader's (spell power) pieces work for you. They bind when made, so nobody else can make them for you. With no Merchant's Favor yet, these come after you earn some or find the plans at your trainer.</div>`,
+dg:`<div class="callout">Dungeons in level order, with bosses in the order you'll usually meet them and quest turn-ins after. "Tank pick" is Stamina, armor and block. "Spell power" items help Consecration and Seal of Fury, and also your healing if you ever heal. Quest and craft rivals only show when they're wearable around the same level.</div>`,
+rot:'',tal:'',mine:'',arm:'',prof:''};
+const rotTable=()=>`<div class="callout"><b>Assumes you're tanking with your Enhancement Shaman partner</b> doing damage. The last box in each level range only lists what changes when you play solo. From Whiter's Mobalytics guide: pull up to 4, put your back to a wall, and use Consecration, Holy Strike and Judgement together.</div>`+ROT.map(r=>`<section class="bracket"><div class="bh"><h2>Levels ${r.lv}: ${r.t}</h2><p>New: ${r.nw}</p></div><div class="boxes">${ROTG.map(g=>`<div class="box ${g==='If solo'?'riv':(g==='Mana'?'heal':'')}"><h3>${g}</h3><ol class="rot">${(r.b[g]||[]).map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('')}</div></section>`).join('')+`<p class="note">Sources: Whiter's WoW Forever Protection Paladin leveling guide on Mobalytics (Nov 27) and Icy Veins' Forever Protection Paladin leveling guide. Spell levels follow Whiter's guide.</p>`;
+const talTable=()=>`<div class="callout"><b>Talent order</b> from Whiter's Mobalytics Protection leveling build: 12 Holy / 32 Protection / 7 Retribution, Protection first. You're level ${PLAN.level}, so your next point is highlighted. Your 15 points are all Retribution today (${PLAN.spec}), so start with a respec.<ul><li><b>Before 40 (one spec):</b> every point up to Shieldsworn is Protection, and those talents work for questing too, so there's no reason to level as Retribution in a duo. A respec is cheap at level 24.</li><li><b>At 40 (dual spec):</b> keep Protection as the main spec. Second spec: Holy if you want to heal family dungeons, or Retribution with a two-hander for solo questing.</li></ul></div><section class="bracket"><table class="stack"><thead><tr><th>Level</th><th>Talent</th><th>Points</th><th>Tree</th><th>What it does</th></tr></thead><tbody>${TAL.map(t=>{const [a,b]=t[0].split('–').map(Number);const cur=PLAN.level>=a&&PLAN.level<=(b||a);const done=PLAN.level>(b||a);return `<tr class="${cur?'cur':''}"><td class="slot">${t[0]}${done?' <span class="lv">In respec</span>':cur?' <span class="lv">Next</span>':''}</td><td><b>${t[1]}</b></td><td>${t[2]}</td><td class="src">${t[3]}</td><td class="src">${t[4]}</td></tr>`}).join('')}</tbody></table></section><p class="note">Descriptions come from Whiter's guide where it gives them. Talents marked "Classic version" or "not confirmed" may work differently in Forever.</p>`;
+const mineTable=()=>`<div class="callout"><b>She Tickle · level ${PLAN.level} Human Paladin</b>, armory checked ${PLAN.checked}. Questing: <b>${PLAN.zones}</b>. Next dungeon: <b>${PLAN.next}</b>. Ranked by how much each slot gains over what you wear now.<div class="note">Wearing: ${PLAN.now}</div><div class="note">Professions: ${PLAN.prof}</div><div class="note">Bags: ${PLAN.bags}</div><div class="note"><b>Talents:</b> all 15 points are in Retribution now (${PLAN.spec}). Respec to Protection and follow the Talents tab.</div><div class="note"><b>Merchant's Favor:</b> you have none yet, so the Blacksmithing plans come later. Check your trainer first, since some Forever chain plans are trainer-taught. Otherwise earn Favor by turning in Waylaid Supplies crates at Three Corners (Redridge), and buy in this order: Silvered Chain Helm, Chain Belt, Boots. The Protector's Chain Leggings are taught by the trainer, so you can make those now. The silvered pieces need Pristine Leather, which your Shaman partner can supply from Skinning.</div><div class="note"><b>Keep:</b> Mutant Scale Breastplate until the Mana-Warped Chain Shirt at 27, and Kresh's Back until the Repurposed Rack at 25.</div><div class="note"><b>From your group:</b> enchants with Forever values. Hover each one for its Enchanting skill and reagents. If your enchanter is below the skill shown, check the Auction House. <b>Spell power picks</b> sit in Gear: for a Protection Paladin, spell power raises Seal of Fury, Consecration, Holy Shield and Retribution Aura damage, so it's threat, not just healing.</div></div>`+STEPS.map(st=>`<section class="bracket"><div class="bh"><h2>Level ${st.lv}</h2><p>${st.t}</p>${st.nw?`<p class="note" style="flex-basis:100%">New spells and talents: ${st.nw}</p>`:''}</div><div class="boxes">${CATS.map(g=>{const rs=st.rows.filter(r=>r[0]===g).sort((x,y)=>sord(x[1])-sord(y[1]));return `<div class="box ${g==='Spell power'?'heal':(g==='Gear'||g==='Weapon & shield'||g==='Spell power'?'':'riv')}"><h3>${g}</h3>${rs.length?rs.map(r=>`<span class="it">${I[r[1]]?slchip(r[1])+link(r[1])+badge(r[1]):`<b>${esc(r[1])}</b>`}<br><span class="src">${r[2]}</span></span>`).join(''):'<span class="src">—</span>'}</div>`}).join('')}</div></section>`).join('');
+const render=k=>{main.innerHTML=pre[k]+(k==='mine'?mineTable():k==='rot'?rotTable():k==='tal'?talTable():k==='arm'?armTable():k==='prof'?profTable():k==='enh'?table2(ENH,'Levels 12–31, by the level you can wear it','Columns group the gear slots. Each item is tagged Dungeon, Quest, Craft or Spell power.'):DG.map(dtable).join(''));try{localStorage.setItem('ptab',k)}catch(e){}};
+const tabs={prof:document.getElementById('t-prof'),arm:document.getElementById('t-arm'),mine:document.getElementById('t-mine'),enh:document.getElementById('t-enh'),dg:document.getElementById('t-dg'),rot:document.getElementById('t-rot'),tal:document.getElementById('t-tal')};
+const pick=k=>{for(const [n,b] of Object.entries(tabs))b.setAttribute('aria-selected',n===k);render(k)};
+for(const [n,b] of Object.entries(tabs))b.onclick=()=>pick(n);
+let start='mine';try{start=localStorage.getItem('ptab')||'mine'}catch(e){}
+pick(tabs[start]?start:'mine');
+const copied=document.getElementById('copied');
+document.getElementById('copy').onclick=async()=>{const url=SHARE_URL.startsWith('http')?SHARE_URL:location.href;let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}copied.textContent=ok?'Copied':'Copy this: '+url;setTimeout(()=>{if(ok)copied.textContent=''},2500)};
+const tt=document.getElementById('tt');
+const tip=id=>{const x=I[id];const [n,q,slot,type,arm,stats,eq,req]=x;let h=`<div class="n q${q}">${esc(n)}</div>${q>1?'<div>Binds when picked up</div>':''}<div class="r"><span>${slot}</span><span>${type}</span></div>`;
+ if(arm.includes('|')){const p=arm.split('|');h+=`<div class="r"><span>${p[0]}</span><span>${p[1]}</span></div><div>${p[2]}</div>`}else if(arm)h+=`<div>${arm}</div>`;
+ h+=stats.map(s=>`<div>${s}</div>`).join('');if(req)h+=`<div>Requires Level ${req}</div>`;h+=eq.map(s=>`<div class="g">${esc(s)}</div>`).join('');h+=`<div class="d" style="margin-top:4px">Click for Wowhead</div>`;return h};
+const place=(e)=>{const pad=14,w=tt.offsetWidth,h=tt.offsetHeight;let x=e.clientX+pad,y=e.clientY+pad;if(x+w>innerWidth-8)x=e.clientX-w-pad;if(y+h>innerHeight-8)y=innerHeight-h-8;tt.style.left=Math.max(8,x)+'px';tt.style.top=Math.max(8,y)+'px'};
+let pinned=null;
+main.addEventListener('mouseover',e=>{const a=e.target.closest('a.item');if(!a)return;tt.innerHTML=tip(a.dataset.id);tt.style.display='block';place(e)});
+main.addEventListener('mousemove',e=>{if(tt.style.display==='block'&&e.target.closest('a.item'))place(e)});
+main.addEventListener('mouseout',e=>{if(e.target.closest('a.item')&&!pinned)tt.style.display='none'});
+main.addEventListener('touchstart',e=>{const a=e.target.closest('a.item');if(!a)return;if(pinned!==a){e.preventDefault();pinned=a;tt.innerHTML=tip(a.dataset.id).replace('Click for Wowhead','Tap again for Wowhead');tt.style.display='block';const r=a.getBoundingClientRect();place({clientX:r.left,clientY:r.bottom})}},{passive:false});
+document.addEventListener('touchstart',e=>{if(!e.target.closest('a.item')){pinned=null;tt.style.display='none'}});
+addEventListener('scroll',()=>{if(!pinned)tt.style.display='none'},{passive:true});
+}
+</script>
+</body>
+</html>
