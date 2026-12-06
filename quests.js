@@ -222,7 +222,7 @@
 <div class="meta"><span>Quest level <b class="${colour(q.l, pl)}">${q.l}</b></span><span>Pick up from level <b>${q.r || q.l}</b></span>${(RW[i] && RW[i].xp) || q.xp ? `<span><b>${((RW[i] && RW[i].xp) || q.xp).toLocaleString()}</b> XP</span>` : ''}${q.z && Z[q.z] ? `<span>${esc(Z[q.z])}</span>` : ''}${q.cat ? `<span>${esc(q.cat)} quest</span>` : ''}${chain.length > 1 ? `<span>Step ${chain.indexOf(String(i)) + 1} of a ${chain.length}-quest chain</span>` : ''}${q.rep ? '<span>Repeatable</span>' : ''}</div>
 ${q.txt ? `<div class="sum">${esc(q.txt)}</div>` : ''}
 ${rewards(i)}
-${q.tip && q.tip.length ? `<div class="hu"><b>Heads up</b><ul>${q.tip.map(t => `<li>${linkQ(esc(t), q)}</li>`).join('')}</ul><span class="note">From <a href="https://warcraft.wiki.gg/wiki/${encodeURIComponent((q.n || '').replace(/ /g, '_'))}" target="_blank" rel="noopener">Warcraft Wiki</a> (CC BY-SA)</span></div>` : ''}
+${q.tip && q.tip.length ? `<div class="hu"><b>Heads up</b><ul>${q.tip.map(t => `<li>${linkQ(esc(t), q)}</li>`).join('')}</ul><span class="note">From ${q.tsrc ? `<a href="${q.tsrc[1]}" target="_blank" rel="noopener">${esc(q.tsrc[0])}</a>` : `<a href="https://warcraft.wiki.gg/wiki/${encodeURIComponent((q.n || '').replace(/ /g, '_'))}" target="_blank" rel="noopener">Warcraft Wiki</a> (CC BY-SA)`}</span></div>` : ''}
 <ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>
 ${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="${n === mz ? 'on' : ''}">${esc(x.l)}</button>`).join('')}</div><p class="note" style="margin:4px 0">${cap}</p><div class="map" title="Click to enlarge"><img src="${MAP(v.z)}" alt="Map of ${esc(zn(v.z))}" loading="lazy">${icons}<span class="zh">Click to enlarge</span></div>
 <div class="legend"><span><span class="li">${SVG.start}</span>Start</span><span><span class="li">${SVG.end}</span>Hand in</span><span><span class="li">${SVG.kill}</span>Kill</span><span><span class="li">${SVG.loot}</span>Loot</span><span><span class="li">${SVG.use}</span>Click or use</span></div>` : ''}
@@ -238,7 +238,7 @@ ${chain.length > 1 ? `<div class="chainl"><h4>The whole chain (${chain.length} q
   <div class="sub" role="tablist"><button data-m="zone">By zone</button><button data-m="class">${esc(opt.cls || 'Class')} quests</button><button data-m="prof">Profession quests</button></div>
  </div>
  <div class="cols"><div class="list"></div><div class="det"></div></div>
- <p class="note">Quest data from QuestieDB, the open database behind the Questie add-on. Heads-up tips from Warcraft Wiki (CC BY-SA). Maps from Wowhead.</p>
+ <p class="note">Quest data from QuestieDB, the open database behind the Questie add-on. Heads-up tips from Warcraft Wiki (CC BY-SA); Shaman class quests from the Blizzard API and Warcraft Tavern. Maps from Wowhead.</p>
 </div></section>`;
       const zi = root.querySelector('#qzone'), dd = root.querySelector('#qzdd'), fi = root.querySelector('#qfind');
       function showDD() {
