@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '10';
+  const DV = '11';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -27,7 +27,7 @@
 .dgg .hd p{margin:4px 0;font-size:14px}.dgg .bt{border:1px solid var(--line,#ccd);background:var(--panel,#fff);color:inherit;border-radius:8px;padding:3px 9px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.dgg .bt:hover{background:rgba(255,209,0,.15)}
 .dgg .mapw{position:relative;line-height:0;border-radius:10px;overflow:hidden;border:1px solid var(--line,#ccd);background:#14110c}.dgg .mapw img{width:100%;height:auto;display:block}
 .dgg .zw{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line,#ccd);background:#14110c;margin:0 auto;cursor:zoom-in;user-select:none}.dgg .zw.big{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(0,0,0,.75)}.dgg .zx{display:none;position:absolute;right:10px;top:10px;z-index:9;border:1px solid #c9a24a;background:rgba(20,17,12,.9);color:#ffd56a;font:700 14px system-ui,sans-serif;border-radius:8px;padding:6px 10px;cursor:pointer}.dgg .zw.big .zx{display:block}.dgg .zw .zh{position:absolute;right:8px;bottom:8px;z-index:7;background:rgba(0,0,0,.65);color:#fff;font:12px system-ui,sans-serif;padding:3px 8px;border-radius:6px;pointer-events:none}
-.dgg .bnm{position:absolute;z-index:1;transform:translate(14px,-50%);background:rgba(20,17,12,.55);color:#ffe9a8;font:600 11.5px/1.2 system-ui,sans-serif;padding:2px 6px;border-radius:5px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #000}.dgg .zw.big .bnm{font-size:13px}
+.dgg .bnm{position:absolute;z-index:1;transform:translate(14px,-50%);background:rgba(20,17,12,.55);color:#ffe9a8;font:600 11.5px/1.2 system-ui,sans-serif;padding:2px 6px;border-radius:5px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #000}.dgg .bnm.lf{transform:translate(calc(-100% - 14px),-50%)}.dgg .zw.big .bnm{font-size:13px}
 @keyframes dgfl{0%,100%{box-shadow:0 1px 3px rgba(0,0,0,.8)}25%,75%{box-shadow:0 0 0 6px #ffd100,0 0 18px 6px #ffd100}50%{box-shadow:0 0 0 2px #ffd100}}.dgg .bp.fl{animation:dgfl 1.4s ease 1;z-index:5}
 .dgg .zl{position:absolute;left:0;top:0;transform-origin:0 0;line-height:0}.dgg .zl img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 .dgg .zc{position:absolute;right:8px;top:8px;z-index:7;display:flex;flex-direction:column;gap:4px}.dgg .zc button{width:30px;height:30px;border-radius:8px;border:1px solid #c9a24a;background:rgba(20,17,12,.88);color:#ffd56a;font:700 17px/1 system-ui,sans-serif;cursor:pointer;padding:0}.dgg .zc button:hover{background:#3a2c10}
@@ -231,7 +231,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
           fl.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.f === c.f));
           const pins = bosses.filter(b => b.xy && (b.xy[2] || 0) === c.f);
           const [x0, y0, x1, y1] = crop, cw = x1 - x0, ch = y1 - y0;
-          mbox.innerHTML = `<div class="zw"><div class="zl"><img src="${c.src}" alt="Map of ${esc(d.n)}">${c.f === 0 ? (d.ent_xy || []).map(e => `<span class="ent" style="left:${e[0]}%;top:${e[1]}%"><i></i><b>ENTRANCE</b></span>`).join('') : ''}${pins.map(b => `<span class="bnm" style="left:${b.xy[0]}%;top:${b.xy[1]}%">${esc(b.n)}</span>`).join('')}${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}${b.mv && b.mv[0] === 'w' ? ' wd' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div><button type="button" class="zx" title="Close the big map">✕ Close</button><span class="zh">Click the map to enlarge</span></div>`;
+          mbox.innerHTML = `<div class="zw"><div class="zl"><img src="${c.src}" alt="Map of ${esc(d.n)}">${c.f === 0 ? (d.ent_xy || []).map(e => `<span class="ent" style="left:${e[0]}%;top:${e[1]}%"><i></i><b>ENTRANCE</b></span>`).join('') : ''}${pins.map(b => `<span class="bnm${(b.xy[0] - x0) / cw > 0.68 ? ' lf' : ''}" style="left:${b.xy[0]}%;top:${b.xy[1]}%">${esc(b.n)}</span>`).join('')}${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}${b.mv && b.mv[0] === 'w' ? ' wd' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div><button type="button" class="zx" title="Close the big map">✕ Close</button><span class="zh">Click the map to enlarge</span></div>`;
           const zw = mbox.querySelector('.zw'), zl = zw.querySelector('.zl'), img = zl.querySelector('img'); zw.appendChild(tipEl); tipEl.style.display = 'none';
           const fit = () => {
             const W = img.naturalWidth || 772, Hh = img.naturalHeight || 515, ar = W * cw / (Hh * ch);
