@@ -147,7 +147,7 @@
         store(K + 'sel', sel);
         const listHTML = r.length ? r.map(i => {
           const q = Q[i];
-          return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${(search || (mode === 'zone' && !zone)) && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
+          return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${(search || mode !== 'zone' || !zone) && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
         }).join('') : `<div class="empty">${mode === 'class' && !search ? (opt.cls === 'Shaman' ? 'Alliance Shaman class quests are not in the quest database yet. Check with your class trainer, or search Wowhead.' : 'No ' + esc(opt.cls) + ' class quests in levels 10–40.') : 'No quests match.'}</div>`;
         root.querySelector('.list').innerHTML = listHTML;
         root.querySelector('.det').innerHTML = detail(sel);
@@ -243,7 +243,7 @@ ${chain.length > 1 ? `<div class="chainl"><h4>The whole chain (${chain.length} q
   <div class="sub" role="tablist"><button data-m="zone">By zone</button><button data-m="class">${esc(opt.cls || 'Class')} quests</button><button data-m="prof">Profession quests</button></div>
  </div>
  <div class="cols"><div class="list"></div><div class="det"></div></div>
- <p class="note">Quest data from QuestieDB, the open database behind the Questie add-on. Heads-up tips from Warcraft Wiki (CC BY-SA); Shaman class quests from the Blizzard API and Warcraft Tavern. Maps from Wowhead.</p>
+ <p class="note">Quest data from QuestieDB, the open database behind the Questie add-on. Heads-up tips from Warcraft Wiki (CC BY-SA) and players' guides.${opt.cls === 'Shaman' ? ' Shaman class quests from the Blizzard API and Warcraft Tavern.' : ''} Maps from Wowhead.</p>
 </div></section>`;
       const zi = root.querySelector('#qzone'), dd = root.querySelector('#qzdd'), fi = root.querySelector('#qfind');
       function showDD() {
