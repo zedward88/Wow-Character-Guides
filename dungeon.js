@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '15';
+  const DV = '16';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -296,7 +296,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
           const have = cands.filter((c, i) => ok[i]);
           if (!have.length) { mbox.innerHTML = `<div class="nomap">${d.forever ? 'Map and boss positions are not available yet for this new WoW Forever dungeon.' : 'The dungeon map did not load.'}<br>The boss list ${d.forever ? 'is' : 'still works and is'} in run order.</div>`; return }
           if (have.length > 1) { fl.innerHTML = have.map(c => `<button type="button" data-f="${c.f}">${c.lab}</button>`).join(''); fl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showMap(have.find(c => c.f === +b.dataset.f)) }) }
-          const first = bosses.find(b => b.xy); showMap((first && have.find(c => c.f === (first.xy[2] || 0))) || have[0]);
+          const entF = have.find(c => c.ent && c.ent.length), first = bosses.find(b => b.xy); showMap(entF || (first && have.find(c => c.f === (first.xy[2] || 0))) || have[0]);
         });
 
       };

@@ -38,11 +38,12 @@ def floor_of(mid, px, py, FL):
         if idx in RM: return RM[idx]
     wx, wy = world(mid, px, py)
     return [i + 1 for i, R in enumerate(FL) if 0 <= pct(R, wx, wy)[0] <= 100 and 0 <= pct(R, wx, wy)[1] <= 100][:1] or [1]
+FLOOR_FIX = {(33, 'Rethilgore'): 1}  # the cells by the entrance; stacked under the wall walk in the add-on data
 EXTRA = {33: [(-229.13, 2109.18, None)], 36: [(-16.4, -383.07, None)]}  # zone-in spots (world x, y) the add-on lacks
 def build(mid):
     FL = floors(mid); out = {'floors': len(FL), 'names': names(mid), 'pins': {}, 'ent': []}
     for n, px, py in bosses(mid):
-        wx, wy = world(mid, px, py); fl = floor_of(mid, px, py, FL)[0]; p = pct(FL[fl - 1], wx, wy)
+        wx, wy = world(mid, px, py); fl = FLOOR_FIX.get((mid, n)) or floor_of(mid, px, py, FL)[0]; p = pct(FL[fl - 1], wx, wy)
         if not (3 <= p[0] <= 97 and 3 <= p[1] <= 97):  # off the edge of that floor: use a floor it sits well inside
             for i, R in enumerate(FL):
                 q = pct(R, wx, wy)
