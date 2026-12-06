@@ -77,6 +77,7 @@ input[type=number]{width:80px}
 .tools button{font:600 12px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:4px 9px;cursor:pointer}
 .foot{color:var(--mute);font-size:12.5px;margin-top:16px}.foot a{color:inherit}
 .empty{padding:18px;text-align:center;color:var(--mute)}
+#wantf.sub{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:600}
 </style>
 </head>
 <body>
@@ -106,8 +107,10 @@ input[type=number]{width:80px}
   <label class="f">How I fight <select id="spec"></select><span class="fhelp">Changes ease of kill: armored beasts are harder in melee.</span></label>
   <div class="f">I want
     <div class="seg"><button id="m-xp" aria-pressed="true">⚔️ XP + leather</button><button id="m-lea" aria-pressed="false">🧺 Just leather</button></div>
+    <label id="wantf" class="sub" style="display:none">Leather or hide <select id="want"><option value="light">Light</option><option value="medium">Medium</option><option value="heavy">Heavy</option><option value="lhide">Light Hide</option><option value="mhide">Medium Hide</option><option value="hhide">Heavy Hide</option></select></label>
+    <span class="fhelp" id="xpnote" style="max-width:260px">In XP + leather, your level decides the leather. Choose "Just leather" to pick a leather or hide.</span>
   </div>
-  <span class="f fhelp" id="xpnote" style="max-width:260px">In XP + leather, your level decides the leather. Choose "Just leather" to pick a leather or hide.</span><label class="f" id="wantf" style="display:none">Leather <select id="want"><option value="light">Light</option><option value="medium">Medium</option><option value="heavy">Heavy</option><option value="lhide">Light Hide</option><option value="mhide">Medium Hide</option><option value="hhide">Heavy Hide</option></select></label>
+
 </div>
 
 <div class="lvnote">ℹ️ Zones, lists and maps only show beasts that fit <b>your level and Skinning skill</b>. Change them above to see other beasts.</div>
