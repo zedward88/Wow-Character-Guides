@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Map icon picker</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f3f1ec;color:#222;margin:0;padding:16px}
+h1{font-size:20px;margin:0 0 4px}p{margin:4px 0 12px;color:#555}
+.row{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ddd}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.op{background:url(https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/331.jpg) 40% 45%/900px;border:3px solid transparent;border-radius:8px;width:84px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0}
+.op.on{border-color:#d4a20b;box-shadow:0 0 0 2px #14110c}
+.op img{width:22px;height:22px;border:1px solid #14110c;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.7)}
+.op img.big{width:30px;height:30px}
+.op.bad{display:none}
+.sec{font-size:16px;font-weight:700;margin:18px 0 4px}
+.mine img{border:2px solid #ffd100}
+#out{position:sticky;bottom:0;background:#173d73;color:#fff;padding:10px 14px;border-radius:10px;margin-top:16px;font-weight:700}
+</style></head><body>
+<h1>Pick the map icons</h1>
+<p>These are the real in-game icons. Each one is shown on a piece of the Ashenvale map at the size it would be on the map (small) and a bit bigger. Tap the one you like in each row. Your picks save as you go: tell Claude when you're done.</p>
+<label><input type="checkbox" id="sz"> Show them a bit bigger on the map</label>
+<div id="root"></div><div id="out">Picks save automatically.</div>
+<script>
+const C=[['sec','Town services'],
+['Flight master',['ability_mount_gryphon_01','ability_mount_gryphon_02','inv_misc_feather_01','spell_magic_featherfall','ability_hunter_pet_owl']],
+['Innkeeper',['inv_misc_rune_01','inv_drink_05','inv_drink_04','spell_nature_sleep','inv_misc_ale_01']],
+['Food and drink',['inv_misc_food_14','inv_misc_food_11','inv_misc_food_08','inv_drink_10','inv_misc_food_15']],
+['Repairs',['inv_hammer_20','trade_blacksmithing','inv_hammer_04','inv_misc_armorkit_17','inv_shield_09']],
+['Reagents and supplies',['inv_misc_bag_10','inv_misc_bag_07','inv_potion_51','inv_misc_dust_01','inv_misc_coin_01']],
+['Stable master',['ability_hunter_beasttaming','ability_hunter_beastcall','ability_mount_ridinghorse','ability_hunter_pet_wolf','inv_misc_foot_kodo']],
+['Class trainer',['inv_misc_book_09','inv_misc_book_11','inv_misc_note_01','spell_holy_auramastery','inv_misc_book_07']],
+['sec','Rares and dungeons'],
+['Rare',['inv_crown_01','inv_misc_head_dragon_01','inv_misc_bone_humanskull_01','ability_hunter_snipershot','inv_misc_gem_pearl_04']],
+['Rare elite',['inv_crown_02','inv_misc_head_dragon_black','inv_misc_head_dragon_01','spell_shadow_deathscream','ability_warrior_rampage']],
+['Dungeon entrance',['spell_shadow_demoniccircleteleport','spell_arcane_teleportstormwind','spell_arcane_portalironforge','inv_misc_key_10','spell_shadow_sealofkings']],
+['Recipe vendor',['inv_scroll_03','inv_scroll_06','inv_misc_note_01','inv_misc_book_08','inv_scroll_05']],
+['sec','Professions (gold edge = one you have)'],
+['Skinning',['inv_misc_pelt_wolf_01','inv_weapon_shortblade_01','inv_misc_leatherscrap_02'],1],
+['Leatherworking',['inv_misc_armorkit_17','trade_leatherworking','inv_misc_leatherscrap_07'],1],
+['Mining',['trade_mining','inv_pick_02','inv_ore_copper_01']],
+['Herbalism',['trade_herbalism','spell_nature_naturetouchgrow','inv_misc_herb_07']],
+['Alchemy',['trade_alchemy','inv_potion_51','inv_potion_93']],
+['Blacksmithing',['trade_blacksmithing','inv_hammer_20','inv_ingot_03']],
+['Engineering',['trade_engineering','inv_misc_gear_01','inv_gizmo_01']],
+['Enchanting',['trade_engraving','inv_enchant_dustarcane','inv_misc_dust_01']],
+['Tailoring',['trade_tailoring','inv_fabric_linen_01','inv_misc_bag_10']],
+['Cooking',['inv_misc_food_15','inv_misc_food_14','inv_misc_food_08'],1],
+['First aid',['spell_holy_sealofsacrifice','inv_misc_bandage_15','inv_misc_bandage_01'],1],
+['Fishing',['trade_fishing','inv_fishingpole_02','inv_misc_fish_02'],1]];
+const U=n=>'https://wow.zamimg.com/images/wow/icons/medium/'+n+'.jpg';
+let P={};try{P=JSON.parse(localStorage.getItem('iconPicks')||'{}')}catch(e){}
+const root=document.getElementById('root');
+root.innerHTML=C.map(r=>r[0]==='sec'?`<div class="sec">${r[1]}</div>`:`<div class="row"><b>${r[0]}</b><div class="opts${r[2]?' mine':''}">${r[1].map(n=>`<button class="op${(P[r[0]]||r[1][0])===n?' on':''}" data-k="${r[0]}" data-n="${n}" title="${n}"><img src="${U(n)}" alt="" onerror="this.closest('.op').classList.add('bad')"></button>`).join('')}</div></div>`).join('');
+C.forEach(r=>{if(r[0]!=='sec'&&!P[r[0]])P[r[0]]=r[1][0]});
+const save=()=>{try{localStorage.setItem('iconPicks',JSON.stringify(P))}catch(e){}document.getElementById('out').textContent='Saved. '+Object.keys(P).length+' picks. Tell Claude when you are done.'};
+root.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;b.parentElement.querySelectorAll('.op').forEach(x=>x.classList.remove('on'));b.classList.add('on');P[b.dataset.k]=b.dataset.n;save()});
+document.getElementById('sz').addEventListener('change',e=>document.querySelectorAll('.op img').forEach(i=>i.classList.toggle('big',e.target.checked)));
+window.getPicks=()=>P;
+</script></body></html>
