@@ -2,78 +2,266 @@
  "token_status": 200,
  "tries": [
   {
-   "namespace": "static-forever-us",
-   "path": "/data/wow/item/2589",
-   "status": 200,
-   "sample": "Linen Cloth"
+   "namespace": "dynamic-forever-us",
+   "path": "/data/wow/realm/index",
+   "status": 404,
+   "keys": [],
+   "sample": {}
   },
   {
    "namespace": "dynamic-forever-us",
    "path": "/data/wow/connected-realm/index",
    "status": 404,
-   "sample": []
+   "keys": [],
+   "sample": {}
   },
   {
-   "namespace": "static-classic-us",
-   "path": "/data/wow/item/2589",
+   "namespace": "dynamic-forever-us",
+   "path": "/data/wow/auctions/commodities",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-forever-us",
+   "path": "/data/wow/auctions",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-forever-us",
+   "path": "/data/wow/auction-house/index",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-forever-us",
+   "path": "/data/wow/region/index",
    "status": 200,
-   "sample": "Linen Cloth"
+   "keys": [
+    "_links",
+    "regions"
+   ],
+   "sample": {
+    "regions_count": 1,
+    "regions_first": [
+     "om/data/wow/region/91?namespace=dynamic-forever-us"
+    ]
+   }
   },
   {
-   "namespace": "dynamic-classic-us",
+   "namespace": "dynamic-us",
+   "path": "/data/wow/realm/index",
+   "status": 200,
+   "keys": [
+    "_links",
+    "realms"
+   ],
+   "sample": {
+    "realms_count": 247,
+    "realms_first": [
+     "Gurubashi",
+     "Skywall",
+     "Dalaran",
+     "Garona",
+     "Thunderlord"
+    ]
+   }
+  },
+  {
+   "namespace": "dynamic-us",
    "path": "/data/wow/connected-realm/index",
    "status": 200,
-   "sample": [
-    "izzard.com/data/wow/connected-realm/4372",
-    "izzard.com/data/wow/connected-realm/4373",
-    "izzard.com/data/wow/connected-realm/4374",
-    "izzard.com/data/wow/connected-realm/4376",
-    "izzard.com/data/wow/connected-realm/4384",
-    "izzard.com/data/wow/connected-realm/4385",
-    "izzard.com/data/wow/connected-realm/4387",
-    "izzard.com/data/wow/connected-realm/4388",
-    "izzard.com/data/wow/connected-realm/4395",
-    "izzard.com/data/wow/connected-realm/4408"
-   ]
+   "keys": [
+    "_links",
+    "connected_realms"
+   ],
+   "sample": {
+    "connected_realms_count": 84,
+    "connected_realms_first": [
+     "/data/wow/connected-realm/121?namespace=dynamic-us",
+     "/data/wow/connected-realm/127?namespace=dynamic-us",
+     "/data/wow/connected-realm/151?namespace=dynamic-us",
+     "/data/wow/connected-realm/115?namespace=dynamic-us",
+     "/data/wow/connected-realm/106?namespace=dynamic-us"
+    ]
+   }
   },
   {
-   "namespace": "static-classic1x-us",
-   "path": "/data/wow/item/2589",
+   "namespace": "dynamic-us",
+   "path": "/data/wow/auctions/commodities",
    "status": 200,
-   "sample": "Linen Cloth"
+   "keys": [
+    "_links",
+    "auctions"
+   ],
+   "sample": {
+    "auctions_count": 173944,
+    "auctions_first": [
+     "{'id': 1821092388, 'item': {'id': 243998}, 'quantity': 3, 'unit_price': 1500000, 'time_left': 'SHORT'}",
+     "{'id': 1821092416, 'item': {'id': 239700}, 'quantity': 1000, 'unit_price': 50004200, 'time_left': 'SHORT'}",
+     "{'id': 1821092501, 'item': {'id': 279100}, 'quantity': 4, 'unit_price': 5000, 'time_left': 'SHORT'}",
+     "{'id': 1821092526, 'item': {'id': 1711}, 'quantity': 1, 'unit_price': 300, 'time_left': 'SHORT'}",
+     "{'id': 1821092564, 'item': {'id': 12361}, 'quantity': 1, 'unit_price': 29500, 'time_left': 'SHORT'}"
+    ]
+   }
   },
   {
-   "namespace": "dynamic-classic1x-us",
+   "namespace": "dynamic-us",
+   "path": "/data/wow/auctions",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-us",
+   "path": "/data/wow/auction-house/index",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-us",
+   "path": "/data/wow/region/index",
+   "status": 200,
+   "keys": [
+    "_links",
+    "regions"
+   ],
+   "sample": {
+    "regions_count": 1,
+    "regions_first": [
+     "lizzard.com/data/wow/region/1?namespace=dynamic-us"
+    ]
+   }
+  },
+  {
+   "namespace": "dynamic-classicforever-us",
+   "path": "/data/wow/realm/index",
+   "status": 403,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-classicforever-us",
    "path": "/data/wow/connected-realm/index",
-   "status": 200,
-   "sample": [
-    "izzard.com/data/wow/connected-realm/5085",
-    "izzard.com/data/wow/connected-realm/5066",
-    "izzard.com/data/wow/connected-realm/5073",
-    "izzard.com/data/wow/connected-realm/6105",
-    "izzard.com/data/wow/connected-realm/5099",
-    "izzard.com/data/wow/connected-realm/5107",
-    "izzard.com/data/wow/connected-realm/5117",
-    "izzard.com/data/wow/connected-realm/5121",
-    "izzard.com/data/wow/connected-realm/5124",
-    "izzard.com/data/wow/connected-realm/5126"
-   ]
+   "status": 403,
+   "keys": [],
+   "sample": {}
   },
   {
-   "namespace": "static-classicann-us",
-   "path": "/data/wow/item/2589",
-   "status": 200,
-   "sample": "Linen Cloth"
+   "namespace": "dynamic-classicforever-us",
+   "path": "/data/wow/auctions/commodities",
+   "status": 403,
+   "keys": [],
+   "sample": {}
   },
   {
-   "namespace": "dynamic-classicann-us",
+   "namespace": "dynamic-classicforever-us",
+   "path": "/data/wow/auctions",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-classicforever-us",
+   "path": "/data/wow/auction-house/index",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-classicforever-us",
+   "path": "/data/wow/region/index",
+   "status": 403,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-wowforever-us",
+   "path": "/data/wow/realm/index",
+   "status": 403,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-wowforever-us",
    "path": "/data/wow/connected-realm/index",
-   "status": 200,
-   "sample": [
-    "izzard.com/data/wow/connected-realm/6064",
-    "izzard.com/data/wow/connected-realm/6065",
-    "izzard.com/data/wow/connected-realm/6539"
-   ]
+   "status": 403,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-wowforever-us",
+   "path": "/data/wow/auctions/commodities",
+   "status": 403,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-wowforever-us",
+   "path": "/data/wow/auctions",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-wowforever-us",
+   "path": "/data/wow/auction-house/index",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-wowforever-us",
+   "path": "/data/wow/region/index",
+   "status": 403,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-classic-forever-us",
+   "path": "/data/wow/realm/index",
+   "status": 403,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-classic-forever-us",
+   "path": "/data/wow/connected-realm/index",
+   "status": 403,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-classic-forever-us",
+   "path": "/data/wow/auctions/commodities",
+   "status": 403,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-classic-forever-us",
+   "path": "/data/wow/auctions",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-classic-forever-us",
+   "path": "/data/wow/auction-house/index",
+   "status": 404,
+   "keys": [],
+   "sample": {}
+  },
+  {
+   "namespace": "dynamic-classic-forever-us",
+   "path": "/data/wow/region/index",
+   "status": 403,
+   "keys": [],
+   "sample": {}
   }
  ]
 }
