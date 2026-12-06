@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '17';
+  const DV = '18';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -43,7 +43,8 @@
 .dgg .tag.hi{background:#fde2e2;color:#8a1c1c}.dgg details.sh{margin-top:6px;font-size:13px}.dgg details.sh summary{cursor:pointer;color:var(--mute,#667)}
 .dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.up{background:#ffe8cc;color:#8a4b00}.dgg .bis{white-space:normal;line-height:1.3}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}
 .dgg .tag.chq{background:#fff1c9;color:#7a5200}
-.dgg .gol{position:absolute;z-index:3;transform:translate(-50%,-50%);border:1px solid #c9a24a;background:rgba(40,30,10,.85);color:#ffd56a;font:700 11px/1.2 system-ui,sans-serif;border-radius:6px;padding:3px 6px;white-space:nowrap;cursor:pointer}.dgg .gol:hover{background:#5a4314}
+.dgg .gol{position:absolute;z-index:3;transform:translate(-50%,-50%);width:22px;height:22px;padding:0;border:2px solid #ffd56a;background:#3a2c10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 2v16M15 2v16M5 5h10M5 9h10M5 13h10M5 17h10' stroke='%23ffd56a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center/14px no-repeat;border-radius:5px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.8)}.dgg .gol b{position:absolute;right:-9px;top:-9px;background:#ffd56a;color:#3a2c10;border-radius:50%;width:15px;height:15px;font:800 10px/15px system-ui,sans-serif;text-align:center}.dgg .gol:hover,.dgg .gol.hl{transform:translate(-50%,-50%) scale(1.4);z-index:6;box-shadow:0 0 0 4px rgba(255,213,106,.6)}
+.dgg .gl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px;font-size:13px}.dgg .gl>span{color:var(--mute,#667)}.dgg .gli{border:1px solid #c9a24a;background:#fff8e6;color:#5a3d00;border-radius:7px;padding:3px 8px;font:inherit;font-size:13px;cursor:pointer}.dgg .gli:hover{background:#ffe9b0}.dgg .gli b{display:inline-block;background:#3a2c10;color:#ffd56a;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;font-size:10px;margin-right:3px}
 .dgg .zh{position:absolute;left:8px;bottom:6px;z-index:7;font:12px/1.2 system-ui,sans-serif;color:#d8c9a3;background:rgba(20,17,12,.75);padding:3px 7px;border-radius:6px;pointer-events:none}
 .dgg .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute,#667);margin:8px 0 2px;align-items:center}.dgg .key i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #ffd100;background:#8b1a1a;vertical-align:-4px;margin-right:5px;box-sizing:border-box}.dgg .key i.o{background:#4a4a4a;border-color:#c9c9c9}
 .dgg .wings{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line,#ccd)}.dgg .wings b{font-size:13px;margin-right:6px}
@@ -156,6 +157,16 @@
     });
   };
 
+  // Gear verdicts outside the dungeon guide (quest rewards): the guide page sets window.GEARCTX.
+  const GCSS = `.gtag{display:inline-block;margin:2px 8px 2px 0;font:700 11.5px/1.3 system-ui,sans-serif;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73;vertical-align:1px}.gtag.gd{background:#e3f6df;color:#1d6b12}.gtag.top{background:#fff1c9;color:#7a5200}.gtag.no{background:rgba(127,127,127,.14);color:#556;font-weight:600}`;
+  const withRl = it => { if (!it || it.rl != null) return it; const m = /(\d+)/.exec(it.req || ''); return Object.assign({}, it, { rl: m ? +m[1] : 0 }) };
+  window.gearTag = it => {
+    const G = window.GEARCTX; if (!G || !it || !G.gsc) return '';
+    if (!document.getElementById('gtag-css')) { const st = document.createElement('style'); st.id = 'gtag-css'; st.textContent = GCSS; document.head.appendChild(st) }
+    if (!window.__gearM) { window.__gearM = bisMaker(G, { items: {} }); loadLoot().then(L => { if (L) window.__gearM = bisMaker(G, L) }) }
+    return bisTag(window.__gearM(withRl(it), +G.level || 0)).replace(/class="bis/g, 'class="gtag');
+  };
+
   window.dungeonGuide = function (root, opt) {
     opt = opt || {}; addCss();
     const pl = +opt.level || 0, key = 'dgsel_' + (opt.key || 'x'); window.__dgLevel = pl;
@@ -211,7 +222,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
 <p><b>Getting there:</b> ${esc(d.how)}${d.route ? ' ' + esc(d.route) : ''}</p><div class="entbox"></div></section>
 <div class="stabs" role="tablist"><button type="button" data-st="map">🗺️ Map and bosses</button><button type="button" data-st="loot">💰 Loot by boss</button><button type="button" data-st="qst">📜 Quests (${cq.length})</button></div>
 <section class="ds sp" data-sp="map"><h3>Map and bosses</h3><div class="fl chips"></div><div class="mbox"><div class="nomap">Loading the map…</div></div>
-<div class="key"><span><i></i>Main boss</span><span><i class="o"></i>Optional boss (rare, or off the main path)</span><span><i style="outline:2px dashed #7fd0ff;outline-offset:1px"></i>Moves around</span><span><i style="background:#2e7d32;border-color:#c8f7c5"></i>Entrance: where you zone in</span><span><b style="border:1px solid #c9a24a;background:#3a2c10;color:#ffd56a;border-radius:4px;padding:0 4px;font-size:11px">⇅ To …</b> Stairs to another floor: click to go there</span><span>Click a spot on the map to zoom in there. Hover a number for the boss fight tips.</span></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}
+<div class="key"><span><i></i>Main boss</span><span><i class="o"></i>Optional boss (rare, or off the main path)</span><span><i style="outline:2px dashed #7fd0ff;outline-offset:1px"></i>Moves around</span><span><i style="background:#2e7d32;border-color:#c8f7c5"></i>Entrance: where you zone in</span><span><b style="border:1px solid #c9a24a;background:#3a2c10;color:#ffd56a;border-radius:4px;padding:0 4px;font-size:11px">A</b> Stairs to another floor: the list above the map says where each one goes</span><span>Click a spot on the map to zoom in there. Hover a number for the boss fight tips.</span></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}
 <p class="ro"><b>Numbers = run order.</b> ${d.forever ? 'This is the order early WoW Forever guides go through the dungeon (not confirmed in game yet).' : 'This is the order most dungeon guides go through it: start at 1 and work up. Gray ones are optional.'}</p><ol class="bl">${bosses.map(b => `<li data-b="${b.i}" class="${b.opt ? 'opt' : ''}"><span class="n">${b.i}</span><div><div class="bn">${b.id ? `<a href="${WH}npc=${b.id}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}${b.lv ? `<span class="lvl">level ${b.lv[0]}${b.lv[1] && b.lv[1] !== b.lv[0] ? '–' + b.lv[1] : ''}</span>` : ''}${b.opt ? '<span class="tag out">Optional</span>' : ''}${b.mv ? `<span class="tag wd">${{ w: 'Wanders', r: 'Rare', e: 'Event' }[b.mv[0]]}</span>` : ''}${pinned.length && !b.xy ? '<span class="tag out" title="No fixed spot on the map">Not on map</span>' : ''}</div><div class="tp">${esc(b.tip)}</div>${b.mv ? `<div class="mv">${b.mv[0] === 'w' ? '↻ ' : ''}${esc(b.mv[1])}</div>` : ''}</div></li>`).join('')}</ol>
 <p class="sub" style="margin-top:8px">${d.fl && d.fl.length ? `${esc(J.pinsrc || '')}. Spots use the game's own map coordinates.${d.fl.length > 1 ? ' Pick a floor above the map; the numbers on each button are the bosses on that floor.' : ''}` : pinned.length ? `${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></section>
 <section class="ds sp" data-sp="loot"><h3>Loot by boss</h3><div class="lootb"><p class="sub">Loading the loot…</p></div></section>
@@ -251,7 +262,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
           fl.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.f === c.f));
           const pins = bosses.filter(b => b.xy && (b.xy[2] || 0) === c.f);
           const [x0, y0, x1, y1] = crop, cw = x1 - x0, ch = y1 - y0;
-          mbox.innerHTML = `<div class="zw"><div class="zs"></div><div class="zl"><img src="${c.src}" alt="Map of ${esc(d.n)}">${(c.drawn ? c.ent || [] : c.f === 0 ? d.ent_xy || [] : []).map(e => `<span class="ent" style="left:${e[0]}%;top:${e[1]}%"><i></i><b>ENTRANCE</b></span>`).join('')}${(c.go || []).map(g => `<button type="button" class="gol" data-go="${g[2]}" style="left:${g[0]}%;top:${g[1]}%" title="Stairs: go to ${esc(g[3])}">⇅ To ${esc(g[3])}</button>`).join('')}${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}${b.mv && b.mv[0] === 'w' ? ' wd' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div><button type="button" class="zx" title="Close the big map">✕ Close</button><span class="zh">Click a spot to zoom in there</span></div>`;
+          mbox.innerHTML = `${(c.go || []).length ? `<div class="gl"><span>Stairs on this floor:</span>${c.go.map((g, k) => `<button type="button" class="gli" data-go="${g[2]}" data-gk="${k}"><b>${'ABCDEFGH'[k]}</b> to ${esc(g[3])}</button>`).join('')}</div>` : ''}<div class="zw"><div class="zs"></div><div class="zl"><img src="${c.src}" alt="Map of ${esc(d.n)}">${(c.drawn ? c.ent || [] : c.f === 0 ? d.ent_xy || [] : []).map(e => `<span class="ent" style="left:${e[0]}%;top:${e[1]}%"><i></i><b>ENTRANCE</b></span>`).join('')}${(c.go || []).map((g, k) => `<button type="button" class="gol" data-go="${g[2]}" data-gk="${k}" style="left:${g[0]}%;top:${g[1]}%" title="Stairs ${'ABCDEFGH'[k]}: to ${esc(g[3])}"><b>${'ABCDEFGH'[k]}</b></button>`).join('')}${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}${b.mv && b.mv[0] === 'w' ? ' wd' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div><button type="button" class="zx" title="Close the big map">✕ Close</button><span class="zh">Click a spot to zoom in there</span></div>`;
           const zw = mbox.querySelector('.zw'), zs = zw.querySelector('.zs'), zl = zw.querySelector('.zl'), img = zl.querySelector('img'); zw.appendChild(tipEl); tipEl.style.display = 'none';
           let zf = null;
           const fit = () => {
@@ -274,6 +285,10 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
           if (img.complete && img.naturalWidth) fit(); else img.addEventListener('load', fit);
           window.addEventListener('resize', () => { if (zw.isConnected) fit() });
           document.addEventListener('keydown', e => { if (e.key === 'Escape' && zw.classList.contains('big')) setBig(false) });
+          const glist = mbox.querySelector('.gl');
+          if (glist) { glist.addEventListener('click', e => { const b = e.target.closest('.gli'); if (!b) return; const tc = cands.find(x => x.f === +b.dataset.go); if (tc) showMap(tc) });
+            glist.addEventListener('mouseover', e => { const b = e.target.closest('.gli'); zl.querySelectorAll('.gol').forEach(g => g.classList.toggle('hl', !!b && g.dataset.gk === b.dataset.gk)) });
+            glist.addEventListener('mouseout', () => zl.querySelectorAll('.gol').forEach(g => g.classList.remove('hl'))) }
           zw.addEventListener('mouseover', e => { const p = e.target.closest('.bp'); if (p) placeTip(p) });
           zw.addEventListener('mouseout', e => { const p = e.target.closest('.bp'); if (p && !p.classList.contains('hl')) tipEl.style.display = 'none' });
           zw.addEventListener('click', e => {

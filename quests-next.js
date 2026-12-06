@@ -54,7 +54,7 @@
 .qg .qh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.qg .wh{display:inline-block;font-weight:700;font-size:14px;padding:6px 12px;border-radius:8px;background:#173d73;color:#fff;text-decoration:none;white-space:nowrap}.qg .wh:hover{background:#1d4f8f}
 .qg .empty{padding:18px;opacity:.75}
 .qg .note{font-size:13px;opacity:.8}
-.qg .rw{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px}.qg .rw h4{margin:0 0 6px;font-size:15px}.qg .rw .row{margin:3px 0}.qg .rw a.it{font-weight:700;text-decoration:none;margin-right:10px;display:inline-block}.qg .cg{color:#c9a227;font-weight:700}.qg .cs{color:#8a8a8a;font-weight:700}.qg .cc{color:#b0683a;font-weight:700}
+.qg .rwi{display:inline-block;margin:2px 12px 2px 0}.qg .rw{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px}.qg .rw h4{margin:0 0 6px;font-size:15px}.qg .rw .row{margin:3px 0}.qg .rw a.it{font-weight:700;text-decoration:none;margin-right:10px;display:inline-block}.qg .cg{color:#c9a227;font-weight:700}.qg .cs{color:#8a8a8a;font-weight:700}.qg .cc{color:#b0683a;font-weight:700}
 .qtt{position:fixed;z-index:9999;max-width:300px;background:#0b1526;color:#eee;border:1px solid #6d7a99;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.5);display:none}`;
   const SVG = {
     start: '<svg viewBox="0 0 24 24"><path d="M10 2h4l-1 13h-2z" fill="#ffd200" stroke="#3a2a00" stroke-width="1.3"/><circle cx="12" cy="19.5" r="2.4" fill="#ffd200" stroke="#3a2a00" stroke-width="1.3"/></svg>',
@@ -122,8 +122,9 @@
       const RW = D.rw.q, RI = D.rw.items;
       const ilink = id => { const it = RI[id]; return it ? `<a class="it" data-it="${id}" href="${WH}item=${id}" target="_blank" rel="noopener" style="color:${QCL[it.q] || 'inherit'}">${esc(it.n)}</a>` : `<a class="it" href="${WH}item=${id}" target="_blank" rel="noopener">Item ${id}</a>` };
       const rewards = i => { const r = RW[i]; if (!r) return ''; const rows = [];
-        if (r.items && r.items.length) rows.push(`<div class="row"><b>You get:</b> ${r.items.map(ilink).join('')}</div>`);
-        if (r.choice && r.choice.length) rows.push(`<div class="row"><b>Choose one:</b> ${r.choice.map(ilink).join('')}</div>`);
+        const gt = id => window.gearTag && RI[id] && RI[id].slot && RI[id].slot !== 'Non-equippable' ? window.gearTag(RI[id]) : '';
+        if (r.items && r.items.length) rows.push(`<div class="row"><b>You get:</b> ${r.items.map(id => `<span class="rwi">${ilink(id)}${gt(id)}</span>`).join('')}</div>`);
+        if (r.choice && r.choice.length) rows.push(`<div class="row"><b>Choose one:</b> ${r.choice.map(id => `<span class="rwi">${ilink(id)}${gt(id)}</span>`).join('')}</div>`);
         if (r.money) rows.push(`<div class="row"><b>Money:</b> ${coins(r.money)}</div>`);
         if (r.rep && r.rep.length) rows.push(`<div class="row"><b>Reputation:</b> ${r.rep.map(x => esc(x[0]) + ' +' + x[1]).join(', ')}</div>`);
         return rows.length ? `<div class="rw"><h4>Rewards</h4>${rows.join('')}</div>` : '' };

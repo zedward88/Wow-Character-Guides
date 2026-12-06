@@ -641,7 +641,7 @@ const render=k=>{main.innerHTML=(k==='rot'||k==='tal'?'':(pre[k]||''))+(k==='min
 const tabs={dguide:document.getElementById('t-dguide'),zone:document.getElementById('t-zone'),prof:document.getElementById('t-prof'),arm:document.getElementById('t-arm'),ah:document.getElementById('t-ah'),qst:document.getElementById('t-qst'),sb:document.getElementById('t-sb'),mine:document.getElementById('t-mine'),rot:document.getElementById('t-rot'),tal:document.getElementById('t-tal'),enh:document.getElementById('t-enh'),dg:document.getElementById('t-dg')};
 const pick=k=>{for(const [n,b] of Object.entries(tabs))b.setAttribute('aria-selected',n===k);render(k);if(k==='tal'){const go=()=>talentTab(document.getElementById('troot'),{cls:'warrior',level:ARM.level||PLAN.level,checked:PLAN.checked,now:Object.fromEntries((ARMX.specs||[]).flatMap(x=>x.t.map(t=>[t[0],t[2]]))),plans:[TPLAN],key:'w'});window.talentTab?go():addEventListener('load',go);fix39(document.getElementById('troot'))}if(k==='zone'){const go=()=>{const P=PROF.find(p=>p.n==='Skinning');zoneTab(document.getElementById('zroot'),{cls:'Warrior',level:ARM.level||PLAN.level,key:'zwarrior',zones:PLAN.zones,gear:Object.keys(I),profs:PROF.map(p=>({n:p.n,cur:p.cur,cap:p.cap})),skinUrl:P?'https://zedward88.github.io/Wow-Character-Guides/skinning-planner.html?embed=1&level='+(ARM.level||20)+'&skill='+(P.cur||1)+'&spec=melee':null})};window.zoneTab?go():addEventListener('load',go)}if(k==='dguide'){const go=()=>dungeonGuide(document.getElementById('dgroot'),{cls:'Warrior',level:ARM.level||PLAN.level,key:'warrior',gear:{gsc:GSC,I,wl,cls:'Warrior',label:GW.label,eq:Object.entries(ARM.gear||{}).map(([k,t])=>[GSLOT[k],t]).filter(e=>e[0])}});window.dungeonGuide?go():addEventListener('load',go)}if(k==='qst'){const go=()=>questTab(document.getElementById('qroot'),{cls:"Warrior",level:ARM.level||0,key:"w"});window.questTab?go():addEventListener('load',go)}};
 tabs.dguide.onclick=()=>pick('dguide');tabs.arm.onclick=()=>pick('arm');tabs.zone.onclick=()=>pick('zone');tabs.prof.onclick=()=>pick('prof');tabs.ah.onclick=()=>pick('ah');tabs.qst.onclick=()=>pick('qst');tabs.sb.onclick=()=>pick('sb');tabs.mine.onclick=()=>pick('mine');tabs.rot.onclick=()=>pick('rot');tabs.tal.onclick=()=>pick('tal');tabs.enh.onclick=()=>pick('enh');tabs.dg.onclick=()=>pick('dg');
-let start='mine';try{start=localStorage.getItem('wtab')||'mine'}catch(e){}
+window.GEARCTX={gsc:GSC,I,wl,cls:'Warrior',label:GW.label,level:ARM.level||PLAN.level,eq:Object.entries(ARM.gear||{}).map(([k,t])=>[GSLOT[k],t]).filter(e=>e[0])};let start='mine';try{start=localStorage.getItem('wtab')||'mine'}catch(e){}
 pick(tabs[start]?start:'mine');
 const tt=document.getElementById('tt');
 const tip=id=>{const x=I[id];const [n,q,slot,type,arm,stats,eq,req]=x;let h=`<div class="n q${q}">${esc(n)}</div><div>Binds when picked up</div><div class="r"><span>${slot}</span><span>${type}</span></div>`;
@@ -665,9 +665,9 @@ window.fbSend=async e=>{e.preventDefault();const t=document.getElementById('fbt'
  catch(err){n.textContent='Could not send. Check your connection and try again.';b.disabled=false;b.textContent='Send'}
  return false};
 </script>
-<script src="https://zedward88.github.io/Wow-Character-Guides/quests-next.js?v=4"></script>
+<script src="https://zedward88.github.io/Wow-Character-Guides/quests-next.js?v=5"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/profroute.js?v=6"></script>
-<script src="https://zedward88.github.io/Wow-Character-Guides/dungeon.js?v=17"></script>
+<script src="https://zedward88.github.io/Wow-Character-Guides/dungeon.js?v=18"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/zone.js?v=28"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/talents.js"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/trainers.js"></script>
