@@ -1,0 +1,27 @@
+name: Talent trees from TalentsForever
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p data/talents
+          UA="Mozilla/5.0 (WoW Forever guides; github.com/zedward88/Wow-Character-Guides)"
+          for c in shaman paladin hunter mage warrior druid; do
+            curl -sfL -A "$UA" -o data/talents/$c.json https://talentsforever.com/export/$c.json || echo "fail $c"
+            curl -sfL -A "$UA" -o data/talents/$c-leveling.html https://talentsforever.com/$c/leveling || echo "fail lev $c"
+            sleep 2
+          done
+          curl -sfL -A "$UA" -o data/talents/data-page.html https://talentsforever.com/data || true
+          ls -la data/talents
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/talents
+          git commit -m "Talent trees from TalentsForever (CC BY 4.0)" || true
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
