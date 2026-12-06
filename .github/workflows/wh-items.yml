@@ -1,0 +1,20 @@
+name: Slowly add missing Forever items (Wowhead, small batches)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/wh_items.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/loot_items.json data/dungeon_loot.json
+          git commit -m "Add a batch of missing Forever items" || true
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
