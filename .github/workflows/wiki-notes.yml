@@ -1,0 +1,18 @@
+name: Quest tips from Warcraft Wiki
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/wiki_notes.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/wiki_notes.json
+          git commit -m "Quest tips from Warcraft Wiki" || true
+          git push
