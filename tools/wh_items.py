@@ -19,7 +19,9 @@ def fetch(iid):
 def parse(j):
     t = j.get('tooltip') or ''
     t = re.sub(r'<br\s*/?>|</tr>|</table>|</div>|</p>', '\n', t)
+    t = re.sub(r'<table', '\n<table', t)
     t = re.sub(r'</td>\s*<th[^>]*>', '\t', t)
+    t = re.sub(r'</td>', '\n', t)
     lines = [x for x in (H.unescape(re.sub(r'<[^>]+>', '', y)).strip() for y in t.split('\n')) if x]
     o = {'n': j.get('name'), 'q': QN.get(j.get('quality')), 'icon': j.get('icon'), 'stats': [], 'spells': [], 'src': 'wowhead'}
     for x in lines[1:]:
@@ -38,9 +40,11 @@ def parse(j):
         elif x.startswith('Item Level'):
             m = re.search(r'(\d+)', x); o['ilvl'] = int(m.group(1)) if m else None
         elif x.startswith('"') and x.endswith('"'): o['desc'] = x.strip('"')
-    if not o.get('slot'):
+    if re.match(r'^(Pattern|Plans|Recipe|Schematic|Formula|Manual|Design):', o['n'] or ''):
+        o = {k: v for k, v in o.items() if k in ('n', 'q', 'icon', 'src', 'bind', 'req', 'ilvl')}
+        o.update({'slot': 'Non-equippable', 'cls': 'Recipe', 'stats': [], 'spells': [x for x in lines if x.startswith('Use: Teaches')][:1]})
+    elif not o.get('slot'):
         o['slot'] = 'Non-equippable'
-        if re.match(r'^(Pattern|Plans|Recipe|Schematic|Formula|Manual):', o['n'] or ''): o['cls'] = 'Recipe'
     return o
 
 
