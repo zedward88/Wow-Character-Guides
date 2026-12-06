@@ -1,51 +1,417 @@
 {
  "Cooking": {
-  "src": "Recipe colors from the WoW Forever client data (metabot.gg). Recipe vendors from Blizzard's API.",
+  "src": "Recipe colors (the chevrons) from the WoW Forever client data (metabot.gg). Recipe vendors from Blizzard's API.",
   "intro": "Left column: the cheapest way, using as few reagents as possible. Middle: other recipes that still give skill points, handy when your bags already hold that meat. Right: recipes that burn extra spices or go grey fast, so only make them if you'll eat the food.",
   "rows": [
-   {"r": "1-50", "best": {"n": "Roasted Boar Meat", "mats": "1 Chunk of Boar Meat", "from": "Known from the start", "why": "One meat, no spice. Boars are in every starting zone."},
-    "alt": [{"n": "Charred Wolf Meat", "mats": "1 Stringy Wolf Meat", "from": "Known from the start"},
-            {"n": "Brilliant Smallfish", "mats": "1 Raw Brilliant Smallfish", "from": "Recipe: Tharynn Bouden, Elwynn Forest (40c)"},
-            {"n": "Beer Basted Boar Ribs", "mats": "1 Crag Boar Rib + 1 Rhapsody Malt", "from": "Recipe: Kendor Kabonka, Stormwind"}],
-    "skip": [{"n": "Tasty Raptor Bites", "why": "4 Mild Spices each, grey at 75"},
-             {"n": "Peace Tea, Skywall Souffle, Venomous Smoothie", "why": "several reagents, grey at 45"}],
-    "note": "Train Journeyman at 50 so you don't stall at 75."},
-   {"r": "50-85", "best": {"n": "Smoked Bear Meat", "mats": "1 Bear Meat", "from": "Recipe: Drac Roughcut, Thelsamar, Loch Modan", "why": "One meat, no spice, and it stays useful until 100."},
-    "alt": [{"n": "Roasted Boar Meat", "mats": "1 Chunk of Boar Meat", "from": "Keep going: green until 85"},
-            {"n": "Goretusk Liver Pie", "mats": "1 Goretusk Liver + 1 Mild Spices", "from": "Recipe: Kendor Kabonka, Stormwind (Westfall boars)"},
-            {"n": "Longjaw Mud Snapper", "mats": "1 Raw Longjaw Mud Snapper", "from": "Recipe: Tharynn Bouden, Elwynn (if you fish)"},
-            {"n": "Loch Frenzy Delight", "mats": "1 Raw Loch Frenzy + 1 Mild Spices", "from": "Recipe: Khara Deepwater, Loch Modan"}],
-    "skip": [{"n": "Herb Baked Egg", "why": "goes grey at 85, no better than boar meat"},
-             {"n": "Breakfast Omelette", "why": "4 Mild Spices each, grey at 95"}]},
-   {"r": "85-120", "best": {"n": "Crocolisk Steak", "mats": "1 Crocolisk Meat + 1 Mild Spices", "from": "Recipe: Kendor Kabonka, Stormwind", "why": "Crocs are all over Loch Modan and the Wetlands where you quest. Orange until 120."},
-    "alt": [{"n": "Smoked Bear Meat", "mats": "1 Bear Meat", "from": "Green until 100"},
-            {"n": "Seasoned Wolf Kabob (from 100)", "mats": "2 Lean Wolf Flank + 1 Mild Spices, makes 3", "from": "Recipe: Kendor Kabonka, Stormwind (Duskwood and Redridge wolves)"},
-            {"n": "Redridge Goulash (from 100)", "mats": "1 Crisp Spider Meat + 1 Tough Condor Meat", "from": "Recipe: Kendor Kabonka, Stormwind"},
-            {"n": "Cooked Crab Claw", "mats": "1 Crawler Claw + 1 Mild Spices", "from": "Recipe: Kendor Kabonka, Stormwind"},
-            {"n": "Bristle Whisker Catfish (from 100)", "mats": "1 raw fish", "from": "Recipe: Lindea Rabonne, Southshore (if you fish)"}],
-    "skip": [{"n": "Royal Tea, Slimy Smoothie", "why": "extra reagents, grey within 20 points"},
-             {"n": "Westfall Stew", "why": "3 different meats for one dish"}]},
-   {"r": "120-175", "best": {"n": "Curiously Tasty Omelet", "mats": "1 Raptor Egg + 1 Hot Spices", "from": "Recipe: Kendor Kabonka, Stormwind (Wetlands raptors drop the eggs)", "why": "One egg and one cheap spice, orange until 170."},
-    "alt": [{"n": "Big Bear Steak", "mats": "1 Big Bear Meat + 1 Hot Spices", "from": "Recipe: Ulthaan, Astranaar, Ashenvale"},
-            {"n": "Gooey Spider Cake", "mats": "2 Gooey Spider Leg + 1 Hot Spices", "from": "Recipe: Kendor Kabonka, Stormwind (Duskwood spiders)"},
-            {"n": "Crocolisk Gumbo", "mats": "1 Tender Crocolisk Meat + 1 Hot Spices", "from": "Recipe: Kendor Kabonka, Stormwind"},
-            {"n": "Lean Venison", "mats": "1 Stag Meat + 4 Mild Spices, makes 2", "from": "Recipe: Ulthaan, Astranaar, Ashenvale"}],
-    "skip": [{"n": "Succulent Pork Ribs", "why": "2 ribs for one point, goes green at 130"},
-             {"n": "Cookie's Feast, Mrrggl Smrrthle", "why": "rare reagents, grey within 20 points"}],
-    "note": "At 125 buy the Expert Cookbook from Shandrina in Astranaar, Ashenvale, and read it (cap 225)."},
-   {"r": "175-225", "best": {"n": "Roast Raptor", "mats": "1 Raptor Flesh + 1 Hot Spices", "from": "Recipe: Hammon Karwn, Refuge Pointe, Arathi Highlands", "why": "Raptors in Arathi and Stranglethorn drop plenty of flesh, orange until 215."},
-    "alt": [{"n": "Barbecued Buzzard Wing", "mats": "1 Buzzard Wing + 1 Hot Spices", "from": "Recipe: Narj Deepslice, Arathi Highlands"},
-            {"n": "Mithril Head Trout", "mats": "1 raw fish", "from": "Recipe: Lindea Rabonne, Southshore (if you fish)"},
-            {"n": "Giant Clam Scorcho", "mats": "1 Giant Clam Meat + 1 Hot Spices", "from": "Recipe: Kelsey Yance, Booty Bay"},
-            {"n": "Hot Wolf Ribs", "mats": "1 Red Wolf Meat + 1 Hot Spices", "from": "Recipe: Vivianna, Feathermoon, Feralas"}],
-    "skip": [{"n": "Bear Brisket, Giant Scrambled Eggs", "why": "3–4 spices each and grey within 45 points"},
-             {"n": "Rockscale Cod", "why": "goes yellow at 190, only a couple of points"}]},
-   {"r": "225-300", "best": {"n": "Spotted Yellowtail", "mats": "1 raw fish", "from": "Recipe: Gikkix, Gadgetzan, Tanaris", "why": "No spice at all. Buy the fish if you don't fish."},
-    "alt": [{"n": "Monster Omelet", "mats": "1 Giant Egg + 2 Soothing Spices", "from": "Recipe: Malygen, Felwood"},
-            {"n": "Tender Wolf Steak", "mats": "1 Tender Wolf Meat + 1 Soothing Spices", "from": "Recipe: Truk Wildbeard, The Hinterlands"},
-            {"n": "Filet of Redgill", "mats": "1 raw fish", "from": "Recipe: Kelsey Yance, Booty Bay"}],
-    "skip": [{"n": "Raptor Rouladen, Savory Stag Sliders", "why": "2 meats + 3–4 spices, grey at 245"}],
-    "note": "Artisan comes from the quest Clamlette Surprise (Dirge Quikcleave, Gadgetzan) at skill 225 and level 35."}
-  ]
+   {
+    "r": "1-50",
+    "best": {
+     "n": "Roasted Boar Meat",
+     "mats": "1 Chunk of Boar Meat",
+     "from": "Known from the start",
+     "why": "One meat, no spice. Boars are in every starting zone.",
+     "c": [
+      1,
+      45,
+      65,
+      85
+     ]
+    },
+    "alt": [
+     {
+      "n": "Charred Wolf Meat",
+      "mats": "1 Stringy Wolf Meat",
+      "from": "Known from the start",
+      "c": [
+       1,
+       45,
+       65,
+       85
+      ]
+     },
+     {
+      "n": "Brilliant Smallfish",
+      "mats": "1 Raw Brilliant Smallfish",
+      "from": "Recipe: Tharynn Bouden, Elwynn Forest (40c)",
+      "c": [
+       1,
+       45,
+       65,
+       85
+      ]
+     },
+     {
+      "n": "Beer Basted Boar Ribs",
+      "mats": "1 Crag Boar Rib + 1 Rhapsody Malt",
+      "from": "Recipe: Kendor Kabonka, Stormwind",
+      "c": [
+       25,
+       60,
+       80,
+       100
+      ]
+     }
+    ],
+    "skip": [
+     {
+      "n": "Tasty Raptor Bites",
+      "why": "4 Mild Spices each, grey at 75"
+     },
+     {
+      "n": "Peace Tea, Skywall Souffle, Venomous Smoothie",
+      "why": "several reagents, grey at 45"
+     }
+    ],
+    "note": "Train Journeyman at 50 so you don't stall at 75."
+   },
+   {
+    "r": "50-85",
+    "best": {
+     "n": "Smoked Bear Meat",
+     "mats": "1 Bear Meat",
+     "from": "Recipe: Drac Roughcut, Thelsamar, Loch Modan",
+     "why": "One meat, no spice, and it stays useful until 100.",
+     "c": [
+      40,
+      80,
+      100,
+      120
+     ]
+    },
+    "alt": [
+     {
+      "n": "Roasted Boar Meat",
+      "mats": "1 Chunk of Boar Meat",
+      "from": "Keep going: green until 85",
+      "c": [
+       1,
+       45,
+       65,
+       85
+      ]
+     },
+     {
+      "n": "Goretusk Liver Pie",
+      "mats": "1 Goretusk Liver + 1 Mild Spices",
+      "from": "Recipe: Kendor Kabonka, Stormwind (Westfall boars)",
+      "c": [
+       50,
+       90,
+       110,
+       130
+      ]
+     },
+     {
+      "n": "Longjaw Mud Snapper",
+      "mats": "1 Raw Longjaw Mud Snapper",
+      "from": "Recipe: Tharynn Bouden, Elwynn (if you fish)",
+      "c": [
+       50,
+       90,
+       110,
+       130
+      ]
+     },
+     {
+      "n": "Loch Frenzy Delight",
+      "mats": "1 Raw Loch Frenzy + 1 Mild Spices",
+      "from": "Recipe: Khara Deepwater, Loch Modan",
+      "c": [
+       50,
+       90,
+       110,
+       130
+      ]
+     }
+    ],
+    "skip": [
+     {
+      "n": "Herb Baked Egg",
+      "why": "goes grey at 85, no better than boar meat"
+     },
+     {
+      "n": "Breakfast Omelette",
+      "why": "4 Mild Spices each, grey at 95"
+     }
+    ]
+   },
+   {
+    "r": "85-120",
+    "best": {
+     "n": "Crocolisk Steak",
+     "mats": "1 Crocolisk Meat + 1 Mild Spices",
+     "from": "Recipe: Kendor Kabonka, Stormwind",
+     "why": "Crocs are all over Loch Modan and the Wetlands where you quest. Orange until 120.",
+     "c": [
+      80,
+      120,
+      140,
+      160
+     ]
+    },
+    "alt": [
+     {
+      "n": "Smoked Bear Meat",
+      "mats": "1 Bear Meat",
+      "from": "Green until 100",
+      "c": [
+       40,
+       80,
+       100,
+       120
+      ]
+     },
+     {
+      "n": "Seasoned Wolf Kabob (from 100)",
+      "mats": "2 Lean Wolf Flank + 1 Mild Spices, makes 3",
+      "from": "Recipe: Kendor Kabonka, Stormwind (Duskwood and Redridge wolves)",
+      "c": [
+       100,
+       140,
+       160,
+       180
+      ]
+     },
+     {
+      "n": "Redridge Goulash (from 100)",
+      "mats": "1 Crisp Spider Meat + 1 Tough Condor Meat",
+      "from": "Recipe: Kendor Kabonka, Stormwind",
+      "c": [
+       100,
+       135,
+       155,
+       175
+      ]
+     },
+     {
+      "n": "Cooked Crab Claw",
+      "mats": "1 Crawler Claw + 1 Mild Spices",
+      "from": "Recipe: Kendor Kabonka, Stormwind",
+      "c": [
+       85,
+       125,
+       145,
+       165
+      ]
+     },
+     {
+      "n": "Bristle Whisker Catfish (from 100)",
+      "mats": "1 raw fish",
+      "from": "Recipe: Lindea Rabonne, Southshore (if you fish)",
+      "c": [
+       100,
+       140,
+       160,
+       180
+      ]
+     }
+    ],
+    "skip": [
+     {
+      "n": "Royal Tea, Slimy Smoothie",
+      "why": "extra reagents, grey within 20 points"
+     },
+     {
+      "n": "Westfall Stew",
+      "why": "3 different meats for one dish"
+     }
+    ]
+   },
+   {
+    "r": "120-175",
+    "best": {
+     "n": "Curiously Tasty Omelet",
+     "mats": "1 Raptor Egg + 1 Hot Spices",
+     "from": "Recipe: Kendor Kabonka, Stormwind (Wetlands raptors drop the eggs)",
+     "why": "One egg and one cheap spice, orange until 170.",
+     "c": [
+      130,
+      170,
+      190,
+      210
+     ]
+    },
+    "alt": [
+     {
+      "n": "Big Bear Steak",
+      "mats": "1 Big Bear Meat + 1 Hot Spices",
+      "from": "Recipe: Ulthaan, Astranaar, Ashenvale",
+      "c": [
+       110,
+       150,
+       170,
+       190
+      ]
+     },
+     {
+      "n": "Gooey Spider Cake",
+      "mats": "2 Gooey Spider Leg + 1 Hot Spices",
+      "from": "Recipe: Kendor Kabonka, Stormwind (Duskwood spiders)",
+      "c": [
+       110,
+       150,
+       170,
+       190
+      ]
+     },
+     {
+      "n": "Crocolisk Gumbo",
+      "mats": "1 Tender Crocolisk Meat + 1 Hot Spices",
+      "from": "Recipe: Kendor Kabonka, Stormwind",
+      "c": [
+       120,
+       160,
+       180,
+       200
+      ]
+     },
+     {
+      "n": "Lean Venison",
+      "mats": "1 Stag Meat + 4 Mild Spices, makes 2",
+      "from": "Recipe: Ulthaan, Astranaar, Ashenvale",
+      "c": [
+       110,
+       150,
+       170,
+       190
+      ]
+     }
+    ],
+    "skip": [
+     {
+      "n": "Succulent Pork Ribs",
+      "why": "2 ribs for one point, goes green at 130"
+     },
+     {
+      "n": "Cookie's Feast, Mrrggl Smrrthle",
+      "why": "rare reagents, grey within 20 points"
+     }
+    ],
+    "note": "At 125 buy the Expert Cookbook from Shandrina in Astranaar, Ashenvale, and read it (cap 225)."
+   },
+   {
+    "r": "175-225",
+    "best": {
+     "n": "Roast Raptor",
+     "mats": "1 Raptor Flesh + 1 Hot Spices",
+     "from": "Recipe: Hammon Karwn, Refuge Pointe, Arathi Highlands",
+     "why": "Raptors in Arathi and Stranglethorn drop plenty of flesh, orange until 215.",
+     "c": [
+      175,
+      215,
+      235,
+      255
+     ]
+    },
+    "alt": [
+     {
+      "n": "Barbecued Buzzard Wing",
+      "mats": "1 Buzzard Wing + 1 Hot Spices",
+      "from": "Recipe: Narj Deepslice, Arathi Highlands",
+      "c": [
+       175,
+       215,
+       235,
+       255
+      ]
+     },
+     {
+      "n": "Mithril Head Trout",
+      "mats": "1 raw fish",
+      "from": "Recipe: Lindea Rabonne, Southshore (if you fish)",
+      "c": [
+       175,
+       215,
+       235,
+       255
+      ]
+     },
+     {
+      "n": "Giant Clam Scorcho",
+      "mats": "1 Giant Clam Meat + 1 Hot Spices",
+      "from": "Recipe: Kelsey Yance, Booty Bay",
+      "c": [
+       175,
+       215,
+       235,
+       255
+      ]
+     },
+     {
+      "n": "Hot Wolf Ribs",
+      "mats": "1 Red Wolf Meat + 1 Hot Spices",
+      "from": "Recipe: Vivianna, Feathermoon, Feralas",
+      "c": [
+       175,
+       215,
+       235,
+       255
+      ]
+     }
+    ],
+    "skip": [
+     {
+      "n": "Bear Brisket, Giant Scrambled Eggs",
+      "why": "3–4 spices each and grey within 45 points"
+     },
+     {
+      "n": "Rockscale Cod",
+      "why": "goes yellow at 190, only a couple of points"
+     }
+    ]
+   },
+   {
+    "r": "225-300",
+    "best": {
+     "n": "Spotted Yellowtail",
+     "mats": "1 raw fish",
+     "from": "Recipe: Gikkix, Gadgetzan, Tanaris",
+     "why": "No spice at all. Buy the fish if you don't fish.",
+     "c": [
+      225,
+      265,
+      285,
+      305
+     ]
+    },
+    "alt": [
+     {
+      "n": "Monster Omelet",
+      "mats": "1 Giant Egg + 2 Soothing Spices",
+      "from": "Recipe: Malygen, Felwood",
+      "c": [
+       225,
+       265,
+       285,
+       305
+      ]
+     },
+     {
+      "n": "Tender Wolf Steak",
+      "mats": "1 Tender Wolf Meat + 1 Soothing Spices",
+      "from": "Recipe: Truk Wildbeard, The Hinterlands"
+     },
+     {
+      "n": "Filet of Redgill",
+      "mats": "1 raw fish",
+      "from": "Recipe: Kelsey Yance, Booty Bay",
+      "c": [
+       225,
+       265,
+       285,
+       305
+      ]
+     }
+    ],
+    "skip": [
+     {
+      "n": "Raptor Rouladen, Savory Stag Sliders",
+      "why": "2 meats + 3–4 spices, grey at 245"
+     }
+    ],
+    "note": "Artisan comes from the quest Clamlette Surprise (Dirge Quikcleave, Gadgetzan) at skill 225 and level 35."
+   }
+  ],
+  "chev": "The arrows match your Cooking window: double orange = a skill point every time, yellow = usually, green = only sometimes, no arrow = grey, no points. They update with your skill. Recipes marked 'learn at X' need that much skill first."
  }
 }
