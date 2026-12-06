@@ -158,6 +158,7 @@ td.lvl{font:700 16px Cinzel,serif;white-space:nowrap;width:90px}
       <button role="tab" id="t-prof" aria-selected="false">Professions</button>
       <button role="tab" id="t-ah" aria-selected="false">Auction House</button>
       <button role="tab" id="t-sb" aria-selected="false">Sleeping Bag</button>
+      <button role="tab" id="t-qst" aria-selected="false">Quests</button>
     </nav>
   </div>
   <div class="rcol">
@@ -545,10 +546,10 @@ const ROTG=["Before the pull", "Single target", "Multiple mobs", "Mana", "Stayin
 const rotTable=()=>pre.rot+`<div class="callout"><b>Frost keeps you safe:</b> almost everything you cast slows or freezes the mob, so it rarely reaches you. When a mob is frozen, Ice Lance hits it three times harder. The last box in each range says what changes in a dungeon.</div>`+ROT.map(r=>`<section class="bracket"><div class="bh"><h2>Levels ${r.lv}: ${r.t}</h2><p>New: ${r.nw}</p></div><div class="boxes">${ROTG.map(g=>`<div class="box ${g==='In a dungeon'?'riv':(g==="Staying alive"?'heal':'')}"><h3>${g}</h3><ol class="rot">${(r.b[g]||[]).map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('')}</div></section>`).join('')+`<p class="note">Sources: Mobalytics' and Wowhead's WoW Forever Frost Mage leveling guides.</p>`;
 const PROFCUR=Object.fromEntries((ARM.prof||[]).map(p=>{const m=p.match(/^(.*) (\d+)\/(\d+)$/);return m?[m[1],+m[2]]:[p,0]}));const need=q=>{const c=PROFCUR[q[0]];if(c==null)return `<span class="need">Needs ${q[0]} ${q[1]}. You don't have ${q[0]} yet: this shows up for real once you learn it.</span>`;return c<q[1]?`<span class="need">Get your ${q[0]} to ${q[1]} first (you're at ${c}). The guide catches up as you level it.</span>`:''};
 const mineTable=()=>`<div class="callout"><b>${esc(ARM.name)} · level ${PLAN.level}</b>, armory checked ${PLAN.checked}. Questing: <b>${PLAN.zones}</b>. Next dungeon: <b>${PLAN.next}</b>.<div class="note">Wearing: ${PLAN.now}</div><div class="note">Professions: ${PLAN.prof}</div><div class="note">Bags: ${PLAN.bags}</div></div>`+STEPS.map(st=>`<section class="bracket"><div class="bh"><h2>Level ${st.lv}</h2><p>${st.t}</p></div><div class="boxes">${GROUPS.map(([g,ts])=>{const rs=st.rows.filter(r=>ts.includes(r[0])).sort((x,y)=>ts.length>1?0:sord(x[1])-sord(y[1]));return `<div class="box ${g==="Weapon, off-hand and wand"?'heal':(g==='Gear'?'':'riv')}"><h3>${g}</h3>${rs.length?rs.map(r=>`<span class="it">${ts.length>1?`<span class="sl">${r[0]}</span> `:slchip(r[1])}${link(r[1])}${badge(r[1])}<br><span class="src">${r[2]}</span>${r[3]?need(r[3]):''}</span>`).join(''):`<span class="src">${(st.empty&&st.empty[g])||'Nothing new to target at this level.'}</span>`}</div>`}).join('')}</div></section>`).join('');
-const render=k=>{main.innerHTML=(k==='rot'||k==='tal'?'':(pre[k]||''))+(k==='mine'?mineTable():k==='rot'?rotTable():k==='tal'?talTable():k==='ah'?ahTable():k==='sb'?sbTable():k==='arm'?armTable():k==='prof'?profTabs():k==='enh'?table2(ENH.flatMap(b=>b.rows),'Gear by the level you can wear it','Columns group the gear slots. Each item is tagged Dungeon, Quest or Tailoring.'):DG.map(dtable).join(''));try{localStorage.setItem('mtab',k)}catch(e){}};
-const tabs={prof:document.getElementById('t-prof'),arm:document.getElementById('t-arm'),ah:document.getElementById('t-ah'),sb:document.getElementById('t-sb'),mine:document.getElementById('t-mine'),rot:document.getElementById('t-rot'),tal:document.getElementById('t-tal'),enh:document.getElementById('t-enh'),dg:document.getElementById('t-dg')};
-const pick=k=>{for(const [n,b] of Object.entries(tabs))b.setAttribute('aria-selected',n===k);render(k)};
-tabs.arm.onclick=()=>pick('arm');tabs.prof.onclick=()=>pick('prof');tabs.ah.onclick=()=>pick('ah');tabs.sb.onclick=()=>pick('sb');tabs.mine.onclick=()=>pick('mine');tabs.rot.onclick=()=>pick('rot');tabs.tal.onclick=()=>pick('tal');tabs.enh.onclick=()=>pick('enh');tabs.dg.onclick=()=>pick('dg');
+const render=k=>{main.innerHTML=(k==='rot'||k==='tal'?'':(pre[k]||''))+(k==='mine'?mineTable():k==='rot'?rotTable():k==='tal'?talTable():k==='ah'?ahTable():k==='qst'?'<div id="qroot"></div>':k==='sb'?sbTable():k==='arm'?armTable():k==='prof'?profTabs():k==='enh'?table2(ENH.flatMap(b=>b.rows),'Gear by the level you can wear it','Columns group the gear slots. Each item is tagged Dungeon, Quest or Tailoring.'):DG.map(dtable).join(''));try{localStorage.setItem('mtab',k)}catch(e){}};
+const tabs={prof:document.getElementById('t-prof'),arm:document.getElementById('t-arm'),ah:document.getElementById('t-ah'),qst:document.getElementById('t-qst'),sb:document.getElementById('t-sb'),mine:document.getElementById('t-mine'),rot:document.getElementById('t-rot'),tal:document.getElementById('t-tal'),enh:document.getElementById('t-enh'),dg:document.getElementById('t-dg')};
+const pick=k=>{for(const [n,b] of Object.entries(tabs))b.setAttribute('aria-selected',n===k);render(k);if(k==='qst'){const go=()=>questTab(document.getElementById('qroot'),{cls:"Mage",level:ARM.level||0,key:"m"});window.questTab?go():addEventListener('load',go)}};
+tabs.arm.onclick=()=>pick('arm');tabs.prof.onclick=()=>pick('prof');tabs.ah.onclick=()=>pick('ah');tabs.qst.onclick=()=>pick('qst');tabs.sb.onclick=()=>pick('sb');tabs.mine.onclick=()=>pick('mine');tabs.rot.onclick=()=>pick('rot');tabs.tal.onclick=()=>pick('tal');tabs.enh.onclick=()=>pick('enh');tabs.dg.onclick=()=>pick('dg');
 let start='mine';try{start=localStorage.getItem('mtab')||'mine'}catch(e){}
 pick(tabs[start]?start:'mine');
 const tt=document.getElementById('tt');
@@ -573,5 +574,6 @@ window.fbSend=async e=>{e.preventDefault();const t=document.getElementById('fbt'
  catch(err){n.textContent='Could not send. Check your connection and try again.';b.disabled=false;b.textContent='Send'}
  return false};
 </script>
+<script src="https://zedward88.github.io/Wow-Character-Guides/quests.js"></script>
 </body>
 </html>
