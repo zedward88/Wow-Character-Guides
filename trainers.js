@@ -40,6 +40,11 @@
   const rankOf = sub => { for (let i = 4; i >= 2; i--) if (sub.includes(RANKS[i]) || (i === 4 && sub.includes('Master'))) return i; return 0 };
   function nextRank(cap) { return cap <= 75 ? 2 : cap <= 150 ? 3 : cap <= 225 ? 4 : 0 }
   const INFO = { 1: [1, 5, 75], 2: [50, 10, 150], 3: [125, 20, 225], 4: [200, 35, 300] };
+  const SEC = {
+    'Cooking': { 3: { book: 'Expert Cookbook', item: 16072, who: { n: 'Shandrina', sub: 'Sells the Expert Cookbook', z: 331, zn: 'Ashenvale', x: 49.48, y: 67.09, id: 3955 } }, 4: { quest: 'Clamlette Surprise', qid: 6610, lv: 35, who: { n: 'Dirge Quikcleave', sub: 'Gives the Artisan Cooking quest', z: 440, zn: 'Tanaris (Gadgetzan)', x: 52.63, y: 28.11, id: 8125 } } },
+    'First Aid': { 3: { book: 'Expert First Aid - Under Wraps', item: 16084, who: { n: 'Deneb Walker', sub: 'Sells the Expert First Aid book', z: 45, zn: 'Arathi Highlands (Stromgarde)', x: 26.97, y: 58.83, id: 2805 } }, 4: { quest: 'Triage', qid: 6624, lv: 35, who: { n: 'Doctor Gustaf VanHowzen', sub: 'Gives the Artisan First Aid quest', z: 15, zn: 'Dustwallow Marsh (Theramore)', x: 67.76, y: 48.97, id: 12939 } } },
+    'Fishing': { 3: { book: 'Expert Fishing - The Bass and You', item: 16083, lv: 20, who: { n: 'Old Man Heming', sub: 'Sells the Expert Fishing book', z: 33, zn: 'Stranglethorn Vale (Booty Bay)', x: 27.42, y: 77.16, id: 2626 } }, 4: { quest: 'Nat Pagle, Angler Extreme', qid: 6607, lv: 35, who: { n: 'Nat Pagle', sub: 'Gives the Artisan Fishing quest', z: 15, zn: 'Dustwallow Marsh', x: 58.61, y: 60.06, id: 12919 } } } };
+  const secHow = (p, r) => { const x = SEC[p] && SEC[p][r]; if (!x) return ''; return x.book ? `${RANKS[r]} ${esc(p)} isn't taught by trainers. At skill ${INFO[r][0]}${x.lv ? ' and level ' + x.lv : ''}, buy the book <a href="https://www.wowhead.com/forever/item=${x.item}" target="_blank" rel="noopener"><b>${esc(x.book)}</b></a> from <b>${esc(x.who.n)}</b> in ${esc(x.who.zn)} and read it.` : `${RANKS[r]} ${esc(p)} isn't taught by trainers. At skill ${INFO[r][0]} and level ${x.lv}, do the quest <a href="https://www.wowhead.com/forever/quest=${x.qid}" target="_blank" rel="noopener"><b>${esc(x.quest)}</b></a> from <b>${esc(x.who.n)}</b> in ${esc(x.who.zn)}.` };
   function fill(el) {
     const p = el.dataset.p, cur = +el.dataset.cur || 0, cap = +el.dataset.cap || 75;
     const list = DATA.filter(t => t.p === p).sort((a, b) => ((CAPITAL[a.zn] ?? 9) - (CAPITAL[b.zn] ?? 9)) || a.zn.localeCompare(b.zn));
@@ -51,17 +56,20 @@
     const [sk, lv, cp] = INFO[sel || have];
     const ready = sel === need && cur >= sk && (!lvl || lvl >= lv);
     const chips = `<button type="button" class="rk${sel === 0 ? ' on' : ''}" data-rk="0">All trainers<small>every rank</small></button>` + [1, 2, 3, 4].map(r => `<button type="button" class="rk${r === sel ? ' on' : ''}" data-rk="${r}">${r === have ? '★ ' : ''}${RANKS[r]}${r === have ? ' · you' : r === need ? ' · next' : ''}<small>${r === 1 ? 'skill 1–75' : 'skill ' + INFO[r - 1][2] + '→' + INFO[r][2]}</small></button>`).join('');
-    let nx = (sel === have || sel === 0) ? `★ <b>You're ${RANKS[have]}</b> (${cur}/${cap} skill).` + (need ? (cur >= INFO[need][0] && (!lvl || lvl >= INFO[need][1]) ? ` <b>You can train ${RANKS[need]} now</b>, which lets you go up to ${INFO[need][2]}.` : ` Next is ${RANKS[need]} at skill ${INFO[need][0]} and level ${INFO[need][1]}.`) + ` <button type="button" class="go" data-rk="${need}">Show ${RANKS[need]} trainers</button>` : ' That is the top rank.') : `<b>${RANKS[sel]}</b>: learn it at ${sel === 1 ? 'level 5 (no skill needed)' : 'skill ' + sk + ' and level ' + lv}. It lets you go up to ${cp} skill.`;
+    let nx = (sel === have || sel === 0) ? `★ <b>You're ${RANKS[have]}</b> (${cur}/${cap} skill).` + (need ? (cur >= INFO[need][0] && (!lvl || lvl >= INFO[need][1]) ? (SEC[p] && SEC[p][need] ? ` <b>You can get ${RANKS[need]} now</b>, which lets you go up to ${INFO[need][2]}. ` + secHow(p, need) : ` <b>You can train ${RANKS[need]} now</b>, which lets you go up to ${INFO[need][2]}.`) : (SEC[p] && SEC[p][need] ? ` Next is ${RANKS[need]}. ` + secHow(p, need) : ` Next is ${RANKS[need]} at skill ${INFO[need][0]} and level ${INFO[need][1]}.`)) + ` <button type="button" class="go" data-rk="${need}">${SEC[p] && SEC[p][need] ? 'Where to get ' + RANKS[need] : 'Show ' + RANKS[need] + ' trainers'}</button>` : ' That is the top rank.') : `<b>${RANKS[sel]}</b>: learn it at ${sel === 1 ? 'level 5 (no skill needed)' : 'skill ' + sk + ' and level ' + lv}. It lets you go up to ${cp} skill.`;
     if (sel === have || sel === 0) { } else if (ready) nx += ` <b>You can train it now</b> (you're at ${cur} skill${lvl ? ', level ' + lvl : ''}).`;
     else if (sel < have) nx += ` You already have this rank.`;
     else if (sel === need) nx += ` You're at ${cur} skill${lvl ? ', level ' + lvl : ''}.`;
-    if (!craft) nx += ` ${esc(p)} trainers don't list their highest rank, so all of them are shown: city trainers (Ironforge, Stormwind, Darnassus) teach every rank; if a small-town trainer doesn't offer yours, use a city one.`;
-    if (sel === 4 && ['Cooking', 'Fishing', 'First Aid'].includes(p)) nx += ` Artisan ${esc(p)} is unlocked by a quest, not just a trainer: ask the trainer or check Wowhead.`;
+    if (SEC[p] && sel >= 3) nx = (sel === have ? `★ <b>You're ${RANKS[have]}</b> (${cur}/${cap} skill). ` : '') + secHow(p, sel) + (sel === 4 ? '' : ` It lets you go up to ${INFO[sel][2]}.`);
+    else if (SEC[p]) nx += ` Trainers only teach Apprentice and Journeyman ${esc(p)}. Expert comes from a book and Artisan from a quest.`;
+    else if (!craft) nx += ` ${esc(p)} trainers don't list their highest rank, so all of them are shown: city trainers (Ironforge, Stormwind, Darnassus) teach every rank; if a small-town trainer doesn't offer yours, use a city one.`;
     const teaches = t => !craft || sel === 0 ? true : rankOf(t.sub) >= sel || (sel === 1 && rankOf(t.sub) >= 2);
-    const rows = list.filter(teaches);
+    const secSrc = SEC[p] && sel >= 3 && SEC[p][sel];
+    const rows = secSrc ? [] : list.filter(teaches);
     const li = t => `<li><span><b>${esc(t.n)}</b><small>${esc(t.sub)} · ${esc(t.zn)} ${Math.round(t.x)}, ${Math.round(t.y)}</small></span><button type="button" data-tr="${DATA.indexOf(t)}">📍 Map</button></li>`;
     const top = rows, rest = [];
-    el.innerHTML = `<h3>📍 Where to train ${esc(p)}${REC && REC[p] ? ` <button type="button" class="rcb" data-p="${esc(p)}" style="float:right">🛒 Recipes to buy</button>` : ''}</h3><div class="rks">${chips}</div><p class="nx">${nx}</p>${rows.length ? `<ul>${top.map(li).join('')}</ul>${rest.length ? `<ul class="rest" style="display:none;margin-top:6px">${rest.map(li).join('')}</ul><button type="button" class="more">Show ${rest.length} more trainers</button>` : ''}` : '<p class="note">No Alliance trainer for this rank in the data.</p>'}<p class="note" style="margin:8px 0 0">Trainer spots from QuestieDB (WoW Forever data). Maps from Wowhead.</p>`;
+    const secLi = secSrc ? `<ul><li><span><b>${esc(secSrc.who.n)}</b><small>${esc(secSrc.who.sub)} · ${esc(secSrc.who.zn)} ${Math.round(secSrc.who.x)}, ${Math.round(secSrc.who.y)}</small></span><button type="button" class="mpb2" data-v='${esc(JSON.stringify(secSrc.who))}'>📍 Map</button></li></ul>` : '';
+    el.innerHTML = `<h3>📍 Where to train ${esc(p)}${REC && REC[p] ? ` <button type="button" class="rcb" data-p="${esc(p)}" style="float:right">🛒 Recipes to buy</button>` : ''}</h3><div class="rks">${chips}</div><p class="nx">${nx}</p>${secLi ? secLi : rows.length ? `<ul>${top.map(li).join('')}</ul>${rest.length ? `<ul class="rest" style="display:none;margin-top:6px">${rest.map(li).join('')}</ul><button type="button" class="more">Show ${rest.length} more trainers</button>` : ''}` : '<p class="note">No Alliance trainer for this rank in the data.</p>'}<p class="note" style="margin:8px 0 0">Trainer spots from QuestieDB (WoW Forever data). Maps from Wowhead.</p>`;
   }
   function recipes(p, cur, cap, mode) {
     const L = (REC[p] || []);
@@ -92,6 +100,7 @@ ${pick.length ? `<table class="rtb"><thead><tr><th>Skill</th><th>Recipe</th><th>
   }
   document.addEventListener('click', e => {
     const rb = e.target.closest('.rcb'); if (rb) { const el = rb.closest('.trn'); loadRec().then(() => recipes(rb.dataset.p, +el.dataset.cur || 0, +el.dataset.cap || 75, 'now')); return }
+    const b2 = e.target.closest('.trn .mpb2'); if (b2) { popup(JSON.parse(b2.dataset.v)); return }
     const b = e.target.closest('.trn [data-tr]'); if (b && DATA) { popup(DATA[+b.dataset.tr]); return }
     const rk = e.target.closest('.trn [data-rk]'); if (rk && DATA) { const el = rk.closest('.trn'); el.dataset.sel = rk.dataset.rk; fill(el); return }
     const mo = e.target.closest('.trn .more'); if (mo) { const r = mo.parentElement.querySelector('.rest'); const open = r.style.display === 'none'; r.style.display = open ? '' : 'none'; mo.textContent = open ? 'Show fewer' : 'Show ' + r.children.length + ' more trainers' }
