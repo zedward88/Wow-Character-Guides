@@ -1,0 +1,24 @@
+name: Quest rewards from Warcraft Wiki (fills what Blizzard's Forever data leaves out)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 */3 * * *'
+permissions:
+  contents: write
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/wiki_rewards.py
+      - run: python3 tools/reward_items.py
+        env:
+          BLIZZ_ID: ${{ secrets.BLIZZ_ID }}
+          BLIZZ_SECRET: ${{ secrets.BLIZZ_SECRET }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/quest_rewards.json tools/wiki_quest_rewards.json
+          git commit -m "Quest rewards from Warcraft Wiki" || true
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
