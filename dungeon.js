@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '2';
+  const DV = '3';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -26,13 +26,19 @@
 .dgg .tag.in{background:#e3f6df;color:#1d6b12}.dgg .tag.out{background:rgba(127,127,127,.18)}.dgg .tag.new{background:#fff1c9;color:#7a5200}.dgg .tag.cl{background:rgba(192,139,255,.22)}.dgg .tag.unsure{background:#fde2e2;color:#8a1c1c}.dgg .tag.both{background:rgba(74,163,255,.16)}
 .dgg .hd p{margin:4px 0;font-size:14px}.dgg .bt{border:1px solid var(--line,#ccd);background:var(--panel,#fff);color:inherit;border-radius:8px;padding:3px 9px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.dgg .bt:hover{background:rgba(255,209,0,.15)}
 .dgg .mapw{position:relative;line-height:0;border-radius:10px;overflow:hidden;border:1px solid var(--line,#ccd);background:#14110c}.dgg .mapw img{width:100%;height:auto;display:block}
+.dgg .zw{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line,#ccd);background:#14110c;margin:0 auto;touch-action:none;cursor:grab;user-select:none}.dgg .zw.drag{cursor:grabbing}
+.dgg .zl{position:absolute;left:0;top:0;transform-origin:0 0;line-height:0}.dgg .zl img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
+.dgg .zc{position:absolute;right:8px;top:8px;z-index:7;display:flex;flex-direction:column;gap:4px}.dgg .zc button{width:30px;height:30px;border-radius:8px;border:1px solid #c9a24a;background:rgba(20,17,12,.88);color:#ffd56a;font:700 17px/1 system-ui,sans-serif;cursor:pointer;padding:0}.dgg .zc button:hover{background:#3a2c10}
+.dgg .zh{position:absolute;left:8px;bottom:6px;z-index:7;font:12px/1.2 system-ui,sans-serif;color:#d8c9a3;background:rgba(20,17,12,.75);padding:3px 7px;border-radius:6px;pointer-events:none}
+.dgg .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute,#667);margin:8px 0 2px;align-items:center}.dgg .key i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #ffd100;background:#8b1a1a;vertical-align:-4px;margin-right:5px;box-sizing:border-box}.dgg .key i.o{background:#4a4a4a;border-color:#c9c9c9}
+.dgg .wings{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line,#ccd)}.dgg .wings b{font-size:13px;margin-right:6px}
 .dgg .epin{position:absolute;font-size:22px;line-height:1;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.7));pointer-events:none}
 .dgg .bp{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #ffd100;background:#8b1a1a;color:#fff;font:700 11px/16px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.8);z-index:2}
-.dgg .bp.opt{background:#4a4a4a;border-color:#c9c9c9}.dgg .bp.hl,.dgg .bp:hover{transform:scale(1.35);z-index:4}
-.dgg .dtip{position:absolute;z-index:6;max-width:240px;background:rgba(20,17,12,.94);color:#f3e6c4;border:1px solid #c9a24a;border-radius:8px;padding:6px 9px;font:13px/1.35 system-ui,sans-serif;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));white-space:normal}
+.dgg .bp{transform:scale(var(--iz,1))}.dgg .bp.opt{background:#4a4a4a;border-color:#c9c9c9}.dgg .bp.hl,.dgg .bp:hover{transform:scale(calc(var(--iz,1)*1.35));z-index:4}
+.dgg .dtip{position:absolute;z-index:8;max-width:240px;background:rgba(20,17,12,.94);color:#f3e6c4;border:1px solid #c9a24a;border-radius:8px;padding:6px 9px;font:13px/1.35 system-ui,sans-serif;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));white-space:normal}
 .dgg .dtip b{color:#ffd56a}
-.dgg .mg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);gap:12px;align-items:start}
-@media(max-width:820px){.dgg .mg{grid-template-columns:1fr}}
+.dgg .mg{display:grid;grid-template-columns:1fr;gap:12px}.dgg ol.bl{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+@media(max-width:820px){.dgg ol.bl{grid-template-columns:1fr}}
 .dgg .fl{margin-bottom:6px}.dgg .fl button{padding:3px 10px}
 .dgg .nomap{border:1px dashed var(--line,#ccd);border-radius:10px;padding:18px 12px;text-align:center;color:var(--mute,#667);font-size:14px;line-height:1.4}
 .dgg ol.bl{margin:0;padding:0;list-style:none}.dgg ol.bl li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line,#e3e6ee);cursor:pointer}.dgg ol.bl li:hover{background:rgba(255,209,0,.10)}.dgg ol.bl li.on{outline:2px solid #d4a20b;background:rgba(255,209,0,.16)}
@@ -64,11 +70,20 @@
       const inR = d => pl && pl >= d.lv[0] - 2 && pl <= d.lv[1];
       let cur = store(key); if (!D.find(d => d.k === cur)) cur = (D.find(inR) || D.find(d => d.lv[0] >= pl) || D[0]).k;
       const g = document.createElement('div'); g.className = 'dgg'; root.innerHTML = ''; root.appendChild(g);
-      const pick = `<section class="ds"><h3>Dungeon guide</h3><p class="sub">Pick a dungeon. ${pl ? `Gold ones fit your level (${pl}).` : ''} Each one shows how to get there, the map with its bosses, and the quests to grab first.</p><div class="chips" role="tablist">${D.map(d => `<button type="button" role="tab" data-k="${d.k}" class="${inR(d) ? 'in' : ''}">${esc(d.n)}<small>${d.lv[0]}–${d.lv[1]}</small>${d.forever ? '<span class="nw">NEW</span>' : ''}</button>`).join('')}</div></section><div class="dbody"></div>`;
+      const chipsHtml = []; const seenG = {};
+      D.forEach(d => {
+        if (d.grp) {
+          if (seenG[d.grp]) return; seenG[d.grp] = 1;
+          const W = D.filter(x => x.grp === d.grp); const lo = Math.min(...W.map(x => x.lv[0])), hi = Math.max(...W.map(x => x.lv[1]));
+          chipsHtml.push(`<button type="button" role="tab" data-g="${esc(d.grp)}" data-k="${(W.find(inR) || W[0]).k}" class="${W.some(inR) ? 'in' : ''}">${esc(d.grp)}<small>${lo}–${hi} · ${W.length} wings</small></button>`); return
+        }
+        chipsHtml.push(`<button type="button" role="tab" data-k="${d.k}" class="${inR(d) ? 'in' : ''}">${esc(d.n)}<small>${d.lv[0]}–${d.lv[1]}</small>${d.forever ? '<span class="nw">NEW</span>' : ''}</button>`);
+      });
+      const pick = `<section class="ds"><h3>Dungeon guide</h3><p class="sub">Pick a dungeon. ${pl ? `Gold ones fit your level (${pl}).` : ''} Each one shows how to get there, the map with its bosses, and the quests to grab first.</p><div class="chips" role="tablist">${chipsHtml.join('')}</div></section><div class="dbody"></div>`;
       g.innerHTML = pick;
       const body = g.querySelector('.dbody');
-      const sel = k => { cur = k; store(key, k); g.querySelectorAll('.chips button').forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-selected', b.dataset.k === k) }); draw(D.find(d => d.k === k)) };
-      g.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) sel(b.dataset.k) });
+      const sel = k => { cur = k; store(key, k); const dd = D.find(d => d.k === k); if (dd.grp) store(key + '_' + dd.grp, k); g.querySelectorAll('.chips button[role=tab]').forEach(b => { const on = b.dataset.g ? b.dataset.g === dd.grp : b.dataset.k === k; if (b.dataset.g && on) b.dataset.k = k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on) }); draw(dd) };
+      g.querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; if (b.dataset.g) { const w = store(key + '_' + b.dataset.g); sel(D.find(d => d.k === w && d.grp === b.dataset.g) ? w : b.dataset.k); return } sel(b.dataset.k) });
 
       const draw = d => {
         const e0 = d.entrance[0];
@@ -92,13 +107,14 @@
           (bef.length ? `<h4 class="qh">Pick up before you go (${bef.length})</h4>${bef.map(qrow).join('')}` : '') +
           (ins.length ? `<h4 class="qh">Starts inside the dungeon (${ins.length})</h4>${ins.map(qrow).join('')}` : '');
         body.innerHTML = `<div class="dgg">
-<section class="ds hd"><h3>${esc(d.n)}${d.forever ? '<span class="tag new">New in WoW Forever</span>' : ''}</h3>
+<section class="ds hd"><h3>${esc(d.grp || d.n)}${d.wn ? ': ' + esc(d.wn) : ''}${d.forever ? '<span class="tag new">New in WoW Forever</span>' : ''}</h3>${d.grp ? `<div class="chips wsel" style="margin:2px 0 8px"><b style="font-size:13px;align-self:center">Wing:</b>${D.filter(x => x.grp === d.grp).sort((a, b) => a.lv[0] - b.lv[0]).map(x => `<button type="button" data-w="${x.k}" class="${x.k === d.k ? 'on' : inR(x) ? 'in' : ''}">${esc(x.wn)}<small>${x.lv[0]}–${x.lv[1]}</small></button>`).join('')}</div>` : ''}
 <p><b>Levels ${d.lv[0]}–${d.lv[1]}</b>${rng}</p>
 ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button" class="bt" data-ent="1">📍 Entrance map</button></p>` : ''}
 <p><b>Getting there:</b> ${esc(d.how)}${d.route ? ' ' + esc(d.route) : ''}</p><div class="entbox"></div></section>
-<section class="ds"><h3>Map and bosses</h3><div class="mg"><div class="mcol"><div class="fl chips"></div><div class="mbox"><div class="nomap">Loading the map…</div></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}</div>
-<div><ol class="bl">${bosses.map(b => `<li data-b="${b.i}" class="${b.opt ? 'opt' : ''}"><span class="n">${b.i}</span><div><div class="bn">${b.id ? `<a href="${WH}npc=${b.id}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}${b.lv ? `<span class="lvl">level ${b.lv[0]}${b.lv[1] && b.lv[1] !== b.lv[0] ? '–' + b.lv[1] : ''}</span>` : ''}${b.opt ? '<span class="tag out">Optional</span>' : ''}</div><div class="tp">${esc(b.tip)}</div></div></li>`).join('')}</ol>
-<p class="sub" style="margin-top:8px">${d.forever ? 'New WoW Forever dungeon: boss order from early guides, not confirmed in game.' : 'Numbers follow the usual run order.'}${pinned.length ? ` ${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></div></div></section>
+<section class="ds"><h3>Map and bosses</h3><div class="fl chips"></div><div class="mbox"><div class="nomap">Loading the map…</div></div>
+<div class="key"><span><i></i>Main boss</span><span><i class="o"></i>Optional boss (rare, or off the main path)</span><span>Scroll, pinch or use + − to zoom. Drag to move around.</span></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}
+<ol class="bl">${bosses.map(b => `<li data-b="${b.i}" class="${b.opt ? 'opt' : ''}"><span class="n">${b.i}</span><div><div class="bn">${b.id ? `<a href="${WH}npc=${b.id}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}${b.lv ? `<span class="lvl">level ${b.lv[0]}${b.lv[1] && b.lv[1] !== b.lv[0] ? '–' + b.lv[1] : ''}</span>` : ''}${b.opt ? '<span class="tag out">Optional</span>' : ''}${pinned.length && !b.xy ? '<span class="tag out" title="No fixed spot: it wanders or only sometimes appears">Not on map</span>' : ''}</div><div class="tp">${esc(b.tip)}</div></div></li>`).join('')}</ol>
+<p class="sub" style="margin-top:8px">${d.forever ? 'New WoW Forever dungeon: boss order from early guides, not confirmed in game.' : 'Numbers follow the usual run order.'}${pinned.length ? ` ${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></section>
 <section class="ds"><h3>Quests for this dungeon</h3><p class="sub">Grab the "before you go" ones first, so you finish them in one run. Tap a quest name for the details.${hid ? ` ${hid} quest${hid > 1 ? 's' : ''} for other classes hidden.` : ''}</p>${qhtml}</section></div>`;
 
         // entrance map
@@ -111,25 +127,54 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
         const cands = [{ f: 0, src: MAP(d.map || d.z), lab: 'Map' }].concat([1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ f: n, src: MAP((d.map || d.z) + '-' + n), lab: 'Level ' + n })));
         let floor = null, selB = null;
         const tipEl = document.createElement('div'); tipEl.className = 'dtip'; tipEl.style.display = 'none';
+        const crop = (J.crops || {})[String(d.map || d.z)] || [0, 0, 100, 100];
+        let zv = null;
+        const placeTip = p => { const zw = mbox.querySelector('.zw'); if (!zw) return; const r = zw.getBoundingClientRect(), q = p.getBoundingClientRect(); const b = bosses[p.dataset.b - 1]; tipEl.innerHTML = `<b>${b.i}. ${esc(b.n)}</b><br>${esc(b.tip)}`; tipEl.style.left = (q.left + q.width / 2 - r.left) + 'px'; const top = q.top - r.top; tipEl.style.top = (top < 90 ? q.bottom - r.top : top) + 'px'; tipEl.style.transform = top < 90 ? 'translate(-50%,10px)' : ''; tipEl.style.display = 'block' };
         const showMap = c => {
           floor = c.f;
           fl.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.f === c.f));
           const pins = bosses.filter(b => b.xy && (b.xy[2] || 0) === c.f);
-          mbox.innerHTML = `<div class="mapw"><img src="${c.src}" alt="Map of ${esc(d.n)}">${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div>`;
-          const mw = mbox.querySelector('.mapw'); mw.appendChild(tipEl);
-          mw.addEventListener('mouseover', e => { const p = e.target.closest('.bp'); if (!p) return; const b = bosses[p.dataset.b - 1]; tipEl.innerHTML = `<b>${b.i}. ${esc(b.n)}</b><br>${esc(b.tip)}`; tipEl.style.left = p.style.left; tipEl.style.top = p.style.top; tipEl.style.display = 'block' });
-          mw.addEventListener('mouseout', e => { if (e.target.closest('.bp')) tipEl.style.display = 'none' });
-          mw.addEventListener('click', e => {
+          const [x0, y0, x1, y1] = crop, cw = x1 - x0, ch = y1 - y0;
+          mbox.innerHTML = `<div class="zw"><div class="zl"><img src="${c.src}" alt="Map of ${esc(d.n)}">${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div><div class="zc"><button type="button" data-z="in" title="Zoom in">+</button><button type="button" data-z="out" title="Zoom out">−</button><button type="button" data-z="0" title="Show the whole dungeon">⤢</button></div></div>`;
+          const zw = mbox.querySelector('.zw'), zl = zw.querySelector('.zl'), img = zl.querySelector('img'); zw.appendChild(tipEl); tipEl.style.display = 'none';
+          // fit the cropped area: the crop is cw% x ch% of the picture
+          const fit = () => {
+            const ar = (img.naturalWidth || 772) * cw / ((img.naturalHeight || 515) * ch);
+            const maxW = zw.parentElement.clientWidth, maxH = Math.max(260, window.innerHeight * 0.72);
+            const w = Math.min(maxW, maxH * ar); zw.style.width = w + 'px'; zw.style.height = (w / ar) + 'px';
+            const lw = w * 100 / cw; zl.style.width = lw + 'px';
+            zv = { w, h: w / ar, lw, lh: lw * (img.naturalHeight || 515) / (img.naturalWidth || 772), bx: -x0 / 100 * lw, by: -y0 / 100 * (lw * (img.naturalHeight || 515) / (img.naturalWidth || 772)), z: 1, tx: 0, ty: 0 };
+            apply();
+          };
+          const clampT = () => { const v = zv; v.tx = Math.min(0, Math.max(v.w - v.w * v.z, v.tx)); v.ty = Math.min(0, Math.max(v.h - v.h * v.z, v.ty)) };
+          const apply = () => { const v = zv; clampT(); zl.style.transform = `translate(${v.tx + v.bx * v.z}px,${v.ty + v.by * v.z}px) scale(${v.z})`; zl.style.setProperty('--iz', 1 / v.z); if (tipEl.style.display === 'block') { const p = zl.querySelector('.bp.hl'); p ? placeTip(p) : (tipEl.style.display = 'none') } };
+          const zoomAt = (f, cx, cy) => { const v = zv, nz = Math.min(6, Math.max(1, v.z * f)); v.tx = cx - (cx - v.tx) * nz / v.z; v.ty = cy - (cy - v.ty) * nz / v.z; v.z = nz; apply() };
+          if (img.complete && img.naturalWidth) fit(); else img.addEventListener('load', fit);
+          window.addEventListener('resize', () => { if (zw.isConnected) fit() });
+          zw.querySelector('.zc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); if (b.dataset.z === '0') { zv.z = 1; zv.tx = zv.ty = 0; apply(); return } zoomAt(b.dataset.z === 'in' ? 1.5 : 1 / 1.5, zv.w / 2, zv.h / 2) });
+          zw.addEventListener('wheel', e => { if (zv.z <= 1 && e.deltaY > 0) return; e.preventDefault(); const r = zw.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top) }, { passive: false });
+          // drag to pan, pinch to zoom
+          const pts = new Map(); let last = null, moved = 0, pinch = null;
+          zw.addEventListener('pointerdown', e => { if (e.target.closest('.zc')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; if (pts.size === 1) last = [e.clientX, e.clientY]; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]) } });
+          zw.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+            if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()]; const dd = Math.hypot(a[0] - b[0], a[1] - b[1]); const r = zw.getBoundingClientRect(); zoomAt(dd / pinch, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); pinch = dd; moved = 9; return }
+            if (last && zv.z > 1) { const dx = e.clientX - last[0], dy = e.clientY - last[1]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 4) { zw.classList.add('drag'); try { zw.setPointerCapture(e.pointerId) } catch (x) {} zv.tx += dx; zv.ty += dy; apply() } last = [e.clientX, e.clientY] } });
+          const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { last = null; zw.classList.remove('drag') } };
+          zw.addEventListener('pointerup', up); zw.addEventListener('pointercancel', up);
+          zw.addEventListener('mouseover', e => { const p = e.target.closest('.bp'); if (p) placeTip(p) });
+          zw.addEventListener('mouseout', e => { if (e.target.closest('.bp') && !e.target.closest('.bp').classList.contains('hl')) tipEl.style.display = 'none' });
+          zw.addEventListener('click', e => {
+            if (moved > 4) return;
             const p = e.target.closest('.bp');
-            if (p && !edit) { hl(+p.dataset.b, true); tipEl.style.display = 'none'; const b = bosses[p.dataset.b - 1]; tipEl.innerHTML = `<b>${b.i}. ${esc(b.n)}</b><br>${esc(b.tip)}`; tipEl.style.left = p.style.left; tipEl.style.top = p.style.top; tipEl.style.display = 'block'; return }
-            if (edit && selB) { const r = mw.getBoundingClientRect(); const x = Math.round((e.clientX - r.left) / r.width * 1000) / 10, y = Math.round((e.clientY - r.top) / r.height * 1000) / 10; selB.xy = c.f ? [x, y, c.f] : [x, y]; showMap(c); const ta = body.querySelector('.pe'); ta.value = JSON.stringify({ [d.k]: bosses.map(b => [b.n, b.xy]) }) }
+            if (p && !edit) { hl(+p.dataset.b, true); placeTip(p); return }
+            if (edit && selB) { const r = zl.getBoundingClientRect(); const x = Math.round((e.clientX - r.left) / r.width * 1000) / 10, y = Math.round((e.clientY - r.top) / r.height * 1000) / 10; selB.xy = c.f ? [x, y, c.f] : [x, y]; showMap(c); const ta = body.querySelector('.pe'); ta.value = JSON.stringify({ [d.k]: bosses.map(b => [b.n, b.xy]) }) }
           });
         };
         const hl = (i, scroll) => { body.querySelectorAll('ol.bl li').forEach(li => li.classList.toggle('on', +li.dataset.b === i)); body.querySelectorAll('.bp').forEach(p => p.classList.toggle('hl', +p.dataset.b === i)); if (scroll) { const li = body.querySelector(`ol.bl li[data-b="${i}"]`); li && li.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) } };
         body.querySelector('ol.bl').addEventListener('click', e => {
           if (e.target.closest('a')) return; const li = e.target.closest('li'); if (!li) return; const b = bosses[li.dataset.b - 1]; selB = b; hl(b.i);
           if (b.xy && (b.xy[2] || 0) !== floor) { const c = cands.find(c => c.f === (b.xy[2] || 0)); if (c) { showMap(c); hl(b.i) } }
-          const p = body.querySelector(`.bp[data-b="${b.i}"]`); if (p) { tipEl.innerHTML = `<b>${b.i}. ${esc(b.n)}</b><br>${esc(b.tip)}`; tipEl.style.left = p.style.left; tipEl.style.top = p.style.top; tipEl.style.display = 'block'; p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) }
+          const p = body.querySelector(`.bp[data-b="${b.i}"]`); if (p) { mbox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); setTimeout(() => placeTip(p), 350) }
         });
         const want = d.k;
         Promise.all(cands.map(c => probe(c.src))).then(ok => {
@@ -143,6 +188,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
       };
       // quests: inline details and giver map
       body.addEventListener('click', e => {
+        const wb = e.target.closest('[data-w]'); if (wb) { sel(wb.dataset.w); return }
         const gz = e.target.closest('[data-gz]');
         if (gz) { const row = gz.closest('.q'); const nx = row.nextElementSibling; if (nx && nx.classList.contains('emap')) { nx.remove(); return } row.insertAdjacentHTML('afterend', zmap(gz.dataset.gz, +gz.dataset.gx, +gz.dataset.gy, gz.dataset.gn)); return }
         const a = e.target.closest('.qn[data-q]'); if (!a) return;
