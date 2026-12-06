@@ -12,6 +12,7 @@ CACHE = 'tools/wiki_quest_rewards.json'
 C = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 NAMES = json.load(open('tools/item_names.json'))  # name -> id (QuestieDB Forever)
 start = time.time()
+done_to = 0
 
 
 def wikitext(title):
@@ -56,11 +57,52 @@ def parse(w):
     return out
 
 
+def batch(titles):
+    """Up to 50 pages per request (MediaWiki query API), returns {asked title: wikitext}."""
+    q = urllib.parse.urlencode({'action': 'query', 'prop': 'revisions', 'rvprop': 'content', 'rvslots': 'main', 'titles': '|'.join(titles),
+                                'redirects': 1, 'format': 'json', 'formatversion': 2})
+    for _ in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(API + '?' + q, headers={'User-Agent': UA}), timeout=60) as r:
+                j = json.loads(r.read())
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 429: time.sleep(30); continue
+            return {}
+        except Exception:
+            time.sleep(3)
+    else:
+        return {}
+    time.sleep(1.5)
+    back = {}
+    for n in j.get('query', {}).get('normalized', []) + j.get('query', {}).get('redirects', []): back[n['to']] = back.get(n['from'], n['from'])
+    out = {}
+    for pg in j.get('query', {}).get('pages', []):
+        if pg.get('missing') or not pg.get('revisions'): continue
+        t = pg['title']; src = t
+        while src in back and back[src] != src: src = back[src]
+        out[src] = pg['revisions'][0]['slots']['main']['content']
+    return out
+
+
 todo = [q for q in Q if q in R['q'] and not (R['q'][q]['items'] or R['q'][q]['choice']) and q not in C]
-for qid in todo:
+# every candidate page title for every quest still to do, fetched 50 at a time
+cands = {q: [Q[q]['n']] + ['%s (%d)' % (Q[q]['n'], n) for n in range(1, 9)] + [Q[q]['n'] + ' (quest)'] for q in todo}
+titles = sorted({t for v in cands.values() for t in v})
+TEXT = {}
+for i in range(0, len(titles), 50):
     if time.time() - start > 45 * 60: break
-    t, w = page_for(qid, Q[qid]['n'])
-    C[qid] = dict(parse(w), page=t) if w else {'page': None}
+    TEXT.update(batch(titles[i:i + 50]))
+    done_to = i + 50
+for qid in todo:
+    if not all(t in TEXT or titles.index(t) < done_to for t in cands[qid]): continue
+    hit = None
+    for t in cands[qid]:
+        w = TEXT.get(t)
+        if not w: continue
+        m = re.search(r'\|\s*id\s*=\s*([\d, ]+)', w)
+        if m and str(qid) in re.findall(r'\d+', m.group(1)): hit = (t, w); break
+    C[qid] = dict(parse(hit[1]), page=hit[0]) if hit else {'page': None}
 json.dump(C, open(CACHE, 'w'), indent=0, ensure_ascii=False)
 added = 0
 for qid, v in C.items():
