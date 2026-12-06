@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2075.2 2096.6 1066.0 699.6" width="1000" height="656">
+<defs><radialGradient id="p" cx="50%%" cy="50%%" r="75%%"><stop offset="0" stop-color="#efe2bd"/><stop offset="1" stop-color="#c9b07a"/></radialGradient></defs>
+<rect x="2075.2" y="2096.6" width="1066.0" height="699.6" fill="url(#p)"/>
+<rect x="2083.7" y="2105.1" width="1048.9" height="682.5" fill="none" stroke="#6b4e22" stroke-width="4.3"/>
+<path d="M3000.1,2254.3 L2684.9,2455.5 L2216.3,2237.7 L2755.9,2655.1" fill="none" stroke="#6b4e22" stroke-width="4.7" stroke-dasharray="12.8 10.7" stroke-linecap="round"/>
+<text x="2608.2" y="2152.0" font-family="Georgia,serif" font-size="38.4" fill="#4a3412" text-anchor="middle">Excavation Site: Wetlands: boss layout</text>
+</svg>

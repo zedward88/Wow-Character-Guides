@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="478.0 1328.8 2378.9 1563.3" width="1000" height="657">
+<defs><radialGradient id="p" cx="50%%" cy="50%%" r="75%%"><stop offset="0" stop-color="#efe2bd"/><stop offset="1" stop-color="#c9b07a"/></radialGradient></defs>
+<rect x="478.0" y="1328.8" width="2378.9" height="1563.3" fill="url(#p)"/>
+<rect x="497.1" y="1347.9" width="2340.8" height="1525.2" fill="none" stroke="#6b4e22" stroke-width="9.5"/>
+<path d="M2542.1,2111.9 L2294.5,2440.3 L1893.5,2577.3 L2058.5,1643.7 L792.9,2113.9" fill="none" stroke="#6b4e22" stroke-width="10.5" stroke-dasharray="28.5 23.8" stroke-linecap="round"/>
+<text x="1667.5" y="1452.5" font-family="Georgia,serif" font-size="85.6" fill="#4a3412" text-anchor="middle">The Drowned City: boss layout</text>
+</svg>

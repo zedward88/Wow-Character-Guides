@@ -39,6 +39,8 @@ def floor_of(mid, px, py, FL):
     wx, wy = world(mid, px, py)
     return [i + 1 for i, R in enumerate(FL) if 0 <= pct(R, wx, wy)[0] <= 100 and 0 <= pct(R, wx, wy)[1] <= 100][:1] or [1]
 FLOOR_FIX = {(33, 'Rethilgore'): 1}  # the cells by the entrance; stacked under the wall walk in the add-on data
+# Stairs the room table misses (from the add-on's level links): (map, from floor, to floor, x%, y%)
+LINKS = {33: [(1, 2, 15.0, 87.1), (2, 1, 26.7, 90.3), (1, 7, 56.2, 66.5), (7, 1, 50.6, 79.6), (2, 3, 86.7, 12.1), (3, 2, 52.8, 85.7)]}
 EXTRA = {33: [(-229.13, 2109.18, None)], 36: [(-16.4, -383.07, None)]}  # zone-in spots (world x, y) the add-on lacks
 def build(mid):
     FL = floors(mid); out = {'floors': len(FL), 'names': names(mid), 'pins': {}, 'ent': []}
@@ -49,6 +51,18 @@ def build(mid):
                 q = pct(R, wx, wy)
                 if 3 <= q[0] <= 97 and 3 <= q[1] <= 97: fl, p = i + 1, q; break
         out['pins'][n] = p + [fl]
+    out['links'] = []
+    RM, BX = rooms(mid), boxes(mid); seen = set()
+    for idx, fls in RM.items():
+        if len(fls) < 2 or idx - 1 >= len(BX): continue
+        b = BX[idx - 1]; wx, wy = world(mid, b[0] + b[2] / 2, b[1] + b[3] / 2)
+        for f in fls:
+            for g in fls:
+                if f == g or (f, g) in seen: continue
+                p = pct(FL[f - 1], wx, wy)
+                if 0 <= p[0] <= 100 and 0 <= p[1] <= 100: out['links'].append(p + [f, g]); seen.add((f, g))
+    for f, g, x, y in LINKS.get(mid, []):
+        if (f, g) not in seen: out['links'].append([x, y, f, g]); seen.add((f, g))
     ents = [world(mid, p[1], p[2]) for p in portals(mid)] + [(x, y) for x, y, _ in EXTRA.get(mid, [])]
     for wx, wy in ents:
         for i, R in enumerate(FL):
@@ -68,9 +82,10 @@ if __name__ == '__main__':
         floors = [WING[d['k']]] if d['k'] in WING else list(range(1, v['floors'] + 1))
         fl = []
         for f in floors:
-            nm = (v['names'][f - 1] if f - 1 < len(v['names']) else None) or ('Level %d' % f)
+            nm = (v['names'][f - 1] if f - 1 < len(v['names']) else None) or ({(209, 6): "Arugal's Chamber"}.get((d['z'], f)) or 'Level %d' % f)
             fl.append({'lab': nm if len(floors) > 1 else 'Map', 'src': URL % (d['z'], f), 'ar': 1.4990,
-                       'pins': {n: p[:2] for n, p in v['pins'].items() if p[2] == f}, 'ent': [e[:2] for e in v['ent'] if e[2] == f]})
+                       'pins': {n: p[:2] for n, p in v['pins'].items() if p[2] == f}, 'ent': [e[:2] for e in v['ent'] if e[2] == f],
+                       'go': [[l[0], l[1], floors.index(l[3]) + 1, (v['names'][l[3] - 1] if l[3] - 1 < len(v['names']) else None) or {(209, 6): "Arugal's Chamber"}.get((d['z'], l[3])) or 'Level %d' % l[3]] for l in v.get('links', []) if l[2] == f and l[3] in floors]})
         d['fl'] = fl; d.pop('ent_xy', None)
         for b in d['bosses']: b['xy'] = None
         print(d['k'], [(x['lab'], len(x['pins']), len(x['ent'])) for x in fl])
