@@ -46,7 +46,7 @@
 .qg .li{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:4px;filter:drop-shadow(0 0 1px #000)}
 .qg .mtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.qg .mtabs button{border:1px solid var(--line,#ccd);background:var(--panel,#fff);color:inherit;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}.qg .mtabs button.on{background:#173d73;color:#fff}
 .qg .ex{font-size:13px;opacity:.85;display:block;margin-top:2px}
-.qg .chainl{margin:14px 0 0;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px}.qg .chainl h4{margin:0 0 6px;font-size:15px}.qg .chainl ol{margin:0;padding-left:22px}.qg .chainl li{margin:3px 0}.qg .chainl li.cur{font-weight:800;background:rgba(240,194,90,.25);border-radius:4px;padding:0 4px}.qg .chainl a{cursor:pointer;text-decoration:underline}
+.qg .chainl{margin:0 0 12px;padding:10px 12px;border:2px solid #d4a20b;border-radius:10px;background:rgba(240,194,90,.10)}.qg .chb,.qg .chl{background:#fff1c9;color:#7a5200;border-radius:5px;padding:1px 7px;font-weight:700}.qg .chl{font-size:11.5px;margin-left:6px;white-space:nowrap}.qg .chainl h4{margin:0 0 6px;font-size:15px}.qg .chainl ol{margin:0;padding-left:22px}.qg .chainl li{margin:3px 0}.qg .chainl li.cur{font-weight:800;background:rgba(240,194,90,.25);border-radius:4px;padding:0 4px}.qg .chainl a{cursor:pointer;text-decoration:underline}
 .qg .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:8px 0}
 .qg .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 2px #000;margin-right:5px;vertical-align:-1px}
 .qg .chain{font-size:14px;margin-top:10px}
@@ -54,7 +54,7 @@
 .qg .qh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.qg .wh{display:inline-block;font-weight:700;font-size:14px;padding:6px 12px;border-radius:8px;background:#173d73;color:#fff;text-decoration:none;white-space:nowrap}.qg .wh:hover{background:#1d4f8f}
 .qg .empty{padding:18px;opacity:.75}
 .qg .note{font-size:13px;opacity:.8}
-.qg .rw{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px}.qg .rw h4{margin:0 0 6px;font-size:15px}.qg .rw .row{margin:3px 0}.qg .rw a.it{font-weight:700;text-decoration:none;margin-right:10px;display:inline-block}.qg .cg{color:#c9a227;font-weight:700}.qg .cs{color:#8a8a8a;font-weight:700}.qg .cc{color:#b0683a;font-weight:700}
+.qg .rwi{display:inline-block;margin:2px 12px 2px 0}.qg .rw{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px}.qg .rw h4{margin:0 0 6px;font-size:15px}.qg .rw .row{margin:3px 0}.qg .rw a.it{font-weight:700;text-decoration:none;margin-right:10px;display:inline-block}.qg .cg{color:#c9a227;font-weight:700}.qg .cs{color:#8a8a8a;font-weight:700}.qg .cc{color:#b0683a;font-weight:700}
 .qtt{position:fixed;z-index:9999;max-width:300px;background:#0b1526;color:#eee;border:1px solid #6d7a99;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.5);display:none}`;
   const SVG = {
     start: '<svg viewBox="0 0 24 24"><path d="M10 2h4l-1 13h-2z" fill="#ffd200" stroke="#3a2a00" stroke-width="1.3"/><circle cx="12" cy="19.5" r="2.4" fill="#ffd200" stroke="#3a2a00" stroke-width="1.3"/></svg>',
@@ -100,6 +100,15 @@
     return esc(w.n) + (z || p ? ' <span class="note">(' + [z, p ? p[0].toFixed(0) + ', ' + p[1].toFixed(0) : ''].filter(Boolean).join(' ') + ')</span>' : '');
   }
 
+
+  // Chain info for other tabs (the dungeon guide): resolves to id => {first, pos, len} or null.
+  window.questChains = () => load().then(D => { const Q = D.q, ids = Object.keys(Q); return i => {
+    i = String(i); if (!Q[i]) return null;
+    const first = x => { let c = String(x), g = 0; while (g++ < 20) { const p = (Q[c].pre || []).map(String).find(y => Q[y]); if (!p) break; c = p } return c };
+    const nextOf = x => { const q = Q[x]; if (q.next && Q[q.next]) return String(q.next); return ids.find(y => (Q[y].pre || []).map(String).includes(String(x))) || null };
+    const out = [first(i)]; let g = 0; while (g++ < 20) { const n = nextOf(out[out.length - 1]); if (!n || out.includes(n)) break; out.push(n) }
+    if (!out.includes(i) || out.length < 2) return null; const f = Q[out[0]], gq = (f.s || [])[0] || {}; return { first: out[0], pos: out.indexOf(i) + 1, len: out.length, ids: out, fq: { n: f.n, l: f.l, r: f.r, g: gq.n ? { n: gq.n, t: gq.t, z: gq.z, zn: D.zones[gq.z] || '', p: gq.p && gq.p[0] } : null } } } });
+
   window.questTab = function (root, opt) {
     opt = opt || {};
     const K = 'q' + (opt.key || '');
@@ -113,8 +122,9 @@
       const RW = D.rw.q, RI = D.rw.items;
       const ilink = id => { const it = RI[id]; return it ? `<a class="it" data-it="${id}" href="${WH}item=${id}" target="_blank" rel="noopener" style="color:${QCL[it.q] || 'inherit'}">${esc(it.n)}</a>` : `<a class="it" href="${WH}item=${id}" target="_blank" rel="noopener">Item ${id}</a>` };
       const rewards = i => { const r = RW[i]; if (!r) return ''; const rows = [];
-        if (r.items && r.items.length) rows.push(`<div class="row"><b>You get:</b> ${r.items.map(ilink).join('')}</div>`);
-        if (r.choice && r.choice.length) rows.push(`<div class="row"><b>Choose one:</b> ${r.choice.map(ilink).join('')}</div>`);
+        const gt = id => window.gearTag && RI[id] && RI[id].slot && RI[id].slot !== 'Non-equippable' ? window.gearTag(RI[id]) : '';
+        if (r.items && r.items.length) rows.push(`<div class="row"><b>You get:</b> ${r.items.map(id => `<span class="rwi">${ilink(id)}${gt(id)}</span>`).join('')}</div>`);
+        if (r.choice && r.choice.length) rows.push(`<div class="row"><b>Choose one:</b> ${r.choice.map(id => `<span class="rwi">${ilink(id)}${gt(id)}</span>`).join('')}</div>`);
         if (r.money) rows.push(`<div class="row"><b>Money:</b> ${coins(r.money)}</div>`);
         if (r.rep && r.rep.length) rows.push(`<div class="row"><b>Reputation:</b> ${r.rep.map(x => esc(x[0]) + ' +' + x[1]).join(', ')}</div>`);
         return rows.length ? `<div class="rw"><h4>Rewards</h4>${rows.join('')}</div>` : '' };
@@ -147,7 +157,7 @@
         store(K + 'sel', sel);
         const listHTML = r.length ? r.map(i => {
           const q = Q[i];
-          return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${(search || mode !== 'zone' || !zone) && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
+          return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${(search || mode !== 'zone' || !zone) && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${(c => c.length > 1 ? '<span class="chl" title="Part of a quest chain">⛓ ' + (c.indexOf(String(i)) + 1) + '/' + c.length + '</span>' : '')(chainOf(i))}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
         }).join('') : `<div class="empty">${mode === 'class' && !search ? (opt.cls === 'Shaman' ? 'Alliance Shaman class quests are not in the quest database yet. Check with your class trainer, or search Wowhead.' : 'No ' + esc(opt.cls) + ' class quests in levels 10–40.') : 'No quests match.'}</div>`;
         root.querySelector('.list').innerHTML = listHTML;
         root.querySelector('.det').innerHTML = detail(sel);
@@ -224,14 +234,14 @@
         const cap = v ? (v.f === 'start' ? `Pick up from <b>${esc(st.n)}</b> (yellow !), ${esc(zn(v.z))}.` : v.f === 'end' ? `Hand in to <b>${esc(en.n)}</b> (yellow ?), ${esc(zn(v.z))}.` : `Where to go in ${esc(zn(v.z))}: the icons show the mobs and objects you need.`) + route(v.z) : '';
         const chain = chainOf(i);
         return `<div class="qh"><h3>${qname(i)}</h3><a class="wh" href="${WH}quest=${i}" target="_blank" rel="noopener">Open on Wowhead (comments) →</a></div>
-<div class="meta"><span>Quest level <b class="${colour(q.l, pl)}">${q.l}</b></span><span>Pick up from level <b>${q.r || q.l}</b></span>${(RW[i] && RW[i].xp) || q.xp ? `<span><b>${((RW[i] && RW[i].xp) || q.xp).toLocaleString()}</b> XP</span>` : ''}${q.z && Z[q.z] ? `<span>${esc(Z[q.z])}</span>` : ''}${q.cat ? `<span>${esc(q.cat)} quest</span>` : ''}${chain.length > 1 ? `<span>Step ${chain.indexOf(String(i)) + 1} of a ${chain.length}-quest chain</span>` : ''}${q.rep ? '<span>Repeatable</span>' : ''}</div>
+<div class="meta"><span>Quest level <b class="${colour(q.l, pl)}">${q.l}</b></span><span>Pick up from level <b>${q.r || q.l}</b></span>${(RW[i] && RW[i].xp) || q.xp ? `<span><b>${((RW[i] && RW[i].xp) || q.xp).toLocaleString()}</b> XP</span>` : ''}${q.z && Z[q.z] ? `<span>${esc(Z[q.z])}</span>` : ''}${q.cat ? `<span>${esc(q.cat)} quest</span>` : ''}${chain.length > 1 ? `<span class="chb">⛓ Chain quest: step ${chain.indexOf(String(i)) + 1} of ${chain.length}</span>` : ''}${q.rep ? '<span>Repeatable</span>' : ''}</div>
+${chain.length > 1 ? `<div class="chainl"><h4>⛓ Quest chain: this is step ${chain.indexOf(String(i)) + 1} of ${chain.length}</h4><p class="note" style="margin:0 0 6px">Do these in order. Click any step to open it.</p><ol>${chain.map(x => `<li class="${x === String(i) ? 'cur' : ''}">${x === String(i) ? qname(x) + ' ◀ you are here' : `<a data-go="${x}">${qname(x)}</a>`} <span class="note">level ${Q[x].l}${Q[x].z && Z[Q[x].z] && Q[x].z != q.z ? ', ' + esc(Z[Q[x].z]) : ''}</span></li>`).join('')}</ol></div>` : ''}
 ${q.txt ? `<div class="sum">${esc(q.txt)}</div>` : ''}
 ${rewards(i)}
 ${q.tip && q.tip.length ? `<div class="hu"><b>Heads up</b><ul>${q.tip.map(t => `<li>${linkQ(esc(t), q)}</li>`).join('')}</ul><span class="note">From ${q.tsrc ? `<a href="${q.tsrc[1]}" target="_blank" rel="noopener">${esc(q.tsrc[0])}</a>` : `<a href="https://warcraft.wiki.gg/wiki/${encodeURIComponent((q.n || '').replace(/ /g, '_'))}" target="_blank" rel="noopener">Warcraft Wiki</a> (CC BY-SA)`}</span></div>` : ''}
 <ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>
 ${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="${n === mz ? 'on' : ''}">${esc(x.l)}</button>`).join('')}</div><p class="note" style="margin:4px 0">${cap}</p><div class="map" title="Click to enlarge"><img src="${MAP(v.z)}" alt="Map of ${esc(zn(v.z))}" loading="lazy">${icons}<span class="zh">Click to enlarge</span></div>
 <div class="legend"><span><span class="li">${SVG.start}</span>Start</span><span><span class="li">${SVG.end}</span>Hand in</span><span><span class="li">${SVG.kill}</span>Kill</span><span><span class="li">${SVG.loot}</span>Loot</span><span><span class="li">${SVG.use}</span>Click or use</span></div>` : ''}
-${chain.length > 1 ? `<div class="chainl"><h4>The whole chain (${chain.length} quests)</h4><ol>${chain.map(x => `<li class="${x === String(i) ? 'cur' : ''}">${x === String(i) ? qname(x) + ' (you are here)' : `<a data-go="${x}">${qname(x)}</a>`} <span class="note">level ${Q[x].l}${Q[x].z && Z[Q[x].z] && Q[x].z != q.z ? ', ' + esc(Z[Q[x].z]) : ''}</span></li>`).join('')}</ol></div>` : ''}
 `;
       }
 
@@ -252,10 +262,10 @@ ${chain.length > 1 ? `<div class="chainl"><h4>The whole chain (${chain.length} q
         dd.innerHTML = (s ? '' : '<button data-z=""><span>All zones near your level</span><span class="n"></span></button>') + m.map(z => `<button data-z="${z}"><span>${esc(Z[z])}</span><span class="n">${zc[z]}</span></button>`).join('') || '<div class="empty">No zone</div>';
         dd.style.display = 'block';
       }
-      zi.addEventListener('focus', () => { zi.select(); showDD() });
+      zi.addEventListener('focus', () => { zi.value = ''; zi.placeholder = zone ? 'Pick a zone (was ' + (Z[zone] || '') + ')' : 'All zones near your level'; showDD() });
       zi.addEventListener('input', showDD);
       zi.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = dd.querySelector('button'); if (b) b.click() } if (e.key === 'Escape') dd.style.display = 'none' });
-      zi.addEventListener('blur', () => setTimeout(() => { dd.style.display = 'none'; if (!zi.value.trim() && zone) { zone = ''; mode = 'zone'; sel = ''; draw() } if (mode === 'zone') zi.value = Z[zone] || '' }, 150));
+      zi.addEventListener('blur', () => setTimeout(() => { dd.style.display = 'none'; zi.placeholder = 'All zones near your level'; if (mode === 'zone') zi.value = Z[zone] || '' }, 150));
       dd.addEventListener('mousedown', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); zone = b.dataset.z; mode = 'zone'; search = ''; fi.value = ''; sel = ''; dd.style.display = 'none'; zi.blur(); draw() });
       const openQ = id => { if (!Q[id]) return; search = Q[id].n || ''; fi.value = search; sel = String(id); mz = null; draw(); root.scrollIntoView({ behavior: 'smooth', block: 'start' }) };
       if (opt.single) { root.classList.add('qsingle'); search = Q[opt.single] ? Q[opt.single].n : ''; fi.value = search; sel = String(opt.single); mz = null; draw() }

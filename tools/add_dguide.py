@@ -17,6 +17,6 @@ if len(sys.argv) > 3:
     s = s.replace('Wow-Character-Guides/quests.js"', 'Wow-Character-Guides/quests-next.js?v=5"', 1)
     s = s.replace('<head>', '<head><meta name="robots" content="noindex">', 1)
     s = s.replace('<body>', '<body><div style="background:#f0c25a;color:#222;padding:8px 14px;font:600 14px system-ui;text-align:center">%s</div>' % sys.argv[3], 1)
-assert "tabs.dguide.onclick" in s and "dungeonGuide(" in s and 't-dguide' in s
+assert ("tabs.dguide.onclick" in s or "Object.entries(tabs))b.onclick" in s) and "dungeonGuide(" in s and 't-dguide' in s
 open(dst, 'w').write(s)
 print('ok', dst)
