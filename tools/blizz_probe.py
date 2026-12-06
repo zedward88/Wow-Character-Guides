@@ -23,10 +23,9 @@ out = {'token_status': st, 'tries': []}
 T = tok.get('access_token')
 if T:
     B = 'https://us.api.blizzard.com'
-    for qid in (151, 559, 1487):
-        for ns in ('static-forever-us', 'static-classic1x-us'):
-            s, j = get('%s/data/wow/quest/%d?namespace=%s&locale=en_US' % (B, qid, ns), T)
-            out['tries'].append({'quest': qid, 'namespace': ns, 'status': s, 'body': {k: v for k, v in j.items() if k != '_links'}})
+    for qid in (94373, 94374, 94375, 94449, 94465, 94466, 94467, 94468, 94494, 94495, 94497, 94499, 94500, 94501, 94502, 94503, 94505, 94789, 96264, 96135, 96016, 79358, 96243):
+        s, j = get('%s/data/wow/quest/%d?namespace=static-forever-us&locale=en_US' % (B, qid), T)
+        out['tries'].append({'quest': qid, 'status': s, 'body': {k: v for k, v in j.items() if k != '_links'}})
 os.makedirs('data', exist_ok=True)
 json.dump(out, open('data/api_test.json', 'w'), indent=1)
 print(json.dumps(out, indent=1))
