@@ -3,7 +3,7 @@ Colin approved this (Dec 6, 2026): small batches, paced, only items we are missi
 BATCH items from the queue (dungeon loot ids not in data/loot_items.json), waits PACE seconds between
 requests, then rebuilds data/dungeon_loot.json."""
 import json, re, time, html as H, urllib.request, subprocess
-BATCH, PACE = 25, 4
+BATCH, PACE = 50, 4
 QN = {0: 'POOR', 1: 'COMMON', 2: 'UNCOMMON', 3: 'RARE', 4: 'EPIC', 5: 'LEGENDARY'}
 SLOTS = {'Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Robe', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket',
          'One-Hand', 'Two-Hand', 'Main Hand', 'Off Hand', 'Held In Off-hand', 'Ranged', 'Thrown', 'Relic', 'Shirt', 'Tabard'}
