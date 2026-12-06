@@ -107,7 +107,7 @@
     const first = x => { let c = String(x), g = 0; while (g++ < 20) { const p = (Q[c].pre || []).map(String).find(y => Q[y]); if (!p) break; c = p } return c };
     const nextOf = x => { const q = Q[x]; if (q.next && Q[q.next]) return String(q.next); return ids.find(y => (Q[y].pre || []).map(String).includes(String(x))) || null };
     const out = [first(i)]; let g = 0; while (g++ < 20) { const n = nextOf(out[out.length - 1]); if (!n || out.includes(n)) break; out.push(n) }
-    if (!out.includes(i) || out.length < 2) return null; return { first: out[0], pos: out.indexOf(i) + 1, len: out.length, ids: out } } });
+    if (!out.includes(i) || out.length < 2) return null; const f = Q[out[0]], g = (f.s || [])[0] || {}; return { first: out[0], pos: out.indexOf(i) + 1, len: out.length, ids: out, fq: { n: f.n, l: f.l, r: f.r, g: g.n ? { n: g.n, t: g.t, z: g.z, zn: D.zones[g.z] || '', p: g.p && g.p[0] } : null } } } });
 
   window.questTab = function (root, opt) {
     opt = opt || {};

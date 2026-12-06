@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '9';
+  const DV = '10';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -26,12 +26,14 @@
 .dgg .tag.in{background:#e3f6df;color:#1d6b12}.dgg .tag.out{background:rgba(127,127,127,.18)}.dgg .tag.new{background:#fff1c9;color:#7a5200}.dgg .tag.cl{background:rgba(192,139,255,.22)}.dgg .tag.unsure{background:#fde2e2;color:#8a1c1c}.dgg .tag.both{background:rgba(74,163,255,.16)}
 .dgg .hd p{margin:4px 0;font-size:14px}.dgg .bt{border:1px solid var(--line,#ccd);background:var(--panel,#fff);color:inherit;border-radius:8px;padding:3px 9px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.dgg .bt:hover{background:rgba(255,209,0,.15)}
 .dgg .mapw{position:relative;line-height:0;border-radius:10px;overflow:hidden;border:1px solid var(--line,#ccd);background:#14110c}.dgg .mapw img{width:100%;height:auto;display:block}
-.dgg .zw{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line,#ccd);background:#14110c;margin:0 auto;touch-action:none;cursor:grab;user-select:none}.dgg .zw.drag{cursor:grabbing}
+.dgg .zw{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line,#ccd);background:#14110c;margin:0 auto;cursor:zoom-in;user-select:none}.dgg .zw.big{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(0,0,0,.75)}.dgg .zx{display:none;position:absolute;right:10px;top:10px;z-index:9;border:1px solid #c9a24a;background:rgba(20,17,12,.9);color:#ffd56a;font:700 14px system-ui,sans-serif;border-radius:8px;padding:6px 10px;cursor:pointer}.dgg .zw.big .zx{display:block}.dgg .zw .zh{position:absolute;right:8px;bottom:8px;z-index:7;background:rgba(0,0,0,.65);color:#fff;font:12px system-ui,sans-serif;padding:3px 8px;border-radius:6px;pointer-events:none}
+.dgg .bnm{position:absolute;z-index:1;transform:translate(14px,-50%);background:rgba(20,17,12,.55);color:#ffe9a8;font:600 11.5px/1.2 system-ui,sans-serif;padding:2px 6px;border-radius:5px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #000}.dgg .zw.big .bnm{font-size:13px}
+@keyframes dgfl{0%,100%{box-shadow:0 1px 3px rgba(0,0,0,.8)}25%,75%{box-shadow:0 0 0 6px #ffd100,0 0 18px 6px #ffd100}50%{box-shadow:0 0 0 2px #ffd100}}.dgg .bp.fl{animation:dgfl 1.4s ease 1;z-index:5}
 .dgg .zl{position:absolute;left:0;top:0;transform-origin:0 0;line-height:0}.dgg .zl img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 .dgg .zc{position:absolute;right:8px;top:8px;z-index:7;display:flex;flex-direction:column;gap:4px}.dgg .zc button{width:30px;height:30px;border-radius:8px;border:1px solid #c9a24a;background:rgba(20,17,12,.88);color:#ffd56a;font:700 17px/1 system-ui,sans-serif;cursor:pointer;padding:0}.dgg .zc button:hover{background:#3a2c10}
 .dgg .bp.wd{outline:2px dashed #7fd0ff;outline-offset:2px}.dgg ol.bl .mv{font-size:13px;margin-top:2px;color:#2a6f97}.dgg .tag.wd{background:rgba(127,208,255,.25);color:#1b5c80}.dgg .ro{font-size:13px;margin:10px 0 4px;padding:6px 9px;border-left:3px solid #d4a20b;background:rgba(255,209,0,.08);border-radius:4px}
 .dgg .stabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid #d4a20b;padding-bottom:0}.dgg .stabs button{border:1px solid var(--line,#ccd);border-bottom:0;background:var(--panel,#fff);color:inherit;border-radius:10px 10px 0 0;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:-2px}.dgg .stabs button.on{background:#173d73;color:#fff;border-color:#173d73}.dgg .sp{display:none}.dgg .sp.on{display:block}
-.dgg .ent{position:absolute;width:0;height:0;z-index:3;pointer-events:none;transform:scale(var(--iz,1))}.dgg .ent i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#2e7d32;border:2px solid #c8f7c5;box-sizing:border-box;box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 10px #7dff7a}.dgg .ent b{position:absolute;left:11px;top:-9px;background:#1b5e20;color:#fff;border:1px solid #a5d6a7;border-radius:5px;font:700 10.5px/1 system-ui,sans-serif;padding:3px 5px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.8)}
+.dgg .ent{position:absolute;width:0;height:0;z-index:3;pointer-events:none}.dgg .ent i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#2e7d32;border:2px solid #c8f7c5;box-sizing:border-box;box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 10px #7dff7a}.dgg .ent b{position:absolute;left:11px;top:-9px;background:#1b5e20;color:#fff;border:1px solid #a5d6a7;border-radius:5px;font:700 10.5px/1 system-ui,sans-serif;padding:3px 5px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.8)}
 .dgg .lb{margin:0 0 14px}.dgg .lb h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px}.dgg .lb h4 .n{width:22px;height:22px;border-radius:50%;background:#8b1a1a;color:#fff;font:700 12px/18px system-ui,sans-serif;text-align:center;border:2px solid #ffd100;box-sizing:border-box}.dgg .lb.opt h4 .n{background:#4a4a4a;border-color:#c9c9c9}
 .dgg .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}.dgg .lit{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;border:1px solid var(--line,#e3e6ee);border-radius:8px;padding:5px 7px;cursor:default;background:var(--panel,#fff)}.dgg .lit:hover,.dgg .lit.on{border-color:#d4a20b;background:rgba(255,209,0,.08)}
 .dgg a.lit.nf{text-decoration:none;color:inherit;border-style:dashed}.dgg .lit img{width:36px;height:36px;border-radius:5px;border:2px solid #555;box-sizing:border-box}.dgg .lit .in{font-weight:700;font-size:14px;line-height:1.2}.dgg .lit .it{font-size:12px;color:var(--mute,#667)}
@@ -39,14 +41,14 @@
 .dgg .itip{position:fixed;z-index:50;width:290px;background:rgba(10,12,30,.96);border:1px solid #8a8fa8;border-radius:6px;padding:8px 10px;color:#fff;font:13px/1.4 system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.6)}.dgg .itip .tn{font-size:15px;font-weight:700}.dgg .itip .r{display:flex;justify-content:space-between}.dgg .itip .g{color:#1eff00}.dgg .itip .y{color:#ffd100}.dgg .itip .dim{color:#bbb}
 .dgg .itip .t-POOR{color:#9d9d9d}.dgg .itip .t-COMMON{color:#fff}.dgg .itip .t-UNCOMMON{color:#1eff00}.dgg .itip .t-RARE{color:#4aa3ff}.dgg .itip .t-EPIC{color:#c66bff}
 .dgg .tag.hi{background:#fde2e2;color:#8a1c1c}.dgg details.sh{margin-top:6px;font-size:13px}.dgg details.sh summary{cursor:pointer;color:var(--mute,#667)}
-.dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}
+.dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.up{background:#ffe8cc;color:#8a4b00}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}
 .dgg .tag.chq{background:#fff1c9;color:#7a5200}
 .dgg .zh{position:absolute;left:8px;bottom:6px;z-index:7;font:12px/1.2 system-ui,sans-serif;color:#d8c9a3;background:rgba(20,17,12,.75);padding:3px 7px;border-radius:6px;pointer-events:none}
 .dgg .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute,#667);margin:8px 0 2px;align-items:center}.dgg .key i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #ffd100;background:#8b1a1a;vertical-align:-4px;margin-right:5px;box-sizing:border-box}.dgg .key i.o{background:#4a4a4a;border-color:#c9c9c9}
 .dgg .wings{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line,#ccd)}.dgg .wings b{font-size:13px;margin-right:6px}
 .dgg .epin{position:absolute;font-size:22px;line-height:1;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.7));pointer-events:none}
 .dgg .bp{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #ffd100;background:#8b1a1a;color:#fff;font:700 11px/16px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.8);z-index:2}
-.dgg .bp{transform:scale(var(--iz,1))}.dgg .bp.opt{background:#4a4a4a;border-color:#c9c9c9}.dgg .bp.hl,.dgg .bp:hover{transform:scale(calc(var(--iz,1)*1.35));z-index:4}
+.dgg .bp.opt{background:#4a4a4a;border-color:#c9c9c9}.dgg .bp.hl,.dgg .bp:hover{transform:scale(1.35);z-index:4}
 .dgg .dtip{position:absolute;z-index:8;max-width:240px;background:rgba(20,17,12,.94);color:#f3e6c4;border:1px solid #c9a24a;border-radius:8px;padding:6px 9px;font:13px/1.35 system-ui,sans-serif;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));white-space:normal}
 .dgg .dtip b{color:#ffd56a}
 .dgg .mg{display:grid;grid-template-columns:1fr;gap:12px}.dgg ol.bl{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
@@ -62,13 +64,13 @@
 .dgg .gv{font-size:13px;color:var(--mute,#667);margin-top:2px}.dgg .gv .bt{padding:1px 6px;font-size:12px;margin-left:4px}
 .dgg .qh{margin:12px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--gold,#9a6b00)}.dgg .qh:first-of-type{margin-top:0}
 .dgg .dqp{border:2px solid #d4a20b;border-radius:10px;margin:6px 0 10px;padding:8px 10px;background:var(--panel,#fff)}.dgg .dqph{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px}
-.dgg .emap{margin:8px 0;max-width:720px}.dgg .emap .cap{font-size:13px;color:var(--mute,#667);margin:4px 0 0;line-height:1.3}
+.dgg .emx{position:absolute;right:8px;top:8px;z-index:5;border:1px solid #c9a24a;background:rgba(20,17,12,.88);color:#ffd56a;font:700 13px system-ui,sans-serif;border-radius:8px;padding:5px 9px;cursor:pointer;line-height:1.2}.dgg .emap{margin:8px 0;max-width:720px}.dgg .emap .cap{font-size:13px;color:var(--mute,#667);margin:4px 0 0;line-height:1.3}
 .dgg .pe{font:12px/1.3 ui-monospace,monospace;width:100%;min-height:70px;margin-top:6px}
 @media(max-width:600px){.dgg section.ds{padding:10px}.dgg h3{font-size:17px}.dgg .chips button{padding:5px 9px;font-size:12.5px}}
 `;
   const addCss = () => { if (document.getElementById('dgg-css')) return; const s = document.createElement('style'); s.id = 'dgg-css'; s.textContent = CSS; document.head.appendChild(s) };
 
-  const zmap = (z, x, y, cap) => `<div class="emap"><div class="mapw"><img loading="lazy" src="${MAP(z)}" alt="Map of ${esc(cap)}" onerror="this.closest('.emap').querySelector('.cap').insertAdjacentHTML('beforeend',' (The map image did not load.)')">${x != null ? `<span class="epin" style="left:${x}%;top:${y}%">📍</span>` : ''}</div><p class="cap">${esc(cap)}</p></div>`;
+  const zmap = (z, x, y, cap, cl) => `<div class="emap"><div class="mapw">${cl ? '<button type="button" class="emx" title="Close this map">✕ Close map</button>' : ''}<img loading="lazy" src="${MAP(z)}" alt="Map of ${esc(cap)}" onerror="this.closest('.emap').querySelector('.cap').insertAdjacentHTML('beforeend',' (The map image did not load.)')">${x != null ? `<span class="epin" style="left:${x}%;top:${y}%">📍</span>` : ''}</div><p class="cap">${esc(cap)}</p></div>`;
 
 
   // Loot by boss: every boss's drops (no trash), hover an item for its in-game card.
@@ -87,15 +89,33 @@
     if (['Weapon', 'Shield', 'Ranged'].includes(SLOTMAP[slot] || slot)) { if (!type || type === 'Miscellaneous') return true; const t = type === 'Shields' ? 'Shield' : type; return WEAP[cls].includes(t) || (t === 'Held In Off-hand' && /Held/.test(WEAP[cls])) }
     return true;
   };
+  // What each guide's spec should actually aim for (a Protection Warrior doesn't want a staff).
+  const SPEC = {
+    warrior: { name: 'Protection', armor: lv => lv >= 40 ? ['Plate'] : ['Mail'], hands: ['One-Hand', 'Main Hand'], wtypes: 'Axe Mace Sword Dagger Fist Weapon', off: ['Shield'], ranged: 'Bow Gun Crossbow Thrown' },
+    paladin: { name: 'Protection', armor: lv => lv >= 40 ? ['Plate'] : ['Mail'], hands: ['One-Hand', 'Main Hand'], wtypes: 'Axe Mace Sword', off: ['Shield'], ranged: '' },
+    hunter: { name: 'Beast Mastery', armor: lv => lv >= 40 ? ['Mail'] : ['Leather'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Axe Sword Polearm Staff Dagger Fist Weapon', off: [], ranged: 'Bow Gun Crossbow' },
+    shaman: { name: 'Enhancement', armor: lv => lv >= 40 ? ['Mail'] : ['Leather'], hands: ['Two-Hand'], wtypes: 'Axe Mace Staff', off: [], ranged: '' },
+    mage: { name: 'Frost', armor: () => ['Cloth'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Staff Dagger Sword', off: ['Held In Off-hand'], ranged: 'Wand' },
+    druid: { name: 'Balance', armor: () => ['Cloth', 'Leather'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Staff Mace Dagger', off: ['Held In Off-hand'], ranged: '' },
+  };
+  const isTarget = (cls, lvl, it) => { const S = SPEC[cls]; if (!S) return true; const sl = SLOTMAP[it.slot], t = it.type || '';
+    if (['Cloth', 'Leather', 'Mail', 'Plate'].includes(t) && sl !== 'Back') return S.armor(lvl).includes(t);
+    if (sl === 'Weapon') return S.hands.includes(it.slot) && S.wtypes.includes(t);
+    if (sl === 'Shield') return it.slot === 'Held In Off-hand' ? S.off.includes('Held In Off-hand') : (t === 'Shield' || t === 'Shields') ? S.off.includes('Shield') : false;
+    if (sl === 'Ranged') return !!S.ranged && S.ranged.includes(t);
+    return true };
   const tup = it => [it.n, 0, it.slot, it.type, [it.armor, it.dps ? (/\(/.test(it.dps) ? it.dps : '(' + it.dps + ')') : ''].filter(Boolean).join(', '), it.stats || [], it.spells || [], it.rl || 0];
   const bisMaker = (G, L) => {
     if (!G || !G.gsc) return null; const cls = String(G.cls || '').toLowerCase(); const cache = {};
     const pool = []; for (const [id, t] of Object.entries(G.I || {})) { const sl = SLOTMAP[t[2]]; if (!sl) continue; const lv = +(G.wl ? G.wl(id) : t[7]) || 0; pool.push({ sl, lv, t, type: t[3], inv: t[2] }) }
     for (const it of Object.values(L.items)) { const sl = SLOTMAP[it.slot]; if (sl) pool.push({ sl, lv: it.rl || 0, t: tup(it), type: it.type, inv: it.slot }) }
-    const best = (sl, lvl) => { const k = sl + '|' + lvl; if (k in cache) return cache[k]; let b = 0; for (const p of pool) if (p.sl === sl && p.lv <= lvl && canUse(cls, lvl, p.inv, p.type)) b = Math.max(b, G.gsc(p.t, sl)); return cache[k] = b };
-    return (it, pl) => { const sl = SLOTMAP[it.slot]; if (!sl) return null; const lvl = Math.max(pl || 0, it.rl || 0); if (!canUse(cls, lvl, it.slot, it.type)) return { no: 1 }; const sc = G.gsc(tup(it), sl); if (!sc) return { zero: 1 }; const b = Math.max(best(sl, lvl), sc); return { pct: Math.round(sc / b * 100), at: lvl, above: (it.rl || 0) > (pl || 0) } };
+    const best = (sl, lvl) => { const k = sl + '|' + lvl; if (k in cache) return cache[k]; let b = 0; for (const p of pool) if (p.sl === sl && p.lv <= lvl && canUse(cls, lvl, p.inv, p.type) && isTarget(cls, lvl, { slot: p.inv, type: p.type })) b = Math.max(b, G.gsc(p.t, sl)); return cache[k] = b };
+    const eqBest = sl => Math.max(0, ...(G.eq || []).filter(e => e[0] === sl).map(e => G.gsc(e[1], sl)));
+    return (it, pl) => { const sl = SLOTMAP[it.slot]; if (!sl) return null; const lvl = Math.max(pl || 0, it.rl || 0); const spec = (SPEC[cls] || {}).name || 'your spec'; if (!canUse(cls, lvl, it.slot, it.type)) return { no: 1 }; const sc = G.gsc(tup(it), sl); if (!sc) return { zero: 1, spec };
+      if (!isTarget(cls, lvl, it)) return { off: 1, spec, up: (it.rl || 0) <= (pl || 0) && sc > eqBest(sl) };
+      const b = Math.max(best(sl, lvl), sc); return { pct: Math.round(sc / b * 100), at: lvl, above: (it.rl || 0) > (pl || 0) } };
   };
-  const bisTag = r => !r ? '' : r.no ? '<span class="bis no">Your class can\'t use</span>' : r.zero ? '<span class="bis no">No stats for your spec</span>' : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
+  const bisTag = r => !r ? '' : r.no ? '<span class="bis no">Your class can\'t use</span>' : r.zero ? `<span class="bis no">Not worth it for ${r.spec}</span>` : r.off ? (r.up ? `<span class="bis up" title="It beats what you wear now in this slot, but it isn't the kind of item ${r.spec} should aim for">Upgrade for now, not ideal for ${r.spec}</span>` : `<span class="bis no" title="Wrong kind of item for ${r.spec} (armor type or weapon style)">Not ideal for ${r.spec}</span>`) : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
   const DEFICON = it => { const t = it.type || '', sl = it.slot || '', c = it.cls || '';
     if (c === 'Recipe') return 'inv_scroll_03'; if (/Gem/.test(c + t)) return 'inv_misc_gem_01'; if (c === 'Quest') return 'inv_misc_note_01'; if (c === 'Key') return 'inv_misc_key_03'; if (/Bag|Container/.test(c + sl)) return 'inv_misc_bag_07';
     const W = { Sword: 'inv_sword_04', Axe: 'inv_axe_01', Mace: 'inv_mace_01', Dagger: 'inv_weapon_shortblade_01', Staff: 'inv_staff_01', Polearm: 'inv_spear_01', Bow: 'inv_weapon_bow_01', Gun: 'inv_weapon_rifle_01', Crossbow: 'inv_weapon_crossbow_01', Wand: 'inv_wand_01', Shield: 'inv_shield_01', 'Fist Weapon': 'inv_gauntlets_04', Thrown: 'inv_throwingknife_01' }; if (W[t]) return W[t];
@@ -108,7 +128,7 @@
       if (!B || !B.length) { el.innerHTML = '<p class="sub">No loot list for this dungeon yet.</p>'; return }
       const I = L.items, pl = window.__dgLevel || 0; const BIS = bisMaker(G, L);
       const row = id => { const it = I[id]; if (!it) return ''; const rq = it.rl; return `<div class="lit" data-i="${id}" tabindex="0"><img class="b-${it.q}" loading="lazy" src="${ICO(it.icon || DEFICON(it))}" onerror="this.onerror=null;this.src='${ICO(DEFICON(it))}'" alt=""><div><div class="in q-${it.q}">${esc(it.n)}</div><div class="it">${esc((it.slot === 'Non-equippable' ? [it.cls === 'Recipe' ? 'Recipe' : it.cls, it.type] : [it.slot, it.type]).filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}${rq ? ` · level ${rq}` : ''}${rq && pl && rq > pl ? ` <span class="tag hi">${rq - pl} level${rq - pl > 1 ? 's' : ''} to go</span>` : ''}</div>${BIS ? bisTag(BIS(it, pl)) : ''}</div></div>` };
-      el.innerHTML = `<p class="sub">Every boss's drops in run order, without trash. Hover (or tap) an item to see its in-game card.${BIS ? ` <b>% of best</b> uses your spec's gear score (${esc((G.label || '').toLowerCase()) || 'your stat priorities'}): items you can wear now are compared with the best gear for your level; items you can't wear yet are compared with the best gear at that item's level.` : ''} Item details from Blizzard's WoW Forever data; drop lists from the Dungeon Codex add-on.</p>` + B.map(b => `<div class="lb${b.opt ? ' opt' : ''}"><h4>${b.i ? `<span class="n">${b.i}</span>` : '<span class="n">★</span>'}${esc(b.n)}${b.rare ? '<span class="tag wd">Rare</span>' : ''}</h4>${b.loot.length ? `<div class="lg">${b.loot.map(row).join('')}</div>` : (b.nf && b.nf.length ? '' : '<p class="sub">No special loot.</p>')}${b.nf && b.nf.length ? `<p class="sub" style="margin:8px 0 4px">${b.nf.length} new WoW Forever item${b.nf.length > 1 ? 's' : ''} we know this boss drops, but we don't have the details yet (we add them a few at a time):</p><div class="lg">${b.nf.map(x => `<a class="lit nf" href="${WH}item=${x}" target="_blank" rel="noopener"><img src="${ICO('inv_misc_questionmark')}" alt=""><div><div class="in">Item ${x}</div><div class="it">Details coming · opens Wowhead in a new tab</div></div></a>`).join('')}</div>` : ''}${b.shared && b.shared.length ? `<details class="sh"><summary>Also can drop: ${b.shared.length} shared dungeon drops</summary><div class="lg" style="margin-top:6px">${b.shared.map(row).join('')}</div></details>` : ''}</div>`).join('');
+      el.innerHTML = `<p class="sub">Every boss's drops in run order, without trash. Hover (or tap) an item to see its in-game card.${BIS ? ` <b>% of best</b> uses your spec's gear score (${esc((G.label || '').toLowerCase()) || 'your stat priorities'}): only items your spec should aim for get a %, compared with the best of that kind for your level (or for the item's level, if you can't wear it yet). Items that are the wrong kind for your spec, like a two-handed staff for a shield tank, say "Not ideal", or "Upgrade for now" if they still beat what you wear.` : ''} Item details from Blizzard's WoW Forever data; drop lists from the Dungeon Codex add-on.</p>` + B.map(b => `<div class="lb${b.opt ? ' opt' : ''}"><h4>${b.i ? `<span class="n">${b.i}</span>` : '<span class="n">★</span>'}${esc(b.n)}${b.rare ? '<span class="tag wd">Rare</span>' : ''}</h4>${b.loot.length ? `<div class="lg">${b.loot.map(row).join('')}</div>` : (b.nf && b.nf.length ? '' : '<p class="sub">No special loot.</p>')}${b.nf && b.nf.length ? `<p class="sub" style="margin:8px 0 4px">${b.nf.length} new WoW Forever item${b.nf.length > 1 ? 's' : ''} we know this boss drops, but we don't have the details yet (we add them a few at a time):</p><div class="lg">${b.nf.map(x => `<a class="lit nf" href="${WH}item=${x}" target="_blank" rel="noopener"><img src="${ICO('inv_misc_questionmark')}" alt=""><div><div class="in">Item ${x}</div><div class="it">Details coming · opens Wowhead in a new tab</div></div></a>`).join('')}</div>` : ''}${b.shared && b.shared.length ? `<details class="sh"><summary>Also can drop: ${b.shared.length} shared dungeon drops</summary><div class="lg" style="margin-top:6px">${b.shared.map(row).join('')}</div></details>` : ''}</div>`).join('');
       let tip = el.closest('.dgg').querySelector('.itip'); if (!tip) { tip = document.createElement('div'); tip.className = 'itip'; tip.style.display = 'none'; el.closest('.dgg').appendChild(tip) }
       const show = (li, ev) => { const it = I[li.dataset.i]; tip.innerHTML = itipHtml(it); tip.style.display = 'block'; const r = li.getBoundingClientRect(); let x = r.right + 8, y = r.top; if (x + 300 > window.innerWidth) x = Math.max(4, r.left - 300); tip.style.left = x + 'px'; tip.style.top = Math.max(4, Math.min(y, window.innerHeight - tip.offsetHeight - 8)) + 'px' };
       el.addEventListener('mouseover', e => { const li = e.target.closest('.lit[data-i]'); if (li) show(li, e) });
@@ -154,7 +174,7 @@
         const hid = d.quests.length - cq.length;
         const qrow = q => {
           const gv = q.giver || {};
-          const where = gv.t === 'item' ? `Starts from <b>${esc(gv.n)}</b>, found inside the dungeon` : gv.t === 'obj' ? `Starts at <b>${esc(gv.n)}</b>${gv.zn ? ' in ' + esc(gv.zn) : ''}` : gv.n ? `<b>${esc(gv.n)}</b>${gv.zn ? ', ' + esc(gv.zn) : ''}${gv.p ? ' ' + gv.p[0] + ', ' + gv.p[1] : ''}` : 'Quest giver not known';
+          const where = gv.t === 'item' ? `Starts from <b>${esc(gv.n)}</b>, found inside the dungeon` : gv.t === 'obj' ? `Starts at <b>${esc(gv.n)}</b>${gv.zn ? ' in ' + esc(gv.zn) : ''}` : gv.n ? `Pick it up from <b>${esc(gv.n)}</b>${gv.zn ? ', ' + esc(gv.zn) : ''}${gv.p ? ' ' + gv.p[0] + ', ' + gv.p[1] : ''}` : 'Quest giver not known';
           const pinb = gv.p && gv.z ? `<button type="button" class="bt" data-gz="${gv.z}" data-gx="${gv.p[0]}" data-gy="${gv.p[1]}" data-gn="${esc(gv.n + ', ' + gv.zn + ' ' + gv.p[0] + ', ' + gv.p[1])}" title="Show on the map">📍 Map</button>` : '';
           const side = q.side === 'A' ? '' : q.side === 'both' ? '<span class="tag both">Both factions</span>' : '<span class="tag unsure">Not sure it is Alliance</span>';
           const ctag = q.cls && q.cls !== 'class' ? `<span class="tag cl">${esc(q.cls)} only</span>` : q.cls === 'class' ? '<span class="tag cl">Class quest</span>' : '';
@@ -173,17 +193,26 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
 <p><b>Getting there:</b> ${esc(d.how)}${d.route ? ' ' + esc(d.route) : ''}</p><div class="entbox"></div></section>
 <div class="stabs" role="tablist"><button type="button" data-st="map">🗺️ Map and bosses</button><button type="button" data-st="loot">💰 Loot by boss</button><button type="button" data-st="qst">📜 Quests (${cq.length})</button></div>
 <section class="ds sp" data-sp="map"><h3>Map and bosses</h3><div class="fl chips"></div><div class="mbox"><div class="nomap">Loading the map…</div></div>
-<div class="key"><span><i></i>Main boss</span><span><i class="o"></i>Optional boss (rare, or off the main path)</span><span><i style="outline:2px dashed #7fd0ff;outline-offset:1px"></i>Moves around</span><span><i style="background:#2e7d32;border-color:#c8f7c5"></i>Entrance: where you zone in</span><span>Scroll, pinch or use + − to zoom. Drag to move around.</span></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}
+<div class="key"><span><i></i>Main boss</span><span><i class="o"></i>Optional boss (rare, or off the main path)</span><span><i style="outline:2px dashed #7fd0ff;outline-offset:1px"></i>Moves around</span><span><i style="background:#2e7d32;border-color:#c8f7c5"></i>Entrance: where you zone in</span><span>Click the map to enlarge it. Hover a number for the boss fight tips.</span></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}
 <p class="ro"><b>Numbers = run order.</b> ${d.forever ? 'This is the order early WoW Forever guides go through the dungeon (not confirmed in game yet).' : 'This is the order most dungeon guides go through it: start at 1 and work up. Gray ones are optional.'}</p><ol class="bl">${bosses.map(b => `<li data-b="${b.i}" class="${b.opt ? 'opt' : ''}"><span class="n">${b.i}</span><div><div class="bn">${b.id ? `<a href="${WH}npc=${b.id}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}${b.lv ? `<span class="lvl">level ${b.lv[0]}${b.lv[1] && b.lv[1] !== b.lv[0] ? '–' + b.lv[1] : ''}</span>` : ''}${b.opt ? '<span class="tag out">Optional</span>' : ''}${b.mv ? `<span class="tag wd">${{ w: 'Wanders', r: 'Rare', e: 'Event' }[b.mv[0]]}</span>` : ''}${pinned.length && !b.xy ? '<span class="tag out" title="No fixed spot on the map">Not on map</span>' : ''}</div><div class="tp">${esc(b.tip)}</div>${b.mv ? `<div class="mv">${b.mv[0] === 'w' ? '↻ ' : ''}${esc(b.mv[1])}</div>` : ''}</div></li>`).join('')}</ol>
 <p class="sub" style="margin-top:8px">${pinned.length ? `${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></section>
 <section class="ds sp" data-sp="loot"><h3>Loot by boss</h3><div class="lootb"><p class="sub">Loading the loot…</p></div></section>
-<section class="ds sp" data-sp="qst"><h3>Quests for this dungeon</h3><p class="sub">Grab the "before you go" ones first, so you finish them in one run. Tap a quest name for the details. ⛓ marks a quest chain: tapping it opens step 1, with the whole chain listed at the top.${hid ? ` ${hid} quest${hid > 1 ? 's' : ''} for other classes hidden.` : ''}</p>${qhtml}</section></div>`;
+<section class="ds sp" data-sp="qst"><h3>Quests for this dungeon</h3><p class="sub">Each line shows where you pick the quest up and its level. Grab the "before you go" ones first, so you finish them in one run. Tap 📍 Map to see the spot, or the quest name for the full details. ⛓ marks a quest chain: tapping it opens step 1, with the whole chain listed at the top.${hid ? ` ${hid} quest${hid > 1 ? 's' : ''} for other classes hidden.` : ''}</p>${qhtml}</section></div>`;
 
         const subKey = key + '_sub';
         const showSub = t => { body.querySelectorAll('.stabs button').forEach(b => b.classList.toggle('on', b.dataset.st === t)); body.querySelectorAll('.sp').forEach(x => x.classList.toggle('on', x.dataset.sp === t)); store(subKey, t); if (t === 'loot') lootTab(body.querySelector('.lootb'), d, J, opt.gear); if (t === 'map' && window.dispatchEvent) setTimeout(() => window.dispatchEvent(new Event('resize')), 0) };
         body.querySelector('.stabs').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) showSub(b.dataset.st) });
         showSub(['map', 'loot', 'qst'].includes(store(subKey)) ? store(subKey) : 'map');
-        if (window.questChains) window.questChains().then(CH => { body.querySelectorAll('.q[data-qr]').forEach(row => { const c = CH(row.dataset.qr); if (!c) return; const nm = row.querySelector('.qn'); if (nm && c.pos > 1) nm.dataset.first = c.first; const t = document.createElement('span'); t.className = 'tag chq'; t.title = c.pos > 1 ? 'Clicking opens step 1 of the chain' : 'First quest of a chain'; t.textContent = '⛓ Chain quest: step ' + c.pos + ' of ' + c.len; (nm || row.querySelector('a')).after(t) }) }).catch(() => {});
+        if (window.questChains) window.questChains().then(CH => { const seen = {}; body.querySelectorAll('.q[data-qr]').forEach(row => { const c = CH(row.dataset.qr); if (!c) return;
+          if (seen[c.first]) { row.remove(); return } seen[c.first] = 1;
+          const nm = row.querySelector('.qn'), f = c.fq;
+          if (c.pos > 1 && nm && f) {
+            nm.dataset.first = c.first; nm.textContent = f.n;
+            const lv = row.querySelector('.lv'); if (lv) { lv.textContent = f.l; lv.className = 'lv ' + colour(f.l, pl) }
+            const gvd = row.querySelector('.gv'); const g = f.g;
+            if (gvd && g) gvd.innerHTML = `Pick it up from <b>${esc(g.n)}</b>${g.zn ? ', ' + esc(g.zn) : ''}${g.p ? ' ' + g.p[0] + ', ' + g.p[1] : ''}${g.p && g.z ? `<button type="button" class="bt" data-gz="${g.z}" data-gx="${g.p[0]}" data-gy="${g.p[1]}" data-gn="${esc(g.n + ', ' + g.zn + ' ' + g.p[0] + ', ' + g.p[1])}" title="Show where to pick it up">📍 Map</button>` : ''}${f.r ? ` · needs level ${f.r}` : ''}`;
+          }
+          const t = document.createElement('span'); t.className = 'tag chq'; t.title = 'This dungeon quest is the end of a chain: start at step 1'; t.textContent = c.pos > 1 ? `⛓ Chain of ${c.len}: start here (step 1). The dungeon part is step ${c.pos}` : `⛓ Chain quest: step 1 of ${c.len}`; (nm || row.querySelector('a')).after(t) }) }).catch(() => {});
         // entrance map
         const eb = body.querySelector('.entbox');
         const eBtn = body.querySelector('[data-ent]');
@@ -195,53 +224,42 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
         let floor = null, selB = null;
         const tipEl = document.createElement('div'); tipEl.className = 'dtip'; tipEl.style.display = 'none';
         const crop = (J.crops || {})[String(d.map || d.z)] || [0, 0, 100, 100];
-        let zv = null;
-        const placeTip = p => { const zw = mbox.querySelector('.zw'); if (!zw) return; const r = zw.getBoundingClientRect(), q = p.getBoundingClientRect(); const b = bosses[p.dataset.b - 1]; tipEl.innerHTML = `<b>${b.i}. ${esc(b.n)}</b><br>${esc(b.tip)}${b.mv ? `<br><i>${esc(b.mv[1])}</i>` : ''}`; tipEl.style.left = (q.left + q.width / 2 - r.left) + 'px'; const top = q.top - r.top; tipEl.style.top = (top < 90 ? q.bottom - r.top : top) + 'px'; tipEl.style.transform = top < 90 ? 'translate(-50%,10px)' : ''; tipEl.style.display = 'block' };
+        const tipFor = b => `<b>${b.i}. ${esc(b.n)}</b><br>${esc(b.tip)}${b.mv ? `<br><i>${esc(b.mv[1])}</i>` : ''}`;
+        const placeTip = p => { const zw = mbox.querySelector('.zw'); if (!zw) return; const r = zw.getBoundingClientRect(), q = p.getBoundingClientRect(); const b = bosses[p.dataset.b - 1]; tipEl.innerHTML = tipFor(b); tipEl.style.left = (q.left + q.width / 2 - r.left) + 'px'; const top = q.top - r.top; tipEl.style.top = (top < 90 ? q.bottom - r.top : top) + 'px'; tipEl.style.transform = top < 90 ? 'translate(-50%,10px)' : ''; tipEl.style.display = 'block' };
         const showMap = c => {
           floor = c.f;
           fl.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.f === c.f));
           const pins = bosses.filter(b => b.xy && (b.xy[2] || 0) === c.f);
           const [x0, y0, x1, y1] = crop, cw = x1 - x0, ch = y1 - y0;
-          mbox.innerHTML = `<div class="zw"><div class="zl"><img src="${c.src}" alt="Map of ${esc(d.n)}">${c.f === 0 ? (d.ent_xy || []).map(e => `<span class="ent" style="left:${e[0]}%;top:${e[1]}%"><i></i><b>ENTRANCE</b></span>`).join('') : ''}${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}${b.mv && b.mv[0] === 'w' ? ' wd' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div><div class="zc"><button type="button" data-z="in" title="Zoom in">+</button><button type="button" data-z="out" title="Zoom out">−</button><button type="button" data-z="0" title="Show the whole dungeon">⤢</button></div></div>`;
+          mbox.innerHTML = `<div class="zw"><div class="zl"><img src="${c.src}" alt="Map of ${esc(d.n)}">${c.f === 0 ? (d.ent_xy || []).map(e => `<span class="ent" style="left:${e[0]}%;top:${e[1]}%"><i></i><b>ENTRANCE</b></span>`).join('') : ''}${pins.map(b => `<span class="bnm" style="left:${b.xy[0]}%;top:${b.xy[1]}%">${esc(b.n)}</span>`).join('')}${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}${b.mv && b.mv[0] === 'w' ? ' wd' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div><button type="button" class="zx" title="Close the big map">✕ Close</button><span class="zh">Click the map to enlarge</span></div>`;
           const zw = mbox.querySelector('.zw'), zl = zw.querySelector('.zl'), img = zl.querySelector('img'); zw.appendChild(tipEl); tipEl.style.display = 'none';
-          // fit the cropped area: the crop is cw% x ch% of the picture
           const fit = () => {
-            const ar = (img.naturalWidth || 772) * cw / ((img.naturalHeight || 515) * ch);
-            const maxW = zw.parentElement.clientWidth, maxH = Math.max(260, window.innerHeight * 0.72);
+            const W = img.naturalWidth || 772, Hh = img.naturalHeight || 515, ar = W * cw / (Hh * ch);
+            const big = zw.classList.contains('big');
+            const maxW = big ? window.innerWidth * 0.96 : zw.parentElement.clientWidth, maxH = big ? window.innerHeight * 0.92 : Math.max(260, window.innerHeight * 0.72);
             const w = Math.min(maxW, maxH * ar); zw.style.width = w + 'px'; zw.style.height = (w / ar) + 'px';
-            const lw = w * 100 / cw; zl.style.width = lw + 'px';
-            zv = { w, h: w / ar, lw, lh: lw * (img.naturalHeight || 515) / (img.naturalWidth || 772), bx: -x0 / 100 * lw, by: -y0 / 100 * (lw * (img.naturalHeight || 515) / (img.naturalWidth || 772)), z: 1, tx: 0, ty: 0 };
-            apply();
+            const lw = w * 100 / cw, lh = lw * Hh / W; zl.style.width = lw + 'px'; zl.style.transform = `translate(${-x0 / 100 * lw}px,${-y0 / 100 * lh}px)`;
+            if (tipEl.style.display === 'block') { const p = zl.querySelector('.bp.hl'); p ? placeTip(p) : (tipEl.style.display = 'none') }
           };
-          const clampT = () => { const v = zv; v.tx = Math.min(0, Math.max(v.w - v.w * v.z, v.tx)); v.ty = Math.min(0, Math.max(v.h - v.h * v.z, v.ty)) };
-          const apply = () => { const v = zv; clampT(); zl.style.transform = `translate(${v.tx + v.bx * v.z}px,${v.ty + v.by * v.z}px) scale(${v.z})`; zl.style.setProperty('--iz', 1 / v.z); if (tipEl.style.display === 'block') { const p = zl.querySelector('.bp.hl'); p ? placeTip(p) : (tipEl.style.display = 'none') } };
-          const zoomAt = (f, cx, cy) => { const v = zv, nz = Math.min(6, Math.max(1, v.z * f)); v.tx = cx - (cx - v.tx) * nz / v.z; v.ty = cy - (cy - v.ty) * nz / v.z; v.z = nz; apply() };
+          const setBig = on => { zw.classList.toggle('big', on); zw.querySelector('.zh').textContent = on ? 'Click the map or ✕ to close' : 'Click the map to enlarge'; tipEl.style.display = 'none'; fit() };
           if (img.complete && img.naturalWidth) fit(); else img.addEventListener('load', fit);
           window.addEventListener('resize', () => { if (zw.isConnected) fit() });
-          zw.querySelector('.zc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); if (b.dataset.z === '0') { zv.z = 1; zv.tx = zv.ty = 0; apply(); return } zoomAt(b.dataset.z === 'in' ? 1.5 : 1 / 1.5, zv.w / 2, zv.h / 2) });
-          zw.addEventListener('wheel', e => { if (zv.z <= 1 && e.deltaY > 0) return; e.preventDefault(); const r = zw.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top) }, { passive: false });
-          // drag to pan, pinch to zoom
-          const pts = new Map(); let last = null, moved = 0, pinch = null;
-          zw.addEventListener('pointerdown', e => { if (e.target.closest('.zc')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; if (pts.size === 1) last = [e.clientX, e.clientY]; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]) } });
-          zw.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
-            if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()]; const dd = Math.hypot(a[0] - b[0], a[1] - b[1]); const r = zw.getBoundingClientRect(); zoomAt(dd / pinch, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); pinch = dd; moved = 9; return }
-            if (last && zv.z > 1) { const dx = e.clientX - last[0], dy = e.clientY - last[1]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 4) { zw.classList.add('drag'); try { zw.setPointerCapture(e.pointerId) } catch (x) {} zv.tx += dx; zv.ty += dy; apply() } last = [e.clientX, e.clientY] } });
-          const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { last = null; zw.classList.remove('drag') } };
-          zw.addEventListener('pointerup', up); zw.addEventListener('pointercancel', up);
+          document.addEventListener('keydown', e => { if (e.key === 'Escape' && zw.classList.contains('big')) setBig(false) });
           zw.addEventListener('mouseover', e => { const p = e.target.closest('.bp'); if (p) placeTip(p) });
-          zw.addEventListener('mouseout', e => { if (e.target.closest('.bp') && !e.target.closest('.bp').classList.contains('hl')) tipEl.style.display = 'none' });
+          zw.addEventListener('mouseout', e => { const p = e.target.closest('.bp'); if (p && !p.classList.contains('hl')) tipEl.style.display = 'none' });
           zw.addEventListener('click', e => {
-            if (moved > 4) return;
+            if (e.target.closest('.zx')) { setBig(false); return }
             const p = e.target.closest('.bp');
             if (p && !edit) { hl(+p.dataset.b, true); placeTip(p); return }
-            if (edit && selB) { const r = zl.getBoundingClientRect(); const x = Math.round((e.clientX - r.left) / r.width * 1000) / 10, y = Math.round((e.clientY - r.top) / r.height * 1000) / 10; selB.xy = c.f ? [x, y, c.f] : [x, y]; showMap(c); const ta = body.querySelector('.pe'); ta.value = JSON.stringify({ [d.k]: bosses.map(b => [b.n, b.xy]) }) }
+            if (edit && selB) { const r = zl.getBoundingClientRect(); const x = Math.round((e.clientX - r.left) / r.width * 1000) / 10, y = Math.round((e.clientY - r.top) / r.height * 1000) / 10; selB.xy = c.f ? [x, y, c.f] : [x, y]; showMap(c); const ta = body.querySelector('.pe'); ta.value = JSON.stringify({ [d.k]: bosses.map(b => [b.n, b.xy]) }); return }
+            setBig(!zw.classList.contains('big'));
           });
         };
         const hl = (i, scroll) => { body.querySelectorAll('ol.bl li').forEach(li => li.classList.toggle('on', +li.dataset.b === i)); body.querySelectorAll('.bp').forEach(p => p.classList.toggle('hl', +p.dataset.b === i)); if (scroll) { const li = body.querySelector(`ol.bl li[data-b="${i}"]`); li && li.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) } };
         body.querySelector('ol.bl').addEventListener('click', e => {
           if (e.target.closest('a')) return; const li = e.target.closest('li'); if (!li) return; const b = bosses[li.dataset.b - 1]; selB = b; hl(b.i);
           if (b.xy && (b.xy[2] || 0) !== floor) { const c = cands.find(c => c.f === (b.xy[2] || 0)); if (c) { showMap(c); hl(b.i) } }
-          const p = body.querySelector(`.bp[data-b="${b.i}"]`); if (p) { mbox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); setTimeout(() => placeTip(p), 350) }
+          const p = body.querySelector(`.bp[data-b="${b.i}"]`); if (p) { tipEl.style.display = 'none'; mbox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); p.classList.remove('fl'); void p.offsetWidth; p.classList.add('fl') }
         });
         const want = d.k;
         Promise.all(cands.map(c => probe(c.src))).then(ok => {
@@ -257,7 +275,8 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
       body.addEventListener('click', e => {
         const wb = e.target.closest('[data-w]'); if (wb) { sel(wb.dataset.w); return }
         const gz = e.target.closest('[data-gz]');
-        if (gz) { const row = gz.closest('.q'); const nx = row.nextElementSibling; if (nx && nx.classList.contains('emap')) { nx.remove(); return } row.insertAdjacentHTML('afterend', zmap(gz.dataset.gz, +gz.dataset.gx, +gz.dataset.gy, gz.dataset.gn)); return }
+        if (gz) { const row = gz.closest('.q'); const nx = row.nextElementSibling; if (nx && nx.classList.contains('emap')) { nx.remove(); return } row.insertAdjacentHTML('afterend', zmap(gz.dataset.gz, +gz.dataset.gx, +gz.dataset.gy, gz.dataset.gn, true)); return }
+        const zc = e.target.closest('.emx'); if (zc) { const em = zc.closest('.emap'); if (em) em.remove(); return }
         const a = e.target.closest('.qn[data-q]'); if (!a) return;
         const id = a.dataset.first || a.dataset.q, host = a.closest('.q'); const open = body.querySelector('.dqp'); const same = open && open.dataset.q === id; if (open) open.remove(); if (same) return;
         const box = document.createElement('div'); box.className = 'dqp'; box.dataset.q = id;
