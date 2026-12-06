@@ -121,18 +121,12 @@
       const linkQ = (t, q) => { const used = []; for (const n of NAMEL) { if (n === q.n) continue; const e = esc(n); if (t.includes(e) && !used.some(u => u.includes(e))) { const id = NAMES[n].find(x => Q[x].z == q.z) || NAMES[n][0]; t = t.replace(e, `<a data-go="${id}" title="Open this quest">${e}</a>`); used.push(e) } } return t };
       const pl = opt.level || 0;
       let mode = store(K + 'mode') || 'zone';
-      let zone = store(K + 'zone') || '';
+      let zone = '';
       let sel = store(K + 'sel') || '';
       let search = '';
       // zones with counts
       const zc = {}; ids.forEach(i => { const q = Q[i]; if (!q.cat && q.z) zc[q.z] = (zc[q.z] || 0) + 1 });
       const zlist = Object.keys(zc).filter(z => Z[z]).sort((a, b) => Z[a].localeCompare(Z[b]));
-      if (!zone || !zc[zone]) {
-        // best zone for your level: most quests within -2..+3 of your level
-        let best = zlist[0], bn = -1;
-        zlist.forEach(z => { const n = ids.filter(i => Q[i].z == z && !Q[i].cat && Math.abs(Q[i].l - pl - 1) <= 3).length; if (n > bn) { bn = n; best = z } });
-        zone = best;
-      }
       const classQ = ids.filter(i => Q[i].cat === opt.cls);
       const profQ = ids.filter(i => Q[i].cat && !['Warrior', 'Warlock', 'Paladin', 'Mage', 'Rogue', 'Hunter', 'Priest', 'Druid', 'Shaman'].includes(Q[i].cat));
 
@@ -142,7 +136,8 @@
         if (s) r = ids.filter(i => (Q[i].n || '').toLowerCase().includes(s) && (!Q[i].cat || Q[i].cat === opt.cls || profQ.includes(i)));
         else if (mode === 'class') r = classQ;
         else if (mode === 'prof') r = profQ;
-        else r = ids.filter(i => Q[i].z == zone && !Q[i].cat);
+        else if (zone) r = ids.filter(i => Q[i].z == zone && !Q[i].cat);
+        else r = ids.filter(i => !Q[i].cat && (!pl || (Q[i].l >= pl - 2 && Q[i].l <= pl + 3)));
         return r.sort((a, b) => Q[a].l - Q[b].l || (Q[a].n || '').localeCompare(Q[b].n || ''));
       }
       function draw() {
@@ -152,7 +147,7 @@
         store(K + 'sel', sel);
         const listHTML = r.length ? r.map(i => {
           const q = Q[i];
-          return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${search && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
+          return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${(search || (mode === 'zone' && !zone)) && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
         }).join('') : `<div class="empty">${mode === 'class' && !search ? (opt.cls === 'Shaman' ? 'Alliance Shaman class quests are not in the quest database yet. Check with your class trainer, or search Wowhead.' : 'No ' + esc(opt.cls) + ' class quests in levels 10–40.') : 'No quests match.'}</div>`;
         root.querySelector('.list').innerHTML = listHTML;
         root.querySelector('.det').innerHTML = detail(sel);
@@ -230,11 +225,11 @@ ${chain.length > 1 ? `<div class="chainl"><h4>The whole chain (${chain.length} q
 `;
       }
 
-      root.innerHTML = `<section class="bracket"><div class="bh"><h2>Quests</h2><p>Alliance quests for levels 10–40. Pick a zone, or type a quest name. Click a quest to see what to do and where. Level colors work like in game: ${pl ? 'based on your level ' + pl + '.' : 'yellow is your level.'}</p></div>
+      root.innerHTML = `<section class="bracket"><div class="bh"><h2>Quests</h2><p>Alliance quests for levels 10–40. Type a quest name, or pick a zone. With no zone picked, you see quests near your level in every zone. Click a quest to see what to do and where. Level colors work like in game: ${pl ? 'based on your level ' + pl + '.' : 'yellow is your level.'}</p></div>
 <div class="qg">
  <div class="bar">
-  <div class="fld"><label for="qzone">Zone</label><input type="text" id="qzone" placeholder="Type a zone…" autocomplete="off"><div class="dd" id="qzdd"></div></div>
   <div class="fld"><label for="qfind">Find a quest</label><input type="text" id="qfind" placeholder="Type a quest name…" autocomplete="off"></div>
+  <div class="fld"><label for="qzone">Zone (optional)</label><input type="text" id="qzone" placeholder="All zones near your level" autocomplete="off"><div class="dd" id="qzdd"></div></div>
   <div class="sub" role="tablist"><button data-m="zone">By zone</button><button data-m="class">${esc(opt.cls || 'Class')} quests</button><button data-m="prof">Profession quests</button></div>
  </div>
  <div class="cols"><div class="list"></div><div class="det"></div></div>
@@ -244,13 +239,13 @@ ${chain.length > 1 ? `<div class="chainl"><h4>The whole chain (${chain.length} q
       function showDD() {
         const s = zi.value.trim().toLowerCase();
         const m = zlist.filter(z => !s || Z[z].toLowerCase().includes(s));
-        dd.innerHTML = m.map(z => `<button data-z="${z}"><span>${esc(Z[z])}</span><span class="n">${zc[z]}</span></button>`).join('') || '<div class="empty">No zone</div>';
+        dd.innerHTML = (s ? '' : '<button data-z=""><span>All zones near your level</span><span class="n"></span></button>') + m.map(z => `<button data-z="${z}"><span>${esc(Z[z])}</span><span class="n">${zc[z]}</span></button>`).join('') || '<div class="empty">No zone</div>';
         dd.style.display = 'block';
       }
       zi.addEventListener('focus', () => { zi.select(); showDD() });
       zi.addEventListener('input', showDD);
       zi.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = dd.querySelector('button'); if (b) b.click() } if (e.key === 'Escape') dd.style.display = 'none' });
-      zi.addEventListener('blur', () => setTimeout(() => { dd.style.display = 'none'; if (mode === 'zone') zi.value = Z[zone] || '' }, 150));
+      zi.addEventListener('blur', () => setTimeout(() => { dd.style.display = 'none'; if (!zi.value.trim() && zone) { zone = ''; mode = 'zone'; sel = ''; draw() } if (mode === 'zone') zi.value = Z[zone] || '' }, 150));
       dd.addEventListener('mousedown', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); zone = b.dataset.z; mode = 'zone'; search = ''; fi.value = ''; sel = ''; dd.style.display = 'none'; zi.blur(); draw() });
       fi.addEventListener('input', () => { search = fi.value; sel = ''; draw() });
       root.querySelector('.sub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; search = ''; fi.value = ''; sel = ''; draw() });
