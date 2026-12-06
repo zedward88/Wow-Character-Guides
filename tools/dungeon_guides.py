@@ -348,8 +348,9 @@ try:
     PINSRC = _old.get('pinsrc')
     CROPS = _old.get('crops')
     OLDENT = {od['k']: od.get('ent_xy') for od in _old['d'] if od.get('ent_xy')}
+    OLDFL = {od['k']: od.get('fl') for od in _old['d'] if od.get('fl')}
 except Exception:
-    OLDXY, PINSRC, CROPS, OLDENT = {}, None, None, {}
+    OLDXY, PINSRC, CROPS, OLDENT, OLDFL = {}, None, None, {}, {}
 
 out = []; dropped = []
 for d in DEF:
@@ -439,6 +440,7 @@ for d in DEF:
 MV = json.load(open(REPO + '/tools/boss_moves.json'))
 for o in out:
     if o['k'] in OLDENT: o['ent_xy'] = OLDENT[o['k']]
+    if o['k'] in OLDFL: o['fl'] = OLDFL[o['k']]
 for o in out:
     for ob in o['bosses']:
         if ob['n'] in MV: ob['mv'] = MV[ob['n']]
