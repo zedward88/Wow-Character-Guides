@@ -68,7 +68,7 @@
 
   function load() {
     if (DATA) return Promise.resolve(DATA);
-    if (!loading) loading = Promise.all([fetch(BASE + (window.QUESTS_JSON || 'quests.json')).then(r => r.json()), fetch(BASE + 'data/quest_rewards.json').then(r => r.ok ? r.json() : null).catch(() => null), fetch(BASE + 'data/dungeons.json').then(r => r.ok ? r.json() : []).catch(() => [])]).then(([d, rw, dg]) => { d.rw = rw || { q: {}, items: {} }; d.dg = dg || []; DATA = d; return d });
+    if (!loading) loading = Promise.all([fetch(BASE + (window.QUESTS_JSON || 'quests.json')).then(r => r.json()), fetch(BASE + 'data/quest_rewards.json').then(r => r.ok ? r.json() : null).catch(() => null), fetch(BASE + 'data/dungeons.json').then(r => r.ok ? r.json() : []).catch(() => []), fetch(BASE + 'data/routes.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([d, rw, dg, rt]) => { d.rw = rw || { q: {}, items: {} }; d.dg = dg || []; d.routes = rt || {}; DATA = d; return d });
     return loading;
   }
   const QC = { POOR: '#9d9d9d', COMMON: '#e8e8e8', UNCOMMON: '#1eff00', RARE: '#0070dd', EPIC: '#a335ee', LEGENDARY: '#ff8000' };
@@ -169,6 +169,9 @@
         const q = Q[i];
         if (!q) return '<div class="empty">Pick a quest on the left.</div>';
         const zn = z => Z[z] || 'another zone';
+        // "Getting there" line for a zone other than where the quest is picked up
+        const home = (q.s[0] && q.s[0].z) || q.z;
+        const route = z => { const R = (DATA && DATA.routes) || {}; return z && home && z != home && R[z] ? `<span class="ex">Getting there: ${esc(R[z])}</span>` : '' };
         const at = w => w && w.p && w.p.length ? ' at ' + w.p[0][0].toFixed(0) + ', ' + w.p[0][1].toFixed(0) : '';
         // markers per zone
         const M = {}; const add = (z, m) => { if (!z) return; (M[z] = M[z] || []).push(m) };
@@ -207,7 +210,7 @@
         if (q.e.length) {
           const w = q.e[0];
           const other = st && w.z && w.z != st.z;
-          steps.push(`<span class="li">${SVG.end}</span><b>Hand in:</b> to <b>${esc(w.n)}</b> in ${esc(zn(w.z))}${at(w)}.<span class="ex">${other ? `That's in a different zone. Click <b>Hand in</b> above the map to see where.` : 'Click <b>Hand in</b> above the map: the yellow ? marks the spot.'}</span>`);
+          steps.push(`<span class="li">${SVG.end}</span><b>Hand in:</b> to <b>${esc(w.n)}</b> in ${esc(zn(w.z))}${at(w)}.<span class="ex">${other ? `That's in a different zone. Click <b>Hand in</b> above the map to see where.` : 'Click <b>Hand in</b> above the map: the yellow ? marks the spot.'}</span>${other ? route(w.z) : ''}`);
         }
         // three map views: pick up, objectives, hand in
         const views = [];
@@ -218,7 +221,7 @@
         const v = views[mz];
         const focus = m => !v ? true : v.f === 'obj' ? !['start', 'end'].includes(m.k) : m.k === v.f;
         const icons = v ? (M[v.z] || []).map(m => m.p.map(p => `<span class="ic${m.big ? ' big' : ''}" style="left:${p[0]}%;top:${p[1]}%;opacity:${focus(m) ? 1 : .35}" title="${esc((m.k === 'start' ? 'Pick up: ' : m.k === 'end' ? 'Hand in: ' : '') + m.n)}">${SVG[m.k]}</span>`).join('')).join('') : '';
-        const cap = v ? (v.f === 'start' ? `Pick up from <b>${esc(st.n)}</b> (yellow !), ${esc(zn(v.z))}.` : v.f === 'end' ? `Hand in to <b>${esc(en.n)}</b> (yellow ?), ${esc(zn(v.z))}.` : `Where to go in ${esc(zn(v.z))}: the icons show the mobs and objects you need.`) : '';
+        const cap = v ? (v.f === 'start' ? `Pick up from <b>${esc(st.n)}</b> (yellow !), ${esc(zn(v.z))}.` : v.f === 'end' ? `Hand in to <b>${esc(en.n)}</b> (yellow ?), ${esc(zn(v.z))}.` : `Where to go in ${esc(zn(v.z))}: the icons show the mobs and objects you need.`) + route(v.z) : '';
         const chain = chainOf(i);
         return `<div class="qh"><h3>${qname(i)}</h3><a class="wh" href="${WH}quest=${i}" target="_blank" rel="noopener">Open on Wowhead (comments) →</a></div>
 <div class="meta"><span>Quest level <b class="${colour(q.l, pl)}">${q.l}</b></span><span>Pick up from level <b>${q.r || q.l}</b></span>${(RW[i] && RW[i].xp) || q.xp ? `<span><b>${((RW[i] && RW[i].xp) || q.xp).toLocaleString()}</b> XP</span>` : ''}${q.z && Z[q.z] ? `<span>${esc(Z[q.z])}</span>` : ''}${q.cat ? `<span>${esc(q.cat)} quest</span>` : ''}${chain.length > 1 ? `<span>Step ${chain.indexOf(String(i)) + 1} of a ${chain.length}-quest chain</span>` : ''}${q.rep ? '<span>Repeatable</span>' : ''}</div>
