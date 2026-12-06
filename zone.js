@@ -24,7 +24,9 @@
 .zg .mapw{position:relative;line-height:0;border-radius:10px;overflow:hidden;border:1px solid var(--line,#ccd);max-width:760px}.zg .mapw img{width:100%;height:auto}
 .zg .dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:1.5px solid #000;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 .zg .pin{position:absolute;font-size:22px;line-height:1;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.7));cursor:pointer}
-.zg .nodes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.zg .nodes label{display:flex;align-items:center;gap:5px;border:1px solid var(--line,#ccd);border-radius:999px;padding:3px 10px 3px 6px;font-size:13px;cursor:pointer}
+.zg .ngrid{display:grid;grid-template-columns:240px 1fr;gap:12px;align-items:start;margin-top:8px}@media (max-width:700px){.zg .ngrid{grid-template-columns:1fr}}
+.zg .nodes{display:flex;flex-direction:column;gap:4px}.zg .nodes label{display:flex;align-items:center;gap:6px;border:1px solid var(--line,#ccd);border-radius:8px;padding:6px 8px;font-size:14px;cursor:pointer}.zg .nodes label .gv{margin-left:auto}
+.zg .nall{display:flex;gap:6px;margin-bottom:4px}.zg .nall button{flex:1;border:1px solid var(--line,#ccd);background:var(--panel,#fff);color:inherit;border-radius:8px;padding:5px;font:inherit;font-size:13px;cursor:pointer}
 .zg .nodes label.no{opacity:.5}.zg .nodes i{width:10px;height:10px;border-radius:50%;border:1.5px solid #000;display:inline-block}
 .zg .stop{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line,#e3e6ee);border-radius:8px;padding:6px 8px;margin:4px 0}
 .zg .stop button,.zg .bt{border:1px solid #173d73;background:#173d73;color:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
@@ -127,10 +129,11 @@ ${rc.length ? `<p class="sub" style="margin-top:10px"><b>Recipes sold here</b> (
         const col = {}; types.forEach((t, i) => col[t] = ZCOL[i % ZCOL.length]);
         const dots = types.filter(t => !off.has(t)).map(t => N[kind][t].map(p => `<span class="dot" style="left:${p[0]}%;top:${p[1]}%;background:${col[t]}" title="${esc(t)} (${p[0]}, ${p[1]})"></span>`).join('')).join('');
         sec.innerHTML = `<h3>${kind === 'ore' ? '⛏️ Ore' : '🌿 Herbs'} in ${esc(Z[zone])}</h3><div class="chips"><button type="button" data-k="ore" class="${kind === 'ore' ? 'on' : ''}"${Object.keys(N.ore || {}).length ? '' : ' disabled'}>⛏️ Ore${mi ? ` (you: ${mi.cur})` : ''}</button><button type="button" data-k="herb" class="${kind === 'herb' ? 'on' : ''}"${Object.keys(N.herb || {}).length ? '' : ' disabled'}>🌿 Herbs${he ? ` (you: ${he.cur})` : ''}</button></div>
-<div class="nodes">${types.map(t => { const c = P ? skillColor(SKL[t], P.cur) : ''; return `<label class="${c === 'no' ? 'no' : ''}" title="Needs ${SKL[t]} skill"><input type="checkbox" data-t="${esc(t)}" ${off.has(t) ? '' : 'checked'}><i style="background:${col[t]}"></i>${esc(t)} <span class="gv">${SKL[t]}${P ? (c === 'no' ? ' · too low' : c === 'grey' ? ' · no skill-ups' : ' · ' + c) : ''}</span></label>` }).join('')}</div>
-<div class="mapw"><img src="${MAP(zone)}" alt="Map of ${esc(Z[zone])}">${dots}</div>
+<div class="ngrid"><div><div class="nall"><button type="button" data-all="1">Select all</button><button type="button" data-all="0">Deselect all</button></div><div class="nodes">${types.map(t => { const c = P ? skillColor(SKL[t], P.cur) : ''; return `<label class="${c === 'no' ? 'no' : ''}" title="Needs ${SKL[t]} skill"><input type="checkbox" data-t="${esc(t)}" ${off.has(t) ? '' : 'checked'}><i style="background:${col[t]}"></i>${esc(t)} <span class="gv">${SKL[t]}${P ? (c === 'no' ? ' · too low' : c === 'grey' ? ' · no skill-ups' : ' · ' + c) : ''}</span></label>` }).join('')}</div></div>
+<div class="mapw"><img src="${MAP(zone)}" alt="Map of ${esc(Z[zone])}">${dots}</div></div>
 <p class="sub" style="margin-top:6px">Each dot is a spot where that ${kind === 'ore' ? 'vein' : 'herb'} can appear. Veins share spots, so the same dot can be copper one time and tin the next. Skill numbers are the Classic requirements.${P ? ' Colors: orange always gives a skill point, yellow usually, green rarely, grey never.' : ''}</p>`;
         sec.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { store(K + 'k', b.dataset.k); nodes() }));
+        sec.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () => { types.forEach(t => b.dataset.all === '1' ? off.delete(t) : off.add(t)); store(K + 'off', JSON.stringify([...off])); nodes() }));
         sec.querySelectorAll('[data-t]').forEach(c => c.addEventListener('change', () => { c.checked ? off.delete(c.dataset.t) : off.add(c.dataset.t); store(K + 'off', JSON.stringify([...off])); nodes() }));
       });
     }
