@@ -44,11 +44,14 @@ fails = {}
 for iid in sorted(items_needed):
     if iid in I:
         continue
-    for tries in range(5):
-        s, j = get('%s/data/wow/item/%d?namespace=%s&locale=en_US' % (B, iid, NS), T)
-        if s in (200, 404):
+    for ns in (NS, 'static-classic1x-us', 'static-classic-us'):
+        for tries in range(5):
+            s, j = get('%s/data/wow/item/%d?namespace=%s&locale=en_US' % (B, iid, ns), T)
+            if s in (200, 404):
+                break
+            time.sleep(2 + tries * 3)
+        if s == 200:
             break
-        time.sleep(2 + tries * 3)
     if s != 200:
         fails[iid] = s
         continue
@@ -66,9 +69,9 @@ for iid in sorted(items_needed):
         'req': ds(((p.get('requirements') or {}).get('level'))),
         'desc': p.get('description'), 'ilvl': j.get('level'), 'sell': (p.get('sell_price') or {}).get('value'),
         'unique': p.get('unique_equipped'), 'dur': ds((p.get('durability') or {})),
-        'cls': (j.get('item_class') or {}).get('name'),
+        'cls': (j.get('item_class') or {}).get('name'), 'ns': ns.split('-')[1],
     }
-    s2, m = get('%s/data/wow/media/item/%d?namespace=%s&locale=en_US' % (B, iid, NS), T)
+    s2, m = get('%s/data/wow/media/item/%d?namespace=%s&locale=en_US' % (B, iid, ns), T)
     if s2 == 200:
         a = [x.get('value') for x in m.get('assets', []) if x.get('key') == 'icon']
         if a:
