@@ -41,7 +41,7 @@
 .dgg .itip{position:fixed;z-index:50;width:290px;background:rgba(10,12,30,.96);border:1px solid #8a8fa8;border-radius:6px;padding:8px 10px;color:#fff;font:13px/1.4 system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.6)}.dgg .itip .tn{font-size:15px;font-weight:700}.dgg .itip .r{display:flex;justify-content:space-between}.dgg .itip .g{color:#1eff00}.dgg .itip .y{color:#ffd100}.dgg .itip .dim{color:#bbb}
 .dgg .itip .t-POOR{color:#9d9d9d}.dgg .itip .t-COMMON{color:#fff}.dgg .itip .t-UNCOMMON{color:#1eff00}.dgg .itip .t-RARE{color:#4aa3ff}.dgg .itip .t-EPIC{color:#c66bff}
 .dgg .tag.hi{background:#fde2e2;color:#8a1c1c}.dgg details.sh{margin-top:6px;font-size:13px}.dgg details.sh summary{cursor:pointer;color:var(--mute,#667)}
-.dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.up{background:#ffe8cc;color:#8a4b00}.dgg .bis{white-space:normal;line-height:1.3}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}
+.dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.up{background:#ffe8cc;color:#8a4b00}.dgg .bis{white-space:normal;line-height:1.3}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}.dgg .bis.alt{background:#e4eefc;color:#2a5a9c;font-weight:600}
 .dgg .tag.chq{background:#fff1c9;color:#7a5200}
 .dgg .gol{position:absolute;z-index:3;transform:translate(-50%,-50%);width:22px;height:22px;padding:0;border:2px solid #ffd56a;background:#3a2c10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 2v16M15 2v16M5 5h10M5 9h10M5 13h10M5 17h10' stroke='%23ffd56a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center/14px no-repeat;border-radius:5px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.8)}.dgg .gol b{position:absolute;right:-9px;top:-9px;background:#ffd56a;color:#3a2c10;border-radius:50%;width:15px;height:15px;font:800 10px/15px system-ui,sans-serif;text-align:center}.dgg .gol:hover,.dgg .gol.hl{transform:translate(-50%,-50%) scale(1.4);z-index:6;box-shadow:0 0 0 4px rgba(255,213,106,.6)}
 .dgg .gl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px;font-size:13px}.dgg .gl>span{color:var(--mute,#667)}.dgg .gli{border:1px solid #c9a24a;background:#fff8e6;color:#5a3d00;border-radius:7px;padding:3px 8px;font:inherit;font-size:13px;cursor:pointer}.dgg .gli:hover{background:#ffe9b0}.dgg .gli b{display:inline-block;background:#3a2c10;color:#ffd56a;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;font-size:10px;margin-right:3px}
@@ -99,7 +99,9 @@
     warrior: { name: 'Protection', armor: lv => lv >= 40 ? ['Plate'] : ['Mail'], hands: ['One-Hand', 'Main Hand'], wtypes: 'Axe Mace Sword Dagger Fist Weapon', off: ['Shield'], ranged: 'Bow Gun Crossbow Thrown' },
     paladin: { name: 'Protection', armor: lv => lv >= 40 ? ['Plate'] : ['Mail'], hands: ['One-Hand', 'Main Hand'], wtypes: 'Axe Mace Sword', off: ['Shield'], ranged: '' },
     hunter: { name: 'Beast Mastery', armor: lv => lv >= 40 ? ['Mail'] : ['Leather'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Axe Sword Polearm Staff Dagger Fist Weapon', off: [], ranged: 'Bow Gun Crossbow' },
-    shaman: { name: 'Enhancement', armor: lv => lv >= 40 ? ['Mail'] : ['Leather'], hands: ['Two-Hand'], wtypes: 'Axe Mace Staff', off: [], ranged: '' },
+    shaman: { name: 'Enhancement', armor: lv => lv >= 40 ? ['Mail'] : ['Leather'], hands: ['Two-Hand'], wtypes: 'Axe Mace Staff', off: [], ranged: '',
+      // The guide also keeps a healing kit for family runs: healing gear gets 'For healing' instead of 'Not for'.
+      alt: { role: 'healing', armor: lv => lv >= 40 ? ['Mail', 'Leather'] : ['Leather'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Axe Mace Staff Dagger Fist Weapon', off: ['Shield', 'Held In Off-hand'] } },
     mage: { name: 'Frost', armor: () => ['Cloth'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Staff Dagger Sword', off: ['Held In Off-hand'], ranged: 'Wand' },
     druid: { name: 'Balance', armor: () => ['Cloth', 'Leather'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Staff Mace Dagger', off: ['Held In Off-hand'], ranged: '' },
   };
@@ -119,6 +121,13 @@
     if (MELEE.has(cls)) return meleeHit || casterN === 0 || num(/Stamina/i) > casterN;
     return casterN > 0 || !meleeHit;
   };
+  // A second role the guide plans for (e.g. a Shaman who heals family runs): caster/healing gear of a kind that role uses.
+  const altFit = (cls, lvl, it) => { const A = (SPEC[cls] || {}).alt; if (!A) return null; const st = (it.stats || []).join(' ') + ' ' + (it.spells || []).join(' ');
+    if (!/Intellect|Spirit|healing|\bmana\b|Spell Power|spells/i.test(st)) return null; const sl = SLOTMAP[it.slot], t = it.type || '';
+    if (['Cloth', 'Leather', 'Mail', 'Plate'].includes(t) && sl !== 'Back' && !A.armor(lvl).includes(t)) return null;
+    if (sl === 'Weapon' && !(A.hands.includes(it.slot) && A.wtypes.includes(t))) return null;
+    if (sl === 'Shield' && !(A.off.includes(t === 'Shields' ? 'Shield' : t) || A.off.includes(it.slot))) return null;
+    return A.role };
   // Who an item IS good for (shown with "Not for <spec>", so people learn what each piece is meant for).
   const goodFor = it => {
     const txt = (it.stats || []).join(' ') + ' ' + (it.spells || []).join(' '), has = k => new RegExp(k, 'i').test(txt);
@@ -147,10 +156,10 @@
     const best = (sl, lvl) => { const k = sl + '|' + lvl; if (k in cache) return cache[k]; let b = 0; for (const p of pool) if (p.sl === sl && p.lv <= lvl && canUse(cls, lvl, p.inv, p.type) && isTarget(cls, lvl, { slot: p.inv, type: p.type }) && (cls === 'warrior' && /Shield/.test(p.type || '') || statFit(cls, p.t[5], p.t[6]))) b = Math.max(b, score(p.t, sl)); return cache[k] = b };
     const eqBest = sl => Math.max(0, ...(G.eq || []).filter(e => e[0] === sl).map(e => G.gsc(e[1], sl)));
     return (it, pl) => { const sl = SLOTMAP[it.slot]; if (!sl) return null; const lvl = Math.max(pl || 0, it.rl || 0); const spec = (SPEC[cls] || {}).name || 'your spec'; if (!canUse(cls, lvl, it.slot, it.type)) return { no: 1, gf: goodFor(it) }; const sc = score(tup(it), sl); const tiny = !it.dps && !it.armor && !(it.spells || []).some(x => /^Equip/i.test(x)) && (it.stats || []).reduce((a, x) => a + +((/\+(\d+)/.exec(x) || [0, 0])[1]), 0) <= 2; if (!sc || tiny) return { zero: 1, spec, it };
-      if (!isTarget(cls, lvl, it) || (!(cls === 'warrior' && /Shield/.test(it.type || '')) && !statFit(cls, it.stats, it.spells))) return { off: 1, spec, gf: goodFor(it) };
+      if (!isTarget(cls, lvl, it) || (!(cls === 'warrior' && /Shield/.test(it.type || '')) && !statFit(cls, it.stats, it.spells))) { const ar = altFit(cls, lvl, it); return ar ? { alt: ar, spec } : { off: 1, spec, gf: goodFor(it) } }
       const b = Math.max(best(sl, lvl), sc); return { pct: Math.round(sc / b * 100), at: lvl, above: (it.rl || 0) > (pl || 0) } };
   };
-  const bisTag = r => !r ? '' : r.no ? `<span class="bis no">Your class can't use${r.gf ? ' · good for ' + r.gf : ''}</span>` : r.zero ? `<span class="bis no">Not worth it for ${r.spec}${goodFor(r.it || {}) ? ' · good for ' + goodFor(r.it) : ''}</span>` : r.off ? `<span class="bis no" title="Wrong kind of item for ${r.spec}: wrong armor type or weapon style">Not for ${r.spec}${r.gf ? ` · good for ${r.gf}` : ''}</span>` : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
+  const bisTag = r => !r ? '' : r.alt ? `<span class="bis alt" title="Not for ${r.spec}, but your guide keeps a ${r.alt} kit">For ${r.alt} · not ${r.spec}</span>` : r.no ? `<span class="bis no">Your class can't use${r.gf ? ' · good for ' + r.gf : ''}</span>` : r.zero ? `<span class="bis no">Not worth it for ${r.spec}${goodFor(r.it || {}) ? ' · good for ' + goodFor(r.it) : ''}</span>` : r.off ? `<span class="bis no" title="Wrong kind of item for ${r.spec}: wrong armor type or weapon style">Not for ${r.spec}${r.gf ? ` · good for ${r.gf}` : ''}</span>` : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
   const DEFICON = it => { const t = it.type || '', sl = it.slot || '', c = it.cls || '';
     if (c === 'Recipe') return 'inv_scroll_03'; if (/Gem/.test(c + t)) return 'inv_misc_gem_01'; if (c === 'Quest') return 'inv_misc_note_01'; if (c === 'Key') return 'inv_misc_key_03'; if (/Bag|Container/.test(c + sl)) return 'inv_misc_bag_07';
     const W = { Sword: 'inv_sword_04', Axe: 'inv_axe_01', Mace: 'inv_mace_01', Dagger: 'inv_weapon_shortblade_01', Staff: 'inv_staff_01', Polearm: 'inv_spear_01', Bow: 'inv_weapon_bow_01', Gun: 'inv_weapon_rifle_01', Crossbow: 'inv_weapon_crossbow_01', Wand: 'inv_wand_01', Shield: 'inv_shield_01', 'Fist Weapon': 'inv_gauntlets_04', Thrown: 'inv_throwingknife_01' }; if (W[t]) return W[t];
@@ -174,7 +183,7 @@
   };
 
   // Gear verdicts outside the dungeon guide (quest rewards): the guide page sets window.GEARCTX.
-  const GCSS = `.gtag{display:inline-block;margin:2px 8px 2px 0;font:700 11.5px/1.3 system-ui,sans-serif;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73;vertical-align:1px}.gtag.gd{background:#e3f6df;color:#1d6b12}.gtag.top{background:#fff1c9;color:#7a5200}.gtag.no{background:rgba(127,127,127,.14);color:#556;font-weight:600}`;
+  const GCSS = `.gtag{display:inline-block;margin:2px 8px 2px 0;font:700 11.5px/1.3 system-ui,sans-serif;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73;vertical-align:1px}.gtag.gd{background:#e3f6df;color:#1d6b12}.gtag.top{background:#fff1c9;color:#7a5200}.gtag.no{background:rgba(127,127,127,.14);color:#556;font-weight:600}.gtag.alt{background:#e4eefc;color:#2a5a9c;font-weight:600}`;
   const withRl = it => { if (!it || it.rl != null) return it; const m = /(\d+)/.exec(it.req || ''); return Object.assign({}, it, { rl: m ? +m[1] : 0 }) };
   window.gearTag = it => {
     const G = window.GEARCTX; if (!G || !it || !G.gsc) return '';
