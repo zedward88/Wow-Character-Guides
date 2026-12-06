@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '20';
+  const DV = '21';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -255,7 +255,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
         const cands = d.fl && d.fl.length ? d.fl.map((f, i) => { const on = bosses.filter(b => b.xy && b.xy[2] === i + 1).map(b => b.i); return { f: i + 1, src: /^https?:/.test(f.src) ? f.src : BASE + f.src + '?v=' + DV, lab: f.lab + (d.fl.length > 1 && on.length ? ' · ' + on.join(', ') : ''), drawn: 1, ent: f.ent, go: f.go || [] } }) : [{ f: 0, src: MAP(d.map || d.z), lab: 'Map' }].concat([1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ f: n, src: MAP((d.map || d.z) + '-' + n), lab: 'Level ' + n })));
         let floor = null, selB = null;
         const tipEl = document.createElement('div'); tipEl.className = 'dtip'; tipEl.style.display = 'none';
-        const crop = d.fl && d.fl.length ? [0, 0, 100, 100] : (J.crops || {})[String(d.map || d.z)] || [0, 0, 100, 100];
+        const crop = d.fl && d.fl.length ? (d.fl[0].crop || [0, 0, 100, 100]) : (J.crops || {})[String(d.map || d.z)] || [0, 0, 100, 100];
         const tipFor = b => `<b>${b.i}. ${esc(b.n)}</b><br>${esc(b.tip)}${b.mv ? `<br><i>${esc(b.mv[1])}</i>` : ''}`;
         const placeTip = p => { const zw = mbox.querySelector('.zw'); if (!zw) return; const r = zw.getBoundingClientRect(), q = p.getBoundingClientRect(); const b = bosses[p.dataset.b - 1]; tipEl.innerHTML = tipFor(b); tipEl.style.left = (q.left + q.width / 2 - r.left + zw.scrollLeft) + 'px'; const top = q.top - r.top; tipEl.style.top = (top < 90 ? q.bottom - r.top : top) + zw.scrollTop + 'px'; tipEl.style.transform = top < 90 ? 'translate(-50%,10px)' : ''; tipEl.style.display = 'block' };
         const showMap = c => {

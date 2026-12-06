@@ -76,7 +76,18 @@ if __name__ == '__main__':
     WING = {'smgy': 1, 'smlib': 2, 'smarm': 3, 'smcath': 4}
     URL = 'https://wow.zamimg.com/images/wow/cata/maps/enus/zoom/%d-%d.jpg'
     G = json.load(open('data/dungeon_guides.json'))
+    # Wailing Caverns: the Cata map leaves out the east caves (Pythas, Skum), so it keeps Wowhead's Classic map with
+    # pins fitted to the add-on's room boxes.
+    WC = {'src': 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/718.jpg', 'crop': G['crops']['718'],
+          'pins': {'Lady Anacondra': [35.1, 37.8], 'Lord Cobrahn': [26.5, 46.5], 'Kresh': [43.0, 34.2], 'Lord Pythas': [66.8, 29.3], 'Skum': [71.2, 58.8],
+                   'Lord Serpentis': [53.4, 43.3], 'Verdan the Everliving': [50.0, 40.2], 'Mutanus the Devourer': [36.2, 19.7]}, 'ent': [[43.6, 48.0]], 'go': []}
     for d in G['d']:
+        if d['k'] == 'wc':
+            d['fl'] = [dict(WC, lab='Map')]; d.pop('ent_xy', None)
+            for b in d['bosses']:
+                b['xy'] = None
+                if b['n'] == 'Lady Anacondra' and b.get('area'): b['area'] = [35.1, 37.8] + b['area'][2:]
+            continue
         v = R.get(d['z'])
         if not v: continue
         floors = [WING[d['k']]] if d['k'] in WING else list(range(1, v['floors'] + 1))
