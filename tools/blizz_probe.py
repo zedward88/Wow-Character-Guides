@@ -22,19 +22,23 @@ st, tok = get('https://oauth.battle.net/token', data=b'grant_type=client_credent
 out = {'token_status': st, 'tries': []}
 T = tok.get('access_token')
 if T:
-    paths = ['/data/wow/realm/index', '/data/wow/connected-realm/index', '/data/wow/auctions/commodities',
-             '/data/wow/auctions', '/data/wow/auction-house/index', '/data/wow/region/index']
-    for ns in ['dynamic-forever-us', 'dynamic-us', 'dynamic-classicforever-us', 'dynamic-wowforever-us', 'dynamic-classic-forever-us']:
-        for path in paths:
-            s, j = get('https://us.api.blizzard.com%s?namespace=%s&locale=en_US' % (path, ns), T)
-            keys = list(j.keys())[:8]
-            sample = {}
-            for k in ('realms', 'connected_realms', 'auctions', 'auction_houses', 'regions'):
-                if k in j:
-                    v = j[k]
-                    sample[k + '_count'] = len(v)
-                    sample[k + '_first'] = [(x.get('name') or x.get('href', '')[-50:] or str(x)[:120]) if isinstance(x, dict) else str(x)[:80] for x in v[:5]]
-            out['tries'].append({'namespace': ns, 'path': path, 'status': s, 'keys': keys, 'sample': sample})
+    B = 'https://us.api.blizzard.com'
+    def q(path, ns='dynamic-forever-us'):
+        return get('%s%s%snamespace=%s&locale=en_US' % (B, path, '&' if '?' in path else '?', ns), T)
+    s, j = q('/data/wow/ruleset/index')
+    out['tries'].append({'path': '/data/wow/ruleset/index', 'status': s, 'body': j})
+    ids = [r.get('id') for r in j.get('rulesets', [])] or list(range(1, 9))
+    for rid in ids[:8]:
+        s, j = q('/data/wow/ruleset/%s/auctions/' % rid)
+        out['tries'].append({'path': '/data/wow/ruleset/%s/auctions/' % rid, 'status': s, 'body': {k: v for k, v in j.items() if k != '_links'}})
+        for h in j.get('auctions', [])[:3]:
+            hid = h.get('id')
+            s2, j2 = q('/data/wow/ruleset/%s/auctions/%s' % (rid, hid))
+            a = j2.get('auctions', [])
+            s3, j3 = q('/data/wow/ruleset/%s/auctions/%s/commodities' % (rid, hid))
+            c = j3.get('auctions', [])
+            out['tries'].append({'house': h, 'status': [s2, s3], 'auctions': len(a), 'commodities': len(c),
+                                 'sample': (a[:2] + c[:2])})
 os.makedirs('data', exist_ok=True)
 json.dump(out, open('data/api_test.json', 'w'), indent=1)
 print(json.dumps(out, indent=1))
