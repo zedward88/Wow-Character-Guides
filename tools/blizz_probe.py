@@ -23,27 +23,10 @@ out = {'token_status': st, 'tries': []}
 T = tok.get('access_token')
 if T:
     B = 'https://us.api.blizzard.com'
-    def q(path, ns='dynamic-forever-us'):
-        return get('%s%s%snamespace=%s&locale=en_US' % (B, path, '&' if '?' in path else '?', ns), T)
-    s, j = q('/data/wow/ruleset/index')
-    ids = [r.get('id') for r in j.get('rulesets', [])]
-    out['ruleset_ids'] = ids
-    for rid in ids:
-        s, j = q('/data/wow/ruleset/%s' % rid)
-        out['tries'].append({'ruleset': rid, 'status': s, 'body': {k: v for k, v in j.items() if k != '_links'}})
-        s, j = q('/data/wow/ruleset/%s/auctions/' % rid)
-        houses = []
-        for h in j.get('auctions', []):
-            s2, j2 = q('/data/wow/ruleset/%s/auctions/%s' % (rid, h['id']))
-            info = {k: v for k, v in j2.items() if k not in ('auctions', 'commodities', '_links')}
-            s3, j3 = q('/data/wow/ruleset/%s/auctions/%s/commodities' % (rid, h['id']))
-            # cheapest Linen Cloth (2589) and Copper Ore (2770) to compare with price sites
-            cheap = {}
-            for it in (2589, 2770, 2592, 2318):
-                p = [a['unit_price'] for a in j3.get('auctions', []) if a['item']['id'] == it]
-                cheap[it] = min(p) if p else None
-            houses.append({'id': h['id'], 'name': h.get('name'), 'info': info, 'n': len(j2.get('auctions', [])), 'nc': len(j3.get('auctions', [])), 'cheapest': cheap})
-        out['tries'].append({'ruleset': rid, 'houses': houses})
+    for qid in (151, 559, 1487):
+        for ns in ('static-forever-us', 'static-classic1x-us'):
+            s, j = get('%s/data/wow/quest/%d?namespace=%s&locale=en_US' % (B, qid, ns), T)
+            out['tries'].append({'quest': qid, 'namespace': ns, 'status': s, 'body': {k: v for k, v in j.items() if k != '_links'}})
 os.makedirs('data', exist_ok=True)
 json.dump(out, open('data/api_test.json', 'w'), indent=1)
 print(json.dumps(out, indent=1))
