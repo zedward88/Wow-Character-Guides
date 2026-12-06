@@ -65,12 +65,17 @@
     const expand = tal => { const o = []; (tal || []).forEach(([lv, n, c, t, note]) => { if (!c) return; const [a, z] = String(lv).split(/[–-]/).map(Number); for (let k = 0; k < c && a + k <= (z || a); k++) o.push([a + k, n, /^\d\/\d$/.test(note || '') ? '' : note]) }); return o };
     const fromNow = first => { const o = []; let L = 10; Object.entries(now).filter(([n]) => info[n]).sort((a, c) => info[a[0]].ti - info[c[0]].ti || info[a[0]].r - info[c[0]].r).forEach(([n, r]) => { for (let k = 0; k < r && L < first; k++) o.push([L++, n, 'You already have this']) }); return o };
     const builds = (opt.plans || []).map(b => { const x = Object.assign({ kind: 'plan' }, b); if (x.tal) x.steps = expand(x.tal); if (x.steps.length && x.steps[0][0] > 10) x.steps = fromNow(x.steps[0][0]).concat(x.steps); return x });
-    D.popular.forEach(b => builds.push({
+    (D.guides || []).forEach(g => builds.push(Object.assign({ kind: 'guide', label: g.spec + ' · ' + g.focus }, g)));
+    D.popular.forEach(b => builds.push({ focus: b.focus || 'Most played',
       id: 'pop-' + b.spec, kind: 'pop', spec: b.spec, label: b.spec + ' · most popular', ends: b.ends,
       src: { n: D.src.n, u: D.src.u, d: 'Most common leveling order from ' + b.count + ' ' + D.cls + ' builds planned there (' + b.share + '% of all ' + D.cls + ' leveling builds), ' + (D.popular_note.match(/between ([^.]+)$/) || ['', '18 Sep – 4 Nov 2026'])[1].replace(/^between /, '') },
       why: (D.why || {})[b.spec] || [], steps: b.steps.map(s => [s[0], s[1]])
     }));
-    builds.forEach(b => { b.pts = specOf(b.steps); b.main = D.trees[b.pts.indexOf(Math.max(...b.pts))].n });
+    builds.forEach(b => { b.pts = specOf(b.steps); b.main = D.trees[b.pts.indexOf(Math.max(...b.pts))].n; b.spec = b.spec || b.main; if (b.kind === 'plan') b.focus = b.focus || 'Your plan' });
+    const kindRank = { plan: 0, guide: 1, pop: 2 };
+    builds.sort((a, c) => kindRank[a.kind] - kindRank[c.kind]);
+    const specs = []; builds.forEach(b => { if (!specs.includes(b.spec)) specs.push(b.spec) });
+    specs.sort((a, c) => (builds.find(b => b.kind === 'plan' && b.spec === a) ? -1 : 0) - (builds.find(b => b.kind === 'plan' && b.spec === c) ? -1 : 0) || D.trees.findIndex(t => t.n === a) - D.trees.findIndex(t => t.n === c));
     // default: the build that matches your current points best
     const score = b => { const have = {}; b.steps.filter(s => s[0] <= pl).forEach(s => have[s[1]] = (have[s[1]] || 0) + 1); let m = 0; Object.keys(now).forEach(n => m += Math.min(now[n], have[n] || 0)); return m + (b.kind === 'plan' ? .5 : 0) };
     let cur = store(K + 'b'); if (!builds.find(b => b.id === cur)) cur = (builds.find(b => b.kind === 'plan') || builds.slice().sort((a, b) => score(b) - score(a))[0]).id;
@@ -93,14 +98,16 @@
       root.innerHTML = `<section class="bracket"><div class="bh"><h2>Talents</h2><p>Your points now, the next one circled, and where each build goes from here. Pick a build to compare. Hover (or tap) a talent for what it does.</p></div><div class="tg">
 <div class="now"><b>Your talents now</b> · level ${opt.level || '?'}, ${nowPts.reduce((a, c) => a + c, 0)} points (${D.trees.map((t, i) => t.n + ' ' + nowPts[i]).join(' / ')})${opt.checked ? ' <span class="note">· from the Armory, ' + esc(opt.checked) + '</span>' : ''}
  <div class="pts">${nowList.map(([n, r]) => `<span class="chip"><img src="${ICON(info[n].i)}" alt="">${esc(n)} ${r}/${info[n].m}</span>`).join('') || '<span class="note">No points yet.</span>'}</div></div>
-<div><div class="note" style="margin-bottom:6px"><b>Pick a build</b></div><div class="picks" role="tablist">${builds.map(x => `<button role="tab" data-b="${esc(x.id)}" aria-selected="${x.id === cur}">${esc(x.label)}<small>${x.pts.join(' / ')} at 60${x.kind === 'plan' ? ' · your guide' : ''}</small></button>`).join('')}</div></div>
+<div><div class="note" style="margin-bottom:6px"><b>1. Pick a spec</b></div><div class="picks specs" role="tablist">${specs.map(sp => `<button role="tab" data-s="${esc(sp)}" aria-selected="${sp === b.spec}">${esc(sp)}${builds.find(x => x.kind === 'plan' && x.spec === sp) ? '<small>your guide’s spec</small>' : '<small>' + builds.filter(x => x.spec === sp).length + ' choice' + (builds.filter(x => x.spec === sp).length > 1 ? 's' : '') + '</small>'}</button>`).join('')}</div>
+<div class="note" style="margin:10px 0 6px"><b>2. Pick what you care about most</b></div><div class="picks focus" role="tablist">${builds.filter(x => x.spec === b.spec).map(x => `<button role="tab" data-b="${esc(x.id)}" aria-selected="${x.id === cur}">${x.kind === 'plan' ? '★ ' : ''}${esc(x.focus)}<small>${x.kind === 'plan' ? 'your guide · ' : x.kind === 'pop' ? 'most played · ' : ''}${esc(x.src.n.replace(/ \(.*\)$/, '').replace(/,? via .*$/, ''))} · ${x.pts.join('/')} at 60</small></button>`).join('')}</div></div>
 <div class="why"><b>Why pick this path</b><ul>${b.why.map(w => '<li>' + esc(w) + '</li>').join('')}</ul>${b.ends && b.ends < 60 ? '<div class="note">This order runs to level ' + b.ends + '; the source has no reliable picks after that yet.</div>' : ''}<div class="note">Source: <a href="${esc(b.src.u)}" target="_blank" rel="noopener">${esc(b.src.n)}</a>${b.src.d ? ' · ' + esc(b.src.d) : ''}</div></div>
 ${nextStep && nx ? `<div class="next"><img src="${ICON(nx.i)}" alt=""><div><b>${due ? 'Spend now' + (mism ? ' (after a reset)' : '') + ': ' : 'Next point, level ' + nextStep[0] + ': '}${esc(nextStep[1])} ${nxRank}/${nx.m}</b><div class="note">${esc(D.trees[nx.ti].n)} tree, row ${nx.r}. ${esc(nx.d[Math.min(nxRank, nx.m) - 1] || '')}</div></div></div>` : `<div class="next"><div><b>${b.steps.length >= 51 ? 'Every point in this build is placed.' : 'This build’s order stops at level ' + (b.steps.length ? b.steps[b.steps.length - 1][0] : 10) + '.'}</b></div></div>`}
 ${mism ? `<div class="warn"><b>Heads up:</b> ${mism} of your current points ${mism === 1 ? "isn't" : "aren't"} in this build by level ${pl}. To follow it you'd reset your talents at a class trainer (orange dashed = points this build doesn't use).</div>` : ''}
 <div class="slide"><label for="tgv"><b>Show the tree at level</b></label><input type="range" id="tgv" min="10" max="60" value="${view}"><b id="tgvl"></b><button type="button" id="tgback" style="display:none">Back to my level</button></div>
 <div id="tgtv"></div>
 <div><h3 style="margin:6px 0 6px">Talent order, level by level: ${esc(b.label)}</h3><div class="note" style="margin-bottom:6px">Done rows are grey; your next point is highlighted in green.</div><table><thead><tr><th>Level</th><th>Talent</th><th>Tree</th><th>What it does</th></tr></thead><tbody>${orderRows(b)}</tbody></table></div>
-<p class="note">Talent trees and talent text from <a href="https://talentsforever.com/" target="_blank" rel="noopener">TalentsForever.com</a> (CC BY 4.0), read from the WoW Forever game files; icons from Wowhead.</p>
+${(D.excluded || []).length ? '<p class="note"><b>Checked but left out:</b> ' + D.excluded.map(esc).join(' ') + '</p>' : ''}
+<p class="note">Every build here is checked against the live talent trees: the right points in each row, and talents that need another one maxed first. Talent trees and talent text from <a href="https://talentsforever.com/" target="_blank" rel="noopener">TalentsForever.com</a> (CC BY 4.0), read from the WoW Forever game files; icons from Wowhead.</p>
 </div></section>`;
       wire(b);
       drawTrees(b);
@@ -143,7 +150,8 @@ ${mism ? `<div class="warn"><b>Heads up:</b> ${mism} of your current points ${mi
       return groups.map(g => { const t = info[g.n]; const nx = nextOf(b); const st = nx && g.n === nx[1] && g.a <= nx[0] && g.b >= nx[0] ? 'cur' : (g.b <= pl ? 'done' : ''); return `<tr class="${st}"><td>${g.a === g.b ? g.a : g.a + '–' + g.b}</td><td><img src="${ICON(t.i)}" alt="">${esc(g.n)} ${g.from === g.to ? g.to : g.from + '–' + g.to}/${t.m}</td><td>${esc(D.trees[t.ti].n)}</td><td>${esc(g.note || t.d[g.to - 1] || '')}</td></tr>` }).join('');
     }
     function wire(b) {
-      root.querySelector('.picks').addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; cur = x.dataset.b; draw() });
+      root.querySelector('.picks.focus').addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; cur = x.dataset.b; draw() });
+      root.querySelector('.picks.specs').addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; cur = builds.find(z => z.spec === x.dataset.s).id; draw() });
       const v = root.querySelector('#tgv'); v.addEventListener('input', () => { view = +v.value; drawTrees(b) });
       root.querySelector('#tgback').addEventListener('click', () => { view = pl; v.value = pl; drawTrees(b) });
       if (!TT) { TT = document.createElement('div'); TT.className = 'ttt'; document.body.appendChild(TT) }
