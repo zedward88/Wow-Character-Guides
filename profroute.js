@@ -7,7 +7,7 @@
   const CSS = `.prt{margin:0 0 18px}.prt table{width:100%;border-collapse:collapse;table-layout:fixed}.prt th,.prt td{vertical-align:top;padding:8px 10px;border-top:1px solid var(--line,#e3e3e8);text-align:left}
 .prt th{font-size:13px;color:var(--muted,#667)}.prt td.sk{width:78px;font-weight:700;white-space:nowrap}.prt .best{background:rgba(46,160,90,.08)}.prt .pskp{background:rgba(200,60,60,.05);font-size:13px}
 .prt .rn{font-weight:700}.prt .mt{font-size:13px}.prt .fr{font-size:12px;color:var(--muted,#667)}.prt .why{font-size:13px;margin-top:3px}.prt .alt>div{margin-bottom:8px}.prt .pskp>div{margin-bottom:6px}
-.prt tr.cur td{box-shadow:inset 0 0 0 9999px rgba(255,209,0,.12)}.prt tr.cur td.sk::after{content:' ★ You';color:#b8860b;font-size:12px}.prt tr.done{opacity:.5}.prt .nt{font-size:13px;margin-top:6px;color:#8a5a00}
+.prt tr.cur td{box-shadow:inset 0 0 0 9999px rgba(255,209,0,.12)}.prt tr.cur td.sk::after{content:'★ You';display:block;color:#b8860b;font-size:12px}.prt tr.done{opacity:.5}.prt .nt{font-size:13px;margin-top:6px;color:#8a5a00}
 @media (max-width:700px){.prt table,.prt tbody,.prt tr,.prt td{display:block;width:auto}.prt thead{display:none}.prt td.sk{width:auto}.prt td.best::before{content:'Best way';display:block;font-size:12px;color:#2e7d4f;font-weight:700}.prt td.alt::before{content:'Other options';display:block;font-size:12px;color:#556;font-weight:700}.prt td.pskp::before{content:'Skip unless you will eat it';display:block;font-size:12px;color:#a33;font-weight:700}}`;
   const rng = r => r.split('-').map(Number);
   const html = (name, cur) => {
