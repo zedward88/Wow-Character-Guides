@@ -79,6 +79,8 @@ for key, mid, floors in SPEC:
         pct = lambda x, y: [round((x - x0) / W * 100, 1), round((y - y0) / H * 100, 1)]
         pins = {nm: pct(x, y) for nm, x, y, lv in BS if set(lv) & set(levels) and inside(x, y, clip)}
         ent = [pct(p[1], p[2]) for p in PT if int(p[0]) in levels and inside(p[1], p[2], clip)]
+        if not pins and not ent: continue
+        if lab.startswith('Floor'): lab = 'Floor %d' % (len(fl) + 1)
         fl.append({'lab': lab, 'src': fn, 'ar': round(W / H, 4), 'pins': pins, 'ent': ent})
     for d in G['d']:
         if d['k'] == key:
