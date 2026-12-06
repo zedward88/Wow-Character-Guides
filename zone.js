@@ -8,7 +8,7 @@
   const WH = 'https://www.wowhead.com/forever/';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
-  const DV = '4'; const J = {}; const get = f => J[f] || (J[f] = fetch(BASE + f + '?v=' + DV).then(r => r.ok ? r.json() : null).catch(() => null));
+  const DV = '5'; const J = {}; const get = f => J[f] || (J[f] = fetch(BASE + f + '?v=' + DV).then(r => r.ok ? r.json() : null).catch(() => null));
   const QC = ['#9d9d9d', '#fff', '#1eff00', '#0070dd', '#a335ee'];
   const CSS = `
 .zg{display:grid;gap:14px}.zg section.zs{border:1px solid var(--line,#ccd);border-radius:12px;background:var(--panel,#fff);padding:12px 14px}
@@ -115,7 +115,7 @@ ${rc.length ? `<p class="sub" style="margin-top:10px"><b>Recipes sold here</b> (
       const here = med[zone] ? mid(med[zone]) : pl;
       const pct = (L, f) => { const a = L.slice().sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.floor(a.length * f))] };
       const skip = new Set(['1519', '1537', '1657', '3358', '3277', '2597', ...DG.flatMap(d => [d.id, ...(d.alt || [])]).map(String)]);
-      const ref = Math.max(pl, here - 2);
+      const ref = Math.max(pl, here - 2); if (ref > 15) ['1','12','141','14','85','215'].forEach(z => skip.add(z));
       const nexts = Object.keys(med).filter(z => z != zone && !skip.has(z) && med[z].length >= 8 && Z[z]).map(z => [z, mid(med[z]), pct(med[z], .2), pct(med[z], .8), med[z].filter(l => l >= ref && l <= ref + 5).length]).filter(x => x[2] <= ref + 4 && x[3] >= ref + 2 && x[1] >= ref - 3 && x[1] <= ref + 6 && x[4] >= 3).sort((a, b) => b[4] - a[4]).slice(0, 4);
       h += `<section class="zs" data-s="next"><h3>➡️ Where next</h3><p class="sub">Quests in ${esc(Z[zone])} are mostly around level ${here}. These zones have the most quests from level ${ref} to ${ref + 5}:</p>${nexts.map(x => `<div class="stop"><span><b>${esc(Z[x[0]])}</b> <span class="gv">most quests ${x[2]}–${x[3]} · ${x[4]} quests at level ${ref}–${ref + 5}</span></span><button type="button" class="bt" data-goz="${x[0]}">Open this zone</button></div>`).join('') || '<p class="gv">No clear next zone in the data.</p>'}</section>`;
       h += `<section class="zs" data-s="dun"><h3>🏰 Dungeons here</h3>${dz.length ? dz.map(d => { const l = d.loc.find(l => l[0] == zone); const ids = [d.id, ...(d.alt || [])]; const nq = Object.values(Q).filter(q => ids.includes(+q.z)).length; return `<div class="stop"><span><b>${esc(d.n)}</b> <span class="gv">entrance at ${Math.round(l[1])}, ${Math.round(l[2])}${nq ? ' · ' + nq + ' quests for it (see the Quests tab)' : ''}</span></span>${stopBtn({ n: d.n, sub: 'Dungeon entrance', z: +zone, zn: Z[zone], x: l[1], y: l[2], id: 0 })}</div>` }).join('') : '<p class="sub">No dungeon entrance in this zone.</p>'}</section>`;
