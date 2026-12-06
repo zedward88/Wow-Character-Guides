@@ -196,7 +196,7 @@
             const f = [...new Set((o.from || []).map(x => x.n))];
             const fq = (o.from || []).filter(x => x.t === 'qst'), fv = (o.from || []).filter(x => x.t === 'vendor');
             const dn = [...new Set(srcs.filter(x => x.dun).map(x => x.dun))];
-            if (fq.length) steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}. You get it as the reward from another quest: ${fq.map(x => `<b>${esc(x.qn)}</b>, from <b>${esc(x.n)}</b> in ${esc(zn(x.z))}${at(x)}`).join(', or ')}.${where}`);
+            if (fq.length) steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}. You get it as the reward from another quest: ${fq.map(x => `<b>${esc(x.qn)}</b>, from <b>${esc(x.n)}</b> in ${esc(zn(x.z))}${at(x)}`).join(', or ')}. <b>Pick that quest up first</b>: what you need for it won't drop or can't be looted without it.${where}`);
             else if (fv.length) steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}. Buy it from a vendor: ${fv.slice(0, 3).map(x => `<b>${esc(x.n)}</b> in ${esc(zn(x.z))}${at(x)}`).join(', ')}${fv.length > 3 ? ' and others' : ''}.${where}`);
             else steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}${f.length ? ', from ' + esc(f.slice(0, 5).join(', ')) + (f.length > 5 ? ' and more' : '') : ''}${dn.length ? ' inside ' + esc(dn.join(' and ')) : ''}.${where}`);
           } else if (o.do === 'kill' || o.do === 'credit') steps.push(`<span class="li">${SVG.kill}</span><b>Kill:</b> ${esc(o.txt || o.n)}.${where}`);
