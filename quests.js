@@ -68,7 +68,7 @@
 
   function load() {
     if (DATA) return Promise.resolve(DATA);
-    if (!loading) loading = Promise.all([fetch(BASE + 'quests.json').then(r => r.json()), fetch(BASE + 'data/quest_rewards.json').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, rw]) => { d.rw = rw || { q: {}, items: {} }; DATA = d; return d });
+    if (!loading) loading = Promise.all([fetch(BASE + (window.QUESTS_JSON || 'quests.json')).then(r => r.json()), fetch(BASE + 'data/quest_rewards.json').then(r => r.ok ? r.json() : null).catch(() => null), fetch(BASE + 'data/dungeons.json').then(r => r.ok ? r.json() : []).catch(() => [])]).then(([d, rw, dg]) => { d.rw = rw || { q: {}, items: {} }; d.dg = dg || []; DATA = d; return d });
     return loading;
   }
   const QC = { POOR: '#9d9d9d', COMMON: '#e8e8e8', UNCOMMON: '#1eff00', RARE: '#0070dd', EPIC: '#a335ee', LEGENDARY: '#ff8000' };
@@ -184,14 +184,21 @@
         }
         q.o.forEach(o => {
           const k = KIND[o.do] || 'use';
-          const srcs = (o.do === 'collect' ? (o.from || []) : [o]).filter(w => w.p && w.p.length);
+          const DGL = (DATA && DATA.dg) || [];
+          const inDun = w => DGL.find(d => d.id == w.z || (d.alt || []).includes(+w.z));
+          const raw = o.do === 'collect' ? (o.from || []) : [o];
+          const srcs = raw.filter(w => w.p && w.p.length).concat(raw.filter(w => !(w.p && w.p.length) && inDun(w)).map(w => { const d = inDun(w); const l = d.loc[0]; return { n: w.n + ' (inside ' + d.n + ': this is the entrance)', z: l[0], p: [[l[1], l[2]]], dun: d.n } }));
           srcs.forEach(w => { add(w.z, { k, n: w.n, p: w.p }); if (!objZones.includes(w.z)) objZones.push(w.z) });
           const zs = [...new Set(srcs.map(w => w.z))].map(zn);
           const DUNG = /Caverns|Deadmines|Stockade|Blackfathom|Gnomeregan|Razorfen|Scarlet|Uldaman|Shadowfang|Hall of Thanes|Excavation Site|City of Dalaran|Drowned City|Maraudon|Zul'Farrak|Sunken Temple|Blackrock|Dire Maul|Scholomance|Stratholme/;
           const where = zs.length ? ` <span class="ex">Click <b>Objectives</b> above the map: they're the ${KLABEL[k].toLowerCase()} icons in ${esc(zs.join(' and '))}.</span>` : (q.z && Z[q.z] && DUNG.test(Z[q.z]) ? ` <span class="ex">They're inside the ${esc(Z[q.z])} dungeon, so they aren't on the zone map.</span>` : '');
           if (o.do === 'collect') {
             const f = [...new Set((o.from || []).map(x => x.n))];
-            steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}${f.length ? ', from ' + esc(f.slice(0, 5).join(', ')) + (f.length > 5 ? ' and more' : '') : ''}.${where}`);
+            const fq = (o.from || []).filter(x => x.t === 'qst'), fv = (o.from || []).filter(x => x.t === 'vendor');
+            const dn = [...new Set(srcs.filter(x => x.dun).map(x => x.dun))];
+            if (fq.length) steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}. You get it as the reward from another quest: ${fq.map(x => `<b>${esc(x.qn)}</b>, from <b>${esc(x.n)}</b> in ${esc(zn(x.z))}${at(x)}`).join(', or ')}. <b>Pick that quest up first</b>: what you need for it won't drop or can't be looted without it.${where}`);
+            else if (fv.length) steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}. Buy it from a vendor: ${fv.slice(0, 3).map(x => `<b>${esc(x.n)}</b> in ${esc(zn(x.z))}${at(x)}`).join(', ')}${fv.length > 3 ? ' and others' : ''}.${where}`);
+            else steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}${f.length ? ', from ' + esc(f.slice(0, 5).join(', ')) + (f.length > 5 ? ' and more' : '') : ''}${dn.length ? ' inside ' + esc(dn.join(' and ')) : ''}.${where}`);
           } else if (o.do === 'kill' || o.do === 'credit') steps.push(`<span class="li">${SVG.kill}</span><b>Kill:</b> ${esc(o.txt || o.n)}.${where}`);
           else steps.push(`<span class="li">${SVG.use}</span><b>Do:</b> ${esc(o.txt || 'Use ' + o.n)}.${where}`);
         });
