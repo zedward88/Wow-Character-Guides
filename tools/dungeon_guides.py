@@ -347,8 +347,9 @@ try:
     OLDXY = {(od['k'], ob['n']): ob.get('xy') for od in _old['d'] for ob in od['bosses']}
     PINSRC = _old.get('pinsrc')
     CROPS = _old.get('crops')
+    OLDENT = {od['k']: od.get('ent_xy') for od in _old['d'] if od.get('ent_xy')}
 except Exception:
-    OLDXY, PINSRC, CROPS = {}, None, None
+    OLDXY, PINSRC, CROPS, OLDENT = {}, None, None, {}
 
 out = []; dropped = []
 for d in DEF:
@@ -436,6 +437,8 @@ for d in DEF:
                 'map': None if d.get('forever') else d['z'], 'bosses': bosses, 'quests': quests})
 
 MV = json.load(open(REPO + '/tools/boss_moves.json'))
+for o in out:
+    if o['k'] in OLDENT: o['ent_xy'] = OLDENT[o['k']]
 for o in out:
     for ob in o['bosses']:
         if ob['n'] in MV: ob['mv'] = MV[ob['n']]
