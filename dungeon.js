@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '1';
+  const DV = '2';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -98,7 +98,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
 <p><b>Getting there:</b> ${esc(d.how)}${d.route ? ' ' + esc(d.route) : ''}</p><div class="entbox"></div></section>
 <section class="ds"><h3>Map and bosses</h3><div class="mg"><div class="mcol"><div class="fl chips"></div><div class="mbox"><div class="nomap">Loading the map…</div></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}</div>
 <div><ol class="bl">${bosses.map(b => `<li data-b="${b.i}" class="${b.opt ? 'opt' : ''}"><span class="n">${b.i}</span><div><div class="bn">${b.id ? `<a href="${WH}npc=${b.id}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}${b.lv ? `<span class="lvl">level ${b.lv[0]}${b.lv[1] && b.lv[1] !== b.lv[0] ? '–' + b.lv[1] : ''}</span>` : ''}${b.opt ? '<span class="tag out">Optional</span>' : ''}</div><div class="tp">${esc(b.tip)}</div></div></li>`).join('')}</ol>
-<p class="sub" style="margin-top:8px">${d.forever ? 'New WoW Forever dungeon: boss order from early guides, not confirmed in game.' : 'Numbers follow the usual run order.'}${pinned.length ? '' : ' Boss spots are not marked on the map yet.'}</p></div></div></section>
+<p class="sub" style="margin-top:8px">${d.forever ? 'New WoW Forever dungeon: boss order from early guides, not confirmed in game.' : 'Numbers follow the usual run order.'}${pinned.length ? ` ${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></div></div></section>
 <section class="ds"><h3>Quests for this dungeon</h3><p class="sub">Grab the "before you go" ones first, so you finish them in one run. Tap a quest name for the details.${hid ? ` ${hid} quest${hid > 1 ? 's' : ''} for other classes hidden.` : ''}</p>${qhtml}</section></div>`;
 
         // entrance map

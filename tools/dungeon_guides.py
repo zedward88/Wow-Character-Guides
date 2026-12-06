@@ -341,6 +341,14 @@ def q_zones_json(qj):
     return zs
 
 
+# keep boss pins already placed (Dungeon Codex fit or hand-placed with ?dgpins=1)
+try:
+    _old = json.load(open(REPO + '/data/dungeon_guides.json'))
+    OLDXY = {(od['k'], ob['n']): ob.get('xy') for od in _old['d'] for ob in od['bosses']}
+    PINSRC = _old.get('pinsrc')
+except Exception:
+    OLDXY, PINSRC = {}, None
+
 out = []; dropped = []
 for d in DEF:
     ids = set(d['ids'])
@@ -355,7 +363,7 @@ for d in DEF:
     for b in d['b']:
         info = boss_npc(b[0], ids)
         bosses.append({'n': b[0], 'tip': b[1], 'opt': bool(len(b) > 2 and b[2]), 'id': info['id'] if info else None,
-                       'lv': info['lv'] if info and info['lv'][0] else None, 'xy': None})
+                       'lv': info['lv'] if info and info['lv'][0] else None, 'xy': OLDXY.get((d['k'], b[0]))})
     # quests
     cand = set()
     for k, q in Q.items():
@@ -427,7 +435,7 @@ for d in DEF:
                 'map': None if d.get('forever') else d['z'], 'bosses': bosses, 'quests': quests})
 
 json.dump({'v': 1, 'src': 'QuestieDB (WoW Forever) + quests.json; boss lists and tips hand-written (classic order; Forever-only dungeons from warcrafttavern.com WoW Forever guides)',
-           'd': out}, open(REPO + '/data/dungeon_guides.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+           'd': out, **({'pinsrc': PINSRC} if PINSRC else {})}, open(REPO + '/data/dungeon_guides.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('dropped (no starter, not in quests.json):', dropped)
 for d in out:
     print(f"{d['n']:32} {d['lv']} bosses={len(d['bosses'])} ids={sum(1 for b in d['bosses'] if b['id'])} quests={len(d['quests'])} json={sum(q['json'] for q in d['quests'])} before={sum(q['before'] for q in d['quests'])}")
