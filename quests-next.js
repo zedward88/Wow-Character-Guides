@@ -254,6 +254,8 @@ ${chain.length > 1 ? `<div class="chainl"><h4>The whole chain (${chain.length} q
       zi.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = dd.querySelector('button'); if (b) b.click() } if (e.key === 'Escape') dd.style.display = 'none' });
       zi.addEventListener('blur', () => setTimeout(() => { dd.style.display = 'none'; if (!zi.value.trim() && zone) { zone = ''; mode = 'zone'; sel = ''; draw() } if (mode === 'zone') zi.value = Z[zone] || '' }, 150));
       dd.addEventListener('mousedown', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); zone = b.dataset.z; mode = 'zone'; search = ''; fi.value = ''; sel = ''; dd.style.display = 'none'; zi.blur(); draw() });
+      const openQ = id => { if (!Q[id]) return; search = Q[id].n || ''; fi.value = search; sel = String(id); mz = null; draw(); root.scrollIntoView({ behavior: 'smooth', block: 'start' }) };
+      window.questOpen = openQ; if (window.__qOpen) { const id = window.__qOpen; window.__qOpen = null; setTimeout(() => openQ(id), 0) }
       fi.addEventListener('input', () => { search = fi.value; sel = ''; draw() });
       root.querySelector('.sub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; search = ''; fi.value = ''; sel = ''; draw() });
       root.querySelector('.list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel = b.dataset.q; mz = null; draw(); if (innerWidth < 600) root.querySelector('.det').scrollIntoView({ behavior: 'smooth' }) });
