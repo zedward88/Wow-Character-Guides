@@ -2,1230 +2,155 @@
  "token_status": 200,
  "tries": [
   {
-   "ruleset": 1,
+   "quest": 151,
+   "namespace": "static-forever-us",
    "status": 200,
    "body": {
-    "id": 1,
-    "name": "PvP",
-    "auctions": {
-     "href": "https://us.api.blizzard.com/data/wow/ruleset/1/auctions/?namespace=dynamic-forever-us"
+    "id": 151,
+    "title": "Poor Old Blanchy",
+    "area": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/area/40?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Westfall",
+     "id": 40
     },
-    "status": {
-     "type": "UP",
-     "name": "Up"
+    "description": "Poor Old Blanchy!  Such a tired beast after all the work we put her through. I fed her before we left the farm, but we weren't expecting the wagon to break on us. If you could bring her a few handfuls of oats from the fields, I'd be grateful.\n\nI bet you could find some around all of the farms in Westfall, if you can steer clear of those horrific machines that have taken over. There are several farms southwest of here.",
+    "requirements": {},
+    "rewards": {
+     "experience": 1250,
+     "items": {
+      "items": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/2165?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Old Blanchy's Blanket",
+         "id": 2165
+        }
+       },
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/1537?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Old Blanchy's Feed Pouch",
+         "id": 1537
+        }
+       }
+      ]
+     },
+     "reputations": [
+      {
+       "reward": {
+        "key": {
+         "href": "https://us.api.blizzard.com/data/wow/reputation-faction/72?namespace=static-1.60.1_70399-forever-us"
+        },
+        "name": "Stormwind",
+        "id": 72
+       },
+       "value": 100
+      }
+     ]
     }
    }
   },
   {
-   "ruleset": 1,
-   "houses": [
-    {
-     "id": 110,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 110,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 166360,
-     "nc": 102894,
-     "cheapest": {
-      "2589": 19,
-      "2770": 185,
-      "2592": 159,
-      "2318": 98
-     }
-    },
-    {
-     "id": 111,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 111,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 181695,
-     "nc": 112859,
-     "cheapest": {
-      "2589": 23,
-      "2770": 99,
-      "2592": 149,
-      "2318": 43
-     }
-    },
-    {
-     "id": 112,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 112,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 113,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 113,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 181343,
-     "nc": 115952,
-     "cheapest": {
-      "2589": 31,
-      "2770": 248,
-      "2592": 240,
-      "2318": 120
-     }
-    },
-    {
-     "id": 114,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 114,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 192792,
-     "nc": 121355,
-     "cheapest": {
-      "2589": 26,
-      "2770": 159,
-      "2592": 199,
-      "2318": 48
-     }
-    },
-    {
-     "id": 115,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 115,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 116,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 116,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 17262,
-     "nc": 23639,
-     "cheapest": {
-      "2589": 80,
-      "2770": 563,
-      "2592": 230,
-      "2318": 439
-     }
-    },
-    {
-     "id": 117,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 117,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 25645,
-     "nc": 30969,
-     "cheapest": {
-      "2589": 20,
-      "2770": 146,
-      "2592": 160,
-      "2318": 50
-     }
-    },
-    {
-     "id": 118,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 118,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 119,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 119,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 43561,
-     "nc": 34477,
-     "cheapest": {
-      "2589": 25,
-      "2770": 73,
-      "2592": 150,
-      "2318": 34
-     }
-    },
-    {
-     "id": 120,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 120,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 29883,
-     "nc": 28237,
-     "cheapest": {
-      "2589": 25,
-      "2770": 98,
-      "2592": 180,
-      "2318": 46
-     }
-    },
-    {
-     "id": 121,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 121,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 945,
-     "nc": 2794,
-     "cheapest": {
-      "2589": 200,
-      "2770": 195,
-      "2592": 187,
-      "2318": 89
-     }
-    },
-    {
-     "id": 123,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 123,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 37540,
-     "nc": 36693,
-     "cheapest": {
-      "2589": 18,
-      "2770": 104,
-      "2592": 112,
-      "2318": 59
-     }
-    },
-    {
-     "id": 124,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 124,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 40516,
-     "nc": 36781,
-     "cheapest": {
-      "2589": 20,
-      "2770": 185,
-      "2592": 280,
-      "2318": 54
-     }
-    },
-    {
-     "id": 125,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 125,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/1?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 1125,
-     "nc": 2802,
-     "cheapest": {
-      "2589": 29,
-      "2770": 250,
-      "2592": 4400,
-      "2318": 195
-     }
-    }
-   ]
+   "quest": 151,
+   "namespace": "static-classic1x-us",
+   "status": 404,
+   "body": {}
   },
   {
-   "ruleset": 15,
+   "quest": 559,
+   "namespace": "static-forever-us",
    "status": 200,
    "body": {
-    "id": 15,
-    "name": "Roleplay PvP",
-    "auctions": {
-     "href": "https://us.api.blizzard.com/data/wow/ruleset/15/auctions/?namespace=dynamic-forever-us"
+    "id": 559,
+    "title": "Farren's Proof",
+    "area": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/area/267?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Hillsbrad Foothills",
+     "id": 267
     },
-    "status": {
-     "type": "UP",
-     "name": "Up"
+    "description": "Would you believe it, {name}? Redpath wasn't satisfied with all the murlocs we killed--oh now, don't be modest, you had some hand in it. Now he wants me to bring proof of the dead, hacking off cold, slimy murloc heads to submit for his approval.",
+    "requirements": {},
+    "rewards": {
+     "experience": 2550,
+     "money": {
+      "value": 3000,
+      "units": {
+       "gold": 0,
+       "silver": 30,
+       "copper": 0
+      }
+     }
     }
    }
   },
   {
-   "ruleset": 15,
-   "houses": [
-    {
-     "id": 110,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 110,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 166361,
-     "nc": 102895,
-     "cheapest": {
-      "2589": 19,
-      "2770": 185,
-      "2592": 159,
-      "2318": 98
-     }
-    },
-    {
-     "id": 111,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 111,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 181695,
-     "nc": 112856,
-     "cheapest": {
-      "2589": 23,
-      "2770": 99,
-      "2592": 149,
-      "2318": 43
-     }
-    },
-    {
-     "id": 112,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 112,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 113,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 113,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 181345,
-     "nc": 115954,
-     "cheapest": {
-      "2589": 31,
-      "2770": 248,
-      "2592": 240,
-      "2318": 120
-     }
-    },
-    {
-     "id": 114,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 114,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 192792,
-     "nc": 121354,
-     "cheapest": {
-      "2589": 26,
-      "2770": 159,
-      "2592": 199,
-      "2318": 48
-     }
-    },
-    {
-     "id": 115,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 115,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 116,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 116,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 17262,
-     "nc": 23639,
-     "cheapest": {
-      "2589": 80,
-      "2770": 563,
-      "2592": 230,
-      "2318": 439
-     }
-    },
-    {
-     "id": 117,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 117,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 25645,
-     "nc": 30968,
-     "cheapest": {
-      "2589": 20,
-      "2770": 146,
-      "2592": 160,
-      "2318": 50
-     }
-    },
-    {
-     "id": 118,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 118,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 119,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 119,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 43561,
-     "nc": 34477,
-     "cheapest": {
-      "2589": 25,
-      "2770": 73,
-      "2592": 150,
-      "2318": 34
-     }
-    },
-    {
-     "id": 120,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 120,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 29883,
-     "nc": 28237,
-     "cheapest": {
-      "2589": 25,
-      "2770": 98,
-      "2592": 180,
-      "2318": 46
-     }
-    },
-    {
-     "id": 121,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 121,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 945,
-     "nc": 2794,
-     "cheapest": {
-      "2589": 200,
-      "2770": 195,
-      "2592": 187,
-      "2318": 89
-     }
-    },
-    {
-     "id": 123,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 123,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 37540,
-     "nc": 36693,
-     "cheapest": {
-      "2589": 18,
-      "2770": 104,
-      "2592": 112,
-      "2318": 59
-     }
-    },
-    {
-     "id": 124,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 124,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 40516,
-     "nc": 36781,
-     "cheapest": {
-      "2589": 20,
-      "2770": 185,
-      "2592": 280,
-      "2318": 54
-     }
-    },
-    {
-     "id": 125,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 125,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/15?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 1125,
-     "nc": 2802,
-     "cheapest": {
-      "2589": 29,
-      "2770": 250,
-      "2592": 4400,
-      "2318": 195
-     }
-    }
-   ]
+   "quest": 559,
+   "namespace": "static-classic1x-us",
+   "status": 404,
+   "body": {}
   },
   {
-   "ruleset": 3,
+   "quest": 1487,
+   "namespace": "static-forever-us",
    "status": 200,
    "body": {
-    "id": 3,
-    "name": "Roleplay",
-    "auctions": {
-     "href": "https://us.api.blizzard.com/data/wow/ruleset/3/auctions/?namespace=dynamic-forever-us"
+    "id": 1487,
+    "title": "Deviate Eradication",
+    "type": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/type/81?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Dungeon",
+     "id": 81
     },
-    "status": {
-     "type": "UP",
-     "name": "Up"
+    "area": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/area/718?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Wailing Caverns",
+     "id": 718
+    },
+    "description": "Naralex had a noble goal.\n\nOur great leader aspired to enter the Emerald Dream and help regrow these harsh lands back into the lush forest it once was. But something went terribly wrong.\n\nNaralex's dream turned into a nightmare and corrupt creatures began to inhabit the caverns.\n\nWhile some Disciples of Naralex seek to awake our master, my concern is with ridding these caves of the evil beasts.\n\nBrave the caverns, {name}, and eradicate the deviate spawn.",
+    "requirements": {},
+    "rewards": {
+     "experience": 4000,
+     "items": {
+      "choice_of": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/6476?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Pattern: Deviate Scale Belt",
+         "id": 6476
+        }
+       }
+      ]
+     },
+     "money": {
+      "value": 2500,
+      "units": {
+       "gold": 0,
+       "silver": 25,
+       "copper": 0
+      }
+     }
     }
    }
   },
   {
-   "ruleset": 3,
-   "houses": [
-    {
-     "id": 110,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 110,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 166361,
-     "nc": 102895,
-     "cheapest": {
-      "2589": 19,
-      "2770": 185,
-      "2592": 159,
-      "2318": 98
-     }
-    },
-    {
-     "id": 111,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 111,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 181695,
-     "nc": 112859,
-     "cheapest": {
-      "2589": 23,
-      "2770": 99,
-      "2592": 149,
-      "2318": 43
-     }
-    },
-    {
-     "id": 112,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 112,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 113,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 113,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 181343,
-     "nc": 115952,
-     "cheapest": {
-      "2589": 31,
-      "2770": 248,
-      "2592": 240,
-      "2318": 120
-     }
-    },
-    {
-     "id": 114,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 114,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 192792,
-     "nc": 121354,
-     "cheapest": {
-      "2589": 26,
-      "2770": 159,
-      "2592": 199,
-      "2318": 48
-     }
-    },
-    {
-     "id": 115,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 115,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 116,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 116,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 17262,
-     "nc": 23639,
-     "cheapest": {
-      "2589": 80,
-      "2770": 563,
-      "2592": 230,
-      "2318": 439
-     }
-    },
-    {
-     "id": 117,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 117,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 25645,
-     "nc": 30969,
-     "cheapest": {
-      "2589": 20,
-      "2770": 146,
-      "2592": 160,
-      "2318": 50
-     }
-    },
-    {
-     "id": 118,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 118,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 119,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 119,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 43561,
-     "nc": 34477,
-     "cheapest": {
-      "2589": 25,
-      "2770": 73,
-      "2592": 150,
-      "2318": 34
-     }
-    },
-    {
-     "id": 120,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 120,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 29883,
-     "nc": 28237,
-     "cheapest": {
-      "2589": 25,
-      "2770": 98,
-      "2592": 180,
-      "2318": 46
-     }
-    },
-    {
-     "id": 121,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 121,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 945,
-     "nc": 2794,
-     "cheapest": {
-      "2589": 200,
-      "2770": 195,
-      "2592": 187,
-      "2318": 89
-     }
-    },
-    {
-     "id": 123,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 123,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 37540,
-     "nc": 36693,
-     "cheapest": {
-      "2589": 18,
-      "2770": 104,
-      "2592": 112,
-      "2318": 59
-     }
-    },
-    {
-     "id": 124,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 124,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 40516,
-     "nc": 36781,
-     "cheapest": {
-      "2589": 20,
-      "2770": 185,
-      "2592": 280,
-      "2318": 54
-     }
-    },
-    {
-     "id": 125,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 125,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/3?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 1125,
-     "nc": 2802,
-     "cheapest": {
-      "2589": 29,
-      "2770": 250,
-      "2592": 4400,
-      "2318": 195
-     }
-    }
-   ]
-  },
-  {
-   "ruleset": 2,
-   "status": 200,
-   "body": {
-    "id": 2,
-    "name": "Normal",
-    "auctions": {
-     "href": "https://us.api.blizzard.com/data/wow/ruleset/2/auctions/?namespace=dynamic-forever-us"
-    },
-    "status": {
-     "type": "UP",
-     "name": "Up"
-    }
-   }
-  },
-  {
-   "ruleset": 2,
-   "houses": [
-    {
-     "id": 110,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 110,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 166361,
-     "nc": 102894,
-     "cheapest": {
-      "2589": 19,
-      "2770": 185,
-      "2592": 159,
-      "2318": 98
-     }
-    },
-    {
-     "id": 111,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 111,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 181695,
-     "nc": 112859,
-     "cheapest": {
-      "2589": 23,
-      "2770": 99,
-      "2592": 149,
-      "2318": 43
-     }
-    },
-    {
-     "id": 112,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 112,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 113,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 113,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 181343,
-     "nc": 115952,
-     "cheapest": {
-      "2589": 31,
-      "2770": 248,
-      "2592": 240,
-      "2318": 120
-     }
-    },
-    {
-     "id": 114,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 114,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 192787,
-     "nc": 121355,
-     "cheapest": {
-      "2589": 26,
-      "2770": 159,
-      "2592": 199,
-      "2318": 48
-     }
-    },
-    {
-     "id": 115,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 115,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 116,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 116,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 17262,
-     "nc": 23639,
-     "cheapest": {
-      "2589": 80,
-      "2770": 563,
-      "2592": 230,
-      "2318": 439
-     }
-    },
-    {
-     "id": 117,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 117,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 25645,
-     "nc": 30969,
-     "cheapest": {
-      "2589": 20,
-      "2770": 146,
-      "2592": 160,
-      "2318": 50
-     }
-    },
-    {
-     "id": 118,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 118,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 0,
-     "nc": 0,
-     "cheapest": {
-      "2589": null,
-      "2770": null,
-      "2592": null,
-      "2318": null
-     }
-    },
-    {
-     "id": 119,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 119,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 43561,
-     "nc": 34477,
-     "cheapest": {
-      "2589": 25,
-      "2770": 73,
-      "2592": 150,
-      "2318": 34
-     }
-    },
-    {
-     "id": 120,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 120,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 29883,
-     "nc": 28237,
-     "cheapest": {
-      "2589": 25,
-      "2770": 98,
-      "2592": 180,
-      "2318": 46
-     }
-    },
-    {
-     "id": 121,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 121,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 945,
-     "nc": 2794,
-     "cheapest": {
-      "2589": 200,
-      "2770": 195,
-      "2592": 187,
-      "2318": 89
-     }
-    },
-    {
-     "id": 123,
-     "name": "Alliance Auction House",
-     "info": {
-      "id": 123,
-      "name": "Alliance Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 37540,
-     "nc": 36693,
-     "cheapest": {
-      "2589": 18,
-      "2770": 104,
-      "2592": 112,
-      "2318": 59
-     }
-    },
-    {
-     "id": 124,
-     "name": "Horde Auction House",
-     "info": {
-      "id": 124,
-      "name": "Horde Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 40516,
-     "nc": 36781,
-     "cheapest": {
-      "2589": 20,
-      "2770": 185,
-      "2592": 280,
-      "2318": 54
-     }
-    },
-    {
-     "id": 125,
-     "name": "Blackwater Auction House",
-     "info": {
-      "id": 125,
-      "name": "Blackwater Auction House",
-      "ruleset": {
-       "href": "https://us.api.blizzard.com/data/wow/ruleset/2?namespace=dynamic-forever-us"
-      }
-     },
-     "n": 1125,
-     "nc": 2802,
-     "cheapest": {
-      "2589": 29,
-      "2770": 250,
-      "2592": 4400,
-      "2318": 195
-     }
-    }
-   ]
+   "quest": 1487,
+   "namespace": "static-classic1x-us",
+   "status": 404,
+   "body": {}
   }
- ],
- "ruleset_ids": [
-  1,
-  15,
-  3,
-  2
  ]
 }
