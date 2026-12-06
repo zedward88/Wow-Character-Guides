@@ -1,0 +1,79 @@
+{
+ "token_status": 200,
+ "tries": [
+  {
+   "namespace": "static-forever-us",
+   "path": "/data/wow/item/2589",
+   "status": 200,
+   "sample": "Linen Cloth"
+  },
+  {
+   "namespace": "dynamic-forever-us",
+   "path": "/data/wow/connected-realm/index",
+   "status": 404,
+   "sample": []
+  },
+  {
+   "namespace": "static-classic-us",
+   "path": "/data/wow/item/2589",
+   "status": 200,
+   "sample": "Linen Cloth"
+  },
+  {
+   "namespace": "dynamic-classic-us",
+   "path": "/data/wow/connected-realm/index",
+   "status": 200,
+   "sample": [
+    "izzard.com/data/wow/connected-realm/4372",
+    "izzard.com/data/wow/connected-realm/4373",
+    "izzard.com/data/wow/connected-realm/4374",
+    "izzard.com/data/wow/connected-realm/4376",
+    "izzard.com/data/wow/connected-realm/4384",
+    "izzard.com/data/wow/connected-realm/4385",
+    "izzard.com/data/wow/connected-realm/4387",
+    "izzard.com/data/wow/connected-realm/4388",
+    "izzard.com/data/wow/connected-realm/4395",
+    "izzard.com/data/wow/connected-realm/4408"
+   ]
+  },
+  {
+   "namespace": "static-classic1x-us",
+   "path": "/data/wow/item/2589",
+   "status": 200,
+   "sample": "Linen Cloth"
+  },
+  {
+   "namespace": "dynamic-classic1x-us",
+   "path": "/data/wow/connected-realm/index",
+   "status": 200,
+   "sample": [
+    "izzard.com/data/wow/connected-realm/5085",
+    "izzard.com/data/wow/connected-realm/5066",
+    "izzard.com/data/wow/connected-realm/5073",
+    "izzard.com/data/wow/connected-realm/6105",
+    "izzard.com/data/wow/connected-realm/5099",
+    "izzard.com/data/wow/connected-realm/5107",
+    "izzard.com/data/wow/connected-realm/5117",
+    "izzard.com/data/wow/connected-realm/5121",
+    "izzard.com/data/wow/connected-realm/5124",
+    "izzard.com/data/wow/connected-realm/5126"
+   ]
+  },
+  {
+   "namespace": "static-classicann-us",
+   "path": "/data/wow/item/2589",
+   "status": 200,
+   "sample": "Linen Cloth"
+  },
+  {
+   "namespace": "dynamic-classicann-us",
+   "path": "/data/wow/connected-realm/index",
+   "status": 200,
+   "sample": [
+    "izzard.com/data/wow/connected-realm/6064",
+    "izzard.com/data/wow/connected-realm/6065",
+    "izzard.com/data/wow/connected-realm/6539"
+   ]
+  }
+ ]
+}
