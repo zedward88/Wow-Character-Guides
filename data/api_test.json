@@ -2,21 +2,249 @@
  "token_status": 200,
  "tries": [
   {
-   "quest": 151,
-   "namespace": "static-forever-us",
+   "quest": 94373,
    "status": 200,
    "body": {
-    "id": 151,
-    "title": "Poor Old Blanchy",
-    "area": {
+    "id": 94373,
+    "title": "Call of Earth",
+    "category": {
      "key": {
-      "href": "https://us.api.blizzard.com/data/wow/quest/area/40?namespace=static-1.60.1_70399-forever-us"
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
      },
-     "name": "Westfall",
-     "id": 40
+     "name": "Shaman",
+     "id": 82
     },
-    "description": "Poor Old Blanchy!  Such a tired beast after all the work we put her through. I fed her before we left the farm, but we weren't expecting the wagon to break on us. If you could bring her a few handfuls of oats from the fields, I'd be grateful.\n\nI bet you could find some around all of the farms in Westfall, if you can steer clear of those horrific machines that have taken over. There are several farms southwest of here.",
+    "description": "Aye, the time's come, young shaman. Ye've grown stout and sturdy, like the stone beneath our boots. Takin' up the shaman's path shows ye've got the wisdom o' the mountain, even before ye've proven yerself. Ye've the grit of stone to walk the earth's path.\r\n\r\nBut to earn its favor, ye must face it proper. South o' here, the Frostmane trolls live in a cave.\r\n\r\nBring me two of the necklaces they wear, crafted from the Iceclaw bears. Then we'll speak more of yer future.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ]
+    },
+    "rewards": {
+     "experience": 270
+    }
+   }
+  },
+  {
+   "quest": 94374,
+   "status": 200,
+   "body": {
+    "id": 94374,
+    "title": "Call of Earth",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Aye, sapta's a brew forged with magic, bindin' our spirit to the elements. Only a few shaman know the recipe, and it's nae for the weak-willed. Drink it, and ye will see what others can't. Hold true--it's only to be drunk in a sacred place.\r\n\r\nHead north to the Spirit Stone, tucked at the end of a hidden path up the mountain. Drink it there... see what the earth has to show ye.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ]
+    },
+    "rewards": {
+     "experience": 270
+    }
+   }
+  },
+  {
+   "quest": 94375,
+   "status": 200,
+   "body": {
+    "id": 94375,
+    "title": "Call of Earth",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Take this rough quartz from me and bring it to Teo Hammerstorm as proof o' our meeting. He will craft a totem for ye, and this pebble will be the heart o' it. As small as it may seem, ye will come to find that size does not matter, and that even the smallest o' things can outlast many others.\r\n\r\nBe patient, {name}. Remain strong. And seek wisdom. This is what earth asks o' ye. In the end, ye shall become one with the earth--respect it as it shall respect ye.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 450,
+     "items": {
+      "items": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/5175?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Earth Totem",
+         "id": 5175
+        }
+       }
+      ]
+     },
+     "spell": {
+      "key": {
+       "href": "https://us.api.blizzard.com/data/wow/spell/8071?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Stoneskin Totem",
+      "id": 8071
+     }
+    }
+   }
+  },
+  {
+   "quest": 94449,
+   "status": 200,
+   "body": {
+    "id": 94449,
+    "title": "Call of Fire",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "It's been long since ye were last tested, {name}. Ye've shown patience, aye -- but now it's time ye learned of chaos... of destruction. Fire's call is loud, and if ye're ready to pay its price, it'll speak to ye. \r\n\r\nSeek out Bruegs Kindleborn, far east in the mountains. He dwells in a cave above South Gate Outpost. He'll know if ye're truly ready.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 420
+    }
+   }
+  },
+  {
+   "quest": 94465,
+   "status": 200,
+   "body": {
+    "id": 94465,
+    "title": "Call of Fire",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Aye, ye've the strength to bear the totem o' fire, lad--but strength alone won't make ye ready.\r\n\r\nBeyond the Valley o' Kings, in the crags of Loch Modan, lies a hidden path to one o' our sacred peaks. There, Braldir Ashmantle guards the Shrine o' the Dormant Flame. \r\n\r\nTake this torch to him--it shows yer intent. Return it burnin' by the shrine's brazier, and I'll see ye earn the totem proper.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 650
+    }
+   }
+  },
+  {
+   "quest": 94466,
+   "status": 200,
+   "body": {
+    "id": 94466,
+    "title": "Call of Fire",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Bah, ye didn't trek all this way for tales, did ye, {name}? Ye seek the Eternal Flame and the fire totem.\r\n\r\nFirst, ye'll need a sapta to bind yer spirit to the flame.\r\n\r\nI'll craft it--but I'll need two things: fire tar from Tunnel Rat Geomancers in the kobold caves up north, and a reagent pouch from a Stonesplinter Seer lurkin' in the southern hills. Dangerous work, but worthy of the flame.",
     "requirements": {},
+    "rewards": {
+     "experience": 975,
+     "items": {
+      "items": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/6636?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Fire Sapta",
+         "id": 6636
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "quest": 94467,
+   "status": 200,
+   "body": {
+    "id": 94467,
+    "title": "Call of Fire",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "The fire sapta's ready, {name}. Now ye face the flame. Use it at the shrine, then climb to the peak. There, ye'll see the spirit--he'll not strike 'til ye do, but he'll know ye see him.\n\nStrike fast, lad. The longer ye wait, the stronger he burns. When he falls, take his glowing embers and place 'em in the brazier. Light the torch and earn the fire's favor.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
     "rewards": {
      "experience": 1250,
      "items": {
@@ -24,86 +252,472 @@
        {
         "item": {
          "key": {
-          "href": "https://us.api.blizzard.com/data/wow/item/2165?namespace=static-1.60.1_70399-forever-us"
+          "href": "https://us.api.blizzard.com/data/wow/item/6654?namespace=static-1.60.1_70399-forever-us"
          },
-         "name": "Old Blanchy's Blanket",
-         "id": 2165
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://us.api.blizzard.com/data/wow/item/1537?namespace=static-1.60.1_70399-forever-us"
-         },
-         "name": "Old Blanchy's Feed Pouch",
-         "id": 1537
+         "name": "Torch of the Eternal Flame",
+         "id": 6654
         }
        }
       ]
-     },
-     "reputations": [
-      {
-       "reward": {
-        "key": {
-         "href": "https://us.api.blizzard.com/data/wow/reputation-faction/72?namespace=static-1.60.1_70399-forever-us"
-        },
-        "name": "Stormwind",
-        "id": 72
-       },
-       "value": 100
-      }
-     ]
-    }
-   }
-  },
-  {
-   "quest": 151,
-   "namespace": "static-classic1x-us",
-   "status": 404,
-   "body": {}
-  },
-  {
-   "quest": 559,
-   "namespace": "static-forever-us",
-   "status": 200,
-   "body": {
-    "id": 559,
-    "title": "Farren's Proof",
-    "area": {
-     "key": {
-      "href": "https://us.api.blizzard.com/data/wow/quest/area/267?namespace=static-1.60.1_70399-forever-us"
-     },
-     "name": "Hillsbrad Foothills",
-     "id": 267
-    },
-    "description": "Would you believe it, {name}? Redpath wasn't satisfied with all the murlocs we killed--oh now, don't be modest, you had some hand in it. Now he wants me to bring proof of the dead, hacking off cold, slimy murloc heads to submit for his approval.",
-    "requirements": {},
-    "rewards": {
-     "experience": 2550,
-     "money": {
-      "value": 3000,
-      "units": {
-       "gold": 0,
-       "silver": 30,
-       "copper": 0
-      }
      }
     }
    }
   },
   {
-   "quest": 559,
-   "namespace": "static-classic1x-us",
-   "status": 404,
-   "body": {}
-  },
-  {
-   "quest": 1487,
-   "namespace": "static-forever-us",
+   "quest": 94468,
    "status": 200,
    "body": {
-    "id": 1487,
-    "title": "Deviate Eradication",
+    "id": 94468,
+    "title": "Call of Fire",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Torch firmly in hand, you turn away from the brazier and look out over Loch Modan. You feel an excitement tugging at your spirit as the wind picks up and forces the flame to dance violently.\n\nYou start off down the path back to Dun Morogh in search of Bruegs Kindleborn.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 1250,
+     "items": {
+      "items": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/5176?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Fire Totem",
+         "id": 5176
+        }
+       },
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/263412?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Totem of Charged Flames",
+         "id": 263412
+        }
+       }
+      ]
+     },
+     "spell": {
+      "key": {
+       "href": "https://us.api.blizzard.com/data/wow/spell/3599?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Searing Totem",
+      "id": 3599
+     }
+    }
+   }
+  },
+  {
+   "quest": 94494,
+   "status": 200,
+   "body": {
+    "id": 94494,
+    "title": "Call of Water",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Long has it been since ye were last tested, {name}. Ye have shown patience thus far in yer studies, but the time has come for ye to learn about the purity of water.\r\n\r\nSeek out Norric Lochthane in Loch Modan. He is along the north western edge o' the lake, south of Stonewrought Dam. Ye will find him there at his burrow hut. Good luck to ye, {name}.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 775
+    }
+   }
+  },
+  {
+   "quest": 94495,
+   "status": 200,
+   "body": {
+    "id": 94495,
+    "title": "Call of Water",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "If there's one truth ye need to learn about water, it's this: water means rebirth. It carves stone, cleanses filth, and heals the weary -- but only when it's pure. Taint it, and it'll ruin all it touches.\r\n\r\nIf ye seek the water sapta, find Hervdana Saegrund in the Wetlands. Her family dwells in a cave beneath the southern falls.\r\n\r\nGo on then, don't let the river outrun ye.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 440
+    }
+   }
+  },
+  {
+   "quest": 94497,
+   "status": 200,
+   "body": {
+    "id": 94497,
+    "title": "Call of Water",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Ah, so ye've come seekin' the sapta, have ye? Well then, listen close, love. To find understandin' and earn the sapta, ye must seek water in its various forms. As ye gather the samples, keep yer eyes open. Watch the beasts that guard it, the land it nourishes, and how it changes lives.\r\n\r\nWe'll start simple: fill this skin at the base o' the falls, where the fresh meets the brackish. Go on now, and mind the marsh.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 875
+    }
+   }
+  },
+  {
+   "quest": 94499,
+   "status": 200,
+   "body": {
+    "id": 94499,
+    "title": "Call of Water",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Aye, Redridge drinks deep from Lake Everstill, but by the time the waters tumble down Stonewatch Falls, somethin' has seeped in. The murlocs down there are big, twisted brutes. Not like the ones ye find here or in the Loch. Lucky for the townsfolk they keep to the base o' the falls.\r\n\r\nBring a sampling to me. I've a mind to find out if it's magic, venom, or somethin' worse that's taintin' the waters near that old fort.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 1300
+    }
+   }
+  },
+  {
+   "quest": 94500,
+   "status": 200,
+   "body": {
+    "id": 94500,
+    "title": "Call of Water",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Take this waterskin and journey deep into the emerald shade o' Ashenvale. Astranaar rests cradled by waters untouched by corruption. Ruins litter the bed o' the lake, hinting at a bygone era. Bring back a sample from the lake. Pure, ancient, and possibly enchanted water.\r\n\r\nIt's the last liquid I need before I send ye back to Norric.\r\n\r\nBoard the boat in Menethil to Auberdine. It stops in Southshore on the way over.\r\n\r\nAnd mind yerself... the forest's got eyes, and they don't blink.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 1400
+    }
+   }
+  },
+  {
+   "quest": 94501,
+   "status": 200,
+   "body": {
+    "id": 94501,
+    "title": "Call of Water",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Norric will have one more task for ye before rewarding ye with the water totem rites. The vial of water I've given ye is necessary for whatever that task is. Go now and find him. We shall meet again some day.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 460,
+     "items": {
+      "items": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/6637?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Water Sapta",
+         "id": 6637
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "quest": 94502,
+   "status": 200,
+   "body": {
+    "id": 94502,
+    "title": "Call of Water",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "In Westfall, outside o' Moonbrook lies Stendel's Pond. Once a pure spring, now touched by dark forces. The spirits there 'ave gone silent. \r\n\r\nYe must drink the water sapta, then face the corruption that fouls the waters. Take its bracers and the last drops o' Hervdana's potion, then place 'em on the shrine. That'll call forth a spirit, cleansed and true. Speak with it, learn what ye can.\r\n\r\nBring me proof the deed's done, and I'll grant ye the totem.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 1400
+    }
+   }
+  },
+  {
+   "quest": 94503,
+   "status": 200,
+   "body": {
+    "id": 94503,
+    "title": "Call of Water",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Light erupts as the final word leaves your lips. The hiss of water turning to mist fades into silence, and your senses reel as the corrupt spirits around you unravel, their essence scattered like ash in the wind.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 190
+    }
+   }
+  },
+  {
+   "quest": 94505,
+   "status": 200,
+   "body": {
+    "id": 94505,
+    "title": "Call of Water",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Take shard. Take shard and give life.\n\nGive life and understand. Understand water is life... corruption stops life.\n\nYou protect and give life with water's power.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 2750,
+     "items": {
+      "items": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/5177?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Water Totem",
+         "id": 5177
+        }
+       }
+      ]
+     },
+     "spell": {
+      "key": {
+       "href": "https://us.api.blizzard.com/data/wow/spell/5394?namespace=static-1.60.1_70399-forever-us"
+      },
+      "name": "Healing Stream Totem",
+      "id": 5394
+     }
+    }
+   }
+  },
+  {
+   "quest": 94789,
+   "status": 200,
+   "body": {
+    "id": 94789,
+    "title": "Call of Air",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "The winds o' Azeroth greet ye, and soon ye'll stand among some o' our mightiest kin. I'm proud to see how far ye've come--your future looks bright indeed.\r\n\r\nThe element o' air's a tricky one to master, but I've faith your skill will see ye through any challenge.\r\n\r\nMake your way north into Arathi Highlands. In its northern hills, you'll find Veyric Thundervein. He'll teach ye more.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 2450,
+     "items": {
+      "items": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/5178?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Air Totem",
+         "id": 5178
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "quest": 96264,
+   "status": 200,
+   "body": {
+    "id": 96264,
+    "title": "Elemental Aid",
     "type": {
      "key": {
       "href": "https://us.api.blizzard.com/data/wow/quest/type/81?namespace=static-1.60.1_70399-forever-us"
@@ -111,35 +725,36 @@
      "name": "Dungeon",
      "id": 81
     },
-    "area": {
+    "category": {
      "key": {
-      "href": "https://us.api.blizzard.com/data/wow/quest/area/718?namespace=static-1.60.1_70399-forever-us"
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
      },
-     "name": "Wailing Caverns",
-     "id": 718
+     "name": "Shaman",
+     "id": 82
     },
-    "description": "Naralex had a noble goal.\n\nOur great leader aspired to enter the Emerald Dream and help regrow these harsh lands back into the lush forest it once was. But something went terribly wrong.\n\nNaralex's dream turned into a nightmare and corrupt creatures began to inhabit the caverns.\n\nWhile some Disciples of Naralex seek to awake our master, my concern is with ridding these caves of the evil beasts.\n\nBrave the caverns, {name}, and eradicate the deviate spawn.",
-    "requirements": {},
+    "description": "So yer a big shot shaman now, eh? Ye've mastered the elements and want tae put 'em to good use? I think I got just the thing.\r\n\r\nIf ye want the elements' respect, ye gotta repay yer debts to 'em. They help you, you help them. And right now they need all the help they can get from those who would abuse their power.\r\n\r\nEarth's rumblin', {name}. It speaks of the quilboar amassin' for some ritual of terrible power. We need tae go investigate their kraul and see what they're up to. Bring me back whatever ye find.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
     "rewards": {
-     "experience": 4000,
-     "items": {
-      "choice_of": [
-       {
-        "item": {
-         "key": {
-          "href": "https://us.api.blizzard.com/data/wow/item/6476?namespace=static-1.60.1_70399-forever-us"
-         },
-         "name": "Pattern: Deviate Scale Belt",
-         "id": 6476
-        }
-       }
-      ]
-     },
+     "experience": 6950,
      "money": {
-      "value": 2500,
+      "value": 3500,
       "units": {
        "gold": 0,
-       "silver": 25,
+       "silver": 35,
        "copper": 0
       }
      }
@@ -147,10 +762,205 @@
    }
   },
   {
-   "quest": 1487,
-   "namespace": "static-classic1x-us",
-   "status": 404,
-   "body": {}
+   "quest": 96135,
+   "status": 200,
+   "body": {
+    "id": 96135,
+    "title": "Heed My Call",
+    "type": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/type/1?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Elite",
+     "id": 1
+    },
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Euck, just bein' around these blasted totems is givin' me the willies--but that's good. This much twisted corruption will be exactly what we need tae summon the quilboar's elementals.\r\n\r\nGo to the Thousand Needles and find a suitable spot for your defenses. The steam pools should work. They're rich with fire, earth, water, and air alike. Place these totems and be ready for a fight. The Razormane won't take too kindly to yer interference.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 3150,
+     "money": {
+      "value": 5000,
+      "units": {
+       "gold": 0,
+       "silver": 50,
+       "copper": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "quest": 96016,
+   "status": 200,
+   "body": {
+    "id": 96016,
+    "title": "The Tempest's Weapons",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Ye did good, and I can see yer itchin' fer yer reward. Sorry tae say, I'm not exactly a dwarf of many possessions.\r\n\r\n<Veyric gestures broadly at his remote location.>\r\n\r\nTell ye what, though. I hear a troll named the Windwatcher lives out in the Alterac Mountains. He's a powerful shaman himself, and an expert in storm elementals. If ye bring that there elemental core to him, I bet he can make ye a weapon worthy of yer victory.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 3900,
+     "items": {
+      "items": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/280696?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Elementalist's Guard",
+         "id": 280696
+        }
+       }
+      ],
+      "choice_of": [
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/280607?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Lightning's Grasp",
+         "id": 280607
+        }
+       },
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/280605?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Tidebringer's Claw",
+         "id": 280605
+        }
+       },
+       {
+        "item": {
+         "key": {
+          "href": "https://us.api.blizzard.com/data/wow/item/280604?namespace=static-1.60.1_70399-forever-us"
+         },
+         "name": "Rage of the Storm",
+         "id": 280604
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "quest": 79358,
+   "status": 200,
+   "body": {
+    "id": 79358,
+    "title": "Storm, Earth, and Fire",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "Floodin' the Thousand Needles is no small feat, {name}. If I hadn't felt the elements' outrage meself, I'd have never believed it. But here we are.\r\n\r\nThe quilboar aren't the first tae weaponize the elements irresponsibly, and they won't be the last. If we want to prepare our own counter-ritual, we'll need a better understanding of these twisted elements. Take this book. It details the many denizens of Azeroth and how they practice shamanism.\r\n\r\nIf you can learn from them, maybe we can find a solution.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 3600,
+     "money": {
+      "value": 6000,
+      "units": {
+       "gold": 0,
+       "silver": 60,
+       "copper": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "quest": 96243,
+   "status": 200,
+   "body": {
+    "id": 96243,
+    "title": "Call of Earth",
+    "category": {
+     "key": {
+      "href": "https://us.api.blizzard.com/data/wow/quest/category/82?namespace=static-1.60.1_70399-forever-us"
+     },
+     "name": "Shaman",
+     "id": 82
+    },
+    "description": "It's past time ye heeded the earth, brave Shaman. The elements already prickle in yer skin, but once ye speak with the stone, the ground itself'll set firm 'neath yer soles--and in yer soul.\r\n\r\nSeek out Teo Hammerstorm, in Coldridge Valley. Ye'll find him within Anvilmar, a holdfast forged by hammer, fire, and will.",
+    "requirements": {
+     "classes": [
+      {
+       "key": {
+        "href": "https://us.api.blizzard.com/data/wow/playable-class/7?namespace=static-1.60.1_70399-forever-us"
+       },
+       "name": "Shaman",
+       "id": 7
+      }
+     ],
+     "faction": {
+      "type": "ALLIANCE",
+      "name": "Alliance"
+     }
+    },
+    "rewards": {
+     "experience": 180
+    }
+   }
   }
  ]
 }
