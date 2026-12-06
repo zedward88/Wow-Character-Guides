@@ -1,6 +1,6 @@
 """Fetch WoW Forever item details + icons for dungeon boss loot (ids from tools/dcx/loot_ids.json,
 taken from the Dungeon Codex add-on). Writes data/loot_items.json. Needs BLIZZ_ID / BLIZZ_SECRET."""
-import os, json, base64, time, urllib.request, urllib.error
+import os, json, collections, base64, time, urllib.request, urllib.error
 
 NS = 'static-forever-us'
 B = 'https://us.api.blizzard.com'
@@ -36,10 +36,21 @@ def ds(x):
     return (x or {}).get('display_string') if isinstance(x, dict) else None
 
 
-I = {}
+try:
+    I = {int(k): v for k, v in json.load(open('data/loot_items.json')).items()}
+except Exception:
+    I = {}
+fails = {}
 for iid in sorted(items_needed):
-    s, j = get('%s/data/wow/item/%d?namespace=%s&locale=en_US' % (B, iid, NS), T)
+    if iid in I:
+        continue
+    for tries in range(5):
+        s, j = get('%s/data/wow/item/%d?namespace=%s&locale=en_US' % (B, iid, NS), T)
+        if s in (200, 404):
+            break
+        time.sleep(2 + tries * 3)
     if s != 200:
+        fails[iid] = s
         continue
     p = j.get('preview_item', {}) or {}
     w = p.get('weapon') or {}
@@ -62,6 +73,6 @@ for iid in sorted(items_needed):
         a = [x.get('value') for x in m.get('assets', []) if x.get('key') == 'icon']
         if a:
             I[iid]['icon'] = a[0].rsplit('/', 1)[-1].replace('.jpg', '')
-    time.sleep(0.03)
+    time.sleep(0.12)
 json.dump(I, open('data/loot_items.json', 'w'), separators=(',', ':'), ensure_ascii=False)
-print(len(I), 'of', len(ids))
+print(len(I), 'of', len(ids), 'fails', collections.Counter(fails.values()))
