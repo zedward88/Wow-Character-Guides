@@ -43,7 +43,7 @@ def bosses(mid):
 
 # key, add-on map id, floors: (label, levels, clip box x0,y0,x1,y1)
 SPEC = [
-    ('sfk', 33, [('Floor %d' % n, [n], (2700, 2200, 3600, 3100)) for n in range(1, 7)]),
+    # Shadowfang Keep left out: its add-on outlines are too rough to read as a map (Colin, Dec 6).
     ('smgy', 189, [('Graveyard', [1, 2, 3], (0, 0, 1400, 1300))]),
     ('smcath', 189, [('Cathedral', [1, 2, 3], (0, 1700, 900, 2800))]),
     ('smarm', 189, [('Armory', [1, 2, 3], (3500, 0, 4300, 1400))]),
