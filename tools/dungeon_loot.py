@@ -21,13 +21,13 @@ for d in G['d']:
         if b: taken.add(norm(b['n']))
         loot = [x for x in (b['loot'] if b else []) if keep(x)]
         rows.append({'i': i, 'n': ob['n'], 'opt': ob['opt'], 'rare': bool(ob.get('mv') and ob['mv'][0] == 'r'),
-                     'loot': [x for x in loot if cnt[x] < 3], 'shared': [x for x in loot if cnt[x] >= 3]})
+                     'loot': [x for x in loot if cnt[x] < 3], 'shared': [x for x in loot if cnt[x] >= 3], 'nf': [x for x in (b['loot'] if b else []) if x not in I and cnt[x] < 3]})
     if not d.get('grp'):  # extra bosses the add-on knows that our list does not
         for b in src:
             if norm(b['n']) in taken: continue
             loot = [x for x in b['loot'] if keep(x)]
-            if loot:
-                rows.append({'i': None, 'n': b['n'], 'opt': True, 'rare': b['rare'], 'loot': [x for x in loot if cnt[x] < 3], 'shared': [x for x in loot if cnt[x] >= 3]})
+            if loot or [x for x in b['loot'] if x not in I]:
+                rows.append({'i': None, 'n': b['n'], 'opt': True, 'rare': b['rare'], 'loot': [x for x in loot if cnt[x] < 3], 'shared': [x for x in loot if cnt[x] >= 3], 'nf': [x for x in b['loot'] if x not in I and cnt[x] < 3]})
     for r in rows: used.update(r['loot'] + r['shared'])
     out[d['k']] = rows
 items = {}
