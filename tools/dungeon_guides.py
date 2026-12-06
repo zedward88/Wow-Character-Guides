@@ -438,12 +438,14 @@ for d in DEF:
                 'map': None if d.get('forever') else d['z'], 'bosses': bosses, 'quests': quests})
 
 MV = json.load(open(REPO + '/tools/boss_moves.json'))
+AREAS = json.load(open(REPO + '/tools/boss_areas.json'))
 for o in out:
     if o['k'] in OLDENT: o['ent_xy'] = OLDENT[o['k']]
     if o['k'] in OLDFL: o['fl'] = OLDFL[o['k']]
 for o in out:
     for ob in o['bosses']:
         if ob['n'] in MV: ob['mv'] = MV[ob['n']]
+        if ob['n'] in AREAS: ob['area'] = AREAS[ob['n']]
 # wings of one dungeon share a picker chip with a wing sub-selector
 for o in out:
     if o['k'].startswith('sm'):
