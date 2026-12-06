@@ -138,6 +138,7 @@ td.lvl{font:700 16px Cinzel,serif;white-space:nowrap;width:90px}
 .gpx{background:#1b1915;border:1px solid #34302a;border-left:3px solid #e0b63a;border-radius:4px;padding:10px 12px;margin:2px 0 12px;font-size:13.5px;line-height:1.55;color:#e0dacb}.gpx b{color:#fff}
 .gptop td{background:#2a2414}.gpchip{display:block;width:max-content;margin-top:3px;font-size:10.5px;font-weight:700;color:#1a1408;background:#e0b63a;border-radius:8px;padding:0 6px}
 .farm .fs{margin-bottom:6px}.fl{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;margin-left:4px}.fl.ok{background:light-dark(#e3f6df,#163a1c);color:light-dark(#1d6b12,#7be06a)}.fm{margin-bottom:10px}.fm>b{display:block;margin-bottom:3px;font-size:15px;color:light-dark(#8a5a00,#f0c25a)}.fm .fs{padding-left:12px;border-left:2px solid var(--line);margin-bottom:4px}.fp{font-weight:500}.falt{font-size:12.5px;color:var(--mute,#6b7280);padding-left:12px;margin-top:2px}.fl.later{background:light-dark(#f4efe4,#2e2a20);color:light-dark(#7a6a3a,#c9b98a)}.need{display:block;color:#e0a03b;font-size:12px;font-weight:600;margin-top:2px}.home-btn{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:12px;background:#f0c25a;color:#1a1300;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}.home-btn:hover{background:#ffd877}.home-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.rcol{align-self:stretch;display:flex;flex-direction:column;gap:14px}.rcol .keys{margin-top:auto}.fb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px}.fb label{font-weight:700;display:block;margin-bottom:6px}.fb .row{display:flex;gap:10px;align-items:stretch}.fb textarea{flex:1;min-height:44px;resize:vertical;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#eef4ff;padding:8px 10px;font:inherit}.fb button{border:0;border-radius:8px;background:#f0c25a;color:#1a1300;font-weight:800;padding:0 18px;cursor:pointer}.fb button:disabled{opacity:.6}.fb .fbnote{font-size:13px;color:#dfe9ff;margin-top:6px}.fb .ok{color:#9fe07a;font-weight:700}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -147,7 +148,6 @@ td.lvl{font:700 16px Cinzel,serif;white-space:nowrap;width:90px}
   <div>
     <h1>Protection Warrior gear, levels 10–39</h1>
     <p class="lead">Your tank gear, talents, Blacksmithing and Mining plan for levels 10–39: quests plus the dungeons your group runs (Hall of Thanes, Deadmines, Stockade, Blackfathom Deeps, Excavation Site, City of Dalaran, Gnomeregan, Scarlet Monastery and The Drowned City). Hover an item (tap on a phone) to see its stats. Click it to open Wowhead, a free website with every item in the game.</p>
-    <p style="margin:4px 0 10px;font-size:14px"><a href="https://zedward88.github.io/Wow-Character-Guides/request.html" target="_blank" rel="noopener" style="color:#f0c25a">Request a change to this guide →</a></p>
     <nav class="tabs" role="tablist">
       <button role="tab" id="t-arm" aria-selected="false">Armory</button>
       <button role="tab" id="t-mine" aria-selected="true">My plan by level</button>
@@ -160,10 +160,17 @@ td.lvl{font:700 16px Cinzel,serif;white-space:nowrap;width:90px}
       <button role="tab" id="t-sb" aria-selected="false">Sleeping Bag</button>
     </nav>
   </div>
-  <div class="keys">
-    <div><b>Built for: Protection Warrior (tank).</b> That's the spec on your Armory (8 points in Protection). Want a different spec? Use "Request a change" above.</div>
-    <div><b>Priority:</b> Stamina and armor &gt; Defense &gt; Strength &gt; Agility.</div>
-    <div><b>Mail until 40,</b> then plate. Always carry a shield.</div>
+  <div class="rcol">
+    <form class="fb" id="fbx" onsubmit="return fbSend(event)">
+      <label for="fbt">Feedback on this guide</label>
+      <div class="row"><textarea id="fbt" maxlength="2000" placeholder="Something wrong, missing, or you'd like added? Type it here."></textarea><button type="submit" id="fbb">Send</button></div>
+      <div class="fbnote" id="fbn">When you hit <b>Send</b>, the box clears and your note is saved for review. Notes are read every <b>Monday and Friday</b>, and any changes go live after that.</div>
+    </form>
+    <div class="keys">
+      <div><b>Built for: Protection Warrior (tank).</b> That's the spec on your Armory (8 points in Protection). Want a different spec? Use the feedback box at the top right.</div>
+      <div><b>Priority:</b> Stamina and armor &gt; Defense &gt; Strength &gt; Agility.</div>
+      <div><b>Mail until 40,</b> then plate. Always carry a shield.</div>
+    </div>
   </div>
 </div></header>
 
@@ -637,6 +644,14 @@ main.addEventListener('touchstart',e=>{const a=e.target.closest('a.item');if(!a)
 document.addEventListener('touchstart',e=>{if(!e.target.closest('a.item')){pinned=null;tt.style.display='none'}});
 addEventListener('scroll',()=>{if(!pinned)tt.style.display='none'},{passive:true});
 }
+</script>
+<script>
+window.fbSend=async e=>{e.preventDefault();const t=document.getElementById('fbt'),b=document.getElementById('fbb'),n=document.getElementById('fbn');const txt=t.value.trim();if(!txt){t.focus();return false}
+ const who=(document.querySelector('h1')||{}).textContent||document.title;const body=new URLSearchParams();body.append('entry.1097842506','[Feedback box] '+who.trim()+' | '+location.pathname.split('/').pop());body.append('entry.1704025193',txt);
+ b.disabled=true;b.textContent='Sending…';
+ try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSfyJfUNDlVWYiu-wveLMK5vUALou7lmZcbHfC0BsV5ur1o1fw/formResponse',{method:'POST',mode:'no-cors',body});t.value='';b.textContent='Sent \u2713';setTimeout(()=>{b.disabled=false;b.textContent='Send'},2500)}
+ catch(err){n.textContent='Could not send. Check your connection and try again.';b.disabled=false;b.textContent='Send'}
+ return false};
 </script>
 </body>
 </html>
