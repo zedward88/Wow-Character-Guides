@@ -43,10 +43,10 @@
   window.zoneTab = function (root, opt) {
     if (!document.getElementById('zg-css')) { const s = document.createElement('style'); s.id = 'zg-css'; s.textContent = CSS; document.head.appendChild(s) }
     root.innerHTML = '<p class="note">Loading zone data…</p>';
-    Promise.all([get('quests.json'), get('data/quest_rewards.json'), get('data/trainers.json'), get('data/recipes.json'), get('data/dungeons.json')]).then(([QD, RW, TR, REC, DG]) => build(root, opt, QD, RW || { q: {}, items: {} }, TR || [], REC || {}, DG || []));
+    Promise.all([get('quests.json'), get('data/quest_rewards.json'), get('data/trainers.json'), get('data/recipes.json'), get('data/dungeons.json'), get('data/gear_drops.json')]).then(([QD, RW, TR, REC, DG, GD]) => build(root, opt, QD, RW || { q: {}, items: {} }, TR || [], REC || {}, DG || [], GD || {}));
   };
 
-  function build(root, opt, QD, RW, TR, REC, DG) {
+  function build(root, opt, QD, RW, TR, REC, DG, GD) {
     const K = (opt.key || 'x') + 'zone';
     const Q = QD.q, Z = QD.zones, pl = opt.level || 1;
     const gear = new Set((opt.gear || []).map(String));
@@ -73,7 +73,8 @@
       body();
     }
 
-    function body() {
+    function body() { get('data/zones/' + zone + '.json').then(N => body2(N || {})) }
+    function body2(N) {
       const el = root.querySelector('#zgbody');
       const zq = Object.entries(Q).filter(([, q]) => q.z == zone && (!q.cat || q.cat === opt.cls)).sort((a, b) => a[1].l - b[1].l);
       const rew = id => { const r = RW.q[id]; return r ? [...(r.items || []), ...(r.choice || [])].map(String) : [] };
@@ -83,6 +84,8 @@
       let h = '';
       // gear
       h += `<section class="zs" data-s="gear"><h3>⭐ Gear worth targeting here</h3>${gearQ.length ? `<p class="sub">Quest rewards in ${esc(Z[zone])} that are on your guide's gear plan.</p><div class="gear">${gearQ.map(([id, q, its]) => `<div>${its.map(iname).join(', ')}<div class="gv">from <a href="${WH}quest=${id}" target="_blank" rel="noopener">${esc(q.n)}</a> · quest level ${q.l}${q.r ? ', pick up at ' + q.r : ''}</div></div>`).join('')}</div>` : `<p class="sub">No quest reward here is on your guide's gear plan.</p>`}</section>`;
+      const drops = []; Object.entries(GD).forEach(([iid, L]) => { if (!gear.has(iid)) return; L.filter(d => d[2] == zone).forEach(d => drops.push([iid, d])) });
+      if (drops.length) h = h.replace('</section>', `<p class="sub" style="margin-top:10px"><b>Drops here</b>: mobs in ${esc(Z[zone])} that drop gear from your plan.</p><div class="gear">${drops.map(([iid, d]) => `<div>${iname(iid)}<div class="gv">from <a href="${WH}npc=${d[0]}" target="_blank" rel="noopener">${esc(d[1])}</a> · level ${d[5] === d[6] ? d[5] : d[5] + '–' + d[6]}${d[7] === 1 || d[7] === 2 ? ' · elite' : ''} <button type="button" class="bt" data-map='${esc(JSON.stringify({ n: d[1], sub: 'Drops it', z: +zone, zn: Z[zone], x: d[3], y: d[4], id: d[0] }))}'>📍 Map</button></div></div>`).join('')}</div></section>`);
       // quests
       h += `<section class="zs" data-s="quests"><h3>📜 Quests here (${zq.length})</h3><p class="sub">Colors are for your level ${pl}; grey ones give little XP. ⭐ = a reward on your gear plan. Open the Quests tab for maps and steps.</p><input type="search" class="zqs" placeholder="🔍 Search these quests (name, mob, item, reward)…" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line,#ccd);width:100%;max-width:460px;margin:0 0 8px;background:var(--panel,#fff);color:inherit"><div class="zqe gv" style="display:none">No quest here matches.</div>${zq.map(([id, q]) => { const c = lvColor(q.l, pl); const st = rew(id).some(i => gear.has(i)); const g = (q.s || [])[0]; const xp = (RW.q[id] && RW.q[id].xp) || q.xp; const txt = [q.n, q.txt, ...(q.o || []).flatMap(o => [o.n, ...(o.from || []).map(f => f.n)]), ...rew(id).map(i => (RW.items[i] || {}).n || ''), g && g.n].join(' ').toLowerCase(); return `<div class="q${c === 'g' ? ' lo' : ''}" data-q="${esc(txt)}"><span class="lv ${c}">${q.l}</span><div>${st ? '<span class="star">⭐ </span>' : ''}<a href="${WH}quest=${id}" target="_blank" rel="noopener">${esc(q.n)}</a>${xp ? ` <span class="gv">· ${(+xp).toLocaleString()} XP</span>` : ''}${q.r && pl < q.r ? ` <span class="gv">· pick up at ${q.r}</span>` : ''}${q.cat ? ` <span class="gv">· ${esc(q.cat)} quest</span>` : ''}${rew(id).length ? `<div class="gv">Rewards: ${rew(id).map(iname).join(', ')}</div>` : ''}<div class="gv">${esc(q.txt || '')}${g && g.n ? ` · from ${esc(g.n)}${g.p && g.p[0] ? ' ' + Math.round(g.p[0][0]) + ', ' + Math.round(g.p[0][1]) : ''}` : ''}</div></div></div>` }).join('') || '<p class="sub">No Alliance quests here in the data.</p>'}</section>`;
       // gathering
@@ -99,8 +102,21 @@
 ${rc.length ? `<p class="sub" style="margin-top:10px"><b>Recipes sold here</b> (your professions first)</p>${rc.map(({ p, r, v }) => { const P = prof(p); const can = P ? (P.cur >= r.sk ? ' · <b>you can learn it</b>' : ' · you need ' + r.sk) : ''; return `<div class="stop${P ? ' mine' : ''}"><span><span class="ptag">${P ? '★ ' : ''}${esc(p)}</span><a href="${WH}item=${r.id}" target="_blank" rel="noopener">${esc(r.n)}</a> <span class="gv">skill ${r.sk}${can} · ${esc(v[0].n)}</span></span>${stopBtn(Object.assign({ sub: 'Recipe vendor' }, v[0]))}</div>` }).join('')}` : '<p class="sub" style="margin-top:10px">No vendor recipes sold in this zone.</p>'}</section>`;
       // dungeons
       const dz = DG.filter(d => d.loc.some(l => l[0] == zone));
+      // rares
+      const rares = (N.rare || []);
+      h += `<section class="zs" data-s="rare"><h3>👑 Rares and named mobs</h3>${rares.length ? `<p class="sub">Rare spawns often drop better loot. They don't stand there all the time: check the spot as you pass.</p>${rares.map(r => `<div class="stop"><span><span class="lv ${lvColor(r.b, pl)}" style="display:inline-block;min-width:44px;margin-right:6px">${r.a === r.b ? r.a : r.a + '–' + r.b}</span><a href="${WH}npc=${r.id}" target="_blank" rel="noopener"><b>${esc(r.n)}</b></a> <span class="gv">${r.r === 2 ? 'rare elite' : 'rare'} · ${Math.round(r.p[0][0])}, ${Math.round(r.p[0][1])}</span></span>${stopBtn({ n: r.n, sub: r.r === 2 ? 'Rare elite' : 'Rare', z: +zone, zn: Z[zone], x: r.p[0][0], y: r.p[0][1], id: r.id })}</div>`).join('')}` : '<p class="sub">No rare spawns listed for this zone.</p>'}</section>`;
+      // town services
+      const SVL = { flight: '🦅 Flight masters', inn: '🛏️ Innkeepers', food: '🍞 Food and drink', repair: '🔨 Repairs', reag: '🧪 Reagents and supplies', stable: '🐾 Stable masters', class: '📘 Class trainers' };
+      const svc = (N.svc || []); const by = {}; svc.forEach(v => (by[v.k] = by[v.k] || []).push(v));
+      h += `<section class="zs" data-s="town"><h3>🏘️ Town services</h3>${svc.length ? Object.keys(SVL).filter(k => by[k]).map(k => `<p class="sub" style="margin-top:8px"><b>${SVL[k]}</b></p>${by[k].filter(v => k !== 'class' || !opt.cls || v.sub.includes(opt.cls)).concat(k === 'class' && opt.cls && !by[k].some(v => v.sub.includes(opt.cls)) ? [] : []).map(v => `<div class="stop"><span><b>${esc(v.n)}</b> <span class="gv">${esc(v.sub)} · ${Math.round(v.p[0])}, ${Math.round(v.p[1])}</span></span>${stopBtn({ n: v.n, sub: v.sub, z: +zone, zn: Z[zone], x: v.p[0], y: v.p[1], id: v.id })}</div>`).join('') || `<p class="gv">None for your class here.</p>`}`).join('') : '<p class="sub">No town services listed for this zone.</p>'}</section>`;
+      // next zone
+      const med = {}; Object.values(Q).forEach(q => { if (q.z && !q.cat) (med[q.z] = med[q.z] || []).push(q.l) });
+      const mid = L => { const a = L.slice().sort((x, y) => x - y); return a[Math.floor(a.length / 2)] };
+      const here = med[zone] ? mid(med[zone]) : pl;
+      const nexts = Object.keys(med).filter(z => z != zone && med[z].length >= 8 && Z[z]).map(z => [z, mid(med[z]), Math.min(...med[z]), Math.max(...med[z]), med[z].filter(l => l >= pl - 2 && l <= pl + 4).length]).filter(x => x[1] > here && x[1] <= Math.max(here, pl) + 8).sort((a, b) => b[4] - a[4]).slice(0, 4);
+      h += `<section class="zs" data-s="next"><h3>➡️ Where next</h3><p class="sub">Quests in ${esc(Z[zone])} are mostly around level ${here}. These zones have the most quests near your level ${pl} and a bit above:</p>${nexts.map(x => `<div class="stop"><span><b>${esc(Z[x[0]])}</b> <span class="gv">quests ${x[2]}–${x[3]}, most around ${x[1]} · ${x[4]} quests near your level</span></span><button type="button" class="bt" data-goz="${x[0]}">Open this zone</button></div>`).join('') || '<p class="gv">No clear next zone in the data.</p>'}</section>`;
       h += `<section class="zs" data-s="dun"><h3>🏰 Dungeons here</h3>${dz.length ? dz.map(d => { const l = d.loc.find(l => l[0] == zone); const ids = [d.id, ...(d.alt || [])]; const nq = Object.values(Q).filter(q => ids.includes(+q.z)).length; return `<div class="stop"><span><b>${esc(d.n)}</b> <span class="gv">entrance at ${Math.round(l[1])}, ${Math.round(l[2])}${nq ? ' · ' + nq + ' quests for it (see the Quests tab)' : ''}</span></span>${stopBtn({ n: d.n, sub: 'Dungeon entrance', z: +zone, zn: Z[zone], x: l[1], y: l[2], id: 0 })}</div>` }).join('') : '<p class="sub">No dungeon entrance in this zone.</p>'}</section>`;
-      const tabsDef = [['gear', '⭐ Gear', gearQ.length], ['quests', '📜 Quests', zq.length], ['nodes', '⛏️ Ore & herbs', ''], ['skin', '🔪 Skinning', ''], ['prof', '🛠️ Trainers & recipes', tr.length + rc.length], ['dun', '🏰 Dungeons', dz.length]].filter(t => h.includes('data-s="' + t[0] + '"'));
+      const tabsDef = [['gear', '⭐ Gear', gearQ.length + drops.length], ['quests', '📜 Quests', zq.length], ['nodes', '⛏️ Ore & herbs', ''], ['skin', '🔪 Skinning', ''], ['prof', '🛠️ Trainers & recipes', tr.length + rc.length], ['dun', '🏰 Dungeons', dz.length], ['rare', '👑 Rares', (N.rare || []).length], ['town', '🏘️ Town', (N.svc || []).length], ['next', '➡️ Where next', '']].filter(t => h.includes('data-s="' + t[0] + '"'));
       let cur = store(K + 's') || 'quests'; if (!tabsDef.find(t => t[0] === cur)) cur = 'quests';
       el.innerHTML = `<div class="chips zsub" role="tablist">${tabsDef.map(t => `<button type="button" role="tab" data-sub="${t[0]}" class="${t[0] === cur ? 'on' : ''}">${t[1]}${t[2] !== '' ? ` <span class="gv" style="color:inherit;opacity:.75">${t[2]}</span>` : ''}</button>`).join('')}</div>` + h;
       const showSub = k => { cur = k; store(K + 's', k); el.querySelectorAll('[data-sub]').forEach(b => b.classList.toggle('on', b.dataset.sub === k)); el.querySelectorAll('section.zs[data-s]').forEach(sx => sx.style.display = sx.dataset.s === k ? '' : 'none') };
@@ -111,6 +127,7 @@ ${rc.length ? `<p class="sub" style="margin-top:10px"><b>Recipes sold here</b> (
       el.addEventListener('mouseover', e => { const a = e.target.closest('[data-it]'); if (!a || !RW.items[a.dataset.it]) return; TT.innerHTML = itemTip(RW.items[a.dataset.it]); TT.style.display = 'block' });
       el.addEventListener('mousemove', e => { if (TT.style.display !== 'block') return; let x = e.clientX + 14, y = e.clientY + 14; if (x + TT.offsetWidth > innerWidth - 8) x = e.clientX - TT.offsetWidth - 14; if (y + TT.offsetHeight > innerHeight - 8) y = innerHeight - TT.offsetHeight - 8; TT.style.left = x + 'px'; TT.style.top = y + 'px' });
       el.addEventListener('mouseout', e => { if (e.target.closest('[data-it]')) TT.style.display = 'none' });
+      el.querySelectorAll('[data-goz]').forEach(b => b.addEventListener('click', () => { zone = b.dataset.goz; draw() }));
       el.querySelectorAll('[data-map]').forEach(b => b.addEventListener('click', () => { const t = JSON.parse(b.dataset.map); if (window.trainerMap) window.trainerMap(t) }));
       const ifr = el.querySelector('#zgskin'); if (ifr) addEventListener('message', e => { if (e.data && e.data.skp && e.source === ifr.contentWindow) ifr.style.height = (e.data.skp + 10) + 'px' });
       nodes();

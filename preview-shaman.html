@@ -24,7 +24,7 @@ h2{font:600 22px/1.2 Cinzel,serif;margin:0 0 4px}
 .lead{margin:0;max-width:62ch;color:#c9d8f2}
 .keys{display:grid;gap:8px;font-size:14px;color:#dbe6fa}
 .keys b{color:#f0c25a;font-weight:600}
-nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+nav.tabs{display:block;margin-top:6px}.navg{margin:6px 0 10px}.navt{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b9c8e6;margin:0 0 5px 2px}.navb{display:flex;gap:8px;flex-wrap:wrap}
 nav.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #3d64a3;background:transparent;color:#eef4ff;cursor:pointer}
 nav.tabs button[aria-selected=true]{background:#f0c25a;color:#14202f;border-color:#f0c25a}
 nav.tabs button:focus-visible,a:focus-visible{outline:3px solid #f0c25a;outline-offset:2px}
@@ -141,24 +141,28 @@ td.lvl{font:700 16px Cinzel,serif;white-space:nowrap;width:90px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body><div style="background:#f0c25a;color:#222;padding:8px 14px;font:600 14px system-ui;text-align:center">PREVIEW of Myfickle's guide with the new "My zone" tab (next to Quests). The live guide doesn't have it yet.</div>
+<body><div style="background:#f0c25a;color:#222;padding:8px 14px;font:600 14px system-ui;text-align:center">PREVIEW of Myfickle's guide with the new "My zone" tab and grouped tabs. The live guide doesn't have these yet.</div>
 <header class="top"><div class="band">
   <a class="home-btn" href="https://zedward88.github.io/Wow-Character-Guides/">&larr; All guides</a>
   <div>
     <h1>Enhancement Shaman gear, levels 10–39</h1>
     <p class="lead">Your gear, talents and Leatherworking plan for levels 10–39, from quests, dungeons and crafting. Hover an item (tap on a phone) to see its stats. Click it to open Wowhead, a free website with every item in the game.</p>
     <nav class="tabs" role="tablist">
-      <button role="tab" id="t-arm" aria-selected="false">Armory</button>
-      <button role="tab" id="t-mine" aria-selected="true">My plan by level</button>
-      <button role="tab" id="t-enh" aria-selected="false">By level</button>
-      <button role="tab" id="t-dg" aria-selected="false">By dungeon</button>
-      <button role="tab" id="t-rot" aria-selected="false">Rotations</button>
-      <button role="tab" id="t-tal" aria-selected="false">Talents</button>
-      <button role="tab" id="t-prof" aria-selected="false">Professions</button>
-      <button role="tab" id="t-ah" aria-selected="false">Auction House</button>
-      <button role="tab" id="t-qst" aria-selected="false">Quests</button>
-      <button role="tab" id="t-zone" aria-selected="false">My zone</button>
-      <button role="tab" id="t-skn" aria-selected="false">Skinning Planner</button>
+      <div class="navg"><div class="navt">My character</div><div class="navb">
+        <button role="tab" id="t-arm" aria-selected="false">Armory</button>
+        <button role="tab" id="t-mine" aria-selected="true">My plan by level</button></div></div>
+      <div class="navg"><div class="navt">Where to go</div><div class="navb">
+        <button role="tab" id="t-enh" aria-selected="false">By level</button>
+        <button role="tab" id="t-dg" aria-selected="false">By dungeon</button>
+        <button role="tab" id="t-zone" aria-selected="false">My zone</button></div></div>
+      <div class="navg"><div class="navt">How to play</div><div class="navb">
+        <button role="tab" id="t-rot" aria-selected="false">Rotations</button>
+        <button role="tab" id="t-tal" aria-selected="false">Talents</button>
+        <button role="tab" id="t-prof" aria-selected="false">Professions</button>
+        <button role="tab" id="t-qst" aria-selected="false">Quests</button></div></div>
+      <div class="navg"><div class="navt">Extras</div><div class="navb">
+        <button role="tab" id="t-ah" aria-selected="false">Auction House</button>
+        <button role="tab" id="t-skn" aria-selected="false">Skinning Planner</button></div></div>
     </nav>
   </div>
   <div class="rcol">
