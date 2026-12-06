@@ -98,6 +98,7 @@ ${pick.length ? `<table class="rtb"><thead><tr><th>Skill</th><th>Recipe</th><th>
   });
   const obs = new MutationObserver(() => { const els = document.querySelectorAll('.trn[data-p]:not([data-done])'); if (!els.length) return; Promise.all([load(), loadRec().catch(() => null)]).then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) });
   function start() { if (!document.getElementById('trn-css')) { const s = document.createElement('style'); s.id = 'trn-css'; s.textContent = CSS; document.head.appendChild(s) } obs.observe(document.body, { childList: true, subtree: true }); obs.takeRecords(); const els = document.querySelectorAll('.trn[data-p]:not([data-done])'); if (els.length) Promise.all([load(), loadRec().catch(() => null)]).then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) }
+  window.trainerMap = t => popup(t);
   window.trainerBox = (p, P) => `<div class="trn" data-p="${esc(p)}" data-cur="${P && P.cur || 0}" data-cap="${P && P.cap || 75}"><h3>📍 Where to train ${esc(p)}</h3><p class="note">Loading trainers…</p></div>`;
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();
