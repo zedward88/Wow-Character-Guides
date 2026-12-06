@@ -5,7 +5,9 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let DATA = null, loading = null;
+  let DATA = null, loading = null, REC = null, rloading = null;
+  const loadRec = () => REC ? Promise.resolve(REC) : rloading || (rloading = fetch(BASE + 'data/recipes.json').then(r => r.json()).then(d => (REC = d)));
+  const money = c => { c = +c || 0; const g = Math.floor(c / 10000), s = Math.floor(c % 10000 / 100), k = c % 100; return (g ? g + 'g ' : '') + (s ? s + 's ' : '') + (k || (!g && !s) ? k + 'c' : '') };
   const CRAFT = ['Alchemy', 'Blacksmithing', 'Enchanting', 'Engineering', 'Leatherworking', 'Tailoring'];
   const RANKS = [null, 'Apprentice', 'Journeyman', 'Expert', 'Artisan'];
   const RULE = { 2: 'skill 50 and level 10', 3: 'skill 125 and level 20', 4: 'skill 200 and level 35' };
@@ -21,6 +23,7 @@
 .trn li.no{opacity:.55}.trn li b{display:block}.trn li small{color:var(--mute,#667)}
 .trn button{border:1px solid #173d73;background:#173d73;color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
 .trn .more{background:none;color:inherit;border-color:var(--line,#ccd);margin-top:8px}
+.rtb{width:100%;border-collapse:collapse;font-size:14px}.rtb td,.rtb th{padding:6px 8px;border-bottom:1px solid var(--line,#e3e6ee);text-align:left;vertical-align:top}.rtb tr.up td{opacity:.7}.rtb small{color:var(--mute,#667)}.rtb .mpb{padding:2px 8px;font-size:12px;margin:2px 0}
 .trm{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .trm .box{background:var(--panel,#fff);color:var(--ink,#123);border-radius:12px;max-width:min(920px,96vw);max-height:94vh;overflow:auto;padding:12px}
 .trm .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
@@ -58,7 +61,25 @@
     const rows = list.filter(teaches);
     const li = t => `<li><span><b>${esc(t.n)}</b><small>${esc(t.sub)} · ${esc(t.zn)} ${Math.round(t.x)}, ${Math.round(t.y)}</small></span><button type="button" data-tr="${DATA.indexOf(t)}">📍 Map</button></li>`;
     const top = rows, rest = [];
-    el.innerHTML = `<h3>📍 Where to train ${esc(p)}</h3><div class="rks">${chips}</div><p class="nx">${nx}</p>${rows.length ? `<ul>${top.map(li).join('')}</ul>${rest.length ? `<ul class="rest" style="display:none;margin-top:6px">${rest.map(li).join('')}</ul><button type="button" class="more">Show ${rest.length} more trainers</button>` : ''}` : '<p class="note">No Alliance trainer for this rank in the data.</p>'}<p class="note" style="margin:8px 0 0">Trainer spots from QuestieDB (WoW Forever data). Maps from Wowhead.</p>`;
+    el.innerHTML = `<h3>📍 Where to train ${esc(p)}${REC && REC[p] ? ` <button type="button" class="rcb" data-p="${esc(p)}" style="float:right">🛒 Recipes to buy</button>` : ''}</h3><div class="rks">${chips}</div><p class="nx">${nx}</p>${rows.length ? `<ul>${top.map(li).join('')}</ul>${rest.length ? `<ul class="rest" style="display:none;margin-top:6px">${rest.map(li).join('')}</ul><button type="button" class="more">Show ${rest.length} more trainers</button>` : ''}` : '<p class="note">No Alliance trainer for this rank in the data.</p>'}<p class="note" style="margin:8px 0 0">Trainer spots from QuestieDB (WoW Forever data). Maps from Wowhead.</p>`;
+  }
+  function recipes(p, cur, cap, mode) {
+    const L = (REC[p] || []);
+    const pick = mode === 'now' ? L.filter(r => r.sk <= cur) : mode === 'soon' ? L.filter(r => r.sk > cur && r.sk <= Math.min(300, cur + 50)) : L;
+    const m = document.querySelector('.trm.rc') || document.createElement('div'); m.className = 'trm rc';
+    const chip = (k, t) => `<button type="button" class="rk${mode === k ? ' on' : ''}" data-rm="${k}">${t}</button>`;
+    m.innerHTML = `<div class="box" role="dialog" aria-label="${esc(p)} recipes to buy"><div class="hd"><div><b>🛒 ${esc(p)} recipes you can buy</b><br><span class="note">You're at ${cur} skill. These are sold by vendors (trainer recipes aren't listed here).</span></div><button type="button" class="x">Close</button></div>
+<div class="trn" style="margin:0;border:0;padding:0"><div class="rks">${chip('now', 'You can learn now')}${chip('soon', 'Next 50 skill')}${chip('all', 'All ' + L.length)}</div>
+${pick.length ? `<table class="rtb"><thead><tr><th>Skill</th><th>Recipe</th><th>Price</th><th>Sold by</th></tr></thead><tbody>${pick.map(r => `<tr class="${r.sk > cur ? 'up' : ''}"><td>${r.sk}</td><td><a href="https://www.wowhead.com/forever/item=${r.id}" target="_blank" rel="noopener">${esc(r.n)}</a></td><td>${money(r.c)}</td><td>${r.v.map(v => `<div><b>${esc(v.n)}</b> <small>${esc(v.zn)} ${Math.round(v.x)}, ${Math.round(v.y)}</small> <button type="button" class="mpb" data-v='${esc(JSON.stringify({ n: v.n, sub: v.sub || 'Vendor', z: v.z, zn: v.zn, x: v.x, y: v.y, id: v.id }))}'>📍 Map</button></div>`).join('')}</td></tr>`).join('')}</tbody></table>` : '<p class="note">No vendor recipes in this range.</p>'}
+<p class="note">Recipe vendors from QuestieDB (WoW Forever data); skill and price from Blizzard's item data. Some vendor recipes are limited stock.</p></div></div>`;
+    if (!m.isConnected) {
+      m.addEventListener('click', e => {
+        if (e.target === m || e.target.closest('.x')) { m.remove(); return }
+        const c = e.target.closest('[data-rm]'); if (c) { recipes(p, cur, cap, c.dataset.rm); return }
+        const b = e.target.closest('.mpb'); if (b) popup(JSON.parse(b.dataset.v));
+      });
+      document.body.appendChild(m);
+    }
   }
   function popup(t) {
     const m = document.createElement('div'); m.className = 'trm';
@@ -70,12 +91,13 @@
     document.body.appendChild(m);
   }
   document.addEventListener('click', e => {
+    const rb = e.target.closest('.rcb'); if (rb) { const el = rb.closest('.trn'); loadRec().then(() => recipes(rb.dataset.p, +el.dataset.cur || 0, +el.dataset.cap || 75, 'now')); return }
     const b = e.target.closest('.trn [data-tr]'); if (b && DATA) { popup(DATA[+b.dataset.tr]); return }
     const rk = e.target.closest('.trn [data-rk]'); if (rk && DATA) { const el = rk.closest('.trn'); el.dataset.sel = rk.dataset.rk; fill(el); return }
     const mo = e.target.closest('.trn .more'); if (mo) { const r = mo.parentElement.querySelector('.rest'); const open = r.style.display === 'none'; r.style.display = open ? '' : 'none'; mo.textContent = open ? 'Show fewer' : 'Show ' + r.children.length + ' more trainers' }
   });
-  const obs = new MutationObserver(() => { const els = document.querySelectorAll('.trn:not([data-done])'); if (!els.length) return; load().then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) });
-  function start() { if (!document.getElementById('trn-css')) { const s = document.createElement('style'); s.id = 'trn-css'; s.textContent = CSS; document.head.appendChild(s) } obs.observe(document.body, { childList: true, subtree: true }); obs.takeRecords(); const els = document.querySelectorAll('.trn:not([data-done])'); if (els.length) load().then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) }
+  const obs = new MutationObserver(() => { const els = document.querySelectorAll('.trn[data-p]:not([data-done])'); if (!els.length) return; Promise.all([load(), loadRec().catch(() => null)]).then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) });
+  function start() { if (!document.getElementById('trn-css')) { const s = document.createElement('style'); s.id = 'trn-css'; s.textContent = CSS; document.head.appendChild(s) } obs.observe(document.body, { childList: true, subtree: true }); obs.takeRecords(); const els = document.querySelectorAll('.trn[data-p]:not([data-done])'); if (els.length) Promise.all([load(), loadRec().catch(() => null)]).then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) }
   window.trainerBox = (p, P) => `<div class="trn" data-p="${esc(p)}" data-cur="${P && P.cur || 0}" data-cap="${P && P.cap || 75}"><h3>📍 Where to train ${esc(p)}</h3><p class="note">Loading trainers…</p></div>`;
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();
