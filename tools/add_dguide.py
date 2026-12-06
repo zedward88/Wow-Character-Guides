@@ -12,7 +12,7 @@ if 'id="t-dguide"' not in s:
     s = s.replace("k==='qst'?'<div id=\"qroot\"></div>':", "k==='qst'?'<div id=\"qroot\"></div>':k==='dguide'?'<div id=\"dgroot\"></div>':", 1)
     cls = re.search(r"zoneTab\(document\.getElementById\('zroot'\),\{cls:'(\w+)'", s).group(1)
     s = s.replace("if(k==='qst'){", "if(k==='dguide'){const go=()=>dungeonGuide(document.getElementById('dgroot'),{cls:'%s',level:ARM.level||PLAN.level,key:'%s',gear:{gsc:GSC,I,wl,cls:'%s',label:GW.label,eq:Object.entries(ARM.gear||{}).map(([k,t])=>[GSLOT[k],t]).filter(e=>e[0])}});window.dungeonGuide?go():addEventListener('load',go)}if(k==='qst'){" % (cls, cls.lower(), cls), 1)
-    s = re.sub(r'(<script src="https://zedward88\.github\.io/Wow-Character-Guides/zone\.js[^"]*"></script>)', r'<script src="https://zedward88.github.io/Wow-Character-Guides/dungeon.js?v=21"></script>\n\1', s, 1)
+    s = re.sub(r'(<script src="https://zedward88\.github\.io/Wow-Character-Guides/zone\.js[^"]*"></script>)', r'<script src="https://zedward88.github.io/Wow-Character-Guides/dungeon.js?v=22"></script>\n\1', s, 1)
 if len(sys.argv) > 3:
     s = s.replace('Wow-Character-Guides/quests.js"', 'Wow-Character-Guides/quests-next.js?v=5"', 1)
     s = s.replace('<head>', '<head><meta name="robots" content="noindex">', 1)

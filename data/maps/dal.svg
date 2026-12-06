@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 666" width="1000" height="666">
+<defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#b7c08e"/><stop offset="1" stop-color="#7c8656"/></radialGradient>
+<pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 7h14" stroke="#ffffff" stroke-opacity=".10" stroke-width="2"/></pattern>
+<filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity=".35"/></filter></defs>
+<rect width="1000" height="666" fill="url(#bg)"/>
+<polygon points="0,58 117,39 224,117 253,292 214,467 243,664 0,664" fill="#8b7a55" opacity=".55"/>
+<polygon points="1000,39 856,68 778,175 768,350 817,506 778,664 1000,664" fill="#8b7a55" opacity=".55"/>
+<path d="M58,130 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M107,237 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M58,354 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M146,451 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M78,529 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M856,179 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M924,276 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M875,402 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M934,509 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M837,568 l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>
+<path d="M369.6,0.0 C405.3,-8.1 570.7,-4.9 622.6,0.0 C674.4,4.9 680.9,19.5 680.9,29.2 C680.9,38.9 651.8,56.7 622.6,58.4 C593.4,60.0 541.5,40.5 505.8,38.9 C470.2,37.3 431.3,55.1 408.6,48.6 C385.9,42.2 334.0,8.1 369.6,0.0Z" fill="#93a9b0" stroke="#5d7176" stroke-width="2"/><path d="M369.6,0.0 C405.3,-8.1 570.7,-4.9 622.6,0.0 C674.4,4.9 680.9,19.5 680.9,29.2 C680.9,38.9 651.8,56.7 622.6,58.4 C593.4,60.0 541.5,40.5 505.8,38.9 C470.2,37.3 431.3,55.1 408.6,48.6 C385.9,42.2 334.0,8.1 369.6,0.0Z" fill="url(#hatch)"/>
+<path d="M309.3,180.0 C321.0,142.7 335.3,93.5 359.9,68.1 C384.6,42.6 425.6,32.4 457.2,27.2 C488.8,22.0 526.6,28.2 549.6,37.0 C572.6,45.7 585.6,64.0 595.3,79.8 C605.1,95.5 597.8,116.7 608.0,131.3 C618.2,145.9 638.8,152.7 656.6,167.3 C674.4,181.9 701.2,198.1 715.0,218.9 C728.8,239.6 734.4,265.9 739.3,291.8 C744.2,317.8 746.6,347.8 744.2,374.5 C741.7,401.3 729.6,426.4 724.7,452.3 C719.8,478.3 722.3,506.6 715.0,530.2 C707.7,553.7 698.8,576.7 680.9,593.4 C663.1,610.1 633.9,621.9 608.0,630.4 C582.0,638.8 559.3,643.3 525.3,644.0 C491.2,644.6 439.7,639.4 403.7,634.2 C367.7,629.1 329.9,626.9 309.3,612.8 C288.7,598.7 285.0,583.7 280.2,549.6 C275.3,515.6 278.5,451.5 280.2,408.6 C281.8,365.6 285.0,329.9 289.9,291.8 C294.7,253.7 297.7,217.3 309.3,180.0Z" fill="#6f7a4a" stroke="#3b2a12" stroke-width="3"/>
+<path d="M325.9,189.7 C337.2,154.5 351.8,109.4 374.5,85.6 C397.2,61.8 434.0,51.9 462.1,46.7 C490.1,41.5 522.9,46.9 542.8,54.5 C562.7,62.1 573.3,78.0 581.7,92.4 C590.1,106.8 583.0,126.3 593.4,141.1 C603.8,155.8 626.5,166.2 644.0,180.9 C661.5,195.7 685.5,210.3 698.4,229.6 C711.4,248.9 717.3,272.5 721.8,296.7 C726.3,320.8 728.0,349.1 725.7,374.5 C723.4,400.0 712.7,424.3 708.2,449.4 C703.6,474.5 705.3,503.2 698.4,525.3 C691.6,547.3 683.2,567.1 667.3,581.7 C651.4,596.3 626.8,605.7 603.1,612.8 C579.4,620.0 557.7,624.2 525.3,624.5 C492.9,624.8 441.8,619.6 408.6,614.8 C375.3,609.9 344.4,607.0 325.9,595.3 C307.4,583.7 302.4,575.1 297.7,544.7 C293.0,514.4 296.2,454.8 297.7,413.4 C299.1,372.1 301.7,334.0 306.4,296.7 C311.1,259.4 314.5,224.9 325.9,189.7Z" fill="#d9cba6" stroke="#5a4a2a" stroke-width="2.5"/>
+<polyline points="520,584 516,457 508,370 514,272 518,195" fill="none" stroke="#b9a77e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="321,418 409,389 508,370 603,350 700,321" fill="none" stroke="#b9a77e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="389,253 457,292 508,370 584,447 642,545" fill="none" stroke="#b9a77e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M457.2,321.0 C472.6,306.1 523.7,304.5 544.7,309.3 C565.8,314.2 579.6,333.7 583.7,350.2 C587.7,366.7 582.0,395.6 569.1,408.6 C556.1,421.5 525.3,429.6 505.8,428.0 C486.4,426.4 460.4,416.7 452.3,398.8 C444.2,381.0 441.8,335.9 457.2,321.0Z" fill="#cdbb8f" stroke="#5a4a2a" stroke-width="2"/>
+<circle cx="501" cy="105" r="25" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/><circle cx="501" cy="105" r="14" fill="none" stroke="#e8ddff" stroke-opacity=".5"/>
+<circle cx="545" cy="97" r="23" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/><circle cx="545" cy="97" r="13" fill="none" stroke="#e8ddff" stroke-opacity=".5"/>
+<circle cx="569" cy="141" r="21" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/><circle cx="569" cy="141" r="12" fill="none" stroke="#e8ddff" stroke-opacity=".5"/>
+<circle cx="530" cy="146" r="23" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/><circle cx="530" cy="146" r="13" fill="none" stroke="#e8ddff" stroke-opacity=".5"/>
+<circle cx="486" cy="154" r="19" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/><circle cx="486" cy="154" r="11" fill="none" stroke="#e8ddff" stroke-opacity=".5"/>
+<circle cx="457" cy="122" r="16" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/><circle cx="457" cy="122" r="9" fill="none" stroke="#e8ddff" stroke-opacity=".5"/>
+<rect x="326" y="195" width="107" height="56" rx="10" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<rect x="316" y="272" width="92" height="51" rx="10" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<rect x="418" y="248" width="49" height="39" rx="10" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<rect x="584" y="222" width="68" height="44" rx="10" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<rect x="671" y="292" width="44" height="39" rx="10" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<rect x="550" y="433" width="73" height="58" rx="10" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<rect x="584" y="496" width="73" height="88" rx="10" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<circle cx="632" cy="443" r="29" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<circle cx="686" cy="465" r="21" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<circle cx="623" cy="545" r="23" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<circle cx="671" cy="404" r="19" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<circle cx="394" cy="224" r="29" fill="#7d6aa0" stroke="#3b2a12" stroke-width="2"/>
+<polygon points="360,428 418,413 457,457 443,506 389,506 355,477" fill="#8fb4b4" stroke="#3b2a12" stroke-width="2"/>
+<circle cx="355" cy="559" r="51" fill="#9b87b8" stroke="#3b2a12" stroke-width="3"/><circle cx="355" cy="559" r="29" fill="none" stroke="#3b2a12" stroke-width="2"/>
+<circle cx="523" cy="556" r="29" fill="#e9e2cc" stroke="#3b2a12" stroke-width="3"/><circle cx="523" cy="556" r="12" fill="#5a6f8f"/>
+<polyline points="516,584 508,632" fill="none" stroke="#9b8a62" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="457" y="76" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#2b1d08" text-anchor="middle" stroke="#f6ecd0" stroke-width="3" paint-order="stroke">The Violet Citadel</text>
+<text x="584" y="336" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#2b1d08" text-anchor="middle" stroke="#f6ecd0" stroke-width="3" paint-order="stroke">Runeweaver Square</text>
+<text x="365" y="350" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#2b1d08" text-anchor="middle" stroke="#f6ecd0" stroke-width="3" paint-order="stroke">The Eventide</text>
+<text x="292" y="632" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#2b1d08" text-anchor="middle" stroke="#f6ecd0" stroke-width="3" paint-order="stroke">The Violet Hold</text>
+<text x="603" y="598" font-family="Georgia,serif" font-size="14" font-style="italic" fill="#2b1d08" text-anchor="middle" stroke="#f6ecd0" stroke-width="3" paint-order="stroke">Krasus' Landing</text>
+<rect x="8" y="8" width="984" height="650" fill="none" stroke="#3b2a12" stroke-width="3" rx="10"/>
+<g font-family="Georgia,serif" text-anchor="middle"><rect x="280" y="18" width="440" height="40" rx="6" fill="#2b2113" fill-opacity=".82" stroke="#c9a24a"/><text x="500" y="46" font-size="22" fill="#f3dfa6" letter-spacing="2">CITY OF DALARAN</text></g>
+<g transform="translate(940,600)" stroke="#3b2a12" fill="#3b2a12"><circle r="26" fill="#f3e6c4" fill-opacity=".75"/><path d="M0,-22 L6,0 L0,22 L-6,0Z" fill="#7a2a1a"/><path d="M-22,0 L0,5 L22,0 L0,-5Z" fill="#3b2a12" fill-opacity=".6"/><text y="-30" font-family="Georgia,serif" font-size="13" text-anchor="middle" stroke="none">N</text></g>
+</svg>

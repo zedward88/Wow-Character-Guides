@@ -1,4 +1,4 @@
-"""Our own drawn maps for new WoW Forever dungeons with no public map (Excavation Site, The Drowned City).
+"""Our own drawn maps for new WoW Forever dungeons with no usable public map (Excavation Site, The Drowned City, City of Dalaran).
 Drawn from scratch in this site's style: land, water, paths, area names, entrance, stairs. Layout follows the
 real dungeon; boss spots are placed by name and checked against the Dungeon Codex add-on's relative positions.
 Writes data/maps/*.svg and sets 'fl' in data/dungeon_guides.json. Canvas is 1000 x 666 for every map."""
@@ -101,10 +101,44 @@ svg.append(label("Atal'Byzal", 760, 300, 16))
 stairs1 = [pct(690, 70) + [1, 'The Drowned City (outside)'], pct(270, 540) + [1, 'The Drowned City (outside)']]
 MAPS['drown-1'] = (finish(svg, "The Drowned City: Atal'Byzal"), {'Primeval Elemental': pct(688, 378)}, [], stairs1)
 
+# ---------- City of Dalaran ----------
+svg = frame('City of Dalaran', '#b7c08e', '#7c8656')
+for ridge in ([(0, 60), (120, 40), (230, 120), (260, 300), (220, 480), (250, 683), (0, 683)], [(1028, 40), (880, 70), (800, 180), (790, 360), (840, 520), (800, 683), (1028, 683)]):
+    svg.append('<polygon points="%s" fill="#8b7a55" opacity=".55"/>' % P(ridge))
+for x, y in ((60, 150), (110, 260), (60, 380), (150, 480), (80, 560), (880, 200), (950, 300), (900, 430), (960, 540), (860, 600)):
+    svg.append('<path d="M%.0f,%.0f l18,32 l-36,0Z" fill="#6f5f3e" opacity=".7"/>' % (x * S, y * S - 16))
+svg.append('<path d="%s" fill="#93a9b0" stroke="#5d7176" stroke-width="2"/><path d="%s" fill="url(#hatch)"/>' % ((smooth([(380, 0), (640, 0), (700, 30), (640, 60), (520, 40), (420, 50)]),) * 2))
+svg.append('<path d="%s" fill="#6f7a4a" stroke="#3b2a12" stroke-width="3"/>' % smooth([(318, 185), (370, 70), (470, 28), (565, 38), (612, 82), (625, 135), (675, 172), (735, 225), (760, 300), (765, 385), (745, 465), (735, 545), (700, 610), (625, 648), (540, 662), (415, 652), (318, 630), (288, 565), (288, 420), (298, 300)]))
+svg.append('<path d="%s" fill="#d9cba6" stroke="#5a4a2a" stroke-width="2.5"/>' % smooth([(335, 195), (385, 88), (475, 48), (558, 56), (598, 95), (610, 145), (662, 186), (718, 236), (742, 305), (746, 385), (728, 462), (718, 540), (686, 598), (620, 630), (540, 642), (420, 632), (335, 612), (306, 560), (306, 425), (315, 305)]))
+road = '#b9a77e'
+for pts in ([(535, 600), (530, 470), (522, 380), (528, 280), (532, 200)], [(330, 430), (420, 400), (522, 380), (620, 360), (720, 330)], [(400, 260), (470, 300), (522, 380), (600, 460), (660, 560)]):
+    svg.append(path(pts, 16, road))
+svg.append('<path d="%s" fill="#cdbb8f" stroke="#5a4a2a" stroke-width="2"/>' % smooth([(470, 330), (560, 318), (600, 360), (585, 420), (520, 440), (465, 410)]))
+roof = '#7d6aa0'
+for cx, cy, r in ((515, 108, 26), (560, 100, 24), (585, 145, 22), (545, 150, 24), (500, 158, 20), (470, 125, 16)):
+    svg.append('<circle cx="%.0f" cy="%.0f" r="%.0f" fill="%s" stroke="#3b2a12" stroke-width="2"/><circle cx="%.0f" cy="%.0f" r="%.0f" fill="none" stroke="#e8ddff" stroke-opacity=".5"/>' % (cx * S, cy * S, r * S, roof, cx * S, cy * S, r * S * .55))
+for x, y, w, h in ((335, 200, 110, 58), (325, 280, 95, 52), (430, 255, 50, 40), (600, 228, 70, 45), (690, 300, 45, 40), (565, 445, 75, 60), (600, 510, 75, 90)):
+    svg.append('<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f" rx="10" fill="%s" stroke="#3b2a12" stroke-width="2"/>' % (x * S, y * S, w * S, h * S, roof))
+for cx, cy, r in ((650, 455, 30), (705, 478, 22), (640, 560, 24), (690, 415, 20), (405, 230, 30)):
+    svg.append('<circle cx="%.0f" cy="%.0f" r="%.0f" fill="%s" stroke="#3b2a12" stroke-width="2"/>' % (cx * S, cy * S, r * S, roof))
+svg.append('<polygon points="%s" fill="#8fb4b4" stroke="#3b2a12" stroke-width="2"/>' % P([(370, 440), (430, 425), (470, 470), (455, 520), (400, 520), (365, 490)]))
+svg.append('<circle cx="%.0f" cy="%.0f" r="%.0f" fill="#9b87b8" stroke="#3b2a12" stroke-width="3"/><circle cx="%.0f" cy="%.0f" r="%.0f" fill="none" stroke="#3b2a12" stroke-width="2"/>' % (365 * S, 575 * S, 52 * S, 365 * S, 575 * S, 30 * S))
+svg.append('<circle cx="%.0f" cy="%.0f" r="%.0f" fill="#e9e2cc" stroke="#3b2a12" stroke-width="3"/><circle cx="%.0f" cy="%.0f" r="%.0f" fill="#5a6f8f"/>' % (538 * S, 572 * S, 30 * S, 538 * S, 572 * S, 12 * S))
+svg.append(path([(530, 600), (522, 650)], 12, '#9b8a62'))
+for t, x, y in (('The Violet Citadel', 470, 78), ('Runeweaver Square', 600, 345), ('The Eventide', 375, 360), ('The Violet Hold', 300, 650), ("Krasus' Landing", 620, 615)):
+    svg.append(label(t, x, y, 14))
+MAPS['dal'] = (finish(svg, 'City of Dalaran'), {'Shade of the Archmage': pct(532, 162), 'Unstable Sentinel': pct(628, 280), 'Arcanic Enigma': pct(686, 342),
+               'Atrexis the Grave Knight': pct(523, 374), 'Fel Ancient': pct(521, 400), 'Lyn the Ignored': pct(646, 450), 'Mana Devourer': pct(426, 496),
+               'Mana Wraith': pct(540, 575), 'Arcane Anomaly': pct(552, 590)}, [], [])
+
 for k, (s, pins, ent, go) in MAPS.items():
     open('data/maps/%s.svg' % k, 'w').write(s)
 G = json.load(open('data/dungeon_guides.json'))
 for d in G['d']:
+    if d['k'] == 'dal':
+        s_, pins, ent, go = MAPS['dal']
+        d['fl'] = [{'lab': 'Map', 'src': 'data/maps/dal.svg', 'pins': pins, 'ent': [], 'go': []}]
+        for b in d['bosses']: b['xy'] = None
     if d['k'] == 'exc':
         s, pins, ent, go = MAPS['exc']
         d['fl'] = [{'lab': 'Map', 'src': 'data/maps/exc.svg', 'pins': pins, 'ent': ent, 'go': []}]
