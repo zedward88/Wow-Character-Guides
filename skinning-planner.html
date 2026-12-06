@@ -586,5 +586,12 @@ inp.value=zname(here);
 $('spec').innerHTML=Object.entries(SPEC).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('spec').value=spec;$('spec').onchange=()=>{spec=$('spec').value;ls('spSpec',spec);run(true)};
 run();
 </script>
+<script>
+(()=>{if(!new URLSearchParams(location.search).get('embed'))return;
+const st=document.createElement('style');st.textContent='header{display:none!important}body{background:transparent}';document.head.appendChild(st);
+const send=()=>parent.postMessage({skp:document.documentElement.scrollHeight},'*');
+new ResizeObserver(send).observe(document.body);addEventListener('load',send);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&!a.target&&!a.getAttribute('href').startsWith('#'))a.target='_top'});})();
+</script>
 </body>
 </html>
