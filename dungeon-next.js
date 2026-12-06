@@ -123,7 +123,7 @@
   };
   // A second role the guide plans for (e.g. a Shaman who heals family runs): caster/healing gear of a kind that role uses.
   const altFit = (cls, lvl, it) => { const A = (SPEC[cls] || {}).alt; if (!A) return null; const st = (it.stats || []).join(' ') + ' ' + (it.spells || []).join(' ');
-    if (!/Intellect|Spirit|healing|\bmana\b|Spell Power|spells/i.test(st)) return null; const sl = SLOTMAP[it.slot], t = it.type || '';
+    if (!/Intellect|Spirit|healing|\bmana\b|Spell Power|spells/i.test(st)) return null; if (/Strength|Agility|Attack Power/i.test(st) && !/Intellect|healing|Spell Power|spells/i.test(st)) return null; const sl = SLOTMAP[it.slot], t = it.type || '';
     if (['Cloth', 'Leather', 'Mail', 'Plate'].includes(t) && sl !== 'Back' && !A.armor(lvl).includes(t)) return null;
     if (sl === 'Weapon' && !(A.hands.includes(it.slot) && A.wtypes.includes(t))) return null;
     if (sl === 'Shield' && !(A.off.includes(t === 'Shields' ? 'Shield' : t) || A.off.includes(it.slot))) return null;
