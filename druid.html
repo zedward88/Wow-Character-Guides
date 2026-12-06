@@ -500,7 +500,7 @@ if(sel==="Merchant's Favor")return `<div class="callout"><b>New to this?</b> Mer
 const keep=PROF.slice();PROF.length=0;PROF.push(keep.find(p=>p.n===sel));let body='';try{body=profTable()}finally{PROF.length=0;PROF.push(...keep)}
 const cut=body.indexOf('<section class="bracket"><div class="bh"><h2>Waylaid Crates');if(cut>0){const tail=body.slice(body.indexOf('<p class="note">',cut));body=body.slice(0,cut)+tail}
 const P=keep.find(p=>p.n===sel);if(P.gath){if(!P.hdr)body='';else{const e=body.indexOf('</div>');if(body.startsWith('<div class="callout">'))body=body.slice(e+6)}}
-return `<div class="callout"><b>New to this?</b> Pick a profession below. Each one starts with where to farm what it needs, then the step-by-step plan. Your current skill row is highlighted.</div>`+bar+farmHTML(sel)+body};
+return `<div class="callout"><b>New to this?</b> Pick a profession below. Each one starts with where to farm what it needs, then the step-by-step plan. Your current skill row is highlighted.</div>`+bar+(window.trainerBox?trainerBox(sel,P):'')+farmHTML(sel)+body};
 window.psub=n=>{try{localStorage.setItem('dprof',n)}catch(e){}render('prof')};
 
 const main=document.getElementById('main');
@@ -550,5 +550,6 @@ window.fbSend=async e=>{e.preventDefault();const t=document.getElementById('fbt'
 </script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/quests.js"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/talents.js"></script>
+<script src="https://zedward88.github.io/Wow-Character-Guides/trainers.js"></script>
 </body>
 </html>

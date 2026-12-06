@@ -1,0 +1,81 @@
+/* Where to train each profession, shared by the character guides.
+   Trainer names, titles and map spots: QuestieDB (WoW Forever data), https://github.com/Questie/QuestieDB (GPLv3). Maps: Wowhead.
+   Usage: in the Professions tab, trainerBox('Mining', {cur:45, cap:75}) returns a box; it fills in once data/trainers.json loads. */
+(function () {
+  const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
+  const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let DATA = null, loading = null;
+  const CRAFT = ['Alchemy', 'Blacksmithing', 'Enchanting', 'Engineering', 'Leatherworking', 'Tailoring'];
+  const RANKS = [null, 'Apprentice', 'Journeyman', 'Expert', 'Artisan'];
+  const RULE = { 2: 'skill 50 and level 10', 3: 'skill 125 and level 20', 4: 'skill 200 and level 35' };
+  const CAPITAL = { 'Ironforge': 0, 'Stormwind': 1, 'Darnassus': 2 };
+  const CSS = `
+.trn{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:12px;background:var(--panel,#fff)}
+.trn h3{margin:0 0 4px;font-size:16px}.trn .nx{margin:0 0 8px}
+
+.trn .rks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.trn .rks button{background:var(--panel,#fff);color:inherit;border:1px solid var(--line,#ccd);text-align:left;line-height:1.2}.trn .rks button small{display:block;color:var(--mute,#667);font-size:11px}.trn .rks button.on{background:#173d73;color:#fff;border-color:#173d73}.trn .rks button.on small{color:#cfe0ff}
+.trn .nx .go{margin-left:6px;padding:3px 9px}
+.trn ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.trn li{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line,#e3e6ee);border-radius:8px;padding:6px 8px}
+.trn li.no{opacity:.55}.trn li b{display:block}.trn li small{color:var(--mute,#667)}
+.trn button{border:1px solid #173d73;background:#173d73;color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.trn .more{background:none;color:inherit;border-color:var(--line,#ccd);margin-top:8px}
+.trm{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.trm .box{background:var(--panel,#fff);color:var(--ink,#123);border-radius:12px;max-width:min(920px,96vw);max-height:94vh;overflow:auto;padding:12px}
+.trm .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
+.trm .hd button{border:0;background:#173d73;color:#fff;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.trm .mp{position:relative;line-height:0}.trm .mp img{width:100%;height:auto;border-radius:8px}
+.trm .pin{position:absolute;width:26px;height:26px;margin:-26px 0 0 -13px;line-height:normal;font-size:24px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+.trm .pin::after{content:'';position:absolute;left:3px;top:20px;width:20px;height:8px;border-radius:50%;border:3px solid #ffd34d;animation:trp 1.4s infinite}
+@keyframes trp{0%,100%{opacity:1}50%{opacity:.2}}
+`;
+  function load() {
+    if (DATA) return Promise.resolve(DATA);
+    return loading || (loading = fetch(BASE + 'data/trainers.json').then(r => r.json()).then(d => (DATA = d)));
+  }
+  const rankOf = sub => { for (let i = 4; i >= 2; i--) if (sub.includes(RANKS[i]) || (i === 4 && sub.includes('Master'))) return i; return 0 };
+  function nextRank(cap) { return cap <= 75 ? 2 : cap <= 150 ? 3 : cap <= 225 ? 4 : 0 }
+  const INFO = { 1: [1, 5, 75], 2: [50, 10, 150], 3: [125, 20, 225], 4: [200, 35, 300] };
+  function fill(el) {
+    const p = el.dataset.p, cur = +el.dataset.cur || 0, cap = +el.dataset.cap || 75;
+    const list = DATA.filter(t => t.p === p).sort((a, b) => ((CAPITAL[a.zn] ?? 9) - (CAPITAL[b.zn] ?? 9)) || a.zn.localeCompare(b.zn));
+    if (!list.length) { el.innerHTML = `<h3>📍 Where to train ${esc(p)}</h3><p class="note">No Alliance trainer spots in the data yet. Ask a city guard: they can mark trainers on your map.</p>`; return }
+    const need = nextRank(cap), craft = CRAFT.includes(p);
+    let lvl = 0; try { lvl = (typeof ARM !== 'undefined' && ARM.level) || 0 } catch (e) { }
+    const have = need ? need - 1 : 4;
+    const sel = +(el.dataset.sel || 0);
+    const [sk, lv, cp] = INFO[sel || have];
+    const ready = sel === need && cur >= sk && (!lvl || lvl >= lv);
+    const chips = `<button type="button" class="rk${sel === 0 ? ' on' : ''}" data-rk="0">All trainers<small>every rank</small></button>` + [1, 2, 3, 4].map(r => `<button type="button" class="rk${r === sel ? ' on' : ''}" data-rk="${r}">${r === have ? '★ ' : ''}${RANKS[r]}${r === have ? ' · you' : r === need ? ' · next' : ''}<small>${r === 1 ? 'skill 1–75' : 'skill ' + INFO[r - 1][2] + '→' + INFO[r][2]}</small></button>`).join('');
+    let nx = (sel === have || sel === 0) ? `★ <b>You're ${RANKS[have]}</b> (${cur}/${cap} skill).` + (need ? (cur >= INFO[need][0] && (!lvl || lvl >= INFO[need][1]) ? ` <b>You can train ${RANKS[need]} now</b>, which lets you go up to ${INFO[need][2]}.` : ` Next is ${RANKS[need]} at skill ${INFO[need][0]} and level ${INFO[need][1]}.`) + ` <button type="button" class="go" data-rk="${need}">Show ${RANKS[need]} trainers</button>` : ' That is the top rank.') : `<b>${RANKS[sel]}</b>: learn it at ${sel === 1 ? 'level 5 (no skill needed)' : 'skill ' + sk + ' and level ' + lv}. It lets you go up to ${cp} skill.`;
+    if (sel === have || sel === 0) { } else if (ready) nx += ` <b>You can train it now</b> (you're at ${cur} skill${lvl ? ', level ' + lvl : ''}).`;
+    else if (sel < have) nx += ` You already have this rank.`;
+    else if (sel === need) nx += ` You're at ${cur} skill${lvl ? ', level ' + lvl : ''}.`;
+    if (!craft) nx += ` ${esc(p)} trainers don't list their highest rank, so all of them are shown: city trainers (Ironforge, Stormwind, Darnassus) teach every rank; if a small-town trainer doesn't offer yours, use a city one.`;
+    if (sel === 4 && ['Cooking', 'Fishing', 'First Aid'].includes(p)) nx += ` Artisan ${esc(p)} is unlocked by a quest, not just a trainer: ask the trainer or check Wowhead.`;
+    const teaches = t => !craft || sel === 0 ? true : rankOf(t.sub) >= sel || (sel === 1 && rankOf(t.sub) >= 2);
+    const rows = list.filter(teaches);
+    const li = t => `<li><span><b>${esc(t.n)}</b><small>${esc(t.sub)} · ${esc(t.zn)} ${Math.round(t.x)}, ${Math.round(t.y)}</small></span><button type="button" data-tr="${DATA.indexOf(t)}">📍 Map</button></li>`;
+    const top = rows, rest = [];
+    el.innerHTML = `<h3>📍 Where to train ${esc(p)}</h3><div class="rks">${chips}</div><p class="nx">${nx}</p>${rows.length ? `<ul>${top.map(li).join('')}</ul>${rest.length ? `<ul class="rest" style="display:none;margin-top:6px">${rest.map(li).join('')}</ul><button type="button" class="more">Show ${rest.length} more trainers</button>` : ''}` : '<p class="note">No Alliance trainer for this rank in the data.</p>'}<p class="note" style="margin:8px 0 0">Trainer spots from QuestieDB (WoW Forever data). Maps from Wowhead.</p>`;
+  }
+  function popup(t) {
+    const m = document.createElement('div'); m.className = 'trm';
+    m.innerHTML = `<div class="box" role="dialog" aria-label="${esc(t.n)} on the map"><div class="hd"><div><b>${esc(t.n)}</b> · ${esc(t.sub)}<br><span class="note">${esc(t.zn)} at ${t.x.toFixed(1)}, ${t.y.toFixed(1)} · <a href="https://www.wowhead.com/forever/npc=${t.id}" target="_blank" rel="noopener">Wowhead</a></span></div><button type="button">Close</button></div><div class="mp"><img src="${MAP(t.z)}" alt="Map of ${esc(t.zn)}"><span class="pin" style="left:${t.x}%;top:${t.y}%">📍</span></div></div>`;
+    const close = () => { m.remove(); removeEventListener('keydown', key) };
+    const key = e => { if (e.key === 'Escape') close() };
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('.hd button')) close() });
+    addEventListener('keydown', key);
+    document.body.appendChild(m);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.trn [data-tr]'); if (b && DATA) { popup(DATA[+b.dataset.tr]); return }
+    const rk = e.target.closest('.trn [data-rk]'); if (rk && DATA) { const el = rk.closest('.trn'); el.dataset.sel = rk.dataset.rk; fill(el); return }
+    const mo = e.target.closest('.trn .more'); if (mo) { const r = mo.parentElement.querySelector('.rest'); const open = r.style.display === 'none'; r.style.display = open ? '' : 'none'; mo.textContent = open ? 'Show fewer' : 'Show ' + r.children.length + ' more trainers' }
+  });
+  const obs = new MutationObserver(() => { const els = document.querySelectorAll('.trn:not([data-done])'); if (!els.length) return; load().then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) });
+  function start() { if (!document.getElementById('trn-css')) { const s = document.createElement('style'); s.id = 'trn-css'; s.textContent = CSS; document.head.appendChild(s) } obs.observe(document.body, { childList: true, subtree: true }); obs.takeRecords(); const els = document.querySelectorAll('.trn:not([data-done])'); if (els.length) load().then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) }
+  window.trainerBox = (p, P) => `<div class="trn" data-p="${esc(p)}" data-cur="${P && P.cur || 0}" data-cap="${P && P.cap || 75}"><h3>📍 Where to train ${esc(p)}</h3><p class="note">Loading trainers…</p></div>`;
+  if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+})();
