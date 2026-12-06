@@ -46,7 +46,7 @@
 .qg .li{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:4px;filter:drop-shadow(0 0 1px #000)}
 .qg .mtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.qg .mtabs button{border:1px solid var(--line,#ccd);background:var(--panel,#fff);color:inherit;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}.qg .mtabs button.on{background:#173d73;color:#fff}
 .qg .ex{font-size:13px;opacity:.85;display:block;margin-top:2px}
-.qg .chainl{margin:14px 0 0;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px}.qg .chainl h4{margin:0 0 6px;font-size:15px}.qg .chainl ol{margin:0;padding-left:22px}.qg .chainl li{margin:3px 0}.qg .chainl li.cur{font-weight:800;background:rgba(240,194,90,.25);border-radius:4px;padding:0 4px}.qg .chainl a{cursor:pointer;text-decoration:underline}
+.qg .chainl{margin:0 0 12px;padding:10px 12px;border:2px solid #d4a20b;border-radius:10px;background:rgba(240,194,90,.10)}.qg .chb,.qg .chl{background:#fff1c9;color:#7a5200;border-radius:5px;padding:1px 7px;font-weight:700}.qg .chl{font-size:11.5px;margin-left:6px;white-space:nowrap}.qg .chainl h4{margin:0 0 6px;font-size:15px}.qg .chainl ol{margin:0;padding-left:22px}.qg .chainl li{margin:3px 0}.qg .chainl li.cur{font-weight:800;background:rgba(240,194,90,.25);border-radius:4px;padding:0 4px}.qg .chainl a{cursor:pointer;text-decoration:underline}
 .qg .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:8px 0}
 .qg .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 2px #000;margin-right:5px;vertical-align:-1px}
 .qg .chain{font-size:14px;margin-top:10px}
@@ -100,6 +100,15 @@
     return esc(w.n) + (z || p ? ' <span class="note">(' + [z, p ? p[0].toFixed(0) + ', ' + p[1].toFixed(0) : ''].filter(Boolean).join(' ') + ')</span>' : '');
   }
 
+
+  // Chain info for other tabs (the dungeon guide): resolves to id => {first, pos, len} or null.
+  window.questChains = () => load().then(D => { const Q = D.q, ids = Object.keys(Q); return i => {
+    i = String(i); if (!Q[i]) return null;
+    const first = x => { let c = String(x), g = 0; while (g++ < 20) { const p = (Q[c].pre || []).map(String).find(y => Q[y]); if (!p) break; c = p } return c };
+    const nextOf = x => { const q = Q[x]; if (q.next && Q[q.next]) return String(q.next); return ids.find(y => (Q[y].pre || []).map(String).includes(String(x))) || null };
+    const out = [first(i)]; let g = 0; while (g++ < 20) { const n = nextOf(out[out.length - 1]); if (!n || out.includes(n)) break; out.push(n) }
+    if (!out.includes(i) || out.length < 2) return null; return { first: out[0], pos: out.indexOf(i) + 1, len: out.length, ids: out } } });
+
   window.questTab = function (root, opt) {
     opt = opt || {};
     const K = 'q' + (opt.key || '');
@@ -147,7 +156,7 @@
         store(K + 'sel', sel);
         const listHTML = r.length ? r.map(i => {
           const q = Q[i];
-          return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${(search || mode !== 'zone' || !zone) && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
+          return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${(search || mode !== 'zone' || !zone) && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${(c => c.length > 1 ? '<span class="chl" title="Part of a quest chain">⛓ ' + (c.indexOf(String(i)) + 1) + '/' + c.length + '</span>' : '')(chainOf(i))}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
         }).join('') : `<div class="empty">${mode === 'class' && !search ? (opt.cls === 'Shaman' ? 'Alliance Shaman class quests are not in the quest database yet. Check with your class trainer, or search Wowhead.' : 'No ' + esc(opt.cls) + ' class quests in levels 10–40.') : 'No quests match.'}</div>`;
         root.querySelector('.list').innerHTML = listHTML;
         root.querySelector('.det').innerHTML = detail(sel);
@@ -224,14 +233,14 @@
         const cap = v ? (v.f === 'start' ? `Pick up from <b>${esc(st.n)}</b> (yellow !), ${esc(zn(v.z))}.` : v.f === 'end' ? `Hand in to <b>${esc(en.n)}</b> (yellow ?), ${esc(zn(v.z))}.` : `Where to go in ${esc(zn(v.z))}: the icons show the mobs and objects you need.`) + route(v.z) : '';
         const chain = chainOf(i);
         return `<div class="qh"><h3>${qname(i)}</h3><a class="wh" href="${WH}quest=${i}" target="_blank" rel="noopener">Open on Wowhead (comments) →</a></div>
-<div class="meta"><span>Quest level <b class="${colour(q.l, pl)}">${q.l}</b></span><span>Pick up from level <b>${q.r || q.l}</b></span>${(RW[i] && RW[i].xp) || q.xp ? `<span><b>${((RW[i] && RW[i].xp) || q.xp).toLocaleString()}</b> XP</span>` : ''}${q.z && Z[q.z] ? `<span>${esc(Z[q.z])}</span>` : ''}${q.cat ? `<span>${esc(q.cat)} quest</span>` : ''}${chain.length > 1 ? `<span>Step ${chain.indexOf(String(i)) + 1} of a ${chain.length}-quest chain</span>` : ''}${q.rep ? '<span>Repeatable</span>' : ''}</div>
+<div class="meta"><span>Quest level <b class="${colour(q.l, pl)}">${q.l}</b></span><span>Pick up from level <b>${q.r || q.l}</b></span>${(RW[i] && RW[i].xp) || q.xp ? `<span><b>${((RW[i] && RW[i].xp) || q.xp).toLocaleString()}</b> XP</span>` : ''}${q.z && Z[q.z] ? `<span>${esc(Z[q.z])}</span>` : ''}${q.cat ? `<span>${esc(q.cat)} quest</span>` : ''}${chain.length > 1 ? `<span class="chb">⛓ Chain quest: step ${chain.indexOf(String(i)) + 1} of ${chain.length}</span>` : ''}${q.rep ? '<span>Repeatable</span>' : ''}</div>
+${chain.length > 1 ? `<div class="chainl"><h4>⛓ Quest chain: this is step ${chain.indexOf(String(i)) + 1} of ${chain.length}</h4><p class="note" style="margin:0 0 6px">Do these in order. Click any step to open it.</p><ol>${chain.map(x => `<li class="${x === String(i) ? 'cur' : ''}">${x === String(i) ? qname(x) + ' ◀ you are here' : `<a data-go="${x}">${qname(x)}</a>`} <span class="note">level ${Q[x].l}${Q[x].z && Z[Q[x].z] && Q[x].z != q.z ? ', ' + esc(Z[Q[x].z]) : ''}</span></li>`).join('')}</ol></div>` : ''}
 ${q.txt ? `<div class="sum">${esc(q.txt)}</div>` : ''}
 ${rewards(i)}
 ${q.tip && q.tip.length ? `<div class="hu"><b>Heads up</b><ul>${q.tip.map(t => `<li>${linkQ(esc(t), q)}</li>`).join('')}</ul><span class="note">From ${q.tsrc ? `<a href="${q.tsrc[1]}" target="_blank" rel="noopener">${esc(q.tsrc[0])}</a>` : `<a href="https://warcraft.wiki.gg/wiki/${encodeURIComponent((q.n || '').replace(/ /g, '_'))}" target="_blank" rel="noopener">Warcraft Wiki</a> (CC BY-SA)`}</span></div>` : ''}
 <ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>
 ${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="${n === mz ? 'on' : ''}">${esc(x.l)}</button>`).join('')}</div><p class="note" style="margin:4px 0">${cap}</p><div class="map" title="Click to enlarge"><img src="${MAP(v.z)}" alt="Map of ${esc(zn(v.z))}" loading="lazy">${icons}<span class="zh">Click to enlarge</span></div>
 <div class="legend"><span><span class="li">${SVG.start}</span>Start</span><span><span class="li">${SVG.end}</span>Hand in</span><span><span class="li">${SVG.kill}</span>Kill</span><span><span class="li">${SVG.loot}</span>Loot</span><span><span class="li">${SVG.use}</span>Click or use</span></div>` : ''}
-${chain.length > 1 ? `<div class="chainl"><h4>The whole chain (${chain.length} quests)</h4><ol>${chain.map(x => `<li class="${x === String(i) ? 'cur' : ''}">${x === String(i) ? qname(x) + ' (you are here)' : `<a data-go="${x}">${qname(x)}</a>`} <span class="note">level ${Q[x].l}${Q[x].z && Z[Q[x].z] && Q[x].z != q.z ? ', ' + esc(Z[Q[x].z]) : ''}</span></li>`).join('')}</ol></div>` : ''}
 `;
       }
 

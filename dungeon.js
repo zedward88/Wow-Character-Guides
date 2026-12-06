@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '8';
+  const DV = '9';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -40,6 +40,7 @@
 .dgg .itip .t-POOR{color:#9d9d9d}.dgg .itip .t-COMMON{color:#fff}.dgg .itip .t-UNCOMMON{color:#1eff00}.dgg .itip .t-RARE{color:#4aa3ff}.dgg .itip .t-EPIC{color:#c66bff}
 .dgg .tag.hi{background:#fde2e2;color:#8a1c1c}.dgg details.sh{margin-top:6px;font-size:13px}.dgg details.sh summary{cursor:pointer;color:var(--mute,#667)}
 .dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}
+.dgg .tag.chq{background:#fff1c9;color:#7a5200}
 .dgg .zh{position:absolute;left:8px;bottom:6px;z-index:7;font:12px/1.2 system-ui,sans-serif;color:#d8c9a3;background:rgba(20,17,12,.75);padding:3px 7px;border-radius:6px;pointer-events:none}
 .dgg .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute,#667);margin:8px 0 2px;align-items:center}.dgg .key i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #ffd100;background:#8b1a1a;vertical-align:-4px;margin-right:5px;box-sizing:border-box}.dgg .key i.o{background:#4a4a4a;border-color:#c9c9c9}
 .dgg .wings{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line,#ccd)}.dgg .wings b{font-size:13px;margin-right:6px}
@@ -176,12 +177,13 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
 <p class="ro"><b>Numbers = run order.</b> ${d.forever ? 'This is the order early WoW Forever guides go through the dungeon (not confirmed in game yet).' : 'This is the order most dungeon guides go through it: start at 1 and work up. Gray ones are optional.'}</p><ol class="bl">${bosses.map(b => `<li data-b="${b.i}" class="${b.opt ? 'opt' : ''}"><span class="n">${b.i}</span><div><div class="bn">${b.id ? `<a href="${WH}npc=${b.id}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}${b.lv ? `<span class="lvl">level ${b.lv[0]}${b.lv[1] && b.lv[1] !== b.lv[0] ? '–' + b.lv[1] : ''}</span>` : ''}${b.opt ? '<span class="tag out">Optional</span>' : ''}${b.mv ? `<span class="tag wd">${{ w: 'Wanders', r: 'Rare', e: 'Event' }[b.mv[0]]}</span>` : ''}${pinned.length && !b.xy ? '<span class="tag out" title="No fixed spot on the map">Not on map</span>' : ''}</div><div class="tp">${esc(b.tip)}</div>${b.mv ? `<div class="mv">${b.mv[0] === 'w' ? '↻ ' : ''}${esc(b.mv[1])}</div>` : ''}</div></li>`).join('')}</ol>
 <p class="sub" style="margin-top:8px">${pinned.length ? `${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></section>
 <section class="ds sp" data-sp="loot"><h3>Loot by boss</h3><div class="lootb"><p class="sub">Loading the loot…</p></div></section>
-<section class="ds sp" data-sp="qst"><h3>Quests for this dungeon</h3><p class="sub">Grab the "before you go" ones first, so you finish them in one run. Tap a quest name for the details.${hid ? ` ${hid} quest${hid > 1 ? 's' : ''} for other classes hidden.` : ''}</p>${qhtml}</section></div>`;
+<section class="ds sp" data-sp="qst"><h3>Quests for this dungeon</h3><p class="sub">Grab the "before you go" ones first, so you finish them in one run. Tap a quest name for the details. ⛓ marks a quest chain: tapping it opens step 1, with the whole chain listed at the top.${hid ? ` ${hid} quest${hid > 1 ? 's' : ''} for other classes hidden.` : ''}</p>${qhtml}</section></div>`;
 
         const subKey = key + '_sub';
         const showSub = t => { body.querySelectorAll('.stabs button').forEach(b => b.classList.toggle('on', b.dataset.st === t)); body.querySelectorAll('.sp').forEach(x => x.classList.toggle('on', x.dataset.sp === t)); store(subKey, t); if (t === 'loot') lootTab(body.querySelector('.lootb'), d, J, opt.gear); if (t === 'map' && window.dispatchEvent) setTimeout(() => window.dispatchEvent(new Event('resize')), 0) };
         body.querySelector('.stabs').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) showSub(b.dataset.st) });
         showSub(['map', 'loot', 'qst'].includes(store(subKey)) ? store(subKey) : 'map');
+        if (window.questChains) window.questChains().then(CH => { body.querySelectorAll('.q[data-qr]').forEach(row => { const c = CH(row.dataset.qr); if (!c) return; const nm = row.querySelector('.qn'); if (nm && c.pos > 1) nm.dataset.first = c.first; const t = document.createElement('span'); t.className = 'tag chq'; t.title = c.pos > 1 ? 'Clicking opens step 1 of the chain' : 'First quest of a chain'; t.textContent = '⛓ Chain quest: step ' + c.pos + ' of ' + c.len; (nm || row.querySelector('a')).after(t) }) }).catch(() => {});
         // entrance map
         const eb = body.querySelector('.entbox');
         const eBtn = body.querySelector('[data-ent]');
@@ -257,7 +259,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
         const gz = e.target.closest('[data-gz]');
         if (gz) { const row = gz.closest('.q'); const nx = row.nextElementSibling; if (nx && nx.classList.contains('emap')) { nx.remove(); return } row.insertAdjacentHTML('afterend', zmap(gz.dataset.gz, +gz.dataset.gx, +gz.dataset.gy, gz.dataset.gn)); return }
         const a = e.target.closest('.qn[data-q]'); if (!a) return;
-        const id = a.dataset.q, host = a.closest('.q'); const open = body.querySelector('.dqp'); const same = open && open.dataset.q === id; if (open) open.remove(); if (same) return;
+        const id = a.dataset.first || a.dataset.q, host = a.closest('.q'); const open = body.querySelector('.dqp'); const same = open && open.dataset.q === id; if (open) open.remove(); if (same) return;
         const box = document.createElement('div'); box.className = 'dqp'; box.dataset.q = id;
         box.innerHTML = '<div class="dqph"><b>Quest details</b><button type="button" class="bt">Close</button></div><div class="dqpb"></div>'; host.after(box);
         box.querySelector('.dqph button').addEventListener('click', () => box.remove());
