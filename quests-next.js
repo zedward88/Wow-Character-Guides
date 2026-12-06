@@ -261,10 +261,10 @@ ${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="$
         dd.innerHTML = (s ? '' : '<button data-z=""><span>All zones near your level</span><span class="n"></span></button>') + m.map(z => `<button data-z="${z}"><span>${esc(Z[z])}</span><span class="n">${zc[z]}</span></button>`).join('') || '<div class="empty">No zone</div>';
         dd.style.display = 'block';
       }
-      zi.addEventListener('focus', () => { zi.select(); showDD() });
+      zi.addEventListener('focus', () => { zi.value = ''; zi.placeholder = zone ? 'Pick a zone (was ' + (Z[zone] || '') + ')' : 'All zones near your level'; showDD() });
       zi.addEventListener('input', showDD);
       zi.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = dd.querySelector('button'); if (b) b.click() } if (e.key === 'Escape') dd.style.display = 'none' });
-      zi.addEventListener('blur', () => setTimeout(() => { dd.style.display = 'none'; if (!zi.value.trim() && zone) { zone = ''; mode = 'zone'; sel = ''; draw() } if (mode === 'zone') zi.value = Z[zone] || '' }, 150));
+      zi.addEventListener('blur', () => setTimeout(() => { dd.style.display = 'none'; zi.placeholder = 'All zones near your level'; if (mode === 'zone') zi.value = Z[zone] || '' }, 150));
       dd.addEventListener('mousedown', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); zone = b.dataset.z; mode = 'zone'; search = ''; fi.value = ''; sel = ''; dd.style.display = 'none'; zi.blur(); draw() });
       const openQ = id => { if (!Q[id]) return; search = Q[id].n || ''; fi.value = search; sel = String(id); mz = null; draw(); root.scrollIntoView({ behavior: 'smooth', block: 'start' }) };
       if (opt.single) { root.classList.add('qsingle'); search = Q[opt.single] ? Q[opt.single].n : ''; fi.value = search; sel = String(opt.single); mz = null; draw() }

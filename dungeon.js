@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '14';
+  const DV = '15';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -41,7 +41,7 @@
 .dgg .itip{position:fixed;z-index:50;width:290px;background:rgba(10,12,30,.96);border:1px solid #8a8fa8;border-radius:6px;padding:8px 10px;color:#fff;font:13px/1.4 system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.6)}.dgg .itip .tn{font-size:15px;font-weight:700}.dgg .itip .r{display:flex;justify-content:space-between}.dgg .itip .g{color:#1eff00}.dgg .itip .y{color:#ffd100}.dgg .itip .dim{color:#bbb}
 .dgg .itip .t-POOR{color:#9d9d9d}.dgg .itip .t-COMMON{color:#fff}.dgg .itip .t-UNCOMMON{color:#1eff00}.dgg .itip .t-RARE{color:#4aa3ff}.dgg .itip .t-EPIC{color:#c66bff}
 .dgg .tag.hi{background:#fde2e2;color:#8a1c1c}.dgg details.sh{margin-top:6px;font-size:13px}.dgg details.sh summary{cursor:pointer;color:var(--mute,#667)}
-.dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.up{background:#ffe8cc;color:#8a4b00}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}
+.dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.up{background:#ffe8cc;color:#8a4b00}.dgg .bis{white-space:normal;line-height:1.3}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}
 .dgg .tag.chq{background:#fff1c9;color:#7a5200}
 .dgg .zh{position:absolute;left:8px;bottom:6px;z-index:7;font:12px/1.2 system-ui,sans-serif;color:#d8c9a3;background:rgba(20,17,12,.75);padding:3px 7px;border-radius:6px;pointer-events:none}
 .dgg .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute,#667);margin:8px 0 2px;align-items:center}.dgg .key i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #ffd100;background:#8b1a1a;vertical-align:-4px;margin-right:5px;box-sizing:border-box}.dgg .key i.o{background:#4a4a4a;border-color:#c9c9c9}
@@ -104,6 +104,23 @@
     if (sl === 'Shield') return it.slot === 'Held In Off-hand' ? S.off.includes('Held In Off-hand') : (t === 'Shield' || t === 'Shields') ? S.off.includes('Shield') : false;
     if (sl === 'Ranged') return !!S.ranged && S.ranged.includes(t);
     return true };
+  // Who an item IS good for (shown with "Not for <spec>", so people learn what each piece is meant for).
+  const goodFor = it => {
+    const txt = (it.stats || []).join(' ') + ' ' + (it.spells || []).join(' '), has = k => new RegExp(k, 'i').test(txt);
+    const caster = has('Intellect|Spirit|spell|healing|mana'), agi = has('Agility'), str = has('Strength'), t = it.type || '', sl = it.slot || '';
+    if (t === 'Cloth') return caster ? 'Mages, Priests and Warlocks' : 'cloth wearers (Mages, Priests, Warlocks)';
+    if (t === 'Leather') return caster ? 'Druids, and Shamans before 40' : agi || str ? 'Rogues, Feral Druids, and Hunters before 40' : 'leather wearers (Rogues, Druids)';
+    if (t === 'Mail') return caster ? 'Shamans after 40 and healing Paladins' : agi ? 'Hunters after 40' : 'Warriors and Paladins before 40';
+    if (t === 'Plate') return 'Warriors and Paladins after 40';
+    if (t === 'Wand' || sl === 'Held In Off-hand') return 'Mages, Priests and Warlocks';
+    if (/Bow|Gun|Crossbow/.test(t)) return 'Hunters';
+    if (t === 'Staff') return caster ? 'casters: Mages, Priests, Druids, Shamans' : 'Druids and Hunters';
+    if (sl === 'Two-Hand') return caster ? 'casters and healers' : 'Arms and Fury Warriors, Retribution Paladins, Enhancement Shamans' + (agi ? ', Hunters' : '');
+    if (t === 'Dagger') return caster ? 'Mages, Priests and Warlocks' : 'Rogues';
+    if (t === 'Fist Weapon') return 'Rogues and Enhancement Shamans';
+    if (t === 'Shield' || t === 'Shields') return caster ? 'Shamans and healing Paladins' : 'tanks: Protection Warriors and Paladins';
+    return caster ? 'casters and healers' : agi ? 'Rogues and Hunters' : str ? 'melee fighters' : '';
+  };
   const tup = it => [it.n, 0, it.slot, it.type, [it.armor, it.dps ? (/\(/.test(it.dps) ? it.dps : '(' + it.dps + ')') : ''].filter(Boolean).join(', '), it.stats || [], it.spells || [], it.rl || 0];
   const bisMaker = (G, L) => {
     if (!G || !G.gsc) return null; const cls = String(G.cls || '').toLowerCase(); const cache = {};
@@ -111,11 +128,11 @@
     for (const it of Object.values(L.items)) { const sl = SLOTMAP[it.slot]; if (sl) pool.push({ sl, lv: it.rl || 0, t: tup(it), type: it.type, inv: it.slot }) }
     const best = (sl, lvl) => { const k = sl + '|' + lvl; if (k in cache) return cache[k]; let b = 0; for (const p of pool) if (p.sl === sl && p.lv <= lvl && canUse(cls, lvl, p.inv, p.type) && isTarget(cls, lvl, { slot: p.inv, type: p.type })) b = Math.max(b, G.gsc(p.t, sl)); return cache[k] = b };
     const eqBest = sl => Math.max(0, ...(G.eq || []).filter(e => e[0] === sl).map(e => G.gsc(e[1], sl)));
-    return (it, pl) => { const sl = SLOTMAP[it.slot]; if (!sl) return null; const lvl = Math.max(pl || 0, it.rl || 0); const spec = (SPEC[cls] || {}).name || 'your spec'; if (!canUse(cls, lvl, it.slot, it.type)) return { no: 1 }; const sc = G.gsc(tup(it), sl); if (!sc) return { zero: 1, spec };
-      if (!isTarget(cls, lvl, it)) return { off: 1, spec };
+    return (it, pl) => { const sl = SLOTMAP[it.slot]; if (!sl) return null; const lvl = Math.max(pl || 0, it.rl || 0); const spec = (SPEC[cls] || {}).name || 'your spec'; if (!canUse(cls, lvl, it.slot, it.type)) return { no: 1 }; const sc = G.gsc(tup(it), sl); if (!sc) return { zero: 1, spec, it };
+      if (!isTarget(cls, lvl, it)) return { off: 1, spec, gf: goodFor(it) };
       const b = Math.max(best(sl, lvl), sc); return { pct: Math.round(sc / b * 100), at: lvl, above: (it.rl || 0) > (pl || 0) } };
   };
-  const bisTag = r => !r ? '' : r.no ? '<span class="bis no">Your class can\'t use</span>' : r.zero ? `<span class="bis no">Not worth it for ${r.spec}</span>` : r.off ? `<span class="bis no" title="Wrong kind of item for ${r.spec}: wrong armor type or weapon style">Not for ${r.spec}</span>` : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
+  const bisTag = r => !r ? '' : r.no ? '<span class="bis no">Your class can\'t use</span>' : r.zero ? `<span class="bis no">Not worth it for ${r.spec}${goodFor(r.it || {}) ? ' · good for ' + goodFor(r.it) : ''}</span>` : r.off ? `<span class="bis no" title="Wrong kind of item for ${r.spec}: wrong armor type or weapon style">Not for ${r.spec}${r.gf ? ` · good for ${r.gf}` : ''}</span>` : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
   const DEFICON = it => { const t = it.type || '', sl = it.slot || '', c = it.cls || '';
     if (c === 'Recipe') return 'inv_scroll_03'; if (/Gem/.test(c + t)) return 'inv_misc_gem_01'; if (c === 'Quest') return 'inv_misc_note_01'; if (c === 'Key') return 'inv_misc_key_03'; if (/Bag|Container/.test(c + sl)) return 'inv_misc_bag_07';
     const W = { Sword: 'inv_sword_04', Axe: 'inv_axe_01', Mace: 'inv_mace_01', Dagger: 'inv_weapon_shortblade_01', Staff: 'inv_staff_01', Polearm: 'inv_spear_01', Bow: 'inv_weapon_bow_01', Gun: 'inv_weapon_rifle_01', Crossbow: 'inv_weapon_crossbow_01', Wand: 'inv_wand_01', Shield: 'inv_shield_01', 'Fist Weapon': 'inv_gauntlets_04', Thrown: 'inv_throwingknife_01' }; if (W[t]) return W[t];
@@ -195,7 +212,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
 <section class="ds sp" data-sp="map"><h3>Map and bosses</h3><div class="fl chips"></div><div class="mbox"><div class="nomap">Loading the map…</div></div>
 <div class="key"><span><i></i>Main boss</span><span><i class="o"></i>Optional boss (rare, or off the main path)</span><span><i style="outline:2px dashed #7fd0ff;outline-offset:1px"></i>Moves around</span><span><i style="background:#2e7d32;border-color:#c8f7c5"></i>Entrance: where you zone in</span><span>Click a spot on the map to zoom in there. Hover a number for the boss fight tips.</span></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}
 <p class="ro"><b>Numbers = run order.</b> ${d.forever ? 'This is the order early WoW Forever guides go through the dungeon (not confirmed in game yet).' : 'This is the order most dungeon guides go through it: start at 1 and work up. Gray ones are optional.'}</p><ol class="bl">${bosses.map(b => `<li data-b="${b.i}" class="${b.opt ? 'opt' : ''}"><span class="n">${b.i}</span><div><div class="bn">${b.id ? `<a href="${WH}npc=${b.id}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}${b.lv ? `<span class="lvl">level ${b.lv[0]}${b.lv[1] && b.lv[1] !== b.lv[0] ? '–' + b.lv[1] : ''}</span>` : ''}${b.opt ? '<span class="tag out">Optional</span>' : ''}${b.mv ? `<span class="tag wd">${{ w: 'Wanders', r: 'Rare', e: 'Event' }[b.mv[0]]}</span>` : ''}${pinned.length && !b.xy ? '<span class="tag out" title="No fixed spot on the map">Not on map</span>' : ''}</div><div class="tp">${esc(b.tip)}</div>${b.mv ? `<div class="mv">${b.mv[0] === 'w' ? '↻ ' : ''}${esc(b.mv[1])}</div>` : ''}</div></li>`).join('')}</ol>
-<p class="sub" style="margin-top:8px">${d.fl && d.fl.length ? 'Map drawn from the Dungeon Codex add-on\'s floor plans (GPL-2.0), so boss spots and the entrance are exact. Pick a floor above the map; the numbers on each button are the bosses on that floor.' : pinned.length ? `${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></section>
+<p class="sub" style="margin-top:8px">${d.fl && d.fl.length ? `${esc(J.pinsrc || '')}. Spots use the game's own map coordinates.${d.fl.length > 1 ? ' Pick a floor above the map; the numbers on each button are the bosses on that floor.' : ''}` : pinned.length ? `${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></section>
 <section class="ds sp" data-sp="loot"><h3>Loot by boss</h3><div class="lootb"><p class="sub">Loading the loot…</p></div></section>
 <section class="ds sp" data-sp="qst"><h3>Quests for this dungeon</h3><p class="sub">Each line shows where you pick the quest up and its level. Grab the "before you go" ones first, so you finish them in one run. Tap 📍 Map to see the spot, or the quest name for the full details. ⛓ marks a quest chain: tapping it opens step 1, with the whole chain listed at the top.${hid ? ` ${hid} quest${hid > 1 ? 's' : ''} for other classes hidden.` : ''}</p>${qhtml}</section></div>`;
 
@@ -222,7 +239,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
         const mbox = body.querySelector('.mbox'), fl = body.querySelector('.fl');
         const nrm = x => String(x).toLowerCase().replace(/[^a-z0-9]/g, '');
         if (d.fl && d.fl.length) bosses.forEach(b => { b.xy = null; d.fl.some((f, i) => { const k = Object.keys(f.pins).find(n => nrm(n) === nrm(b.n) || nrm(b.n).includes(nrm(n)) || nrm(n).includes(nrm(b.n))); if (k) { b.xy = [f.pins[k][0], f.pins[k][1], i + 1]; return true } return false }) });
-        const cands = d.fl && d.fl.length ? d.fl.map((f, i) => { const on = bosses.filter(b => b.xy && b.xy[2] === i + 1).map(b => b.i); return { f: i + 1, src: BASE + f.src + '?v=' + DV, lab: f.lab + (d.fl.length > 1 && on.length ? ' · ' + on.join(', ') : ''), drawn: 1, ent: f.ent } }) : [{ f: 0, src: MAP(d.map || d.z), lab: 'Map' }].concat([1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ f: n, src: MAP((d.map || d.z) + '-' + n), lab: 'Level ' + n })));
+        const cands = d.fl && d.fl.length ? d.fl.map((f, i) => { const on = bosses.filter(b => b.xy && b.xy[2] === i + 1).map(b => b.i); return { f: i + 1, src: /^https?:/.test(f.src) ? f.src : BASE + f.src + '?v=' + DV, lab: f.lab + (d.fl.length > 1 && on.length ? ' · ' + on.join(', ') : ''), drawn: 1, ent: f.ent } }) : [{ f: 0, src: MAP(d.map || d.z), lab: 'Map' }].concat([1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ f: n, src: MAP((d.map || d.z) + '-' + n), lab: 'Level ' + n })));
         let floor = null, selB = null;
         const tipEl = document.createElement('div'); tipEl.className = 'dtip'; tipEl.style.display = 'none';
         const crop = d.fl && d.fl.length ? [0, 0, 100, 100] : (J.crops || {})[String(d.map || d.z)] || [0, 0, 100, 100];
