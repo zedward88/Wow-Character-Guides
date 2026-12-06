@@ -435,6 +435,10 @@ for d in DEF:
                 'entrance': entrance, 'entsrc': d.get('entsrc', 'QuestieDB'), 'how': d['how'], 'route': route,
                 'map': None if d.get('forever') else d['z'], 'bosses': bosses, 'quests': quests})
 
+MV = json.load(open(REPO + '/tools/boss_moves.json'))
+for o in out:
+    for ob in o['bosses']:
+        if ob['n'] in MV: ob['mv'] = MV[ob['n']]
 # wings of one dungeon share a picker chip with a wing sub-selector
 for o in out:
     if o['k'].startswith('sm'):

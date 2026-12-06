@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '3';
+  const DV = '4';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -29,6 +29,7 @@
 .dgg .zw{position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line,#ccd);background:#14110c;margin:0 auto;touch-action:none;cursor:grab;user-select:none}.dgg .zw.drag{cursor:grabbing}
 .dgg .zl{position:absolute;left:0;top:0;transform-origin:0 0;line-height:0}.dgg .zl img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
 .dgg .zc{position:absolute;right:8px;top:8px;z-index:7;display:flex;flex-direction:column;gap:4px}.dgg .zc button{width:30px;height:30px;border-radius:8px;border:1px solid #c9a24a;background:rgba(20,17,12,.88);color:#ffd56a;font:700 17px/1 system-ui,sans-serif;cursor:pointer;padding:0}.dgg .zc button:hover{background:#3a2c10}
+.dgg .bp.wd{outline:2px dashed #7fd0ff;outline-offset:2px}.dgg ol.bl .mv{font-size:13px;margin-top:2px;color:#2a6f97}.dgg .tag.wd{background:rgba(127,208,255,.25);color:#1b5c80}.dgg .ro{font-size:13px;margin:10px 0 4px;padding:6px 9px;border-left:3px solid #d4a20b;background:rgba(255,209,0,.08);border-radius:4px}
 .dgg .zh{position:absolute;left:8px;bottom:6px;z-index:7;font:12px/1.2 system-ui,sans-serif;color:#d8c9a3;background:rgba(20,17,12,.75);padding:3px 7px;border-radius:6px;pointer-events:none}
 .dgg .key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute,#667);margin:8px 0 2px;align-items:center}.dgg .key i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #ffd100;background:#8b1a1a;vertical-align:-4px;margin-right:5px;box-sizing:border-box}.dgg .key i.o{background:#4a4a4a;border-color:#c9c9c9}
 .dgg .wings{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line,#ccd)}.dgg .wings b{font-size:13px;margin-right:6px}
@@ -112,9 +113,9 @@
 ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button" class="bt" data-ent="1">📍 Entrance map</button></p>` : ''}
 <p><b>Getting there:</b> ${esc(d.how)}${d.route ? ' ' + esc(d.route) : ''}</p><div class="entbox"></div></section>
 <section class="ds"><h3>Map and bosses</h3><div class="fl chips"></div><div class="mbox"><div class="nomap">Loading the map…</div></div>
-<div class="key"><span><i></i>Main boss</span><span><i class="o"></i>Optional boss (rare, or off the main path)</span><span>Scroll, pinch or use + − to zoom. Drag to move around.</span></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}
-<ol class="bl">${bosses.map(b => `<li data-b="${b.i}" class="${b.opt ? 'opt' : ''}"><span class="n">${b.i}</span><div><div class="bn">${b.id ? `<a href="${WH}npc=${b.id}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}${b.lv ? `<span class="lvl">level ${b.lv[0]}${b.lv[1] && b.lv[1] !== b.lv[0] ? '–' + b.lv[1] : ''}</span>` : ''}${b.opt ? '<span class="tag out">Optional</span>' : ''}${pinned.length && !b.xy ? '<span class="tag out" title="No fixed spot: it wanders or only sometimes appears">Not on map</span>' : ''}</div><div class="tp">${esc(b.tip)}</div></div></li>`).join('')}</ol>
-<p class="sub" style="margin-top:8px">${d.forever ? 'New WoW Forever dungeon: boss order from early guides, not confirmed in game.' : 'Numbers follow the usual run order.'}${pinned.length ? ` ${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></section>
+<div class="key"><span><i></i>Main boss</span><span><i class="o"></i>Optional boss (rare, or off the main path)</span><span><i style="outline:2px dashed #7fd0ff;outline-offset:1px"></i>Moves around</span><span>Scroll, pinch or use + − to zoom. Drag to move around.</span></div>${edit ? '<textarea class="pe" readonly placeholder="Pin editor: pick a boss in the list, then click the map."></textarea>' : ''}
+<p class="ro"><b>Numbers = run order.</b> ${d.forever ? 'This is the order early WoW Forever guides go through the dungeon (not confirmed in game yet).' : 'This is the order most dungeon guides go through it: start at 1 and work up. Gray ones are optional.'}</p><ol class="bl">${bosses.map(b => `<li data-b="${b.i}" class="${b.opt ? 'opt' : ''}"><span class="n">${b.i}</span><div><div class="bn">${b.id ? `<a href="${WH}npc=${b.id}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}${b.lv ? `<span class="lvl">level ${b.lv[0]}${b.lv[1] && b.lv[1] !== b.lv[0] ? '–' + b.lv[1] : ''}</span>` : ''}${b.opt ? '<span class="tag out">Optional</span>' : ''}${b.mv ? `<span class="tag wd">${{ w: 'Wanders', r: 'Rare', e: 'Event' }[b.mv[0]]}</span>` : ''}${pinned.length && !b.xy ? '<span class="tag out" title="No fixed spot on the map">Not on map</span>' : ''}</div><div class="tp">${esc(b.tip)}</div>${b.mv ? `<div class="mv">${b.mv[0] === 'w' ? '↻ ' : ''}${esc(b.mv[1])}</div>` : ''}</div></li>`).join('')}</ol>
+<p class="sub" style="margin-top:8px">${pinned.length ? `${J.pinsrc ? esc(J.pinsrc) + '.' : ''} Spots are close, not exact.` : ' Boss spots are not marked on the map yet.'}</p></section>
 <section class="ds"><h3>Quests for this dungeon</h3><p class="sub">Grab the "before you go" ones first, so you finish them in one run. Tap a quest name for the details.${hid ? ` ${hid} quest${hid > 1 ? 's' : ''} for other classes hidden.` : ''}</p>${qhtml}</section></div>`;
 
         // entrance map
@@ -129,13 +130,13 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
         const tipEl = document.createElement('div'); tipEl.className = 'dtip'; tipEl.style.display = 'none';
         const crop = (J.crops || {})[String(d.map || d.z)] || [0, 0, 100, 100];
         let zv = null;
-        const placeTip = p => { const zw = mbox.querySelector('.zw'); if (!zw) return; const r = zw.getBoundingClientRect(), q = p.getBoundingClientRect(); const b = bosses[p.dataset.b - 1]; tipEl.innerHTML = `<b>${b.i}. ${esc(b.n)}</b><br>${esc(b.tip)}`; tipEl.style.left = (q.left + q.width / 2 - r.left) + 'px'; const top = q.top - r.top; tipEl.style.top = (top < 90 ? q.bottom - r.top : top) + 'px'; tipEl.style.transform = top < 90 ? 'translate(-50%,10px)' : ''; tipEl.style.display = 'block' };
+        const placeTip = p => { const zw = mbox.querySelector('.zw'); if (!zw) return; const r = zw.getBoundingClientRect(), q = p.getBoundingClientRect(); const b = bosses[p.dataset.b - 1]; tipEl.innerHTML = `<b>${b.i}. ${esc(b.n)}</b><br>${esc(b.tip)}${b.mv ? `<br><i>${esc(b.mv[1])}</i>` : ''}`; tipEl.style.left = (q.left + q.width / 2 - r.left) + 'px'; const top = q.top - r.top; tipEl.style.top = (top < 90 ? q.bottom - r.top : top) + 'px'; tipEl.style.transform = top < 90 ? 'translate(-50%,10px)' : ''; tipEl.style.display = 'block' };
         const showMap = c => {
           floor = c.f;
           fl.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.f === c.f));
           const pins = bosses.filter(b => b.xy && (b.xy[2] || 0) === c.f);
           const [x0, y0, x1, y1] = crop, cw = x1 - x0, ch = y1 - y0;
-          mbox.innerHTML = `<div class="zw"><div class="zl"><img src="${c.src}" alt="Map of ${esc(d.n)}">${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div><div class="zc"><button type="button" data-z="in" title="Zoom in">+</button><button type="button" data-z="out" title="Zoom out">−</button><button type="button" data-z="0" title="Show the whole dungeon">⤢</button></div></div>`;
+          mbox.innerHTML = `<div class="zw"><div class="zl"><img src="${c.src}" alt="Map of ${esc(d.n)}">${pins.map(b => `<button type="button" class="bp${b.opt ? ' opt' : ''}${b.mv && b.mv[0] === 'w' ? ' wd' : ''}" data-b="${b.i}" style="left:${b.xy[0]}%;top:${b.xy[1]}%" aria-label="${b.i}. ${esc(b.n)}">${b.i}</button>`).join('')}</div><div class="zc"><button type="button" data-z="in" title="Zoom in">+</button><button type="button" data-z="out" title="Zoom out">−</button><button type="button" data-z="0" title="Show the whole dungeon">⤢</button></div></div>`;
           const zw = mbox.querySelector('.zw'), zl = zw.querySelector('.zl'), img = zl.querySelector('img'); zw.appendChild(tipEl); tipEl.style.display = 'none';
           // fit the cropped area: the crop is cw% x ch% of the picture
           const fit = () => {
