@@ -1,0 +1,21 @@
+name: Quest rewards from Blizzard
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/quest_rewards.py
+        env:
+          BLIZZ_ID: ${{ secrets.BLIZZ_ID }}
+          BLIZZ_SECRET: ${{ secrets.BLIZZ_SECRET }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/quest_rewards.json
+          git commit -m "Quest rewards from Blizzard" || true
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
