@@ -1,9 +1,0 @@
-mb-leatherworking https://metabot.gg/en/wow-forever/professions/leatherworking
-mb-blacksmithing https://metabot.gg/en/wow-forever/professions/blacksmithing
-mb-tailoring https://metabot.gg/en/wow-forever/professions/tailoring
-mb-engineering https://metabot.gg/en/wow-forever/professions/engineering
-mb-alchemy https://metabot.gg/en/wow-forever/professions/alchemy
-mb-enchanting https://metabot.gg/en/wow-forever/professions/enchanting
-mb-cooking https://metabot.gg/en/wow-forever/professions/cooking
-mb-first-aid https://metabot.gg/en/wow-forever/professions/first-aid
-mb-mining https://metabot.gg/en/wow-forever/professions/mining
