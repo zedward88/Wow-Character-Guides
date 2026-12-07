@@ -56,9 +56,11 @@
   const ahOrVendor = (a, v) => a && a >= v * AHX;
   const netAH = (r, m) => r && r.ah && r.ah[1] >= 3 ? Math.round(r.ah[0] * (m || 1) * .95) : 0;
   const TAG = { ah: '<b class="toah">sell on the AH</b>', vn: '<b class="tovn">vendor it</b>', wr: '<b class="towr">wear one</b>', nx: '<b class="tonx">use it for your next crafts</b>' };
-  const isMid = r => r.n && /^(Light|Medium|Heavy|Thick|Rugged) Leather$|^Cured |Bar$|Grinding Stone$/.test(r.n);
+  const isMid = r => r.n && /^(Light|Medium|Heavy|Thick|Rugged) Leather$|^Cured |Bar$|Grinding Stone$|^Bolt of |Blasting Powder$|^Copper Tube$|^Bronze Tube$|^Handful of |Rod$/.test(r.n);
   const moveOf = r => ahOrVendor(netAH(r, r.m), (r.v || 0) * r.m) ? 'ah' : 'vn';
-  const marker = (r, you) => you ? `${TAG.wr} <span class="mt">extras:</span> ${TAG[moveOf(r)]}` : isMid(r) ? TAG.nx : TAG[moveOf(r)];
+  const USE = { Cooking: 'eat it', 'First Aid': 'use it', Alchemy: 'use it' };
+  let PNAME = '';
+  const marker = (r, you) => !r.i ? '<b class="tonx">enchant your gear (or a friend\'s)</b>' : (USE[PNAME] && moveOf(r) === 'vn') ? `<b class="tonx">${USE[PNAME]}</b> <span class="mt">or</span> ${TAG.vn}` : you ? `${TAG.wr} <span class="mt">extras:</span> ${TAG[moveOf(r)]}` : isMid(r) ? TAG.nx : TAG[moveOf(r)];
   const SRC = r => r.s === 'V' ? 'Pattern from a vendor' : r.s === 'P' ? 'Pattern from a drop, quest or reputation' : 'From the trainer';
   const details = (r, s, extra) => { const v = (r.v || 0) * r.m, a = netAH(r, r.m), p = profit(r), mv = moveOf(r);
     const matRow = ([i, c]) => { const k = (D.skin || {})[i]; const vb = (D.vend || {})[i]; const pr = PRICE(i);
@@ -66,13 +68,13 @@
     return `<div class="tn t-${['poor', 'common', 'uncommon', 'rare', 'epic'][r.q] || 'common'}">${esc(r.n)}${r.m > 1 ? ' <span class="dim">(makes ' + r.m + ')</span>' : ''}</div>
 <div class="dim">${SRC(r)} · learn at about ${r.l}${col(r, s) !== 'x' ? '' : ' · no points at ' + s}</div>
 <div class="sec">What it takes</div>${r.r.map(matRow).join('')}${extra || ''}
-<div class="sec">What it sells for</div><div class="r"><span>AH</span><span>${r.ah ? '~' + money(r.ah[0] * r.m) + ' <span class="dim">(' + r.ah[1] + ' listed)</span>' : 'none listed'}</span></div><div class="r"><span>Vendor</span><span>${money(v)}</span></div>
-<div class="sec">Best move</div><div>${isMid(r) ? 'Use it for your next crafts.' : mv === 'ah' ? 'Sell on the AH.' : a ? 'Vendor it (the AH doesn\'t pay enough more).' : 'Vendor it (none on the AH).'}</div>
+${r.i ? `<div class="sec">What it sells for</div><div class="r"><span>AH</span><span>${r.ah ? '~' + money(r.ah[0] * r.m) + ' <span class="dim">(' + r.ah[1] + ' listed)</span>' : 'none listed'}</span></div><div class="r"><span>Vendor</span><span>${money(v)}</span></div>` : ''}
+<div class="sec">Best move</div><div>${!r.i ? 'An enchant: put it on your gear or a friend\'s.' : isMid(r) ? 'Use it for your next crafts.' : mv === 'ah' ? 'Sell on the AH.' : a ? 'Vendor it (the AH doesn\'t pay enough more).' : 'Vendor it (none on the AH).'}</div>
 ${p != null && r.ah && r.ah[1] >= 2 ? `<div class="r" style="margin-top:4px"><span>Mats on the AH instead</span><span>~${money(r.mv)}</span></div><div class="r"><span>${p > 0 ? 'Profit from crafting' : 'Loss from crafting'}</span><span class="${p > 0 ? 'g' : ''}">${p > 0 ? '+' : '−'}${money(Math.abs(p))}</span></div>` : ''}` };
   const PRICE = i => { const k = (D.skin || {})[i]; if (k && k.ah) return k.ah[0]; const r = Object.values(D.p || {}).flat().find(x => x.i === i); return r && r.ah ? r.ah[0] : 0 };
   const opt = (r, s, o) => { o = o || {}; const p = profit(r);
-    return `<div class="o" data-tt="${tt(details(r, s, o.extra))}"><span title="${CN[col(r, s)]}">${CHC[col(r, s)]}</span>${o.cnt ? `<span class="cnt">${o.cnt}×</span>` : ''}<span class="rn">${itl(r.i, `<span class="q${r.q}">${esc(r.n)}</span>`)}</span>${o.gt ? `<div class="gt">${o.gt} <span class="you">For you</span></div>` : ''}<div class="then">${marker(r, o.you)}${o.money && p > 0 ? ` <span class="up">+${money(p)} profit</span>` : ''}</div></div>` };
-  const MAIN = { 'Leatherworking': [2318, 2319, 4234, 4304, 8170], 'Blacksmithing': [2840, 2841, 3575, 3859, 3860, 6037, 12359] };
+    return `<div class="o" data-tt="${tt(details(r, s, o.extra))}"><span title="${CN[col(r, s)]}">${CHC[col(r, s)]}</span>${o.cnt ? `<span class="cnt">${o.cnt}×</span>` : ''}<span class="rn">${r.i ? itl(r.i, `<span class="q${r.q}">${esc(r.n)}</span>`) : esc(r.n)}</span>${o.gt ? `<div class="gt">${o.gt} <span class="you">For you</span></div>` : ''}<div class="then">${marker(r, o.you)}${o.money && p > 0 ? ` <span class="up">+${money(p)} profit</span>` : ''}</div></div>` };
+  const MAIN = { 'Leatherworking': [2318, 2319, 4234, 4304, 8170], 'Blacksmithing': [2840, 2841, 3575, 3859, 3860, 6037, 12359], 'Engineering': [2840, 2841, 3575, 3860, 6037, 12359], 'Tailoring': [2589, 2592, 4306, 4338, 14047], 'First Aid': [2589, 2592, 4306, 4338, 14047] };
 
   // Skinning: for each skill range, what the leather and hides you get are worth, and the best thing to do with them.
   const TIERS = [[0, [2934, 2318, 783]], [100, [2319, 4232]], [150, [4234, 4235]], [200, [4304, 8169]], [250, [8170, 8171]]];
@@ -133,20 +135,41 @@ ${p != null && r.ah && r.ah[1] >= 2 ? `<div class="r" style="margin-top:4px"><sp
     return `<section class="pm"><h3 style="margin:0 0 4px">Mining: sell the ore or smelt it?</h3><div class="keybox"><div><b>Sell or smelt</b><ul><li><b>smelt it</b> when the bar is worth more than the ore</li><li>Smelting gives points while it shows a chevron</li></ul></div><div><b>What to do with it</b><ul><li><b class="toah">sell on the AH</b> only when the AH pays at least 50% more than a vendor (after the 5% AH cut)</li><li><b class="tovn">vendor it</b> otherwise</li></ul></div><div class="kb-foot">Hover any ore for its prices. Prices: WoW Forever US Normal, Alliance AH, ${esc(when)}.</div></div><table><thead><tr><th style="width:74px">Skill</th><th>Where to mine</th><th>Sell or smelt</th></tr></thead><tbody>${P.gath.map(row).join('')}</tbody></table></section>`;
   };
 
+  // Herbalism / Fishing: for each range, sell what you gather on the AH or vendor it (hover for prices).
+  const gatherMoney = (name, P) => {
+    if (!P || !P.gath) return ''; const cur = +P.cur || 0; const byName = {}; Object.entries(D.n || {}).forEach(([i, n]) => { byName[n] = +i });
+    const cook = ((D.p || {}).Cooking || []);
+    const row = g => { const [a, b] = String(g[0]).split('-').map(Number);
+      const ids = String(g[1]).replace(/\([^)]*\)/g, '').split(/,\s*/).map(x => byName[x.trim()]).filter(Boolean);
+      const items = ids.map(i => { const k = D.skin[i] || {}; const net = k.ah && k.ah[1] >= 3 ? Math.round(k.ah[0] * .95) : 0; const go = ahOrVendor(net, k.v || 0);
+        const c = name === 'Fishing' && cook.find(r => r.r.some(x => x[0] === i));
+        const h = `<div class="tn">${esc(nm(i))}</div><div class="r"><span>AH</span><span>${k.ah ? '~' + money(k.ah[0]) + ' <span class="dim">(' + k.ah[1] + ' listed)</span>' : 'none listed'}</span></div><div class="r"><span>Vendor</span><span>${money(k.v)}</span></div>${c ? `<div class="sec">Cooking</div><div>Cook it: ${esc(c.n)}${c.ah ? ' (~' + money(c.ah[0]) + ' on the AH)' : ''}</div>` : ''}<div class="sec">Best move</div><div>${go ? 'Sell on the AH.' : k.ah ? 'Vendor it (the AH doesn\'t pay enough more).' : 'Vendor it.'}</div>`;
+        return `<div class="o" data-tt="${tt(h)}"><span class="rn">${itl(i, esc(nm(i)))}</span><div class="then">${go ? TAG.ah : TAG.vn}${c ? ' <span class="mt">or cook it</span>' : ''}</div></div>` }).join('') || '<p class="mt">No prices for these yet.</p>';
+      return `<tr class="${cur >= a && cur < b ? 'cur' : ''}"><td class="sk">${a}–${b}</td><td class="f"><div class="rn">${esc(g[1])}</div><div class="mt">${esc(g[3] || '')}</div>${g[2] ? `<div class="mt">${esc(g[2])}</div>` : ''}</td><td class="mo">${items}</td></tr>` };
+    const when = (D.at || '').replace('T', ' ').replace('Z', ' UTC');
+    return `<section class="pm"><h3 style="margin:0 0 4px">${esc(name)}: what it's worth</h3><div class="keybox"><div><b>What to do with it</b><ul><li><b class="toah">sell on the AH</b> only when the AH pays at least 50% more than a vendor (after the 5% AH cut)</li><li><b class="tovn">vendor it</b> otherwise</li></ul></div><div class="kb-foot">Hover any item for its prices. Prices: WoW Forever US Normal, Alliance AH, ${esc(when)}.</div></div><table><thead><tr><th style="width:74px">Skill</th><th>Where to ${name === 'Fishing' ? 'fish' : 'pick'}</th><th>What it's worth</th></tr></thead><tbody>${P.gath.map(row).join('')}</tbody></table></section>`;
+  };
+
   window.profMoney = (name, P) => {
     if (!D) { load().then(() => { window.pmRe() }); return '<p class="note">Loading auction house prices…</p>' }
     if (!document.getElementById('pm-css')) { const st = document.createElement('style'); st.id = 'pm-css'; st.textContent = CSS; document.head.appendChild(st) }
-    hook(); TT.length = 0;
+    hook(); TT.length = 0; PNAME = name;
     if (name === 'Skinning') return skinMoney(P);
     if (name === 'Mining') return mineMoney(P);
-    const L = (D.p || {})[name]; if (!L || !P || !P.rows) return '';
+    if (['Herbalism', 'Fishing'].includes(name)) return gatherMoney(name, P);
+    const L = (D.p || {})[name]; if (!L || !P || !(P.rows || P.gath)) return '';
     const cur = +P.cur || 0;
-    const rows = P.rows.filter(r => Array.isArray(r) && ((/^\d+-\d+$/.test(r[0]) && Array.isArray(r[2])) || r[0] === 'T'));
+    const low = x => String(x || '').toLowerCase();
+    const findR = n => L.find(r => r.n === n) || L.find(r => low(r.n) === low(n)) || L.find(r => r.i && low(nm(r.i)) === low(n));
+    // the guide's route: either the detailed rows, or the short "Craft ×N" list
+    const rows = P.rows ? P.rows.filter(r => Array.isArray(r) && ((/^\d+-\d+$/.test(r[0]) && Array.isArray(r[2])) || r[0] === 'T'))
+      : P.gath.filter(g => /×\s*\d+/.test(g[1])).map(g => { const parts = String(g[1]).split(/,\s*then\s+/i).map(x => { const m = /^(.*?)\s*×\s*(\d+)/.exec(x.trim()); return m ? [+m[2], m[1].trim(), 0, 1, ''] : null }).filter(Boolean);
+          return [g[0], 0, [parts[0] || [0, '', 0, 1, ''], ['n', 'Trainer', 0]], { note: g[2], mats: g[3], more: parts.slice(1) }] });
     const body = rows.map(row => {
       if (row[0] === 'T') return `<tr class="rk"><td colspan="4">Train ${esc(row[1])} (${esc(row[2])})${row[3] ? ' · ' + money(row[3]) : ''}</td></tr>`;
       const [a, b] = row[0].split('-').map(Number), s = a;
       const k = row[2].findIndex(x => x[0] === 'n'); const fe = row[2][k > 0 ? k - 1 : 0] || [];
-      const fast = L.find(r => r.n === fe[1]) || null;
+      const fast = findR(fe[1]) || null; const xtra = row[3] && typeof row[3] === 'object' ? row[3] : null;
       const ok = r => r.l <= s && r.s !== 'P';
       const live = L.filter(r => ok(r) && s < r.c[2]);
       // Realistic: cheapest points from your own skins and vendor thread/salt/dye
@@ -156,11 +179,11 @@ ${p != null && r.ah && r.ah[1] >= 2 ? `<div class="r" style="margin-top:4px"><sp
       const good = r => solid(r) && profit(r) > Math.max(300, r.mv * .2);
       const mUp = live.filter(good).sort((x, y) => profit(y) - profit(x)).slice(0, 2);
       const mOnly = L.filter(r => ok(r) && s >= r.c[2] && r.l <= b && good(r)).sort((x, y) => profit(y) - profit(x)).slice(0, 2);
-      const leather = (fast ? fast.r.map(x => x[0]) : []).find(i => MAIN[name] && MAIN[name].includes(i)) || (MAIN[name] || [])[0];
+      const leather = (fast ? fast.r.map(x => x[0]) : []).find(i => MAIN[name] && MAIN[name].includes(i)) || (MAIN[name] ? MAIN[name][0] : (fast && fast.r[0] ? fast.r[0][0] : 0));
       const sk = D.skin && D.skin[leather];
       const n = +fe[0] || 0, tr = row[2][k] || [], prep = row[2][0] && row[2][0][0] === 'cf';
       const need = row[2].slice(k + 1).filter(x => typeof x[0] === 'number').map(x => `${x[0]} ${itl(x[2], esc(x[1]))}${x[4] && /vendor/i.test(x[4]) ? ' <span class="mt">(vendor)</span>' : ''}`).join(' + ');
-      const fCell = fast ? opt(fast, s, { cnt: n, you: !!forYou(fast), extra: `<div class="sec">This step</div><div>Make ${n}: ${need || mats(fast)}</div>${tr[2] ? `<div>Learn it: ${money(tr[2])}</div>` : ''}${prep ? '<div>Make the cured hides first.</div>' : ''}<div>Buying it all today: ~${fast.mb != null ? money(fast.mb * n) : '?'} (free if you gathered it)</div>` }) : `<div class="o"><span class="rn">${esc(fe[1] || '')}</span></div>`;
+      const fCell = fast ? opt(fast, s, { cnt: n, you: !!forYou(fast), extra: `<div class="sec">This step</div><div>Make ${n}: ${need || (xtra && xtra.mats ? esc(xtra.mats) : mats(fast))}</div>${xtra && xtra.more && xtra.more.length ? `<div>Then: ${xtra.more.map(m => m[0] + '× ' + esc(m[1])).join(', ')}</div>` : ''}${xtra && xtra.note ? `<div class="dim">${esc(xtra.note)}</div>` : ''}${tr[2] ? `<div>Learn it: ${money(tr[2])}</div>` : ''}${prep ? '<div>Make the cured hides first.</div>' : ''}<div>Buying it all today: ~${fast.mb != null ? money(fast.mb * n) : '?'} (free if you gathered it)</div>` }) : `<div class="o"><span class="rn">${esc(fe[1] || '')}</span></div>`;
       const rCell = (real.length ? real.map(r => opt(r, s)).join('') : '<p class="mt">Nothing else gives points here with what you gather.</p>') + mine.map(r => opt(r, s, { you: true, gt: forYou(r) })).join('');
       const sellTT = sk ? tt(`<div class="tn">${esc(nm(leather))}</div><div class="r"><span>AH</span><span>${sk.ah ? '~' + money(sk.ah[0]) + ' each <span class="dim">(' + sk.ah[1] + ' listed)</span>' : 'none listed'}</span></div><div class="r"><span>Vendor</span><span>${money(sk.v)} each</span></div>`) : 0;
       const sell = sk ? `<div class="sell" data-tt="${sellTT}">Or just sell the ${esc(nm(leather))}: ${ahOrVendor(Math.round((sk.ah || [0])[0] * .95), sk.v) ? TAG.ah : TAG.vn}</div>` : '';
@@ -171,7 +194,7 @@ ${p != null && r.ah && r.ah[1] >= 2 ? `<div class="r" style="margin-top:4px"><sp
     return `<section class="pm"><h3 style="margin:0 0 6px">${esc(name)} leveling guide · ${cur} / ${P.cap}</h3><div class="keybox">
 <div><b>Columns</b><ul><li><b>Most efficient</b>: fewest mats per point (route from wow.gg's WoW Forever calculator)</li><li><b>Makes sense for you</b>: still gives points using what you gather plus vendor supplies, and gear worth making for yourself</li><li><b>Make money</b>: worth crafting to sell, first with a skill-up chance, then money only</li></ul></div>
 <div><b>Skill-up chance</b><ul><li>${CHC.o} a point every craft</li><li>${CHC.y} usually a point</li><li>${CHC.g} sometimes a point</li><li>No chevron: no points</li></ul></div>
-<div><b>What to do with it</b><ul><li><b class="toah">sell on the AH</b> only when the AH pays at least 50% more than a vendor (after the 5% AH cut), to cover the deposit you lose if it doesn't sell</li><li><b class="tovn">vendor it</b> otherwise</li><li><b class="tonx">use it for your next crafts</b></li><li><b class="towr">wear one</b>, then sell or vendor the extras</li></ul></div>
+<div><b>What to do with it</b><ul><li><b class="toah">sell on the AH</b> only when the AH pays at least 50% more than a vendor (after the 5% AH cut), to cover the deposit you lose if it doesn't sell</li><li><b class="tovn">vendor it</b> otherwise</li><li><b class="tonx">use it for your next crafts</b></li><li><b class="towr">wear one</b>, then sell or vendor the extras</li>${USE[name] ? `<li><b class="tonx">${USE[name]}</b> for what you'll use yourself</li>` : ''}${name === 'Enchanting' ? '<li><b class="tonx">enchant your gear</b> for enchants</li>' : ''}</ul></div>
 <div><b>Profit</b><ul><li>AH price (after the 5% cut) minus what its mats would sell for on the AH</li><li>The extra you make by crafting instead of just selling your mats</li></ul></div>
 <div class="kb-foot">Hover any option for what it takes and what it sells for. Prices: WoW Forever US Normal, Alliance AH, ${esc(when)}.</div></div><table><table><thead><tr><th style="width:74px">Skill</th><th class="hf">Most efficient<small>fewest mats per point</small></th><th class="hr">Makes sense for you<small>still gives points, from what you gather</small></th><th class="hm">Make money<small>worth making to sell</small></th></tr></thead><tbody>${body}</tbody></table></section>`;
   };
