@@ -5,6 +5,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let D = null, wait = null, IT = {}, LT = {};
+  window.pmRe = () => { let g = ''; try { g = localStorage.getItem('gprof') || '' } catch (e) {} if (window.psub) window.psub(g) };
   fetch(BASE + 'data/prof_items.json?d=' + new Date().toISOString().slice(0, 10)).then(r => r.json()).then(j => { IT = j }).catch(() => {});
   fetch(BASE + 'data/loot_items.json').then(r => r.json()).then(j => { LT = j }).catch(() => {});
   const load = () => wait || (wait = fetch(BASE + 'data/prof_money.json?d=' + new Date().toISOString().slice(0, 10)).then(r => r.json()).then(d => (D = d)).catch(() => (D = {})));
@@ -15,16 +16,19 @@
 .pm .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0;border:1px solid rgba(0,0,0,.35)}.pm .c-o{background:#ff8000}.pm .c-y{background:#ffd100}.pm .c-g{background:#40bf40}.pm .c-x{background:#9d9d9d}
 .pm .you{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;background:#fff1c9;color:#7a5200;margin-left:4px}.pm .sell{font-size:12.5px;margin-top:8px;padding-top:6px;border-top:1px dashed #ddd}
 .pm tr.cur td{box-shadow:inset 0 0 0 9999px rgba(255,209,0,.12)}.pm tr.cur td.sk::after{content:'★ You';display:block;color:#b8860b;font-size:12px}.pm .key{font-size:12.5px;color:var(--muted,#667);margin:4px 0 8px}
-.pm .gt .gtag{margin:2px 0 0}.pm .coin,.pmtip .coin{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin:0 1px 0 2px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.25)}.coin.cg{background:radial-gradient(circle at 35% 35%,#fff3a0,#e8b923 55%,#a8780b)}.coin.cs{background:radial-gradient(circle at 35% 35%,#fff,#c9ced6 55%,#80868f)}.coin.cc{background:radial-gradient(circle at 35% 35%,#ffd0a8,#c8743a 55%,#7e4316)}.pm .mny{white-space:nowrap}
+.pm .gt .gtag{margin:2px 0 0}.pm .chv{vertical-align:-1px;margin-right:5px}.pm .gry{font-size:11px;font-weight:600;color:#888;border:1px solid #ccc;border-radius:6px;padding:0 5px;margin-right:5px}.pm tr.rk td{background:#173d73;color:#fff;font-weight:700;font-size:13px;padding:6px 10px}.pm .cnt{font-weight:800;margin-right:3px}.pm .coin,.pmtip .coin{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin:0 1px 0 2px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.25)}.coin.cg{background:radial-gradient(circle at 35% 30%,#fffbd0,#ffd700 45%,#c99a00)}.coin.cs{background:radial-gradient(circle at 35% 30%,#ffffff,#d8dde5 45%,#8d949e)}.coin.cc{background:radial-gradient(circle at 35% 30%,#f0b48a,#a0522d 50%,#5e2b0f)}.pm .mny{white-space:nowrap}
 .pm .then{font-size:12.5px;margin-top:2px}.pm .then b{font-weight:700}.pm a.pmi{display:inline!important;width:auto!important;padding:0!important;margin:0!important;background:none!important;border:0!important;border-bottom:1px dotted rgba(0,0,0,.35)!important;color:inherit;text-decoration:none;cursor:help;font:inherit}.pm .q2{color:#1a7f00}.pm .q3{color:#0070dd}.pm .q4{color:#a335ee}
+.rcms{margin:6px 0 8px;display:flex;gap:6px;flex-wrap:wrap}.rcm{border:1px solid #c9ccd6;background:#fff;border-radius:999px;padding:4px 12px;font:600 13px system-ui;cursor:pointer}.rcm.on{background:#173d73;color:#fff;border-color:#173d73}.pmmap{border:0;background:#173d73;color:#fff;border-radius:6px;padding:2px 8px;font:600 12px system-ui;cursor:pointer}.psubs{margin:8px 0 12px}
 .pm th small{display:block;font-weight:500;font-size:11.5px;color:var(--muted,#667)}
 .pmtip{position:fixed;z-index:9999;max-width:290px;background:#0c0f1a;border:1px solid #6b6b6b;border-radius:6px;padding:8px 10px;color:#fff;font:13px/1.35 system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 .pmtip .tn{font-weight:700;font-size:14px}.pmtip .r{display:flex;justify-content:space-between;gap:12px}.pmtip .g{color:#1eff00}.pmtip .y{color:#ffd100}.pmtip .dim{color:#bbb}.pmtip .t-poor{color:#9d9d9d}.pmtip .t-common{color:#fff}.pmtip .t-uncommon{color:#1eff00}.pmtip .t-rare{color:#0070dd}.pmtip .t-epic{color:#a335ee}
-@media (max-width:760px){.pm table,.pm tbody,.pm tr,.pm td{display:block;width:auto}.pm thead{display:none}.pm td.sk{width:auto}.pm td.f::before{content:'Fastest way';display:block;font-size:12px;color:#2e7d4f;font-weight:700}.pm td.re::before{content:'Realistic';display:block;font-size:12px;color:#556;font-weight:700}.pm td.mo::before{content:'Make money';display:block;font-size:12px;color:#8a5a00;font-weight:700}}`;
+@media (max-width:760px){.pm table,.pm tbody,.pm tr,.pm td{display:block;width:auto}.pm thead{display:none}.pm td.sk{width:auto}.pm td.f::before{content:'Most efficient';display:block;font-size:12px;color:#2e7d4f;font-weight:700}.pm td.re::before{content:'Makes sense for you';display:block;font-size:12px;color:#556;font-weight:700}.pm td.mo::before{content:'Make money';display:block;font-size:12px;color:#8a5a00;font-weight:700}}`;
   const COIN = k => `<span class="coin c${k[0]}" title="${k}"></span>`;
   const money = c => { c = Math.round(c || 0); const neg = c < 0; c = Math.abs(c); const g = Math.floor(c / 10000), s = Math.floor(c / 100) % 100, cc = c % 100;
     const parts = []; if (g) parts.push(`${g}${COIN('gold')}`); if (s) parts.push(`${s}${COIN('silver')}`); if ((!g && cc) || !parts.length) parts.push(`${cc}${COIN('copper')}`);
     return `<span class="mny">${neg ? '−' : ''}${parts.join(' ')}</span>` };
+  const CHV = (c, n) => { const ys = n === 2 ? [5, 10] : [8]; return `<svg class="chv" viewBox="0 0 12 13" width="11" height="12" aria-hidden="true">${ys.map(y => `<path d="M2 ${y} L6 ${y - 4} L10 ${y}" fill="none" stroke="#1a1408" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 ${y} L6 ${y - 4} L10 ${y}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>` };
+  const CHC = { o: CHV('#ff8a00', 2), y: CHV('#ffd100', 1), g: CHV('#40c040', 1), x: '<span class="gry">grey</span>' };
   const col = (r, s) => s < r.c[0] ? 'o' : s < r.c[1] ? 'y' : s < r.c[2] ? 'g' : 'x';
   const CH = { o: 1, y: .7, g: .3, x: 0 };
   const CN = { o: 'Orange: a point every craft', y: 'Yellow: usually a point', g: 'Green: sometimes a point', x: 'Grey: no points' };
@@ -48,7 +52,7 @@
   const then = (r, you) => { if (you) return `<div class="then">Then: <b>wear it</b></div>`; const v = (r.v || 0) * r.m, a = r.ah && r.ah[1] >= 3 ? Math.round(r.ah[0] * r.m * .95) : 0;
     if (r.n && /^(Light|Medium|Heavy|Thick|Rugged) Leather$|^Cured /.test(r.n)) return `<div class="then">Then: <b>use it for your next crafts</b>${a ? ` (or sell ~${money(a)})` : ''}</div>`;
     return a > v * 1.25 ? `<div class="then">Then: <b>sell on the AH</b> ~${money(a)}${r.m > 1 ? ' for all ' + r.m : ''} <span class="mt">(vendor ${money(v)})</span></div>` : `<div class="then">Then: <b>vendor it</b> ${money(v)}${a ? ` <span class="mt">(AH ~${money(a)})</span>` : ''}</div>` };
-  const opt = (r, s, extra) => `<div class="o"><span class="dot c-${col(r, s)}" title="${CN[col(r, s)]}"></span><span class="rn">${itl(r.i, `<span class="q${r.q}">${esc(r.n)}</span>`)}</span>${r.m > 1 ? ` <span class="mt">(makes ${r.m})</span>` : ''}${r.s === 'V' ? ' <span class="mt">· pattern from a vendor</span>' : ''}<div class="mt">${mats(r)}</div>${extra || ''}</div>`;
+  const opt = (r, s, extra) => `<div class="o"><span title="${CN[col(r, s)]}">${CHC[col(r, s)]}</span><span class="rn">${itl(r.i, `<span class="q${r.q}">${esc(r.n)}</span>`)}</span>${r.m > 1 ? ` <span class="mt">(makes ${r.m})</span>` : ''}${r.s === 'V' ? ' <span class="mt">· pattern from a vendor</span>' : ''}<div class="mt">${mats(r)}</div>${extra || ''}</div>`;
   const priceLine = r => { if (!r.ah) return `<div class="pr">Not on the AH today · vendor ${money(r.v * r.m)}</div>`; const p = profit(r);
     return `<div class="pr">Sells ~${money(r.ah[0] * r.m)} on the AH (${r.ah[1]} listed) · your mats worth ${money(r.mv)}${solid(r) ? ` · <span class="${p > 0 ? 'up' : 'dn'}">${p > 0 ? '+' : ''}${money(p)} each</span>` : ''}</div>` };
   const MAIN = { 'Leatherworking': [2318, 2319, 4234, 4304, 8170] };
@@ -72,15 +76,38 @@
     return `<section class="pm"><h3 style="margin:0 0 4px">Skinning: what your skins are worth</h3><p class="key">For each skill range: where to skin, and whether to sell what you get on the auction house, vendor it, or keep it for Leatherworking. Prices: WoW Forever US Normal, Alliance auction house, ${esc(when)}, after the 5% AH cut.</p><table><thead><tr><th style="width:74px">Skill</th><th>Where to skin</th><th>What it's worth</th></tr></thead><tbody>${P.gath.map(row).join('')}</tbody></table></section>`;
   };
 
+  // Recipes to buy, as its own tab (same data as the trainer box's pop-out)
+  let REC = null; const loadRec = () => REC ? Promise.resolve(REC) : fetch(BASE + 'data/recipes.json?v=2').then(r => r.json()).then(j => (REC = j)).catch(() => (REC = {}));
+  window.recipesTab = (p, cur) => {
+    hook(); if (!D) load();
+    if (!REC || !D) { Promise.all([loadRec(), load()]).then(() => { window.pmRe() }); return '<p class="note">Loading recipes…</p>' }
+    const L = REC[p] || []; let mode = 'now'; try { mode = localStorage.getItem('rcmode') || 'now' } catch (e) {}
+    const pick = mode === 'now' ? L.filter(r => r.sk <= cur) : mode === 'soon' ? L.filter(r => r.sk > cur && r.sk <= Math.min(300, cur + 50)) : L;
+    const chip = (k, t) => `<button type="button" class="rcm${mode === k ? ' on' : ''}" onclick="try{localStorage.setItem('rcmode','${k}')}catch(e){};pmRe()">${t}</button>`;
+    const lw = ((D || {}).p || {})[p] || [];
+    return `<section class="pm"><h3 style="margin:0 0 4px">🛒 ${esc(p)} recipes you can buy</h3><p class="key">You're at ${cur} skill. These patterns are sold by vendors (trainer recipes aren't listed). Hover a recipe for what it makes.</p><div class="rcms">${chip('now', 'You can learn now')}${chip('soon', 'Next 50 skill')}${chip('all', 'All ' + L.length)}</div>
+<table><thead><tr><th style="width:60px">Skill</th><th>Recipe</th><th style="width:110px">Price</th><th>Sold by</th></tr></thead><tbody>${pick.map(r => { const made = lw.find(x => x.n === r.n.replace(/^[^:]+: /, ''));
+      return `<tr><td class="sk">${r.sk}</td><td>${made ? `<span title="${CN[col(made, cur)]}">${CHC[col(made, cur)]}</span>` + itl(made.i, esc(r.n)) : esc(r.n)}${made && made.ah && made.ah[1] >= 3 ? `<div class="mt">Makes an item that sells ~${money(made.ah[0])} on the AH</div>` : ''}</td><td>${money(r.c)}</td><td>${r.v.map(v => `<div><b>${esc(v.n)}</b> <span class="mt">${esc(v.zn)} ${Math.round(v.x)}, ${Math.round(v.y)}</span> <button type="button" class="pmmap" data-v='${esc(JSON.stringify({ n: v.n, sub: v.sub || 'Vendor', z: v.z, zn: v.zn, x: v.x, y: v.y, id: v.id }))}'>📍 Map</button></div>`).join('')}</td></tr>` }).join('') || '<tr><td colspan="4" class="mt">None at this skill.</td></tr>'}</tbody></table><p class="mt">Recipe vendors from QuestieDB (WoW Forever data); skill and price from Blizzard's item data. Some vendor recipes are limited stock.</p></section>`;
+  };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.pmmap'); if (b && window.trainerMap) window.trainerMap(JSON.parse(b.dataset.v)) });
+  // Sub-tabs for a crafting profession: where to train · where to farm · leveling guide · recipes to buy
+  window.profSubs = (sel, P, parts) => {
+    const subs = [['train', '📍 Where to train'], ['farm', '🌾 Where to farm'], ['level', '📈 Leveling guide'], ['rec', '🛒 Recipes to buy']];
+    let cur = 'level'; try { cur = localStorage.getItem('gprofsub') || 'level' } catch (e) {}
+    const bar = `<nav class="lvtabs psubs" role="tablist" aria-label="${esc(sel)} sections">${subs.map(([k, t]) => `<button role="tab" aria-selected="${k === cur}" onclick="try{localStorage.setItem('gprofsub','${k}')}catch(e){};pmRe()">${t}</button>`).join('')}</nav>`;
+    return bar + (cur === 'train' ? parts.train() : cur === 'farm' ? parts.farm() : cur === 'rec' ? recipesTab(sel, +P.cur || 0) : parts.level());
+  };
+
   window.profMoney = (name, P) => {
-    if (!D) { load().then(() => { try { render('prof') } catch (e) {} }); return '<p class="note">Loading auction house prices…</p>' }
+    if (!D) { load().then(() => { window.pmRe() }); return '<p class="note">Loading auction house prices…</p>' }
     if (!document.getElementById('pm-css')) { const st = document.createElement('style'); st.id = 'pm-css'; st.textContent = CSS; document.head.appendChild(st) }
     hook();
     if (name === 'Skinning') return skinMoney(P);
     const L = (D.p || {})[name]; if (!L || !P || !P.rows) return '';
     const cur = +P.cur || 0;
-    const rows = P.rows.filter(r => Array.isArray(r) && /^\d+-\d+$/.test(r[0]) && Array.isArray(r[2]));
+    const rows = P.rows.filter(r => Array.isArray(r) && ((/^\d+-\d+$/.test(r[0]) && Array.isArray(r[2])) || r[0] === 'T'));
     const body = rows.map(row => {
+      if (row[0] === 'T') return `<tr class="rk"><td colspan="4">Train ${esc(row[1])} (${esc(row[2])})${row[3] ? ' · ' + money(row[3]) : ''}</td></tr>`;
       const [a, b] = row[0].split('-').map(Number), s = a;
       const k = row[2].findIndex(x => x[0] === 'n'); const fe = row[2][k > 0 ? k - 1 : 0] || [];
       const fast = L.find(r => r.n === fe[1]) || null;
@@ -96,12 +123,14 @@
       const leather = (fast ? fast.r.map(x => x[0]) : []).find(i => MAIN[name] && MAIN[name].includes(i)) || (MAIN[name] || [])[0];
       const sk = D.skin && D.skin[leather];
       const sell = sk && sk.ah ? `<div class="sell">Or just sell it: <b>${esc(nm(leather))}</b> ~${money(sk.ah[0])} each on the AH, ${money(sk.v)} at a vendor.</div>` : '';
-      const fCell = fast ? opt(fast, s, `<div class="pr">Buying the mats today: ~${fast.mb != null ? money(fast.mb) : '?'} per craft (free if you skinned them)</div>${then(fast, !!forYou(fast))}`) : `<div class="o"><span class="rn">${esc(fe[1] || '')}</span></div>`;
+      const n = +fe[0] || 0, tr = row[2][k] || [], prep = row[2][0] && row[2][0][0] === 'cf';
+      const need = row[2].slice(k + 1).filter(x => typeof x[0] === 'number').map(x => `${x[0]} ${itl(x[2], esc(x[1]))}${x[4] && /vendor/i.test(x[4]) ? ' <span class="mt">(vendor)</span>' : ''}`).join(' + ');
+      const fCell = fast ? `<div class="o"><span title="${CN[col(fast, s)]}">${CHC[col(fast, s)]}</span><span class="cnt">${n}×</span><span class="rn">${itl(fast.i, `<span class="q${fast.q}">${esc(fast.n)}</span>`)}</span>${fast.s === 'V' ? ' <span class="mt">· pattern from a vendor</span>' : ''}<div class="mt">Total: ${need || mats(fast)}${tr[2] ? ` · learn it: ${money(tr[2])}` : ''}${prep ? ' · make the cured hides first' : ''}</div><div class="pr">Buying it all today: ~${fast.mb != null ? money(fast.mb * n) : '?'} (free if you skinned it)</div>${then(fast, !!forYou(fast))}</div>` : `<div class="o"><span class="rn">${esc(fe[1] || '')}</span></div>`;
       const rCell = (real.length ? real.map(r => opt(r, s, then(r))).join('') : '<p class="mt">Nothing else gives points here with your own mats.</p>') + mine.map(r => opt(r, s, `<div class="gt">${forYou(r)} <span class="you">For you</span></div>${then(r, 1)}`)).join('');
       const mCell = `<div class="h">Still a skill-up chance</div>${mUp.length ? mUp.map(r => opt(r, s, priceLine(r))).join('') : '<p class="mt">Nothing sells for more than its mats today.</p>'}<div class="h h2">Money only (no points)</div>${mOnly.length ? mOnly.map(r => opt(r, s, priceLine(r))).join('') : '<p class="mt">Nothing worth it today.</p>'}${sell}`;
       return `<tr class="${cur >= a && cur < b ? 'cur' : ''}"><td class="sk">${a}–${b}</td><td class="f">${fCell}</td><td class="re">${rCell}</td><td class="mo">${mCell}</td></tr>`;
     }).join('');
     const when = (D.at || '').replace('T', ' ').replace('Z', ' UTC');
-    return `<section class="pm"><h3 style="margin:0 0 4px">${esc(name)}: three ways to level</h3><p class="key">Hover any item or material for its in-game card. Every option ends with what to do with it once it's made. <b>Fastest way</b>: the plan below. <b>Realistic</b>: other recipes that still give points using your own skins plus vendor thread, salt and dye, and gear worth making for yourself. <b>Make money</b>: crafts that sell on the auction house for more than your mats are worth, first ones that can still give a point, then ones that only make money. Dots: <span class="dot c-o"></span>orange <span class="dot c-y"></span>yellow <span class="dot c-g"></span>green <span class="dot c-x"></span>grey at the start of each row. Prices: WoW Forever US Normal, Alliance auction house, ${esc(when)}, after the 5% AH cut.</p><table><thead><tr><th style="width:74px">Skill</th><th>Fastest way<small>fewest mats per point</small></th><th>Realistic<small>still gives points, from your own skins</small></th><th>Make money<small>worth making to sell</small></th></tr></thead><tbody>${body}</tbody></table></section>`;
+    return `<section class="pm"><h3 style="margin:0 0 4px">${esc(name)} leveling guide · ${cur} / ${P.cap}</h3><p class="key">Hover any item or material for its in-game card. Every option ends with what to do with it once it's made. <b>Most efficient</b>: the fewest mats per point (route from wow.gg's WoW Forever calculator). <b>Makes sense for you</b>: other recipes that still give points using your own skins plus vendor thread, salt and dye, and gear worth making for yourself. <b>Make money</b>: crafts that sell on the auction house for more than your mats are worth, first ones that can still give a point, then ones that only make money. ${CHC.o} a point every craft, ${CHC.y} usually a point, ${CHC.g} sometimes a point, at the start of each row. Prices: WoW Forever US Normal, Alliance auction house, ${esc(when)}, after the 5% AH cut.</p><table><thead><tr><th style="width:74px">Skill</th><th>Most efficient<small>fewest mats per point</small></th><th>Makes sense for you<small>still gives points, from your own skins</small></th><th>Make money<small>worth making to sell</small></th></tr></thead><tbody>${body}</tbody></table></section>`;
   };
 })();
