@@ -2,7 +2,7 @@
 client's DB2 tables). Writes data/prof_db.json:
 {"build": "...", "p": {"Leatherworking": [{"s": spell, "n": recipe name, "i": item made, "m": how many made,
   "c": [orange, yellow, green, grey], "r": [[item, count], ...], "a": acquire (1 = known/trainer auto)}]},
- "items": {id: [name, quality, sell price]}}"""
+ "items": {id: [name, quality, sell price, buy price, required level, inventory type]}}"""
 import csv, io, json, urllib.request
 UA = {'User-Agent': 'WowCharacterGuides/1.0 (https://zedward88.github.io/Wow-Character-Guides/)'}
 def get(u):
@@ -41,7 +41,7 @@ items = {}; pats = {}
 PRE = ('Pattern: ', 'Plans: ', 'Recipe: ', 'Schematic: ', 'Formula: ', 'Manual: ')
 for r in table('ItemSparse'):
     i = int(r['ID']); nm = r.get('Display_lang', '')
-    if i in need: items[i] = [nm, int(r.get('OverallQualityID') or 0), int(r.get('SellPrice') or 0)]
+    if i in need: items[i] = [nm, int(r.get('OverallQualityID') or 0), int(r.get('SellPrice') or 0), int(r.get('BuyPrice') or 0), int(r.get('RequiredLevel') or 0), int(r.get('InventoryType') or 0)]
     for pre in PRE:
         if nm.startswith(pre):
             pats.setdefault(nm[len(pre):].strip(), []).append([i, int(r.get('RequiredSkillRank') or 0), int(r.get('BuyPrice') or 0)])
