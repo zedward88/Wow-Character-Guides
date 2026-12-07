@@ -1,0 +1,835 @@
+{
+ "token_status": 200,
+ "ns": {
+  "dynamic-forever-us": {
+   "status": 404,
+   "realms": []
+  },
+  "dynamic-classic-us": {
+   "status": 200,
+   "realms": [
+    {
+     "id": "4372",
+     "names": [
+      "Atiesh"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4373",
+     "names": [
+      "Myzrael"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4374",
+     "names": [
+      "Old Blanchy"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4376",
+     "names": [
+      "Azuresong"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4384",
+     "names": [
+      "Mankrik"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4385",
+     "names": [
+      "Pagle",
+      "Nazgrim",
+      "Galakras",
+      "Ra-den",
+      "Lei Shen",
+      "Immerseus"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4387",
+     "names": [
+      "Ashkandi"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4388",
+     "names": [
+      "Westfall"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4395",
+     "names": [
+      "Whitemane"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4408",
+     "names": [
+      "Faerlina"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4647",
+     "names": [
+      "Grobbulus"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4648",
+     "names": [
+      "Bloodsail Buccaneers"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4667",
+     "names": [
+      "Remulos (AU)"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4669",
+     "names": [
+      "Arugal (AU)"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4670",
+     "names": [
+      "Yojamba (AU)"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4725",
+     "names": [
+      "Skyfury"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4726",
+     "names": [
+      "Sulfuras"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4727",
+     "names": [
+      "Windseeker"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4728",
+     "names": [
+      "Benediction"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4731",
+     "names": [
+      "Earthfury"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4738",
+     "names": [
+      "Maladath"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4795",
+     "names": [
+      "Angerforge"
+     ],
+     "ah_status": 404,
+     "houses": []
+    },
+    {
+     "id": "4800",
+     "names": [
+      "Eranikus"
+     ],
+     "ah_status": 404,
+     "houses": []
+    }
+   ]
+  },
+  "dynamic-classic1x-us": {
+   "status": 200,
+   "realms": [
+    {
+     "id": "5085",
+     "names": [
+      "Remulos"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5066",
+     "names": [
+      "Whitemane",
+      "Arcanite Reaper",
+      "Anathema",
+      "Thunderfury",
+      "Smolderweb",
+      "Rattlegore",
+      "Kurinnaxx",
+      "Bigglesworth",
+      "Blaumeux",
+      "Fairbanks"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5073",
+     "names": [
+      "Arugal",
+      "Felstriker",
+      "Yojamba"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "6105",
+     "names": [
+      "Doomhowl"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5099",
+     "names": [
+      "Skull Rock"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5107",
+     "names": [
+      "Grobbulus"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5117",
+     "names": [
+      "Atiesh",
+      "Azuresong",
+      "Old Blanchy",
+      "Myzrael"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5121",
+     "names": [
+      "Loatheb"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5124",
+     "names": [
+      "Sul'thraze"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5126",
+     "names": [
+      "Defias Pillager"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5135",
+     "names": [
+      "Sulfuras",
+      "Herod",
+      "Earthfury",
+      "Kirtonos",
+      "Kromcrush",
+      "Skeram",
+      "Stalagg",
+      "Thalnos"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5139",
+     "names": [
+      "Bloodsail Buccaneers"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5142",
+     "names": [
+      "Faerlina",
+      "Heartseeker",
+      "Netherwind",
+      "Benediction",
+      "Incendius"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5147",
+     "names": [
+      "Deviate Delight"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5149",
+     "names": [
+      "Mankrik",
+      "Westfall",
+      "Ashkandi",
+      "Windseeker",
+      "Pagle"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5813",
+     "names": [
+      "Wild Growth"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5814",
+     "names": [
+      "Lone Wolf"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5815",
+     "names": [
+      "Living Flame"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5816",
+     "names": [
+      "Crusader Strike"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5817",
+     "names": [
+      "Penance (AU)"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5818",
+     "names": [
+      "Shadowstrike (AU)"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5819",
+     "names": [
+      "Lava Lash"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    },
+    {
+     "id": "5820",
+     "names": [
+      "Chaos Bolt"
+     ],
+     "ah_status": 200,
+     "houses": [
+      {
+       "id": 2,
+       "name": "Alliance Auction House"
+      },
+      {
+       "id": 6,
+       "name": "Horde Auction House"
+      },
+      {
+       "id": 7,
+       "name": "Blackwater Auction House"
+      }
+     ],
+     "first_house": {
+      "status": 404,
+      "count": 0,
+      "sample": []
+     }
+    }
+   ]
+  }
+ }
+}
