@@ -37,10 +37,18 @@ for r in sla:
            'c': [mn, lo, (lo + hi) // 2 if hi else 0, hi], 'r': reag.get(sid, []), 'a': int(r['AcquireMethod'])}
     P[LINES[int(r['SkillLine'])]].append(rec)
     need |= {x[0] for x in rec['r']}; need.add(rec['i'])
-items = {}
+items = {}; pats = {}
+PRE = ('Pattern: ', 'Plans: ', 'Recipe: ', 'Schematic: ', 'Formula: ', 'Manual: ')
 for r in table('ItemSparse'):
-    i = int(r['ID'])
-    if i in need: items[i] = [r.get('Display_lang', ''), int(r.get('OverallQualityID') or 0), int(r.get('SellPrice') or 0)]
+    i = int(r['ID']); nm = r.get('Display_lang', '')
+    if i in need: items[i] = [nm, int(r.get('OverallQualityID') or 0), int(r.get('SellPrice') or 0)]
+    for pre in PRE:
+        if nm.startswith(pre):
+            pats.setdefault(nm[len(pre):].strip(), []).append([i, int(r.get('RequiredSkillRank') or 0), int(r.get('BuyPrice') or 0)])
+for v in P.values():
+    for rec in v:
+        pp = pats.get(rec['n'])
+        if pp: rec['p'] = sorted(pp, key=lambda x: x[1])[0]
 for v in P.values(): v.sort(key=lambda x: (x['c'][0], x['n']))
 json.dump({'build': B, 'p': P, 'items': items}, open('data/prof_db.json', 'w'), separators=(',', ':'))
 print(B, {k: len(v) for k, v in P.items()}, len(items))
