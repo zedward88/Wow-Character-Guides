@@ -13,7 +13,7 @@ b = ("if(window.profSubs&&%s.includes(sel)&&P.rows){const sk=PROF.find(p=>p.n===
 s = s.replace(a, b, 1)
 s = s.replace("(window.profRoute?profRoute(sel,P):'')+farmHTML(sel)+body", "(window.profRoute?profRoute(sel,P):'')+(window.profMoney&&['Skinning','Mining'].includes(sel)?profMoney(sel,P):'')+farmHTML(sel)+body", 1)
 s = s.replace("</style>", ".bigbtn{display:inline-block;margin:4px 0 10px;padding:12px 22px;border-radius:12px;background:#f0c25a;color:#1a1300;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.bigbtn:hover{background:#ffd877}\n</style>", 1)
-s = re.sub(r'(<script src="https://zedward88\.github\.io/Wow-Character-Guides/dungeon\.js\?v=\d+"></script>)', r'\1\n<script src="https://zedward88.github.io/Wow-Character-Guides/profmoney.js?v=9"></script>', s, 1)
+s = re.sub(r'(<script src="https://zedward88\.github\.io/Wow-Character-Guides/dungeon\.js\?v=\d+"></script>)', r'\1\n<script src="https://zedward88.github.io/Wow-Character-Guides/profmoney.js?v=10"></script>', s, 1)
 assert 'profmoney.js' in s and 'profSubs' in s
 if len(sys.argv) > 3:
     s = s.replace('<head>', '<head><meta name="robots" content="noindex">', 1)
