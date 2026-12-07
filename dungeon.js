@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '22';
+  const DV = '23';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -41,7 +41,7 @@
 .dgg .itip{position:fixed;z-index:50;width:290px;background:rgba(10,12,30,.96);border:1px solid #8a8fa8;border-radius:6px;padding:8px 10px;color:#fff;font:13px/1.4 system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.6)}.dgg .itip .tn{font-size:15px;font-weight:700}.dgg .itip .r{display:flex;justify-content:space-between}.dgg .itip .g{color:#1eff00}.dgg .itip .y{color:#ffd100}.dgg .itip .dim{color:#bbb}
 .dgg .itip .t-POOR{color:#9d9d9d}.dgg .itip .t-COMMON{color:#fff}.dgg .itip .t-UNCOMMON{color:#1eff00}.dgg .itip .t-RARE{color:#4aa3ff}.dgg .itip .t-EPIC{color:#c66bff}
 .dgg .tag.hi{background:#fde2e2;color:#8a1c1c}.dgg details.sh{margin-top:6px;font-size:13px}.dgg details.sh summary{cursor:pointer;color:var(--mute,#667)}
-.dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.up{background:#ffe8cc;color:#8a4b00}.dgg .bis{white-space:normal;line-height:1.3}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}
+.dgg .bis{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73}.dgg .bis.gd{background:#e3f6df;color:#1d6b12}.dgg .bis.top{background:#fff1c9;color:#7a5200}.dgg .bis.up{background:#ffe8cc;color:#8a4b00}.dgg .bis{white-space:normal;line-height:1.3}.dgg .bis.no{background:rgba(127,127,127,.14);color:var(--mute,#667);font-weight:600}.dgg .bis.alt{background:#e4eefc;color:#2a5a9c;font-weight:600}
 .dgg .tag.chq{background:#fff1c9;color:#7a5200}
 .dgg .gol{position:absolute;z-index:3;transform:translate(-50%,-50%);width:22px;height:22px;padding:0;border:2px solid #ffd56a;background:#3a2c10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 2v16M15 2v16M5 5h10M5 9h10M5 13h10M5 17h10' stroke='%23ffd56a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center/14px no-repeat;border-radius:5px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.8)}.dgg .gol b{position:absolute;right:-9px;top:-9px;background:#ffd56a;color:#3a2c10;border-radius:50%;width:15px;height:15px;font:800 10px/15px system-ui,sans-serif;text-align:center}.dgg .gol:hover,.dgg .gol.hl{transform:translate(-50%,-50%) scale(1.4);z-index:6;box-shadow:0 0 0 4px rgba(255,213,106,.6)}
 .dgg .gl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px;font-size:13px}.dgg .gl>span{color:var(--mute,#667)}.dgg .gli{border:1px solid #c9a24a;background:#fff8e6;color:#5a3d00;border-radius:7px;padding:3px 8px;font:inherit;font-size:13px;cursor:pointer}.dgg .gli:hover{background:#ffe9b0}.dgg .gli b{display:inline-block;background:#3a2c10;color:#ffd56a;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;font-size:10px;margin-right:3px}
@@ -85,11 +85,13 @@
   // % of best in slot, using the guide's own gear score (opt.gear = {gsc, I, wl, cls}).
   const SLOTMAP = { Head: 'Head', Neck: 'Neck', Shoulder: 'Shoulder', Back: 'Back', Chest: 'Chest', Robe: 'Chest', Wrist: 'Wrist', Hands: 'Hands', Waist: 'Waist', Legs: 'Legs', Feet: 'Feet', Finger: 'Rings', Trinket: 'Trinket', 'One-Hand': 'Weapon', 'Two-Hand': 'Weapon', 'Main Hand': 'Weapon', 'Off Hand': 'Shield', 'Held In Off-hand': 'Shield', Shield: 'Shield', Ranged: 'Ranged', 'Ranged Right': 'Ranged', Thrown: 'Ranged', Relic: 'Ranged' };
   const ARMOR = { warrior: ['Cloth', 'Leather', 'Mail', 40], paladin: ['Cloth', 'Leather', 'Mail', 40], hunter: ['Cloth', 'Leather', 40], shaman: ['Cloth', 'Leather', 40], druid: ['Cloth', 'Leather'], rogue: ['Cloth', 'Leather'], mage: ['Cloth'], priest: ['Cloth'], warlock: ['Cloth'] };
-  const WEAP = { warrior: 'Axe Mace Sword Polearm Staff Dagger Fist Weapon Bow Crossbow Gun Thrown Shield', paladin: 'Axe Mace Sword Polearm Shield', hunter: 'Axe Sword Polearm Staff Dagger Fist Weapon Bow Crossbow Gun Thrown', shaman: 'Axe Mace Staff Dagger Fist Weapon Shield', druid: 'Mace Staff Dagger Fist Weapon Polearm', rogue: 'Dagger Sword Mace Fist Weapon Bow Crossbow Gun Thrown', mage: 'Dagger Sword Staff Wand Held In Off-hand', priest: 'Dagger Mace Staff Wand Held In Off-hand', warlock: 'Dagger Sword Staff Wand Held In Off-hand' };
+  const WEAP = { warrior: 'Axe Mace Sword Polearm Staff Dagger Fist Weapon Bow Crossbow Gun Thrown Shield', paladin: 'Axe Mace Sword Polearm Shield', hunter: 'Axe Sword Polearm Staff Dagger Fist Weapon Bow Crossbow Gun Thrown', shaman: 'Axe Mace Staff Dagger Fist Weapon Shield', druid: 'Mace Staff Dagger Fist Weapon', rogue: 'Dagger Sword Mace Fist Weapon Bow Crossbow Gun Thrown', mage: 'Dagger Sword Staff Wand Held In Off-hand', priest: 'Dagger Mace Staff Wand Held In Off-hand', warlock: 'Dagger Sword Staff Wand Held In Off-hand' };
+  // Weapon kinds these classes can only use one-handed (a Mage can't use a two-handed sword).
+  const ONEH = { mage: 'Sword Dagger', warlock: 'Sword Dagger', priest: 'Mace Dagger', rogue: 'Sword Mace Dagger Fist Weapon', paladin: '', druid: 'Dagger Fist Weapon' };
   const canUse = (cls, lvl, slot, type) => {
     if (!cls || !ARMOR[cls]) return true; type = type || '';
     if (['Cloth', 'Leather', 'Mail', 'Plate'].includes(type)) { if (slot === 'Back') return true; const a = ARMOR[cls]; if (a.includes(type)) return true; const up = { Leather: 'Mail', Mail: 'Plate', Cloth: 'Leather' }; const top = a.filter(x => typeof x === 'string').pop(); return typeof a[a.length - 1] === 'number' && lvl >= a[a.length - 1] && up[top] === type }
-    if (['Weapon', 'Shield', 'Ranged'].includes(SLOTMAP[slot] || slot)) { if (!type || type === 'Miscellaneous') return true; const t = type === 'Shields' ? 'Shield' : type; return WEAP[cls].includes(t) || (t === 'Held In Off-hand' && /Held/.test(WEAP[cls])) }
+    if (['Weapon', 'Shield', 'Ranged'].includes(SLOTMAP[slot] || slot)) { if (!type || type === 'Miscellaneous' || type === 'Held In Off-hand' || slot === 'Held In Off-hand') return true; const t = type === 'Shields' ? 'Shield' : type; if (slot === 'Two-Hand' && (ONEH[cls] || '').includes(t)) return false; return WEAP[cls].includes(t) || (t === 'Held In Off-hand' && /Held/.test(WEAP[cls])) }
     return true;
   };
   // What each guide's spec should actually aim for (a Protection Warrior doesn't want a staff).
@@ -97,16 +99,35 @@
     warrior: { name: 'Protection', armor: lv => lv >= 40 ? ['Plate'] : ['Mail'], hands: ['One-Hand', 'Main Hand'], wtypes: 'Axe Mace Sword Dagger Fist Weapon', off: ['Shield'], ranged: 'Bow Gun Crossbow Thrown' },
     paladin: { name: 'Protection', armor: lv => lv >= 40 ? ['Plate'] : ['Mail'], hands: ['One-Hand', 'Main Hand'], wtypes: 'Axe Mace Sword', off: ['Shield'], ranged: '' },
     hunter: { name: 'Beast Mastery', armor: lv => lv >= 40 ? ['Mail'] : ['Leather'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Axe Sword Polearm Staff Dagger Fist Weapon', off: [], ranged: 'Bow Gun Crossbow' },
-    shaman: { name: 'Enhancement', armor: lv => lv >= 40 ? ['Mail'] : ['Leather'], hands: ['Two-Hand'], wtypes: 'Axe Mace Staff', off: [], ranged: '' },
+    shaman: { name: 'Enhancement', armor: lv => lv >= 40 ? ['Mail'] : ['Leather'], hands: ['Two-Hand'], wtypes: 'Axe Mace Staff', off: [], ranged: '',
+      // The guide also keeps a healing kit for family runs: healing gear gets 'For healing' instead of 'Not for'.
+      alt: { role: 'healing', armor: lv => lv >= 40 ? ['Mail', 'Leather'] : ['Leather'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Axe Mace Staff Dagger Fist Weapon', off: ['Shield', 'Held In Off-hand'] } },
     mage: { name: 'Frost', armor: () => ['Cloth'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Staff Dagger Sword', off: ['Held In Off-hand'], ranged: 'Wand' },
     druid: { name: 'Balance', armor: () => ['Cloth', 'Leather'], hands: ['Two-Hand', 'One-Hand', 'Main Hand'], wtypes: 'Staff Mace Dagger', off: ['Held In Off-hand'], ranged: '' },
   };
   const isTarget = (cls, lvl, it) => { const S = SPEC[cls]; if (!S) return true; const sl = SLOTMAP[it.slot], t = it.type || '';
     if (['Cloth', 'Leather', 'Mail', 'Plate'].includes(t) && sl !== 'Back') return S.armor(lvl).includes(t);
     if (sl === 'Weapon') return S.hands.includes(it.slot) && S.wtypes.includes(t);
-    if (sl === 'Shield') return it.slot === 'Held In Off-hand' ? S.off.includes('Held In Off-hand') : (t === 'Shield' || t === 'Shields') ? S.off.includes('Shield') : false;
+    if (sl === 'Shield') return (it.slot === 'Held In Off-hand' || t === 'Held In Off-hand') ? S.off.includes('Held In Off-hand') : (t === 'Shield' || t === 'Shields') ? S.off.includes('Shield') : false;
     if (sl === 'Ranged') return !!S.ranged && S.ranged.includes(t);
     return true };
+  // Stat family check: a melee spec doesn't want a caster item (Spirit, Intellect, spell power) just because it has a bit of Stamina, and a caster doesn't want Agility/Strength gear.
+  const MELEE = new Set(['warrior', 'paladin', 'hunter', 'shaman']);
+  const statFit = (cls, stats, spells) => {
+    if (!SPEC[cls] || cls === 'paladin') return true; stats = stats || []; spells = spells || [];
+    const num = re => stats.reduce((a, x) => { const m = re.exec(x); return a + (m ? +(/\+?(\d+)/.exec(x) || [0, 0])[1] : 0) }, 0);
+    const casterN = num(/Intellect|Spirit|Spell Power|Healing|mana/i) + spells.filter(x => /\bspells?\b|healing|\bmana\b/i.test(x) && !/received|taken|resist|against|interrupt/i.test(x)).length * 10;
+    const meleeHit = stats.some(x => /Strength|Agility|Attack Power|Defense|Block|Parry|Dodge/i.test(x)) || spells.some(x => !/spell/i.test(x) && /Attack Power|Defense|block|parry|dodge|critical strike|chance to hit/i.test(x));
+    if (MELEE.has(cls)) return meleeHit || casterN === 0 || num(/Stamina/i) > casterN;
+    return casterN > 0 || !meleeHit;
+  };
+  // A second role the guide plans for (e.g. a Shaman who heals family runs): caster/healing gear of a kind that role uses.
+  const altFit = (cls, lvl, it) => { const A = (SPEC[cls] || {}).alt; if (!A) return null; const st = (it.stats || []).join(' ') + ' ' + (it.spells || []).join(' ');
+    if (!/Intellect|Spirit|healing|\bmana\b|Spell Power|spells/i.test(st)) return null; if (/Strength|Agility|Attack Power/i.test(st) && !/Intellect|healing|Spell Power|spells/i.test(st)) return null; const sl = SLOTMAP[it.slot], t = it.type || '';
+    if (['Cloth', 'Leather', 'Mail', 'Plate'].includes(t) && sl !== 'Back' && !A.armor(lvl).includes(t)) return null;
+    if (sl === 'Weapon' && !(A.hands.includes(it.slot) && A.wtypes.includes(t))) return null;
+    if (sl === 'Shield' && !(A.off.includes(t === 'Shields' ? 'Shield' : t) || A.off.includes(it.slot))) return null;
+    return A.role };
   // Who an item IS good for (shown with "Not for <spec>", so people learn what each piece is meant for).
   const goodFor = it => {
     const txt = (it.stats || []).join(' ') + ' ' + (it.spells || []).join(' '), has = k => new RegExp(k, 'i').test(txt);
@@ -118,7 +139,7 @@
     if (t === 'Wand' || sl === 'Held In Off-hand') return 'Mages, Priests and Warlocks';
     if (/Bow|Gun|Crossbow/.test(t)) return 'Hunters';
     if (t === 'Staff') return caster ? 'casters: Mages, Priests, Druids, Shamans' : 'Druids and Hunters';
-    if (sl === 'Two-Hand') return caster ? 'casters and healers' : 'Arms and Fury Warriors, Retribution Paladins, Enhancement Shamans' + (agi ? ', Hunters' : '');
+    if (sl === 'Two-Hand') { if (t === 'Sword') return caster ? 'Retribution and healing Paladins' : 'Arms and Fury Warriors, Retribution Paladins' + (agi ? ', Hunters' : ''); if (t === 'Polearm') return 'Arms and Fury Warriors, Retribution Paladins, Hunters'; return caster ? 'healing Paladins and Shamans' : 'Arms and Fury Warriors, Retribution Paladins, Enhancement Shamans' + (agi && t === 'Axe' ? ', Hunters' : '') }
     if (t === 'Dagger') return caster ? 'Mages, Priests and Warlocks' : 'Rogues';
     if (t === 'Fist Weapon') return 'Rogues and Enhancement Shamans';
     if (t === 'Shield' || t === 'Shields') return caster ? 'Shamans and healing Paladins' : 'tanks: Protection Warriors and Paladins';
@@ -127,15 +148,18 @@
   const tup = it => [it.n, 0, it.slot, it.type, [it.armor, it.dps ? (/\(/.test(it.dps) ? it.dps : '(' + it.dps + ')') : ''].filter(Boolean).join(', '), it.stats || [], it.spells || [], it.rl || 0];
   const bisMaker = (G, L) => {
     if (!G || !G.gsc) return null; const cls = String(G.cls || '').toLowerCase(); const cache = {};
+    const dpsOf = t => +((/([\d.]+)\s*damage per second/i.exec(t[4] || '') || /^\(?([\d.]+)/.exec(/damage per second/i.test(t[4] || '') ? t[4] : '') || [0, 0])[1]) || 0;
+    const ignoresDps = {}; ['Weapon', 'Ranged'].forEach(sl => { ignoresDps[sl] = MELEE.has(cls) && !G.gsc(['x', 0, sl === 'Weapon' ? 'One-Hand' : 'Ranged', '', '(20.0 damage per second)', [], [], 0], sl) });
+    const score = (t, sl) => G.gsc(t, sl) + (ignoresDps[sl] && (G.gsc(t, sl) || !/Intellect|Spirit|spell|healing/i.test((t[5] || []).join(' ') + (t[6] || []).join(' '))) ? dpsOf(t) : 0);
     const pool = []; for (const [id, t] of Object.entries(G.I || {})) { const sl = SLOTMAP[t[2]]; if (!sl) continue; const lv = +(G.wl ? G.wl(id) : t[7]) || 0; pool.push({ sl, lv, t, type: t[3], inv: t[2] }) }
     for (const it of Object.values(L.items)) { const sl = SLOTMAP[it.slot]; if (sl) pool.push({ sl, lv: it.rl || 0, t: tup(it), type: it.type, inv: it.slot }) }
-    const best = (sl, lvl) => { const k = sl + '|' + lvl; if (k in cache) return cache[k]; let b = 0; for (const p of pool) if (p.sl === sl && p.lv <= lvl && canUse(cls, lvl, p.inv, p.type) && isTarget(cls, lvl, { slot: p.inv, type: p.type })) b = Math.max(b, G.gsc(p.t, sl)); return cache[k] = b };
+    const best = (sl, lvl) => { const k = sl + '|' + lvl; if (k in cache) return cache[k]; let b = 0; for (const p of pool) if (p.sl === sl && p.lv <= lvl && canUse(cls, lvl, p.inv, p.type) && isTarget(cls, lvl, { slot: p.inv, type: p.type }) && (cls === 'warrior' && /Shield/.test(p.type || '') || statFit(cls, p.t[5], p.t[6]))) b = Math.max(b, score(p.t, sl)); return cache[k] = b };
     const eqBest = sl => Math.max(0, ...(G.eq || []).filter(e => e[0] === sl).map(e => G.gsc(e[1], sl)));
-    return (it, pl) => { const sl = SLOTMAP[it.slot]; if (!sl) return null; const lvl = Math.max(pl || 0, it.rl || 0); const spec = (SPEC[cls] || {}).name || 'your spec'; if (!canUse(cls, lvl, it.slot, it.type)) return { no: 1, gf: goodFor(it) }; const sc = G.gsc(tup(it), sl); if (!sc) return { zero: 1, spec, it };
-      if (!isTarget(cls, lvl, it)) return { off: 1, spec, gf: goodFor(it) };
+    return (it, pl) => { const sl = SLOTMAP[it.slot]; if (!sl) return null; const lvl = Math.max(pl || 0, it.rl || 0); const spec = (SPEC[cls] || {}).name || 'your spec'; if (!canUse(cls, lvl, it.slot, it.type)) return { no: 1, gf: goodFor(it) }; const sc = score(tup(it), sl); const tiny = !it.dps && !it.armor && !(it.spells || []).some(x => /^Equip/i.test(x)) && (it.stats || []).reduce((a, x) => a + +((/\+(\d+)/.exec(x) || [0, 0])[1]), 0) <= 2; if (!sc || tiny) return { zero: 1, spec, it };
+      if (!isTarget(cls, lvl, it) || (!(cls === 'warrior' && /Shield/.test(it.type || '')) && !statFit(cls, it.stats, it.spells))) { const ar = altFit(cls, lvl, it); return ar ? { alt: ar, spec } : { off: 1, spec, gf: goodFor(it) } }
       const b = Math.max(best(sl, lvl), sc); return { pct: Math.round(sc / b * 100), at: lvl, above: (it.rl || 0) > (pl || 0) } };
   };
-  const bisTag = r => !r ? '' : r.no ? `<span class="bis no">Your class can't use${r.gf ? ' · good for ' + r.gf : ''}</span>` : r.zero ? `<span class="bis no">Not worth it for ${r.spec}${goodFor(r.it || {}) ? ' · good for ' + goodFor(r.it) : ''}</span>` : r.off ? `<span class="bis no" title="Wrong kind of item for ${r.spec}: wrong armor type or weapon style">Not for ${r.spec}${r.gf ? ` · good for ${r.gf}` : ''}</span>` : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
+  const bisTag = r => !r ? '' : r.alt ? `<span class="bis alt" title="Not for ${r.spec}, but your guide keeps a ${r.alt} kit">For ${r.alt} · not ${r.spec}</span>` : r.no ? `<span class="bis no">Your class can't use${r.gf ? ' · good for ' + r.gf : ''}</span>` : r.zero ? `<span class="bis no">Not worth it for ${r.spec}${goodFor(r.it || {}) ? ' · good for ' + goodFor(r.it) : ''}</span>` : r.off ? `<span class="bis no" title="Wrong kind of item for ${r.spec}: wrong armor type or weapon style">Not for ${r.spec}${r.gf ? ` · good for ${r.gf}` : ''}</span>` : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
   const DEFICON = it => { const t = it.type || '', sl = it.slot || '', c = it.cls || '';
     if (c === 'Recipe') return 'inv_scroll_03'; if (/Gem/.test(c + t)) return 'inv_misc_gem_01'; if (c === 'Quest') return 'inv_misc_note_01'; if (c === 'Key') return 'inv_misc_key_03'; if (/Bag|Container/.test(c + sl)) return 'inv_misc_bag_07';
     const W = { Sword: 'inv_sword_04', Axe: 'inv_axe_01', Mace: 'inv_mace_01', Dagger: 'inv_weapon_shortblade_01', Staff: 'inv_staff_01', Polearm: 'inv_spear_01', Bow: 'inv_weapon_bow_01', Gun: 'inv_weapon_rifle_01', Crossbow: 'inv_weapon_crossbow_01', Wand: 'inv_wand_01', Shield: 'inv_shield_01', 'Fist Weapon': 'inv_gauntlets_04', Thrown: 'inv_throwingknife_01' }; if (W[t]) return W[t];
@@ -159,7 +183,7 @@
   };
 
   // Gear verdicts outside the dungeon guide (quest rewards): the guide page sets window.GEARCTX.
-  const GCSS = `.gtag{display:inline-block;margin:2px 8px 2px 0;font:700 11.5px/1.3 system-ui,sans-serif;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73;vertical-align:1px}.gtag.gd{background:#e3f6df;color:#1d6b12}.gtag.top{background:#fff1c9;color:#7a5200}.gtag.no{background:rgba(127,127,127,.14);color:#556;font-weight:600}`;
+  const GCSS = `.gtag{display:inline-block;margin:2px 8px 2px 0;font:700 11.5px/1.3 system-ui,sans-serif;border-radius:4px;padding:1px 6px;background:rgba(23,61,115,.1);color:#173d73;vertical-align:1px}.gtag.gd{background:#e3f6df;color:#1d6b12}.gtag.top{background:#fff1c9;color:#7a5200}.gtag.no{background:rgba(127,127,127,.14);color:#556;font-weight:600}.gtag.alt{background:#e4eefc;color:#2a5a9c;font-weight:600}`;
   const withRl = it => { if (!it || it.rl != null) return it; const m = /(\d+)/.exec(it.req || ''); return Object.assign({}, it, { rl: m ? +m[1] : 0 }) };
   window.gearTag = it => {
     const G = window.GEARCTX; if (!G || !it || !G.gsc) return '';
