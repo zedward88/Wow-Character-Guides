@@ -45,7 +45,7 @@
   const lnk = i => `<a class="lnk" data-q="${esc(nm(i))}">${esc(nm(i))}</a>`;
   const RK = n => n < 150 ? 2 : n < 225 ? 3 : 4;
   const trainers = (prof, learn) => { const L = (D.tr || {})[prof] || []; const need = RK(learn); const city = /Stormwind|Ironforge|Darnassus/;
-    return L.filter(t => t[5] >= need).sort((a, b) => (city.test(b[2]) - city.test(a[2])) || a[5] - b[5]).slice(0, 3) };
+    const ok = L.filter(t => t[5] >= need); return (ok.length ? ok : L).slice().sort((a, b) => (city.test(b[2]) - city.test(a[2])) || a[5] - b[5]).slice(0, 3) };
   const SRC = r => { if (r[7] === 'V') { const pat = r[12]; if (!pat) return '<span class="src">buy the recipe</span>'; const v = pat[2][0] || [];
       return `<span class="src">buy recipe ${money(pat[0])} · ${esc(v[0] || 'a vendor')}${v[1] ? ', ' + esc(v[1]) : ''}${pat[2].length > 1 ? ' +' + (pat[2].length - 1) + ' more' : ''}</span>` }
     if (r[7] === 'P') return '<span class="src">recipe from a drop / quest</span>';
