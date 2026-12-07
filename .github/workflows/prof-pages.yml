@@ -1,0 +1,27 @@
+name: Fetch profession recipe pages (scratch branch)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p scratch
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            curl -sL -A "$UA" -o "scratch/$name.html" "$url" || echo "fail $name"
+            sleep 3
+          done < tools/prof_pages.txt
+          ls -la scratch
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -B scratch
+          git add -f scratch
+          git commit -m "scratch: profession pages" || true
+          git push -f origin scratch
