@@ -1,4 +1,4 @@
-name: wago.tools test
+name: Profession recipe data (wago.tools)
 on:
   workflow_dispatch:
 permissions:
@@ -8,10 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/wago_probe.py
+      - run: python3 tools/prof_db.py
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/wago_probe.json
-          git commit -m "wago.tools test result" || true
+          git add data/prof_db.json
+          git commit -m "Profession recipes from the WoW Forever client (wago.tools)" || true
           for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
