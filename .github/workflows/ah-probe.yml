@@ -1,0 +1,20 @@
+name: Auction house API test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/ah_probe.py
+        env:
+          BLIZZ_ID: ${{ secrets.BLIZZ_ID }}
+          BLIZZ_SECRET: ${{ secrets.BLIZZ_SECRET }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/ah_probe.json
+          git commit -m "Auction house API test result" || true
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
