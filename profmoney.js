@@ -115,10 +115,10 @@ ${p != null && r.ah && r.ah[1] >= 2 ? `<div class="r" style="margin-top:4px"><sp
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.pmmap'); if (b && window.trainerMap) window.trainerMap(JSON.parse(b.dataset.v)) });
   // Sub-tabs for a crafting profession: where to train · where to farm · leveling guide · recipes to buy
   window.profSubs = (sel, P, parts) => {
-    const subs = [['train', '📍 Where to train'], ['farm', '🌾 Where to farm'], ['level', '📈 Leveling guide'], ['rec', '🛒 Recipes to buy']];
-    let cur = 'level'; try { cur = localStorage.getItem('gprofsub') || 'level' } catch (e) {}
+    const subs = parts.worth ? [['train', '📍 Where to train'], ['farm', '🌾 Where to farm'], ['level', '💰 What it\'s worth']] : [['train', '📍 Where to train'], ['farm', '🌾 Where to farm'], ['level', '📈 Leveling guide'], ['rec', '🛒 Recipes to buy']];
+    let cur = 'level'; try { cur = localStorage.getItem('gprofsub') || 'level' } catch (e) {} if (!subs.some(x => x[0] === cur)) cur = 'level';
     const bar = `<nav class="lvtabs psubs" role="tablist" aria-label="${esc(sel)} sections">${subs.map(([k, t]) => `<button role="tab" aria-selected="${k === cur}" onclick="try{localStorage.setItem('gprofsub','${k}')}catch(e){};pmRe()">${t}</button>`).join('')}</nav>`;
-    return bar + (cur === 'train' ? parts.train() : cur === 'farm' ? parts.farm() : cur === 'rec' ? recipesTab(sel, +P.cur || 0) : parts.level());
+    return bar + (cur === 'train' ? parts.train() : cur === 'farm' ? parts.farm() : cur === 'rec' ? recipesTab(sel, +P.cur || 0) : parts.worth ? parts.worth() : parts.level());
   };
 
   // Mining: for each range, sell the ore or smelt it first (and what each is worth).
