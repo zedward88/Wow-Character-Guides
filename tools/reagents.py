@@ -1,20 +1,32 @@
-"""Reagent finder data: every crafting recipe in WoW Forever and what goes into it, plus today's prices.
-Writes data/reagents.json, read by reagents.js (the "Reagents" tab). Runs after the daily price job."""
-import json
-DB = json.load(open('data/prof_db.json')); AH = json.load(open('data/ah_prices.json'))
-I = DB['items']; P = AH['p']
-R = []; ids = set()
-for prof, L in DB['p'].items():
+"""Reagent finder data: for every crafting material in WoW Forever, what you can make with it, at what skill, where
+to get the recipe and what it costs, and whether crafting beats just selling the materials. Uses data/prof_money.json
+(recipes + today's prices), data/recipes.json (vendor patterns) and item icons. Writes data/reagents.json for
+reagents.js (the "Reagents" tab). Runs after the daily price job."""
+import json, os
+PM = json.load(open('data/prof_money.json')); DB = json.load(open('data/prof_db.json')); RC = json.load(open('data/recipes.json'))
+I = DB['items']; AHP = json.load(open('data/ah_prices.json'))['p']
+icons = {}
+for f in ('data/loot_items.json', 'data/prof_items.json'):
+    if os.path.exists(f):
+        for k, v in json.load(open(f)).items():
+            if v.get('icon'): icons[int(k)] = v['icon']
+vend = {}
+for prof, L in RC.items():
     for r in L:
-        if not r['r']: continue
-        if not r['i'] and prof != 'Enchanting': continue
-        R.append([prof, r['n'], r['i'], r['m'] or 1, r['c'][1:], r['r']])
+        nm = r['n'].split(': ', 1)[-1]
+        vend[(prof, nm)] = [r.get('c') or 0, r.get('sk') or 0, [[v['n'], v.get('zn', ''), round(v.get('x', 0)), round(v.get('y', 0))] for v in r.get('v', [])[:4]]]
+R = []; ids = set()
+for prof, L in PM['p'].items():
+    for r in L:
+        pat = vend.get((prof, r['n'])) if r['s'] == 'V' else None
+        ah = r.get('ah') or [0, 0]
+        R.append([prof, r['n'], r['i'], r['m'], r['c'], r['r'], r['l'], r['s'], r['mv'], ah[0], ah[1], r.get('v', 0), pat])
         ids.add(r['i']); ids |= {a for a, c in r['r']}
 ids.discard(0)
-items = {i: [I[str(i)][0], I[str(i)][1]] for i in ids if str(i) in I}
+items = {i: [I[str(i)][0], I[str(i)][1], icons.get(i, '')] for i in ids if str(i) in I}
 price = {}
 for i in ids:
-    a = P.get(str(i)); v = (I.get(str(i)) or [0, 0, 0])[2]
+    a = AHP.get(str(i)); v = (I.get(str(i)) or [0, 0, 0])[2]
     if a or v: price[i] = [a[1] if a else 0, a[2] if a else 0, v]
-json.dump({'at': AH['at'], 'items': items, 'R': R, 'price': price}, open('data/reagents.json', 'w'), separators=(',', ':'))
-import os; print(len(R), 'recipes', len(items), 'items', os.path.getsize('data/reagents.json'), 'bytes')
+json.dump({'at': PM['at'], 'items': items, 'R': R, 'price': price}, open('data/reagents.json', 'w'), separators=(',', ':'))
+print(len(R), 'recipes', len(items), 'items', sum(1 for v in items.values() if v[2]), 'with icons', os.path.getsize('data/reagents.json'), 'bytes')
