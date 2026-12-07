@@ -16,14 +16,15 @@ jobs:
           BLIZZ_ID: ${{ secrets.BLIZZ_ID }}
           BLIZZ_SECRET: ${{ secrets.BLIZZ_SECRET }}
       - run: python3 tools/prof_money.py
-      - run: python3 tools/reagents.py
       - run: python3 tools/prof_items.py
         env:
           BLIZZ_ID: ${{ secrets.BLIZZ_ID }}
           BLIZZ_SECRET: ${{ secrets.BLIZZ_SECRET }}
+      - run: python3 tools/icon_names.py
+      - run: python3 tools/reagents.py
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/ah_prices.json tools/sell_cache.json data/prof_money.json data/prof_items.json data/reagents.json
+          git add data/ah_prices.json tools/sell_cache.json data/prof_money.json data/prof_items.json data/reagents.json data/loot_items.json data/icon_names.json
           git commit -m "Auction house prices" || true
           for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
