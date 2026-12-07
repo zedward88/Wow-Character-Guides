@@ -6,9 +6,9 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let D = null, wait = null, IT = {}, LT = {};
   window.pmRe = () => { let g = ''; try { g = localStorage.getItem('gprof') || '' } catch (e) {} if (window.psub) window.psub(g) };
-  fetch(BASE + 'data/prof_items.json?d=' + new Date().toISOString().slice(0, 10)).then(r => r.json()).then(j => { IT = j }).catch(() => {});
+  fetch(BASE + 'data/prof_items.json?v=13&d=' + new Date().toISOString().slice(0, 10)).then(r => r.json()).then(j => { IT = j }).catch(() => {});
   fetch(BASE + 'data/loot_items.json').then(r => r.json()).then(j => { LT = j }).catch(() => {});
-  const load = () => wait || (wait = fetch(BASE + 'data/prof_money.json?d=' + new Date().toISOString().slice(0, 10)).then(r => r.json()).then(d => (D = d)).catch(() => (D = {})));
+  const load = () => wait || (wait = fetch(BASE + 'data/prof_money.json?v=13&d=' + new Date().toISOString().slice(0, 13)).then(r => r.json()).then(d => (D = d)).catch(() => (D = {})));
   const CSS = `.pm{margin:0 0 18px}.pm table{width:100%;border-collapse:collapse;table-layout:fixed}.pm th,.pm td{vertical-align:top;padding:8px 10px;border-top:1px solid var(--line,#e3e3e8);text-align:left;font-size:14px}
 .pm th{font-size:13px;color:var(--muted,#667)}.pm td.sk{width:74px;font-weight:700;white-space:nowrap}.pm td.f{background:rgba(46,160,90,.08)}.pm td.mo{background:rgba(240,194,90,.12)}
 .pm .o{margin-bottom:8px}.pm .rn{font-weight:700}.pm .mt{font-size:12.5px;color:var(--muted,#667)}.pm .pr{font-size:12.5px}.pm .up{color:#1d6b12;font-weight:700}.pm .dn{color:#a33}
