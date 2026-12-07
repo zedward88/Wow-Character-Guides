@@ -7,7 +7,7 @@
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
-  const DV = '23';
+  const DV = '24';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
   let DATA = null;
@@ -128,6 +128,15 @@
     if (sl === 'Weapon' && !(A.hands.includes(it.slot) && A.wtypes.includes(t))) return null;
     if (sl === 'Shield' && !(A.off.includes(t === 'Shields' ? 'Shield' : t) || A.off.includes(it.slot))) return null;
     return A.role };
+  // Healing value of an item (for a guide's healing kit): healing power counts most, then mana per 5, Intellect, Spirit, Stamina.
+  const healScore = (stats, spells) => { let v = 0; const all = (stats || []).concat(spells || []);
+    for (const x of all) { const n = +((/(\d+)/.exec(x) || [0, 0])[1]);
+      if (/healing done|damage and healing|Spell Power|\+\d+ Healing/i.test(x) && !/received|taken/i.test(x)) v += n;
+      else if (/mana (?:per|every) 5/i.test(x)) v += 2 * n;
+      else if (/^\+?\d+ Intellect/i.test(x)) v += 0.8 * n;
+      else if (/^\+?\d+ Spirit/i.test(x)) v += 0.4 * n;
+      else if (/^\+?\d+ Stamina/i.test(x)) v += 0.25 * n }
+    return v };
   // Who an item IS good for (shown with "Not for <spec>", so people learn what each piece is meant for).
   const goodFor = it => {
     const txt = (it.stats || []).join(' ') + ' ' + (it.spells || []).join(' '), has = k => new RegExp(k, 'i').test(txt);
@@ -152,14 +161,18 @@
     const ignoresDps = {}; ['Weapon', 'Ranged'].forEach(sl => { ignoresDps[sl] = MELEE.has(cls) && !G.gsc(['x', 0, sl === 'Weapon' ? 'One-Hand' : 'Ranged', '', '(20.0 damage per second)', [], [], 0], sl) });
     const score = (t, sl) => G.gsc(t, sl) + (ignoresDps[sl] && (G.gsc(t, sl) || !/Intellect|Spirit|spell|healing/i.test((t[5] || []).join(' ') + (t[6] || []).join(' '))) ? dpsOf(t) : 0);
     const pool = []; for (const [id, t] of Object.entries(G.I || {})) { const sl = SLOTMAP[t[2]]; if (!sl) continue; const lv = +(G.wl ? G.wl(id) : t[7]) || 0; pool.push({ sl, lv, t, type: t[3], inv: t[2] }) }
-    for (const it of Object.values(L.items)) { const sl = SLOTMAP[it.slot]; if (sl) pool.push({ sl, lv: it.rl || 0, t: tup(it), type: it.type, inv: it.slot }) }
+    // The guide's own item data is WoW Forever's (some loot entries came from older Classic data and miss Forever's stats): prefer it by name.
+    const GBY = {}; for (const t of Object.values(G.I || {})) if (t && t[0] && !GBY[t[0]]) GBY[t[0]] = t;
+    const fx = it => { const g = it && GBY[it.n]; return g && (g[5] || []).length + (g[6] || []).length ? Object.assign({}, it, { stats: g[5] || [], spells: g[6] || [] }) : it };
+    for (const it0 of Object.values(L.items)) { if (GBY[it0.n]) continue; const it = it0, sl = SLOTMAP[it.slot]; if (sl) pool.push({ sl, lv: it.rl || 0, t: tup(it), type: it.type, inv: it.slot }) }
     const best = (sl, lvl) => { const k = sl + '|' + lvl; if (k in cache) return cache[k]; let b = 0; for (const p of pool) if (p.sl === sl && p.lv <= lvl && canUse(cls, lvl, p.inv, p.type) && isTarget(cls, lvl, { slot: p.inv, type: p.type }) && (cls === 'warrior' && /Shield/.test(p.type || '') || statFit(cls, p.t[5], p.t[6]))) b = Math.max(b, score(p.t, sl)); return cache[k] = b };
+    const altBest = (sl, lvl) => { const k = 'alt|' + sl + '|' + lvl; if (k in cache) return cache[k]; let b = 0; for (const p of pool) if (p.sl === sl && p.lv <= lvl && canUse(cls, lvl, p.inv, p.type) && altFit(cls, lvl, { slot: p.inv, type: p.type, stats: p.t[5], spells: p.t[6] })) b = Math.max(b, healScore(p.t[5], p.t[6])); return cache[k] = b };
     const eqBest = sl => Math.max(0, ...(G.eq || []).filter(e => e[0] === sl).map(e => G.gsc(e[1], sl)));
-    return (it, pl) => { const sl = SLOTMAP[it.slot]; if (!sl) return null; const lvl = Math.max(pl || 0, it.rl || 0); const spec = (SPEC[cls] || {}).name || 'your spec'; if (!canUse(cls, lvl, it.slot, it.type)) return { no: 1, gf: goodFor(it) }; const sc = score(tup(it), sl); const tiny = !it.dps && !it.armor && !(it.spells || []).some(x => /^Equip/i.test(x)) && (it.stats || []).reduce((a, x) => a + +((/\+(\d+)/.exec(x) || [0, 0])[1]), 0) <= 2; if (!sc || tiny) return { zero: 1, spec, it };
-      if (!isTarget(cls, lvl, it) || (!(cls === 'warrior' && /Shield/.test(it.type || '')) && !statFit(cls, it.stats, it.spells))) { const ar = altFit(cls, lvl, it); return ar ? { alt: ar, spec } : { off: 1, spec, gf: goodFor(it) } }
+    return (it, pl) => { it = fx(it); const sl = SLOTMAP[it.slot]; if (!sl) return null; const lvl = Math.max(pl || 0, it.rl || 0); const spec = (SPEC[cls] || {}).name || 'your spec'; if (!canUse(cls, lvl, it.slot, it.type)) return { no: 1, gf: goodFor(it) }; const sc = score(tup(it), sl); const tiny = !it.dps && !it.armor && !(it.spells || []).some(x => /^Equip/i.test(x)) && (it.stats || []).reduce((a, x) => a + +((/\+(\d+)/.exec(x) || [0, 0])[1]), 0) <= 2; if (!sc || tiny) return { zero: 1, spec, it };
+      if (!isTarget(cls, lvl, it) || (!(cls === 'warrior' && /Shield/.test(it.type || '')) && !statFit(cls, it.stats, it.spells))) { const ar = altFit(cls, lvl, it); if (ar) { const hv = healScore(it.stats, it.spells), hb = Math.max(altBest(sl, lvl), hv); return { alt: ar, spec, pct: hb ? Math.round(hv / hb * 100) : 0, at: lvl, above: (it.rl || 0) > (pl || 0) } } return { off: 1, spec, gf: goodFor(it) } }
       const b = Math.max(best(sl, lvl), sc); return { pct: Math.round(sc / b * 100), at: lvl, above: (it.rl || 0) > (pl || 0) } };
   };
-  const bisTag = r => !r ? '' : r.alt ? `<span class="bis alt" title="Not for ${r.spec}, but your guide keeps a ${r.alt} kit">For ${r.alt} · not ${r.spec}</span>` : r.no ? `<span class="bis no">Your class can't use${r.gf ? ' · good for ' + r.gf : ''}</span>` : r.zero ? `<span class="bis no">Not worth it for ${r.spec}${goodFor(r.it || {}) ? ' · good for ' + goodFor(r.it) : ''}</span>` : r.off ? `<span class="bis no" title="Wrong kind of item for ${r.spec}: wrong armor type or weapon style">Not for ${r.spec}${r.gf ? ` · good for ${r.gf}` : ''}</span>` : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
+  const bisTag = r => !r ? '' : r.alt ? `<span class="bis alt" title="Not for ${r.spec}, but your guide keeps a ${r.alt} kit. The % compares it with the best ${r.alt} gear of this kind, by healing power, then mana per 5, Intellect, Spirit and Stamina.">For ${r.alt} · ${r.pct >= 100 ? 'best' : r.pct + '% of best'} ${r.alt} ${r.above ? 'at level ' + r.at : 'at your level (' + r.at + ')'}</span>` : r.no ? `<span class="bis no">Your class can't use${r.gf ? ' · good for ' + r.gf : ''}</span>` : r.zero ? `<span class="bis no">Not worth it for ${r.spec}${goodFor(r.it || {}) ? ' · good for ' + goodFor(r.it) : ''}</span>` : r.off ? `<span class="bis no" title="Wrong kind of item for ${r.spec}: wrong armor type or weapon style">Not for ${r.spec}${r.gf ? ` · good for ${r.gf}` : ''}</span>` : r.above ? `<span class="bis ${r.pct >= 100 ? 'top' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at level ${r.at}</span>` : `<span class="bis ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at your level (${r.at})</span>`;
   const DEFICON = it => { const t = it.type || '', sl = it.slot || '', c = it.cls || '';
     if (c === 'Recipe') return 'inv_scroll_03'; if (/Gem/.test(c + t)) return 'inv_misc_gem_01'; if (c === 'Quest') return 'inv_misc_note_01'; if (c === 'Key') return 'inv_misc_key_03'; if (/Bag|Container/.test(c + sl)) return 'inv_misc_bag_07';
     const W = { Sword: 'inv_sword_04', Axe: 'inv_axe_01', Mace: 'inv_mace_01', Dagger: 'inv_weapon_shortblade_01', Staff: 'inv_staff_01', Polearm: 'inv_spear_01', Bow: 'inv_weapon_bow_01', Gun: 'inv_weapon_rifle_01', Crossbow: 'inv_weapon_crossbow_01', Wand: 'inv_wand_01', Shield: 'inv_shield_01', 'Fist Weapon': 'inv_gauntlets_04', Thrown: 'inv_throwingknife_01' }; if (W[t]) return W[t];
