@@ -11,7 +11,7 @@
   const CSS = `.mzv{touch-action:pan-x pan-y;cursor:zoom-in;user-select:none;-webkit-user-select:none}.mzv.mzz{touch-action:none;cursor:grab}.mzv.mzd,.mzv.mzd *{cursor:grabbing!important}
 .mzv.mzmax{cursor:grab}.mzl{position:relative;transform-origin:0 0;line-height:0}.mzl img{width:100%;height:auto;display:block}.mzl.mzt{transition:transform .25s,width .25s,height .25s}.mzv img{-webkit-user-drag:none;user-select:none}
 .mzc{position:absolute;right:8px;bottom:8px;z-index:6;display:flex;gap:4px;line-height:1}.mzc button{width:30px;height:30px;padding:0;border-radius:7px;border:1px solid #c9a24a;background:rgba(20,17,12,.85);color:#ffd56a;font:700 17px/1 system-ui,sans-serif;cursor:pointer}
-.mzc button:hover{background:rgba(60,45,15,.95)}.mzc button[disabled]{opacity:.35;cursor:default}.mzh{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;background:rgba(0,0,0,.62);color:#fff;font:12px/1.3 system-ui,sans-serif;padding:3px 9px;border-radius:12px;pointer-events:none;white-space:nowrap;transition:opacity .6s}`;
+.mzc button.mzw{width:auto;padding:0 9px;font-size:12.5px;font-weight:600}.mzc button:hover{background:rgba(60,45,15,.95)}.mzc button[disabled]{opacity:.35;cursor:default}.mzh{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;background:rgba(0,0,0,.62);color:#fff;font:12px/1.3 system-ui,sans-serif;padding:3px 9px;border-radius:12px;pointer-events:none;white-space:nowrap;transition:opacity .6s}`;
   const css = () => { if (document.getElementById('mz-css')) return; const s = document.createElement('style'); s.id = 'mz-css'; s.textContent = CSS; document.head.appendChild(s) };
   const MAX = 8, STEP = 2;
   const SKIP = 'button,a,input,label,select,textarea,.mzc,[data-nozoom]';
@@ -25,7 +25,7 @@
     const extraSkip = o.skip ? ',' + o.skip : '';
     box.classList.add('mzv');
     const ctl = document.createElement('div'); ctl.className = 'mzc';
-    ctl.innerHTML = '<button type="button" data-z="in" title="Zoom in">+</button><button type="button" data-z="out" title="Zoom out">−</button><button type="button" data-z="home" title="Back to the start view">⟲</button>';
+    ctl.innerHTML = '<button type="button" data-z="in" title="Zoom in">+</button><button type="button" data-z="out" title="Zoom out">−</button>' + (st.s > 1.01 ? '<button type="button" class="mzw" data-z="all" title="Zoom all the way out">Whole map</button>' : '') + '<button type="button" class="mzw" data-z="home" title="' + (st.s > 1.01 ? 'Back to the close-up' : 'Back to the whole map') + '">⟲ Reset zoom</button>';
     box.appendChild(ctl);
     if (hinted < 1 && !o.nohint) { hinted++; const h = document.createElement('div'); h.className = 'mzh'; h.textContent = 'Click to zoom in · drag to move'; box.appendChild(h); setTimeout(() => { h.style.opacity = 0; setTimeout(() => h.remove(), 700) }, 3500) }
     const clamp = () => { st.s = Math.max(1, Math.min(MAX, st.s)); const w = 100 / st.s; st.x = Math.max(0, Math.min(100 - w, st.x)); st.y = Math.max(0, Math.min(100 - w, st.y)) };
@@ -34,13 +34,14 @@
       box.classList.toggle('mzz', st.s > 1.01); box.classList.toggle('mzmax', st.s >= MAX - .01);
       ctl.querySelector('[data-z=out]').disabled = st.s <= 1.01;
       ctl.querySelector('[data-z=in]').disabled = st.s >= MAX - .01;
+      { const a = ctl.querySelector('[data-z=all]'); if (a) a.disabled = st.s <= 1.01 }
       ctl.querySelector('[data-z=home]').disabled = Math.abs(st.s - home.s) < .01 && Math.abs(st.x - home.x) < .1 && Math.abs(st.y - home.y) < .1;
       o.apply(st.s, st.x, st.y, anim);
     };
     // zoom so the map point under (fx, fy) (fractions of the box) stays put
     const zoomAt = (ns, fx, fy, anim) => { const px = st.x + fx * 100 / st.s, py = st.y + fy * 100 / st.s; ns = Math.max(1, Math.min(MAX, ns)); st.x = px - fx * 100 / ns; st.y = py - fy * 100 / ns; st.s = ns; draw(anim) };
     const frac = e => { const r = box.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height] };
-    ctl.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; const z = b.dataset.z; if (z === 'home') { Object.assign(st, home); draw(true) } else zoomAt(z === 'in' ? st.s * STEP : st.s / STEP, .5, .5, true) });
+    ctl.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; const z = b.dataset.z; if (z === 'home') { Object.assign(st, home); draw(true) } else if (z === 'all') { Object.assign(st, { s: 1, x: 0, y: 0 }); draw(true) } else zoomAt(z === 'in' ? st.s * STEP : st.s / STEP, .5, .5, true) });
     const P = new Map(); let drag = null, moved = false, pinch = null;
     box.addEventListener('pointerdown', e => {
       if (e.button > 0 || e.target.closest('.mzc')) return;
