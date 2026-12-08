@@ -1,0 +1,88 @@
+"""Cleanup v2: apply the agreed fixes to a guide page and write it out (preview or live).
+Usage: python3 tools/v2/apply.py <guide> <out.html>
+Idempotent: it starts from the guide's current HTML each time, so the daily refresh's changes are kept."""
+import json, re, sys
+sys.path.insert(0, 'tools/v2')
+import lit
+
+# Stat priorities, checked against current WoW Forever guides (Method, Icy Veins, Mobalytics, Warcraft Tavern) on Dec 8.
+# Forever shows hit/crit/dodge/parry as rating points ("+14 Critical Strike" = about 1% at 60), so rating weights sit
+# a little above per-% weight / 14 because a point is worth more below 60.
+GW = {
+ 'shaman': {"label": "Strength and your weapon's damage first, then Intellect (mana), Hit and Expertise, then Agility and Stamina",
+            "Strength": 1, "Attack Power": 0.5, "Intellect": 0.65, "Agility": 0.4, "Stamina": 0.4, "Spirit": 0.1, "Spell Power": 0.2,
+            "Crit%": 12, "Hit%": 12, "Critical Strike": 1.0, "Hit": 1.0, "Expertise": 0.9, "Haste": 0.6,
+            "Mana every 5 sec": 1.0, "Mana Regeneration per 5 sec": 1.0, "Armor": 0.005, "MDPS": 5, "RDPS": 0},
+ 'paladin': {"label": "Stamina and Defense first, then Spell Power and Intellect (threat and mana), then armor, block and Strength",
+            "Stamina": 1, "Defense": 1.5, "Spell Power": 0.6, "Spell Damage": 0.6, "Intellect": 0.5, "Strength": 0.4, "Agility": 0.4,
+            "Armor": 0.03, "Bonus Armor": 0.03, "Block Value": 0.3, "Block%": 6, "Dodge%": 12, "Parry%": 10, "Hit%": 6,
+            "Hit": 0.5, "Expertise": 0.6, "Dodge": 0.9, "Parry": 0.8, "Block": 0.5, "Spirit": 0.05, "MDPS": 0.5, "RDPS": 0},
+ 'warrior': {"label": "Stamina first, then Expertise and Hit (threat), then Defense and armor, then Agility and Strength",
+            "Stamina": 1, "Expertise": 1.0, "Hit": 0.9, "Hit%": 12, "Defense": 1.3, "Armor": 0.03, "Bonus Armor": 0.03,
+            "Block Value": 0.3, "Block%": 8, "Dodge%": 12, "Parry%": 10, "Dodge": 0.9, "Parry": 0.8, "Block": 0.5,
+            "Critical Strike": 0.4, "Crit%": 5, "Agility": 0.55, "Strength": 0.5, "MDPS": 1.0, "RDPS": 0},
+ 'hunter': {"label": "Agility and Hit first, then your bow or gun, then Intellect and Stamina",
+            "Agility": 1, "Hit%": 14, "Hit": 1.1, "Ranged Attack Power": 0.5, "Attack Power": 0.1, "Intellect": 0.4, "Stamina": 0.3,
+            "Crit%": 14, "Critical Strike": 1.0, "Haste": 0.6, "Strength": 0.05, "Spirit": 0.05, "Dodge%": 3, "Armor": 0.005,
+            "RDPS": 4, "MDPS": 0.4},
+ 'mage': {"label": "Spell Power and Hit first, then Crit and Haste, then Intellect and Stamina",
+            "Spell Power": 1, "Spell Damage": 1, "Hit%": 10, "Hit": 0.9, "Crit%": 9, "Critical Strike": 0.7, "Haste": 0.7,
+            "Intellect": 0.45, "Stamina": 0.25, "Spirit": 0.2, "Mana every 5 sec": 0.8, "Mana Regeneration per 5 sec": 0.8,
+            "Frost Damage": 0.9, "Fire Damage": 0.3, "RDPS": 1.2, "MDPS": 0, "keep": ["Ranged"]},
+ 'druid': {"label": "Spell Power and Hit first, then Haste and Crit, then Intellect and Stamina",
+            "Spell Power": 1, "Spell Damage": 1, "Hit%": 10, "Hit": 0.9, "Haste": 0.7, "Crit%": 9, "Critical Strike": 0.7,
+            "Intellect": 0.5, "Stamina": 0.25, "Spirit": 0.25, "Mana every 5 sec": 0.8, "Mana Regeneration per 5 sec": 0.8,
+            "Nature Damage": 0.9, "Arcane Damage": 0.9, "MDPS": 0, "RDPS": 0},
+}
+
+# Leather that a mail-wearing tank shouldn't be told to wear.
+TANK_DROP = {'paladin', 'warrior'}
+
+# Item fixes from the Dec 8 audit (Forever data): slots, types, wear levels, missing stats.
+SLOT = {'2169': 'One-Hand', '9457': 'One-Hand', '7515': 'Held In Off-hand', '7685': 'Held In Off-hand', '249394': 'Held In Off-hand', '273027': 'Held In Off-hand'}
+TYPE = {'271095': 'Dagger', '273827': 'Sword'}
+WEAR = {'5201': 18, '6911': 26, '7685': 33, '5193': 20, '5200': 20, '10410': 18, '9458': 32, '10399': 19,
+        '1310': 18, '270017': 18, '4744': 37, '1557': 18, '270065': 36}
+ADD_STATS = {'279870': ['-3 Strength']}
+
+
+def run(g, out):
+    s = open(g + '.html').read()
+    s = lit.put(s, 'GW', GW[g])
+    I = lit.get(s, 'I'); PL = lit.get(s, 'PL') or {}
+    for i, v in SLOT.items():
+        if i in I: I[i][2] = v
+    for i, v in TYPE.items():
+        if i in I: I[i][3] = v
+    for i, v in ADD_STATS.items():
+        if i in I:
+            for x in v:
+                if x not in I[i][5]: I[i][5].append(x)
+    for i, v in WEAR.items():
+        if i in I:
+            if (int(PL.get(i) or 0) or int(I[i][7] or 0)) < v: PL[i] = v
+            if int(I[i][7] or 0) < v: I[i][7] = v
+    drop = set()
+    if g in TANK_DROP:
+        drop = {i for i, t in I.items() if t[3] == 'Leather' and t[2] not in ('Back',)}
+    s = lit.put(s, 'I', I); s = lit.put(s, 'PL', PL)
+    if drop:
+        ENH = lit.get(s, 'ENH'); DG = lit.get(s, 'DG'); STEPS = lit.get(s, 'STEPS')
+        def clean(o):
+            if isinstance(o, dict):
+                for k, v in list(o.items()):
+                    if isinstance(v, list) and all(isinstance(x, (int, str)) for x in v) and k in ('d', 'q', 'c', 'h', 'e', 'o', 'a', 'w'):
+                        o[k] = [x for x in v if str(x) not in drop]
+                    else: clean(v)
+            elif isinstance(o, list):
+                for x in o: clean(x)
+        clean(ENH); clean(DG)
+        for sec in STEPS:
+            sec['rows'] = [r for r in sec['rows'] if not (isinstance(r, list) and len(r) > 1 and str(r[1]) in drop)]
+        s = lit.put(s, 'ENH', ENH); s = lit.put(s, 'DG', DG); s = lit.put(s, 'STEPS', STEPS)
+    open(out, 'w').write(s)
+    return sorted(I[i][0] for i in drop)
+
+
+if __name__ == '__main__':
+    print(run(sys.argv[1], sys.argv[2]))
