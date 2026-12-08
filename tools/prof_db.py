@@ -38,7 +38,7 @@ for r in sla:
     P[LINES[int(r['SkillLine'])]].append(rec)
     need |= {x[0] for x in rec['r']}; need.add(rec['i'])
 items = {}; pats = {}
-PRE = ('Pattern: ', 'Plans: ', 'Recipe: ', 'Schematic: ', 'Formula: ', 'Manual: ')
+PRE = ('Pattern: ', 'Plans: ', 'Recipe: ', 'Schematic: ', 'Formula: ', 'Manual: ', 'Blueprint: ', 'Design: ')
 for r in table('ItemSparse'):
     i = int(r['ID']); nm = r.get('Display_lang', '')
     if i in need: items[i] = [nm, int(r.get('OverallQualityID') or 0), int(r.get('SellPrice') or 0), int(r.get('BuyPrice') or 0), int(r.get('RequiredLevel') or 0), int(r.get('InventoryType') or 0)]
