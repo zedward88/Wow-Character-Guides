@@ -24,6 +24,8 @@
     (LEAN[st.lean] || []).forEach(([k, f]) => mul(k, f));
     (st.lvl || []).forEach(w => (WITH[w] || []).forEach(([k, f]) => mul(k, f)));
     const lab = o => (H[o].find(x => x[0] === st[o]) || [, ''])[1];
+    if (H.tal && H.tal[st.spec] && window.TALREF) window.TALREF.splice(0, window.TALREF.length, ...H.tal[st.spec]);
+    if (H.nw && H.nw[st.spec] && window.STEPSREF && window.STEPSREF[0]) window.STEPSREF[0].nw = H.nw[st.spec];
     GW.label = BASE.label + ' · tuned for: ' + lab('role') + ', ' + lab('lean');
     if (window.GEARCTX) window.GEARCTX.label = GW.label;
   }
@@ -38,7 +40,7 @@
       <div class="hp-row">${sel('spec', 'Spec (talents)')}${sel('role', 'In dungeons')}${sel('lean', 'Stat lean')}
       <fieldset class="hp-f"><span>Leveling</span><div class="hp-ck">${LV.map(([v, t]) => `<label><input type="checkbox" value="${v}"${(st.lvl || []).includes(v) ? ' checked' : ''}> ${t}</label>`).join('')}</div></fieldset></div>
       <p class="hp-now">You play: <b>${esc(lab('spec'))}</b> · <b>${esc(lab('role'))}</b> in dungeons · <b>${esc(lab('lean'))}</b> · leveling ${esc((st.lvl || []).map(v => (LV.find(x => x[0] === v) || [, v])[1].toLowerCase()).join(' + ') || 'solo')}.
-      ${!isRec('spec') ? ' <span class="hp-warn">One spec until 40: this is only to compare. The compare talent build is coming next.</span>' : ' Talents: one spec until 40; your gear covers your backup role.'}
+      ${!isRec('spec') ? ' <span class="hp-warn">' + (H.tal && H.tal[st.spec] ? 'The Talents tab and My plan now follow this choice.' : 'One spec until 40: this is only to compare. The compare talent build is coming next.') + '</span>' : ' Talents: one spec until 40; your gear covers your backup role.'}
       ${changed ? ' <button type="button" class="hp-reset">Back to Recommended</button>' : ''}</p>`;
   }
   function redraw() { const t = document.querySelector('[role=tab][aria-selected=true][id^="t-"]'); if (t) t.click() }

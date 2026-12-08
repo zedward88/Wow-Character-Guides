@@ -58,7 +58,7 @@ HOWPLAY = {
    spec=[['enh','Enhancement',R]], role=[['damage+heal','Damage, healer backup',R],['damage','Damage only'],['heal','Healer']],
    lean=[['mana','More mana',R],['damage','More damage'],['survival','More survival']]),
  'paladin': dict(note='Set for you: Protection tank.', lvlDef=['damage'],
-   spec=[['prot','Protection: respec now (Holy Shield at 31)',R],['protkeep','Protection, keep your 15 Ret points (Holy Shield at 46)'],['ret','Retribution']], role=[['tank','Tank',R],['tank+heal','Tank, healer backup'],['heal','Healer'],['damage','Damage']],
+   spec=[['protkeep','Protection, keep your 15 Ret points',R],['prot','Full Protection respec (Holy Shield at 31)']], role=[['tank','Tank',R],['tank+heal','Tank, healer backup'],['heal','Healer'],['damage','Damage']],
    lean=[['survival','More survival',R],['damage','More threat and damage'],['mana','More mana']]),
  'hunter': dict(note='Set for you: Beast Mastery, solo with your pet tanking, damage in dungeons.', lvlDef=['solo'],
    spec=[['bm','Beast Mastery',R]], role=[['damage','Damage',R]],
@@ -134,13 +134,21 @@ def run(g, out):
             sec['rows'] = [r for r in sec['rows'] if not (isinstance(r, list) and len(r) > 1 and str(r[1]) in drop)]
         s = lit.put(s, 'ENH', ENH); s = lit.put(s, 'DG', DG); s = lit.put(s, 'STEPS', STEPS)
     if g == 'paladin':
-        STEPS = lit.get(s, 'STEPS')
-        STEPS[0]['nw'] = ('<b>Your talents: two ways, pick one.</b> '
-            '<b>1. Respec to Protection now (recommended):</b> a respec is cheap at your level. Your 15 Retribution points become Redoubt 5, Precision 3, Sacred Duty 2, Shield Specialization 2, '
-            "Templar's Bulwark 1 and Toughness 2, then one point per level down the Talents tab. You get Holy Shield at 31. "
-            '<b>2. Keep your 15 Retribution points:</b> no respec. Every new point goes into Protection: Redoubt 25–29, Precision 30–32, Sacred Duty 33–34, '
-            "Templar's Bulwark 35, Shield Specialization 36–37, Toughness 38–39. Holy Shield waits until 46, so holding threat is harder in the 30s.")
-        s = lit.put(s, 'STEPS', STEPS)
+        # Two talent paths: keep the 15 Retribution points (default, Colin Dec 8) or a full Protection respec
+        STEPS = lit.get(s, 'STEPS'); TAL = lit.get(s, 'TAL')
+        keep = [["10–24", "Your 15 Retribution points", 15, "Retribution", "Already spent: Benediction 5, Conviction 3, Improved Judgement 2, Vindication 2, Pursuit of Justice 2, Seal of Command 1. Keep them"],
+                ["25–29", "Redoubt", 5, "Protection", "More block chance after being hit"], ["30–32", "Precision", 3, "Protection", "Up to 3% more melee hit"],
+                ["33–34", "Sacred Duty", 2, "Protection", "Shorter cooldowns on Divine Shield, Divine Protection and Templar's Bulwark"],
+                ["35", "Templar's Bulwark", 1, "Protection", "Absorbs damage equal to 100% of your health for 8 seconds. Causes Forbearance"],
+                ["36–37", "Shield Specialization", 2, "Protection", "Each block returns 4% of max mana, at most every 3 seconds"], ["38–39", "Toughness", 2, "Protection", "More armor from items (2/5)"],
+                ["40", "Swift Judgement", 1, "Protection", "A second Judgement on its own cooldown"], ["41–43", "Improved Righteous Fury", 3, "Protection", "Less damage taken while Righteous Fury is on"],
+                ["44–45", "Anticipation", 2, "Protection", "More Defense (2/5)"], ["46", "Holy Shield", 1, "Protection", "More block chance, and blocks deal Holy damage"]]
+        NW = {'protkeep': '<b>Keep your 15 Retribution points.</b> Every new point goes into Protection: Redoubt 25–29, Precision 30–32, Sacred Duty 33–34, '
+                          "Templar's Bulwark 35, Shield Specialization 36–37, Toughness 38–39. Holy Shield comes at 46. Want it at 31? Pick Full Protection respec in How you play at the top.",
+              'prot': '<b>Full Protection respec.</b> A respec is cheap at your level. Your 15 points become Redoubt 5, Precision 3, Sacred Duty 2, Shield Specialization 2, '
+                      "Templar's Bulwark 1 and Toughness 2, then one point per level down the Talents tab. You get Holy Shield at 31."}
+        HOWPLAY['paladin']['tal'] = {'protkeep': keep, 'prot': TAL}; HOWPLAY['paladin']['nw'] = NW
+        STEPS[0]['nw'] = NW['protkeep']; s = lit.put(s, 'STEPS', STEPS); s = lit.put(s, 'TAL', keep)
     if g in EDIT_ROWS:
         STEPS = lit.get(s, 'STEPS'); E = EDIT_ROWS[g]
         for sec in STEPS:
@@ -170,7 +178,9 @@ def run(g, out):
         s = lit.put(s, 'STEPS', STEPS)
     if g in HOWPLAY:
         sp = lit.span(s, 'GW'); s = s[:sp[1]] + ';window.GWREF=GW' + s[sp[1]:]
-        s = s.replace('</body>', '<script>window.HOWPLAY=' + json.dumps(HOWPLAY[g], ensure_ascii=False) + ';window.GROUPCRAFT=' + json.dumps(groupcraft(g), ensure_ascii=False) + '</script><script src="howplay.js?v=2"></script></body>', 1)
+        for n in ('TAL', 'STEPS', 'SRC', 'PL'):
+            sp = lit.span(s, n); s = s[:sp[1]] + ';window.' + n + 'REF=' + n + s[sp[1]:]
+        s = s.replace('</body>', '<script>window.HOWPLAY=' + json.dumps(HOWPLAY[g], ensure_ascii=False) + ';window.GROUPCRAFT=' + json.dumps(groupcraft(g), ensure_ascii=False) + '</script><script src="howplay.js?v=3"></script></body>', 1)
     open(out, 'w').write(s)
     return sorted(I[i][0] for i in drop)
 
