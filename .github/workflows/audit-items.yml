@@ -1,0 +1,14 @@
+name: Audit helper - read item tooltips (no site changes)
+on:
+  workflow_dispatch:
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/audit/fetch_items.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-items
+          path: audit_items.json
