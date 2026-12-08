@@ -46,7 +46,7 @@ def parse(w):
     sec = re.search(r'^==\s*Rewards?\s*==\s*\n(.*?)(?=^==[^=]|\Z)', w, re.S | re.M)
     out = {'items': [], 'choice': [], 'names': []}
     if not sec: return out
-    for m in re.finditer(r'\{\{Itembox\|(.*?)\}\}', sec.group(1), re.S):
+    for m in re.finditer(r'\{\{Itembox\|(.*?)\}\}', sec.group(1), re.S | re.I):
         parts = [p.strip() for p in m.group(1).split('|')]
         head, names = parts[0], [p for p in parts[1:] if p and '=' not in p]
         key = 'choice' if re.search(r'choose', head, re.I) else 'items'
@@ -68,11 +68,11 @@ def batch(titles):
             break
         except urllib.error.HTTPError as e:
             if e.code == 429: time.sleep(30); continue
-            return {}
+            return None
         except Exception:
             time.sleep(3)
     else:
-        return {}
+        return None
     time.sleep(1.5)
     back = {}
     for n in j.get('query', {}).get('normalized', []) + j.get('query', {}).get('redirects', []): back[n['to']] = back.get(n['from'], n['from'])
@@ -87,15 +87,20 @@ def batch(titles):
 
 todo = [q for q in Q if q in R['q'] and not (R['q'][q]['items'] or R['q'][q]['choice']) and q not in C]
 # every candidate page title for every quest still to do, fetched 50 at a time
-cands = {q: [Q[q]['n']] + ['%s (%d)' % (Q[q]['n'], n) for n in range(1, 9)] + [Q[q]['n'] + ' (quest)'] for q in todo}
+# the wiki keeps Classic versions under "(Classic)", "(Classic 2)"..., chains under "(1)", "(2)"..., and modern ones often take the plain name
+cands = {q: [Q[q]['n'], Q[q]['n'] + ' (Classic)'] + ['%s (Classic %d)' % (Q[q]['n'], n) for n in range(2, 5)] + ['%s (%d)' % (Q[q]['n'], n) for n in range(1, 15)] + [Q[q]['n'] + ' (quest)'] for q in todo}
 titles = sorted({t for v in cands.values() for t in v})
+POS = {t: i for i, t in enumerate(titles)}
 TEXT = {}
+FAILED = set()
 for i in range(0, len(titles), 50):
     if time.time() - start > 45 * 60: break
-    TEXT.update(batch(titles[i:i + 50]))
+    got = batch(titles[i:i + 50])
+    if got is None: FAILED.update(titles[i:i + 50])
+    else: TEXT.update(got)
     done_to = i + 50
 for qid in todo:
-    if not all(t in TEXT or titles.index(t) < done_to for t in cands[qid]): continue
+    if any(t in FAILED for t in cands[qid]) or not all(t in TEXT or POS[t] < done_to for t in cands[qid]): continue
     hit = None
     for t in cands[qid]:
         w = TEXT.get(t)
