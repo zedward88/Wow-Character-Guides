@@ -75,6 +75,7 @@ h = h.replace('Your gear, pet, talents and Engineering plan for levels 10–39',
 h = re.sub(r'window\.HOWPLAY=\{[^<]*\}', 'window.HOWPLAY=' + json.dumps(dict(note='Set for you: Beast Mastery, solo with your pet tanking, damage in dungeons.', lvlDef=['solo'],
     spec=[['bm', 'Beast Mastery', 1]], role=[['damage', 'Damage', 1]], lean=[['damage', 'More damage', 1], ['survival', 'More survival'], ['mana', 'More mana']]), ensure_ascii=False), h)
 h = h.replace('Your bow matters most.</b> Upgrade it before anything else', 'Your gun or bow matters most.</b> Upgrade it before anything else')
+h = re.sub(r'window\.GROUPCRAFT=\[[^<]*?\](?=</script>)', 'window.GROUPCRAFT=[]', h)
 h = h.replace('["Engineering",["Engineering"]]', '["Professions (pick later)",["Skinning","Leatherworking"]]')
 open('preview-accident.html', 'w').write(h)
 print('steps', [(s['lv'], len(s['rows'])) for s in steps])

@@ -84,6 +84,21 @@ ADD_STEPS = {
 }
 
 
+def groupcraft(g):
+    # Crafting professions in the group, from each guide's armory; the best skill per profession, not counting this character
+    best = {}
+    for o in ['shaman', 'paladin', 'hunter', 'mage', 'warrior', 'druid']:
+        if o == g: continue
+        A = lit.get(open(o + '.html').read(), 'ARM')
+        name = A['name'].split()[0] if o not in ('shaman', 'paladin') else A['name']
+        if g == 'shaman' and o == 'paladin': name = 'your Paladin partner'
+        if g == 'paladin' and o == 'shaman': name = 'your Shaman partner'
+        for p in A.get('prof', []):
+            n, v = p.rsplit(' ', 1); cur = int(v.split('/')[0])
+            if n in ('Blacksmithing', 'Leatherworking', 'Tailoring', 'Engineering') and cur + (10 if name.startswith('your ') else 0) > best.get(n, ('', -1, -1))[2]: best[n] = (name, cur, cur + (10 if name.startswith('your ') else 0))
+    return [[n, m, c] for n, (m, c, _) in best.items()]
+
+
 def run(g, out):
     s = open(g + '.html').read()
     s = lit.put(s, 'GW', GW[g])
@@ -147,7 +162,7 @@ def run(g, out):
         s = lit.put(s, 'STEPS', STEPS)
     if g in HOWPLAY:
         sp = lit.span(s, 'GW'); s = s[:sp[1]] + ';window.GWREF=GW' + s[sp[1]:]
-        s = s.replace('</body>', '<script>window.HOWPLAY=' + json.dumps(HOWPLAY[g], ensure_ascii=False) + '</script><script src="howplay.js?v=1"></script></body>', 1)
+        s = s.replace('</body>', '<script>window.HOWPLAY=' + json.dumps(HOWPLAY[g], ensure_ascii=False) + ';window.GROUPCRAFT=' + json.dumps(groupcraft(g), ensure_ascii=False) + '</script><script src="howplay.js?v=1"></script></body>', 1)
     open(out, 'w').write(s)
     return sorted(I[i][0] for i in drop)
 
