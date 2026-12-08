@@ -3,6 +3,10 @@
    Usage: questTab(element, {cls:'Mage', level:24, key:'m'}) */
 (function () {
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
+  /* map zoom helper (mapzoom.js), loaded once from the same folder as this file */
+  const MZBASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
+  const mzReady = cb => { if (window.MZ) return cb(); (window.MZQ = window.MZQ || []).push(cb); if (!document.getElementById('mz-js') && MZBASE) { const s = document.createElement('script'); s.id = 'mz-js'; s.src = MZBASE + 'mapzoom.js?v=1'; s.onload = () => (window.MZQ || []).splice(0).forEach(f => f()); document.head.appendChild(s) } };
+  mzReady(() => { });
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
   let DATA = null, loading = null;
@@ -39,8 +43,8 @@
 .qg .hu{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:rgba(231,76,60,.08);border-left:4px solid #e67e22}.qg .hu ul{margin:4px 0 4px;padding-left:20px}.qg .hu li{margin:2px 0}.qg .hu a[data-go]{font-weight:700;cursor:pointer;text-decoration:underline}
 .qg .steps{margin:0 0 12px;padding-left:20px}.qg .steps li{margin:4px 0}
 .qg .map{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line,#ccd);background:#222}
-.qg .map img{display:block;width:100%;height:auto}.qg .map{cursor:zoom-in}.qg .map .zh{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;pointer-events:none}
-.qg .map.big{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(96vw,150vh);cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(0,0,0,.7)}.qg .map.big .ic{width:24px;height:24px}.qg .map.big .ic.big{width:38px;height:38px}
+.qg .map img{display:block;width:100%;height:auto}.qg .map .zh{position:absolute;left:8px;bottom:8px;z-index:6;background:rgba(20,17,12,.85);color:#ffd56a;border:1px solid #c9a24a;font:600 12px/1.2 system-ui,sans-serif;padding:6px 9px;border-radius:7px;cursor:pointer}
+.qg .map.big{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(96vw,150vh);box-shadow:0 0 0 100vmax rgba(0,0,0,.7)}.qg .map.big .ic{width:24px;height:24px}.qg .map.big .ic.big{width:38px;height:38px}
 .qg .ic{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 1.5px #000)}.qg .ic svg,.qg .li svg{width:100%;height:100%;display:block}
 .qg .ic.big{width:30px;height:30px;z-index:3}
 .qg .li{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:4px;filter:drop-shadow(0 0 1px #000)}
@@ -240,7 +244,7 @@ ${q.txt ? `<div class="sum">${esc(q.txt)}</div>` : ''}
 ${rewards(i)}
 ${q.tip && q.tip.length ? `<div class="hu"><b>Heads up</b><ul>${q.tip.map(t => `<li>${linkQ(esc(t), q)}</li>`).join('')}</ul><span class="note">From ${q.tsrc ? `<a href="${q.tsrc[1]}" target="_blank" rel="noopener">${esc(q.tsrc[0])}</a>` : `<a href="https://warcraft.wiki.gg/wiki/${encodeURIComponent((q.n || '').replace(/ /g, '_'))}" target="_blank" rel="noopener">Warcraft Wiki</a> (CC BY-SA)`}</span></div>` : ''}
 <ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>
-${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="${n === mz ? 'on' : ''}">${esc(x.l)}</button>`).join('')}</div><p class="note" style="margin:4px 0">${cap}</p><div class="map" title="Click to enlarge"><img src="${MAP(v.z)}" alt="Map of ${esc(zn(v.z))}" loading="lazy">${icons}<span class="zh">Click to enlarge</span></div>
+${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="${n === mz ? 'on' : ''}">${esc(x.l)}</button>`).join('')}</div><p class="note" style="margin:4px 0">${cap}</p><div class="map" data-zoom="" data-zoomkeep=".zh"><img src="${MAP(v.z)}" alt="Map of ${esc(zn(v.z))}" loading="lazy">${icons}<button type="button" class="zh">⛶ Bigger</button></div>
 <div class="legend"><span><span class="li">${SVG.start}</span>Start</span><span><span class="li">${SVG.end}</span>Hand in</span><span><span class="li">${SVG.kill}</span>Kill</span><span><span class="li">${SVG.loot}</span>Loot</span><span><span class="li">${SVG.use}</span>Click or use</span></div>` : ''}
 `;
       }
@@ -273,12 +277,12 @@ ${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="$
       fi.addEventListener('input', () => { search = fi.value; sel = ''; draw() });
       root.querySelector('.sub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; search = ''; fi.value = ''; sel = ''; draw() });
       root.querySelector('.list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel = b.dataset.q; mz = null; draw(); if (innerWidth < 600) root.querySelector('.det').scrollIntoView({ behavior: 'smooth' }) });
-      root.querySelector('.det').addEventListener('click', e => { const mp = e.target.closest('.map'); if (mp) { mp.classList.toggle('big'); const h = mp.querySelector('.zh'); if (h) h.textContent = mp.classList.contains('big') ? 'Click to close' : 'Click to enlarge'; return } const m = e.target.closest('[data-mz]'); if (m) { mz = +m.dataset.mz; root.querySelector('.det').innerHTML = detail(sel); return } const a = e.target.closest('[data-go]'); if (!a) return; const g = a.dataset.go, q = Q[g]; if (q.cat) { mode = q.cat === opt.cls ? 'class' : 'prof' } else { mode = 'zone'; zone = String(q.z) } search = ''; fi.value = ''; sel = g; mz = null; draw() });
+      root.querySelector('.det').addEventListener('click', e => { const zb = e.target.closest('.map .zh'); if (zb) { const mp = zb.closest('.map'); mp.classList.toggle('big'); zb.textContent = mp.classList.contains('big') ? '✕ Smaller' : '⛶ Bigger'; return } const m = e.target.closest('[data-mz]'); if (m) { mz = +m.dataset.mz; root.querySelector('.det').innerHTML = detail(sel); return } const a = e.target.closest('[data-go]'); if (!a) return; const g = a.dataset.go, q = Q[g]; if (q.cat) { mode = q.cat === opt.cls ? 'class' : 'prof' } else { mode = 'zone'; zone = String(q.z) } search = ''; fi.value = ''; sel = g; mz = null; draw() });
       if (!TT) { TT = document.createElement('div'); TT.className = 'qtt'; document.body.appendChild(TT) }
       root.addEventListener('mouseover', e => { const a = e.target.closest('[data-it]'); if (!a || !RI[a.dataset.it]) return; TT.innerHTML = itemTip(RI[a.dataset.it]); TT.style.display = 'block' });
       root.addEventListener('mousemove', e => { if (TT.style.display !== 'block') return; let x = e.clientX + 14, y = e.clientY + 14; if (x + TT.offsetWidth > innerWidth - 8) x = e.clientX - TT.offsetWidth - 14; if (y + TT.offsetHeight > innerHeight - 8) y = innerHeight - TT.offsetHeight - 8; TT.style.left = x + 'px'; TT.style.top = y + 'px' });
       root.addEventListener('mouseout', e => { if (e.target.closest('[data-it]')) TT.style.display = 'none' });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') { const b = root.querySelector('.map.big'); if (b) b.click() } });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') { const b = root.querySelector('.map.big .zh'); if (b) b.click() } });
       draw();
     }).catch(() => { root.innerHTML = '<div class="empty">Could not load the quest list. Check your connection and try again.</div>' });
   };

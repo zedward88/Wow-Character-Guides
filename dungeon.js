@@ -5,6 +5,10 @@
    Add ?dgpins=1 to the page URL to place boss pins: pick a boss in the list, click the map, copy the JSON. */
 (function () {
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
+  /* map zoom helper (mapzoom.js), loaded once from the same folder as this file */
+  const MZBASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
+  const mzReady = cb => { if (window.MZ) return cb(); (window.MZQ = window.MZQ || []).push(cb); if (!document.getElementById('mz-js') && MZBASE) { const s = document.createElement('script'); s.id = 'mz-js'; s.src = MZBASE + 'mapzoom.js?v=1'; s.onload = () => (window.MZQ || []).splice(0).forEach(f => f()); document.head.appendChild(s) } };
+  mzReady(() => { });
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
   const DV = '24';
@@ -73,7 +77,7 @@
 `;
   const addCss = () => { if (document.getElementById('dgg-css')) return; const s = document.createElement('style'); s.id = 'dgg-css'; s.textContent = CSS; document.head.appendChild(s) };
 
-  const zmap = (z, x, y, cap, cl) => `<div class="emap"><div class="mapw">${cl ? '<button type="button" class="emx" title="Close this map">✕ Close map</button>' : ''}<img loading="lazy" src="${MAP(z)}" alt="Map of ${esc(cap)}" onerror="this.closest('.emap').querySelector('.cap').insertAdjacentHTML('beforeend',' (The map image did not load.)')">${x != null ? `<span class="epin" style="left:${x}%;top:${y}%">📍</span>` : ''}</div><p class="cap">${esc(cap)}</p></div>`;
+  const zmap = (z, x, y, cap, cl) => `<div class="emap"><div class="mapw" data-zoom="" data-zoomkeep=".emx">${cl ? '<button type="button" class="emx" title="Close this map">✕ Close map</button>' : ''}<img loading="lazy" src="${MAP(z)}" alt="Map of ${esc(cap)}" onerror="this.closest('.emap').querySelector('.cap').insertAdjacentHTML('beforeend',' (The map image did not load.)')">${x != null ? `<span class="epin" style="left:${x}%;top:${y}%">📍</span>` : ''}</div><p class="cap">${esc(cap)}</p></div>`;
 
 
   // Loot by boss: every boss's drops (no trash), hover an item for its in-game card.

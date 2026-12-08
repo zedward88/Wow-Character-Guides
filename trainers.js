@@ -3,6 +3,10 @@
    Usage: in the Professions tab, trainerBox('Mining', {cur:45, cap:75}) returns a box; it fills in once data/trainers.json loads. */
 (function () {
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
+  /* map zoom helper (mapzoom.js), loaded once from the same folder as this file */
+  const MZBASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
+  const mzReady = cb => { if (window.MZ) return cb(); (window.MZQ = window.MZQ || []).push(cb); if (!document.getElementById('mz-js') && MZBASE) { const s = document.createElement('script'); s.id = 'mz-js'; s.src = MZBASE + 'mapzoom.js?v=1'; s.onload = () => (window.MZQ || []).splice(0).forEach(f => f()); document.head.appendChild(s) } };
+  mzReady(() => { });
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let DATA = null, loading = null, REC = null, rloading = null;
@@ -28,7 +32,7 @@
 .trm .box{background:var(--panel,#fff);color:var(--ink,#123);border-radius:12px;max-width:min(920px,96vw);max-height:94vh;overflow:auto;padding:12px}
 .trm .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
 .trm .hd button{border:0;background:#173d73;color:#fff;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
-.trm .mp{position:relative;line-height:0}.trm .mp img{width:100%;height:auto;border-radius:8px}
+.trm .mp{position:relative;line-height:0;overflow:hidden;border-radius:8px}.trm .mp img{width:100%;height:auto;border-radius:8px}
 .trm .pin{position:absolute;width:26px;height:26px;margin:-26px 0 0 -13px;line-height:normal;font-size:24px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
 .trm .pin::after{content:'';position:absolute;left:3px;top:20px;width:20px;height:8px;border-radius:50%;border:3px solid #ffd34d;animation:trp 1.4s infinite}
 @keyframes trp{0%,100%{opacity:1}50%{opacity:.2}}
@@ -91,7 +95,7 @@ ${pick.length ? `<table class="rtb"><thead><tr><th>Skill</th><th>Recipe</th><th>
   }
   function popup(t) {
     const m = document.createElement('div'); m.className = 'trm';
-    m.innerHTML = `<div class="box" role="dialog" aria-label="${esc(t.n)} on the map"><div class="hd"><div><b>${esc(t.n)}</b> · ${esc(t.sub)}<br><span class="note">${esc(t.zn)} at ${t.x.toFixed(1)}, ${t.y.toFixed(1)} · <a href="https://www.wowhead.com/forever/npc=${t.id}" target="_blank" rel="noopener">Wowhead</a></span></div><button type="button">Close</button></div><div class="mp"><img src="${MAP(t.z)}" alt="Map of ${esc(t.zn)}"><span class="pin" style="left:${t.x}%;top:${t.y}%">📍</span></div></div>`;
+    m.innerHTML = `<div class="box" role="dialog" aria-label="${esc(t.n)} on the map"><div class="hd"><div><b>${esc(t.n)}</b> · ${esc(t.sub)}<br><span class="note">${esc(t.zn)} at ${t.x.toFixed(1)}, ${t.y.toFixed(1)} · <a href="https://www.wowhead.com/forever/npc=${t.id}" target="_blank" rel="noopener">Wowhead</a></span></div><button type="button">Close</button></div><div class="mp" data-zoom=""><img src="${MAP(t.z)}" alt="Map of ${esc(t.zn)}"><span class="pin" style="left:${t.x}%;top:${t.y}%">📍</span></div></div>`;
     const close = () => { m.remove(); removeEventListener('keydown', key) };
     const key = e => { if (e.key === 'Escape') close() };
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('.hd button')) close() });
