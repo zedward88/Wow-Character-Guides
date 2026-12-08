@@ -19,12 +19,12 @@ RANK = [('Artisan', 4), ('Expert', 3), ('Journeyman', 2), ('Apprentice', 1)]
 TR = {}
 for t in json.load(open('data/trainers.json')):
     rk = next((r for w, r in RANK if w in (t.get('sub') or '')), 1)
-    TR.setdefault(t['p'], []).append([t['n'], t.get('sub') or '', t.get('zn') or '', round(t.get('x') or 0), round(t.get('y') or 0), rk])
+    TR.setdefault(t['p'], []).append([t['n'], t.get('sub') or '', t.get('zn') or '', round(t.get('x') or 0), round(t.get('y') or 0), rk, t.get('z') or 0, t.get('id') or 0, round(t.get('x') or 0, 1), round(t.get('y') or 0, 1)])
 vend = {}
 for prof, L in RC.items():
     for r in L:
         nm = r['n'].split(': ', 1)[-1]
-        vend[(prof, nm)] = [r.get('c') or 0, r.get('sk') or 0, [[v['n'], v.get('zn', ''), round(v.get('x', 0)), round(v.get('y', 0))] for v in r.get('v', [])[:4]]]
+        vend[(prof, nm)] = [r.get('c') or 0, r.get('sk') or 0, [[v['n'], v.get('zn', ''), round(v.get('x', 0)), round(v.get('y', 0)), v.get('z') or 0, v.get('id') or 0, v.get('sub') or '', round(v.get('x', 0), 1), round(v.get('y', 0), 1)] for v in r.get('v', [])[:4]]]
 R = []; ids = set()
 for prof, L in PM['p'].items():
     for r in L:
