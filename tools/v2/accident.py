@@ -50,7 +50,8 @@ for key in ['10-13', '14-17', '18-21', '22-24']:
         t, w, s = P[k]
         if s.startswith('You already have'): continue
         cat = 'Ranged' if g == 'Ranged' else 'Melee' if g == 'Melee' else 'Gear'
-        rows.append([cat, int(k), s + (f'. Wear it at {w}' if w > int(key.split('-')[0]) else '')])
+        dung = re.match(r'(Hall of Thanes|Deadmines|Stockade|Blackfathom)', s)
+        rows.append([cat, int(k), s + ('' if dung or w <= int(key.split('-')[0]) else f'. Wear it at {w}')])
     steps.append({"lv": key.split('-')[0], "t": TITLES[key], "rows": rows})
 old = lit.get(h, 'STEPS')
 PROFCAT = {'Engineering', 'Mining', 'Cooking', 'First Aid', 'Fishing', 'Skinning', 'Leatherworking'}
@@ -74,5 +75,6 @@ h = h.replace('Your gear, pet, talents and Engineering plan for levels 10–39',
 h = re.sub(r'window\.HOWPLAY=\{[^<]*\}', 'window.HOWPLAY=' + json.dumps(dict(note='Set for you: Beast Mastery, solo with your pet tanking, damage in dungeons.', lvlDef=['solo'],
     spec=[['bm', 'Beast Mastery', 1]], role=[['damage', 'Damage', 1]], lean=[['damage', 'More damage', 1], ['survival', 'More survival'], ['mana', 'More mana']]), ensure_ascii=False), h)
 h = h.replace('Your bow matters most.</b> Upgrade it before anything else', 'Your gun or bow matters most.</b> Upgrade it before anything else')
+h = h.replace('["Engineering",["Engineering"]]', '["Professions (pick later)",["Skinning","Leatherworking"]]')
 open('preview-accident.html', 'w').write(h)
 print('steps', [(s['lv'], len(s['rows'])) for s in steps])
