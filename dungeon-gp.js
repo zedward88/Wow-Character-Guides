@@ -215,10 +215,10 @@
   // Uses the guide's own gear score (window.GEARCTX) and data/gear_alt.json (crafts and quest rewards, WoW Forever data).
   let ALT = null;
   const loadAlt = () => ALT || (ALT = fetch(BASE + 'data/gear_alt.json?v=' + DV + '&d=' + new Date().toISOString().slice(0, 10)).then(r => r.ok ? r.json() : null).catch(() => null));
-  const GP_CSS = `.gp{display:flex;flex-wrap:wrap;gap:3px 6px;margin:3px 0 1px;font:12px/1.35 system-ui,sans-serif}.gp .gtag{margin:0}.gp .cr{display:inline-block;border-radius:4px;padding:1px 6px;background:rgba(127,127,127,.1);color:#444;cursor:help}.gp .cr.up{background:#fff1c9;color:#7a5200;font-weight:600}.gp .cr.now{box-shadow:inset 0 0 0 1px #c9a24a}.gp .cr b{font-weight:700}`;
+  const GP_CSS = `.gp{display:flex;flex-wrap:wrap;gap:3px 6px;margin:3px 0 1px;font:12px/1.35 system-ui,sans-serif}.gp .gtag{margin:0}.gp .cr{display:inline-block;border-radius:4px;padding:1px 6px;background:rgba(127,127,127,.1);color:#444;cursor:help}.gp .cr.up{background:#fff1c9;color:#7a5200;font-weight:600}.gp .cr.now{box-shadow:inset 0 0 0 1px #c9a24a}.gp .cr b{font-weight:700}.gpmk{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(127,127,127,.35)}.gpmkh{font-weight:700;font-size:13px;margin:0 0 4px}.gpmkh span{font-weight:400;opacity:.7}`;
   const untup = (t, rl) => { const parts = String(t[4] || '').split(/\s*\|\s*|,\s*/); return { n: t[0], slot: t[2], type: t[3], armor: parts.find(x => /Armor/.test(x)), dps: parts.find(x => /damage per second/.test(x)), stats: t[5] || [], spells: t[6] || [], rl: +rl || 0 } };
   const PSHORT = { Blacksmithing: 'Blacksmithing', Leatherworking: 'Leatherworking', Tailoring: 'Tailoring', Engineering: 'Engineering' };
-  const SRCW = { T: 'from your trainer', V: 'pattern from a vendor', P: 'pattern from a drop or quest' };
+  const SRCW = { T: 'from your trainer', V: 'pattern from a vendor', P: 'pattern from a drop, quest or Favor vendor (not your trainer)' }, SRCS = { T: 'trainer', V: 'buy pattern', P: 'find the pattern' };
   let gpM = null, gpKey = '';
   window.gearPlus = (root, mode) => {
     const G = window.GEARCTX; if (!G || !G.gsc || !root) return;
@@ -230,7 +230,7 @@
       const M = gpM;
       const mine = {}; (G.profs || []).forEach(p => { if (PSHORT[p.n]) mine[p.n] = +p.cur || 0 });
       const pctOf = (it, lvl) => { const r = M(it, lvl); return r && r.pct != null && !r.alt ? r : null };
-      const craftFor = (sl, lvl, skip) => { if (!A) return null; let b = null; for (const [id, c] of Object.entries(A.c)) { const [prof, learn, src, it] = c; if (!(prof in mine) || id === skip || SLOTMAP[it.slot] !== sl || it.rl > lvl || it.rl < lvl - 12) continue; const r = pctOf(it, lvl); if (r && r.pct >= 60 && (!b || r.pct > b.pct)) b = { id, prof, learn, src, it, pct: r.pct } } return b };
+      const craftFor = (sl, lvl, skip) => { if (!A) return null; let b = null; for (const [id, c] of Object.entries(A.c)) { const [prof, learn, src, it] = c; if (!(prof in mine) || id === skip || SLOTMAP[it.slot] !== sl || it.rl > lvl || it.rl < lvl - 12) continue; const r = pctOf(it, lvl); if (!r || r.pct < 60) continue; const eff = r.pct - (src === 'P' ? 10 : 0); if (!b || eff > b.eff) b = { id, prof, learn, src, it, pct: r.pct, eff } } return b };
       const questFor = (sl, lvl, skip) => { if (!A) return null; let b = null; for (const [id, qs] of Object.entries(A.q)) { if (id === skip) continue; const it = A.qi[id]; if (!it || SLOTMAP[it.slot] !== sl) continue; const q = qs.find(x => (!x[4].length || x[4].includes(G.cls)) && x[3] <= lvl && x[2] >= lvl - 8); if (!q) continue; const r = pctOf(Object.assign({}, it, { rl: Math.max(it.rl || 0, q[3]) }), lvl); if (r && r.pct >= 60 && (!b || r.pct > b.pct)) b = { id, q, it, pct: r.pct } } return b };
       const rowLevel = el => { const tr = el.closest('tr'); const td = tr && tr.querySelector('td.lvl'); const m = td && /(\d+)/.exec(td.textContent); return m ? +m[1] : 0 };
       const isCraft = id => !!(A && A.c[id]);
@@ -240,16 +240,31 @@
         const rl = +(G.wl ? G.wl(id) : t[7]) || +t[7] || 0; const it = untup(t, rl); const sl = SLOTMAP[it.slot];
         const lvl = mode === 'mine' ? Math.max(pl, rl) : mode === 'enh' ? (rowLevel(el) || rl || pl) : (rl || pl);
         const r = M(it, lvl); const parts = [];
-        if (r && r.pct != null && !r.alt) parts.push(`<span class="gtag ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}" title="Compared with the best ${sl.toLowerCase()} for you at level ${lvl}, using this guide's gear score: ${esc(G.label || '')}">${r.pct >= 100 ? 'Best in slot' : r.pct + '% of best'} at ${lvl}</span>`);
-        else if (r && r.alt) parts.push(`<span class="gtag alt">For ${r.alt} · ${r.pct >= 100 ? 'best' : r.pct + '% of best'} ${r.alt}</span>`);
+        if (r && r.pct != null && !r.alt) parts.push(`<span class="gtag ${r.pct >= 100 ? 'top' : r.pct >= 85 ? 'gd' : ''}" title="Compared with the best ${sl.toLowerCase()} for you at level ${lvl}, using this guide's gear score: ${esc(G.label || '')}">${r.pct >= 100 ? 'BIS' : r.pct + '% BIS'} at ${lvl}</span>`);
+        else if (r && r.alt) parts.push(`<span class="gtag alt">For ${r.alt} · ${r.pct >= 100 ? 'BIS' : r.pct + '% BIS'}</span>`);
         const ip = r && r.pct != null && !r.alt ? r.pct : 0;
+        el.dataset.gsl = sl; el.dataset.gpct = ip;
         const c = isCraft(id) ? null : craftFor(sl, lvl, id);
         if (c) { const can = mine[c.prof] >= c.learn; const short = c.prof === 'Blacksmithing' ? 'BS' : c.prof === 'Leatherworking' ? 'LW' : c.prof === 'Tailoring' ? 'Tailor' : 'Eng';
-          parts.push(`<span class="cr${c.pct > ip ? ' up' : ''}${can ? ' now' : ''}" title="${esc(`Best ${c.prof} ${sl.toLowerCase()} for you at level ${lvl}: ${c.it.n} (wear at ${c.it.rl}). ${c.pct}% of best. Needs ${c.prof} ${c.learn}, you have ${mine[c.prof]}${can ? ': you can make it now' : ''}. Recipe ${SRCW[c.src] || ''}. ${(c.it.stats || []).join(', ')}`)}">🔨 Craft rival: <b>${esc(c.it.n)}</b> ${c.pct}% · ${short} ${c.learn}${can ? ' ✓' : ''}</span>`) }
-        if (mode === 'dg') { const q = questFor(sl, lvl, id); if (q) parts.push(`<span class="cr${q.pct > ip ? ' up' : ''}" title="${esc(`Quest ${q.q[1]} (level ${q.q[2]}). ${q.it.n}: ${q.pct}% of best at level ${lvl}. ${(q.it.stats || []).join(', ')}`)}">📜 Quest rival: <b>${esc(q.it.n)}</b> ${q.pct}%</span>`) }
+          parts.push(`<span class="cr${c.pct > ip ? ' up' : ''}${can ? ' now' : ''}" title="${esc(`Best ${c.prof} ${sl.toLowerCase()} for you at level ${lvl}: ${c.it.n} (wear at ${c.it.rl}). ${c.pct}% of BIS. Needs ${c.prof} ${c.learn}, you have ${mine[c.prof]}${can ? (c.src === 'P' ? ': you have the skill, but you need the pattern first' : ': you have the skill') : ''}. Recipe ${SRCW[c.src] || ''}. ${(c.it.stats || []).join(', ')}`)}">🔨 Craft rival: <b>${esc(c.it.n)}</b> ${c.pct >= 100 ? 'BIS' : c.pct + '% BIS'} · ${short} ${c.learn}${can ? ' ✓' : ''} · ${SRCS[c.src] || ''}</span>`) }
+        if (mode === 'dg') { const q = questFor(sl, lvl, id); if (q) parts.push(`<span class="cr${q.pct > ip ? ' up' : ''}" title="${esc(`Quest ${q.q[1]} (level ${q.q[2]}). ${q.it.n}: ${q.pct}% of BIS at level ${lvl}. ${(q.it.stats || []).join(', ')}`)}">📜 Quest rival: <b>${esc(q.it.n)}</b> ${q.pct >= 100 ? 'BIS' : q.pct + '% BIS'}</span>`) }
         if (!parts.length) return;
         const box = document.createElement('span'); box.className = 'gp'; box.innerHTML = parts.join('');
         el.appendChild(box);
+      });
+      // My plan: under each crafting profession box, the gear you could make for yourself at your level that beats what you wear.
+      const firstBox = mode === 'mine' && A && [...root.querySelectorAll('.box')].find(bx => { const h = bx.querySelector('h3'); return h && Object.keys(mine).some(p => h.textContent.includes(p)) });
+      if (firstBox && !firstBox.querySelector('.gpmk')) [firstBox].forEach(bx => {
+        const h = bx.querySelector('h3'); const profs = Object.keys(mine).filter(p => h.textContent.includes(p));
+        const eqPct = {}; (G.eq || []).forEach(([esl, t]) => { if (!t) return; const r = M(untup(t, t[7]), pl); if (r && r.pct != null && !r.alt) eqPct[esl] = Math.max(eqPct[esl] || 0, r.pct) });
+        const planPct = {}; (bx.closest('.bracket') || bx).querySelectorAll('.it[data-gsl]').forEach(x => { planPct[x.dataset.gsl] = Math.max(planPct[x.dataset.gsl] || 0, +x.dataset.gpct || 0) });
+        const sec = (bx.closest('.bracket') || bx).cloneNode(true); sec.querySelectorAll('.gp').forEach(x => x.remove()); const have = sec.textContent; const by = {};
+        for (const [id, c] of Object.entries(A.c)) { const [prof, learn, src, it] = c; if (!profs.includes(prof) || it.rl > pl || it.rl < pl - 10 || learn > mine[prof] + 15 || have.includes(it.n)) continue; const sl = SLOTMAP[it.slot]; if (!sl) continue; const r = pctOf(it, pl); if (!r || r.pct < 60 || r.pct <= (eqPct[sl] || 0) || r.pct <= (planPct[sl] || 0)) continue; const k = sl + (src === 'P' ? '|p' : ''); if (!by[k] || r.pct > by[k].pct) by[k] = { id, prof, learn, src, it, pct: r.pct } }
+        Object.keys(by).filter(k => k.endsWith('|p')).forEach(k => { const o = by[k.slice(0, -2)]; if (o && o.pct >= by[k].pct - 10) delete by[k] });
+        const L = Object.values(by).sort((a, b) => (a.src === 'P') - (b.src === 'P') || (a.learn > mine[a.prof]) - (b.learn > mine[b.prof]) || b.pct - a.pct); if (!L.length) return;
+        const d = document.createElement('div'); d.className = 'gpmk';
+        d.innerHTML = `<div class="gpmkh">🔨 Gear you can make for yourself <span title="Crafts for level ${pl} that beat what you wear now, scored with this guide's gear score">(beats what you wear)</span></div>` + L.map(c => { const can = mine[c.prof] >= c.learn; const sl = SLOTMAP[c.it.slot]; return `<span class="it"><span class="sl">${esc(sl)}</span> <a class="item q${c.it.q || 2}" href="https://www.wowhead.com/forever/item=${c.id}" target="_blank" rel="noopener">${esc(c.it.n)}</a> <span class="lv">Lv ${c.it.rl}</span><br><span class="src">${esc(c.prof)} ${c.learn}${can ? ' ✓' : ' (' + (c.learn - mine[c.prof]) + ' to go)'} · ${c.src === 'P' ? '<b>find the pattern</b> (drop, quest or Favor vendor)' : c.src === 'V' ? 'buy the pattern' : 'from your trainer'} · ${eqPct[sl] ? 'you wear ' + eqPct[sl] + '% BIS now' : 'fills an empty slot'}</span><span class="gp"><span class="gtag ${c.pct >= 100 ? 'top' : c.pct >= 85 ? 'gd' : ''}">${c.pct >= 100 ? 'BIS' : c.pct + '% BIS'} at ${pl}</span></span></span>` }).join('');
+        bx.appendChild(d);
       });
     });
   };
