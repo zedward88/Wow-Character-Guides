@@ -47,14 +47,15 @@ ADD_STATS = {'279870': ['-3 Strength']}
 # Row edits in My plan: id -> new note (None removes the row)
 # Short-lived picks (replaced within ~2 levels and not on the way), from tools/v2/shortlived.py, checked by hand
 EDIT_ROWS = {'shaman': {5194: "You have it: your healing weapon for dungeons. Swap to it when you heal",
-                        2042: None, 273817: None, 252524: None},
+                        2042: None, 273817: None, 252524: None, 2036: None,
+                        7230: "Deadmines: Mr. Smite. Slow two-hander: 19.7 DPS at 3.50 speed"},
              'paladin': {250515: None, 250505: None, 273827: None},
              'warrior': {270230: None}}
 # Plan gaps found by the slot check (items already in each guide's own gear lists)
 ADD_STEPS = {
     'paladin': {'34': [["Gear", 9538, "Ironforge quest Gnome Improvement. +10 Stamina and +3 Defense: your best tanking ring in the 30s"],
                        ["Gear", 4114, "Stranglethorn quest Keep An Eye Out. Your plan had no cloak: this one replaces Wrangler's Cloak of Intellect"],
-                       ["Weapon", 270088, "Badlands quest An Ambassador of Evil (wear at 35). +38 spell power: your Holy Shield, Consecration and Seal of Righteousness hit harder, so you hold threat better. Your best one-hander until 40"]]},
+                       ["Weapon & shield", 270088, "Badlands quest An Ambassador of Evil (wear at 35). +38 spell power: your Holy Shield, Consecration and Seal of Righteousness hit harder, so you hold threat better. Your best one-hander until 40"]]},
     'warrior': {'33': [["Gear", 9538, "Ironforge quest Gnome Improvement. +10 Stamina and +3 Defense: your best tanking ring in the 30s"]]},
     'druid': {'35': [["Gear", 7746, "Ironforge quest Mythology of the Titans: the book is in the Scarlet Monastery Library. +9 Spirit helps your mana when you heal"]],
               '30': [["Gear", 7685, "Scarlet Monastery Library: Bloodmage Thalnos. +14 Spell Power, replaces Raptor's Gaze"]]},
@@ -107,6 +108,14 @@ def run(g, out):
                 rows.append(r)
             sec['rows'] = rows
         s = lit.put(s, 'STEPS', STEPS)
+    # Gear goes in the Gear box; profession boxes keep recipes and training only
+    STEPS = lit.get(s, 'STEPS'); EQS = {'Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Waist','Legs','Feet','One-Hand','Two-Hand','Main Hand','Off Hand','Held In Off-hand','Ranged','Thrown','Shield','Finger','Trinket'}
+    for sec in STEPS:
+        for r in sec['rows']:
+            if isinstance(r, list) and len(r) > 2 and r[0] in ('Blacksmithing','Leatherworking','Tailoring','Engineering') and str(r[1]) in I and I[str(r[1])][2] in EQS:
+                if r[0].lower() not in r[2].lower(): r[2] = 'You make this (' + r[0] + '). ' + r[2]
+                r[0] = 'Gear'
+    s = lit.put(s, 'STEPS', STEPS)
     if g in ADD_STEPS:
         STEPS = lit.get(s, 'STEPS')
         for sec in STEPS:

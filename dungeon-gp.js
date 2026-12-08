@@ -278,9 +278,9 @@
         root.addEventListener('click', e => { const t = e.target.closest('.cr[data-gc],.cr[data-gq]'); if (t) { e.preventDefault(); loadAlt().then(A2 => A2 && gcShow(t, A2, G, mine)) } });
       }
       // My plan: under each crafting profession box, the gear you could make for yourself at your level that beats what you wear.
-      const firstBox = mode === 'mine' && A && [...root.querySelectorAll('.box')].find(bx => { const h = bx.querySelector('h3'); return h && Object.keys(mine).some(p => h.textContent.includes(p)) });
+      const firstBox = mode === 'mine' && A && [...root.querySelectorAll('.box')].find(bx => { const h = bx.querySelector('h3'); return h && /^\W*Gear\b/.test(h.textContent.trim()) });
       if (firstBox && !firstBox.querySelector('.gpmk')) [firstBox].forEach(bx => {
-        const h = bx.querySelector('h3'); const profs = Object.keys(mine).filter(p => h.textContent.includes(p));
+        const profs = Object.keys(mine).filter(p => ['Blacksmithing','Leatherworking','Tailoring','Engineering'].includes(p));
         const eqPct = {}; (G.eq || []).forEach(([esl, t]) => { if (!t) return; const r = M(untup(t, t[7]), pl); if (r && r.pct != null && !r.alt) eqPct[esl] = Math.max(eqPct[esl] || 0, r.pct) });
         const planPct = {}; (bx.closest('.bracket') || bx).querySelectorAll('.it[data-gsl]').forEach(x => { planPct[x.dataset.gsl] = Math.max(planPct[x.dataset.gsl] || 0, +x.dataset.gpct || 0) });
         const sec = (bx.closest('.bracket') || bx).cloneNode(true); sec.querySelectorAll('.gp').forEach(x => x.remove()); const have = sec.textContent; const by = {};
