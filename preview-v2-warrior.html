@@ -271,7 +271,7 @@ document.addEventListener('focusout',e=>{if(e.target.closest('.tc'))tipHide()});
 document.addEventListener('click',e=>{const c=e.target.closest('.tc');if(c){tipShow(c)}else tipHide()});
 addEventListener('scroll',tipHide,{passive:true});
 
-const GW={"label":"Stamina first, then Expertise and Hit (threat), then Defense and armor, then Agility and Strength","Stamina":1,"Expertise":1.0,"Hit":0.9,"Hit%":12,"Defense":1.3,"Armor":0.03,"Bonus Armor":0.03,"Block Value":0.3,"Block%":8,"Dodge%":12,"Parry%":10,"Dodge":0.9,"Parry":0.8,"Block":0.5,"Critical Strike":0.4,"Crit%":5,"Agility":0.55,"Strength":0.5,"MDPS":1.0,"RDPS":0};
+const GW={"label":"Stamina first, then Expertise and Hit (threat), then Defense and armor, then Agility and Strength","Stamina":1,"Expertise":1.0,"Hit":0.9,"Hit%":12,"Defense":1.3,"Armor":0.03,"Bonus Armor":0.03,"Block Value":0.3,"Block%":8,"Dodge%":12,"Parry%":10,"Dodge":0.9,"Parry":0.8,"Block":0.5,"Critical Strike":0.4,"Crit%":5,"Agility":0.55,"Strength":0.5,"MDPS":1.0,"RDPS":0};window.GWREF=GW;
 const GPARSE=t=>{const o={};const add=(k,v)=>o[k]=(o[k]||0)+v;
 (t[5]||[]).forEach(s=>{const m=String(s).match(/^\+?(-?\d+)\s+(.+)$/);if(m){let k=m[2].replace(/^to /,'');if(/All Resistances/.test(k))return;add(k,+m[1])}});
 (t[6]||[]).forEach(s=>{s=String(s);let m;
@@ -447,5 +447,5 @@ window.fbSend=async e=>{e.preventDefault();const t=document.getElementById('fbt'
 <script src="https://zedward88.github.io/Wow-Character-Guides/talents.js"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/trainers.js"></script>
 <script>(()=>{const f=document.getElementById('fbx');if(!f)return;const l=f.querySelector('label');l.addEventListener('click',e=>{if(innerWidth<=700&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');setTimeout(()=>document.getElementById('fbt').focus(),0)}})})();</script>
-</body>
+<script>window.HOWPLAY={"note": "Set for you: Protection tank with a one-hander and shield.", "lvlDef": ["solo"], "spec": [["prot", "Protection, one-hander and shield", 1], ["arms", "Arms"], ["fury", "Fury"]], "role": [["tank", "Tank", 1], ["damage", "Damage"]], "lean": [["survival", "More survival", 1], ["damage", "More threat and damage"]]}</script><script src="howplay.js?v=1"></script></body>
 </html>

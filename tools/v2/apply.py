@@ -51,6 +51,28 @@ EDIT_ROWS = {'shaman': {5194: "You have it: your healing weapon for dungeons. Sw
                         7230: "Deadmines: Mr. Smite. Slow two-hander: 19.7 DPS at 3.50 speed"},
              'paladin': {250515: None, 250505: None, 273827: None},
              'warrior': {270230: None}}
+# "How you play" panel defaults, from Colin's answers (Dec 8)
+R = 1
+HOWPLAY = {
+ 'shaman': dict(note='Set for you: damage first, healer backup, mana first.', lvlDef=['tank'],
+   spec=[['enh','Enhancement',R]], role=[['damage+heal','Damage, healer backup',R],['damage','Damage only'],['heal','Healer']],
+   lean=[['mana','More mana',R],['damage','More damage'],['survival','More survival']]),
+ 'paladin': dict(note='Set for you: Protection tank. Keep your 15 Retribution points; new points go to Protection.', lvlDef=['damage'],
+   spec=[['prot','Protection (15 Ret points kept)',R],['ret','Retribution']], role=[['tank','Tank',R],['tank+heal','Tank, healer backup'],['heal','Healer'],['damage','Damage']],
+   lean=[['survival','More survival',R],['damage','More threat and damage'],['mana','More mana']]),
+ 'hunter': dict(note='Set for you: Beast Mastery, solo with your pet tanking, damage in dungeons.', lvlDef=['solo'],
+   spec=[['bm','Beast Mastery',R]], role=[['damage','Damage',R]],
+   lean=[['damage','More damage',R],['survival','More survival'],['mana','More mana']]),
+ 'mage': dict(note='Set for you: Frost, AoE in group dungeons.', lvlDef=['solo'],
+   spec=[['frost','Frost',R],['fire','Fire'],['arcane','Arcane']], role=[['damage','Damage (AoE)',R]],
+   lean=[['damage','More damage',R],['mana','More mana'],['survival','More survival']]),
+ 'warrior': dict(note='Set for you: Protection tank with a one-hander and shield.', lvlDef=['solo'],
+   spec=[['prot','Protection, one-hander and shield',R],['arms','Arms'],['fury','Fury']], role=[['tank','Tank',R],['damage','Damage']],
+   lean=[['survival','More survival',R],['damage','More threat and damage']]),
+ 'druid': dict(note='Set for you: Balance talents to level solo, healer in dungeons with a healing set.', lvlDef=['solo'],
+   spec=[['balance','Balance',R],['resto','Restoration'],['feral','Feral']], role=[['heal','Healer',R],['heal+damage','Healer, damage backup'],['damage','Damage']],
+   lean=[['mana','More mana',R],['damage','More damage'],['survival','More survival']]),
+}
 # Plan gaps found by the slot check (items already in each guide's own gear lists)
 ADD_STEPS = {
     'paladin': {'34': [["Gear", 9538, "Ironforge quest Gnome Improvement. +10 Stamina and +3 Defense: your best tanking ring in the 30s"],
@@ -123,6 +145,9 @@ def run(g, out):
                 if not any(isinstance(x, list) and len(x) > 1 and x[1] == r[1] for x in sec['rows']):
                     sec['rows'].append(r)
         s = lit.put(s, 'STEPS', STEPS)
+    if g in HOWPLAY:
+        sp = lit.span(s, 'GW'); s = s[:sp[1]] + ';window.GWREF=GW' + s[sp[1]:]
+        s = s.replace('</body>', '<script>window.HOWPLAY=' + json.dumps(HOWPLAY[g], ensure_ascii=False) + '</script><script src="howplay.js?v=1"></script></body>', 1)
     open(out, 'w').write(s)
     return sorted(I[i][0] for i in drop)
 

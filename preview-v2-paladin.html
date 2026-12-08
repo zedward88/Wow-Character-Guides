@@ -413,7 +413,7 @@ document.addEventListener('focusout',e=>{if(e.target.closest('.tc'))tipHide()});
 document.addEventListener('click',e=>{const c=e.target.closest('.tc');if(c){tipShow(c)}else tipHide()});
 addEventListener('scroll',tipHide,{passive:true});
 
-const GW={"label":"Stamina and Defense first, then Spell Power and Intellect (threat and mana), then armor, block and Strength","Stamina":1,"Defense":1.5,"Spell Power":0.6,"Spell Damage":0.6,"Intellect":0.5,"Strength":0.4,"Agility":0.4,"Armor":0.03,"Bonus Armor":0.03,"Block Value":0.3,"Block%":6,"Dodge%":12,"Parry%":10,"Hit%":6,"Hit":0.5,"Expertise":0.6,"Dodge":0.9,"Parry":0.8,"Block":0.5,"Spirit":0.05,"MDPS":0.5,"RDPS":0};
+const GW={"label":"Stamina and Defense first, then Spell Power and Intellect (threat and mana), then armor, block and Strength","Stamina":1,"Defense":1.5,"Spell Power":0.6,"Spell Damage":0.6,"Intellect":0.5,"Strength":0.4,"Agility":0.4,"Armor":0.03,"Bonus Armor":0.03,"Block Value":0.3,"Block%":6,"Dodge%":12,"Parry%":10,"Hit%":6,"Hit":0.5,"Expertise":0.6,"Dodge":0.9,"Parry":0.8,"Block":0.5,"Spirit":0.05,"MDPS":0.5,"RDPS":0};window.GWREF=GW;
 const GPARSE=t=>{const o={};const add=(k,v)=>o[k]=(o[k]||0)+v;
 (t[5]||[]).forEach(s=>{const m=String(s).match(/^\+?(-?\d+)\s+(.+)$/);if(m){let k=m[2].replace(/^to /,'');if(/All Resistances/.test(k))return;add(k,+m[1])}});
 (t[6]||[]).forEach(s=>{s=String(s);let m;
@@ -553,5 +553,5 @@ window.fbSend=async e=>{e.preventDefault();const t=document.getElementById('fbt'
 <script src="https://zedward88.github.io/Wow-Character-Guides/talents.js"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/trainers.js"></script>
 <script>(()=>{const f=document.getElementById('fbx');if(!f)return;const l=f.querySelector('label');l.addEventListener('click',e=>{if(innerWidth<=700&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');setTimeout(()=>document.getElementById('fbt').focus(),0)}})})();</script>
-</body>
+<script>window.HOWPLAY={"note": "Set for you: Protection tank. Keep your 15 Retribution points; new points go to Protection.", "lvlDef": ["damage"], "spec": [["prot", "Protection (15 Ret points kept)", 1], ["ret", "Retribution"]], "role": [["tank", "Tank", 1], ["tank+heal", "Tank, healer backup"], ["heal", "Healer"], ["damage", "Damage"]], "lean": [["survival", "More survival", 1], ["damage", "More threat and damage"], ["mana", "More mana"]]}</script><script src="howplay.js?v=1"></script></body>
 </html>
