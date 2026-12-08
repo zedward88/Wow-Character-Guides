@@ -25,12 +25,16 @@ for prof, L in RC.items():
     for r in L:
         nm = r['n'].split(': ', 1)[-1]
         vend[(prof, nm)] = [r.get('c') or 0, r.get('sk') or 0, [[v['n'], v.get('zn', ''), round(v.get('x', 0)), round(v.get('y', 0)), v.get('z') or 0, v.get('id') or 0, v.get('sub') or '', round(v.get('x', 0), 1), round(v.get('y', 0), 1)] for v in r.get('v', [])[:4]]]
+AHP = json.load(open('data/ah_prices.json'))['p']
+PATID = {(prof, r.get('i') or r['n']): r['p'][0] for prof, L in DB['p'].items() for r in L if r.get('p')}
 R = []; ids = set()
 for prof, L in PM['p'].items():
     for r in L:
         pat = vend.get((prof, r['n'])) if r['s'] == 'V' else None
         ah = r.get('ah') or [0, 0]
-        R.append([prof, r['n'], r['i'], r['m'], r['c'], r['r'], r['l'], r['s'], r['mv'], ah[0], ah[1], r.get('v', 0), pat])
+        pid = PATID.get((prof, r['i'] or r['n'])) if r['s'] == 'P' else None
+        pah = AHP.get(str(pid)) if pid else None
+        R.append([prof, r['n'], r['i'], r['m'], r['c'], r['r'], r['l'], r['s'], r['mv'], ah[0], ah[1], r.get('v', 0), pat, [pid, pah[0] if pah else 0, pah[2] if pah else 0] if pid else None])
         ids.add(r['i']); ids |= {a for a, c in r['r']}
 ids.discard(0)
 items = {i: [I[str(i)][0], I[str(i)][1], icons.get(i, ''), what.get(i, ['', '', ''])] for i in ids if str(i) in I}
