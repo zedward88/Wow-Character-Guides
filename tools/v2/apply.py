@@ -162,7 +162,7 @@ def run(g, out):
         s = lit.put(s, 'STEPS', STEPS)
     if g in HOWPLAY:
         sp = lit.span(s, 'GW'); s = s[:sp[1]] + ';window.GWREF=GW' + s[sp[1]:]
-        s = s.replace('</body>', '<script>window.HOWPLAY=' + json.dumps(HOWPLAY[g], ensure_ascii=False) + ';window.GROUPCRAFT=' + json.dumps(groupcraft(g), ensure_ascii=False) + '</script><script src="howplay.js?v=1"></script></body>', 1)
+        s = s.replace('</body>', '<script>window.HOWPLAY=' + json.dumps(HOWPLAY[g], ensure_ascii=False) + ';window.GROUPCRAFT=' + json.dumps(groupcraft(g), ensure_ascii=False) + '</script><script src="howplay.js?v=2"></script></body>', 1)
     open(out, 'w').write(s)
     return sorted(I[i][0] for i in drop)
 

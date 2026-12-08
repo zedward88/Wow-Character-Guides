@@ -19,7 +19,7 @@
   const mul = (keys, f) => keys.forEach(k => { if (GW[k] != null) GW[k] = +(GW[k] * f).toFixed(3); else if (f > 1 && HEAL.includes(k) && k !== 'Spirit') GW[k] = 0.5 * f });
   function apply() {
     Object.keys(GW).forEach(k => { if (!(k in BASE)) delete GW[k] }); Object.assign(GW, JSON.parse(JSON.stringify(BASE)));
-    const roleMain = String(st.role).split('+')[0];
+    const roleMain = String(st.role).split('+')[0]; window.HPROLE = st.role;
     (ROLE[roleMain] || []).forEach(([k, f]) => mul(k, f));
     (LEAN[st.lean] || []).forEach(([k, f]) => mul(k, f));
     (st.lvl || []).forEach(w => (WITH[w] || []).forEach(([k, f]) => mul(k, f)));
