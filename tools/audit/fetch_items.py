@@ -14,3 +14,4 @@ for n, i in enumerate(ids):
     time.sleep(1.5 if (n + 1) % 10 else 4)
 json.dump(out, open('audit_items.json', 'w'), indent=0, ensure_ascii=False)
 print(len(out), 'fetched,', sum(1 for v in out.values() if 'err' in v), 'errors')
+print('AUDITJSON ' + json.dumps(out, ensure_ascii=True))
