@@ -57,8 +57,8 @@ HOWPLAY = {
  'shaman': dict(note='Set for you: damage first, healer backup, mana first.', lvlDef=['tank'],
    spec=[['enh','Enhancement',R]], role=[['damage+heal','Damage, healer backup',R],['damage','Damage only'],['heal','Healer']],
    lean=[['mana','More mana',R],['damage','More damage'],['survival','More survival']]),
- 'paladin': dict(note='Set for you: Protection tank. Keep your 15 Retribution points; new points go to Protection.', lvlDef=['damage'],
-   spec=[['prot','Protection (15 Ret points kept)',R],['ret','Retribution']], role=[['tank','Tank',R],['tank+heal','Tank, healer backup'],['heal','Healer'],['damage','Damage']],
+ 'paladin': dict(note='Set for you: Protection tank.', lvlDef=['damage'],
+   spec=[['prot','Protection: respec now (Holy Shield at 31)',R],['protkeep','Protection, keep your 15 Ret points (Holy Shield at 46)'],['ret','Retribution']], role=[['tank','Tank',R],['tank+heal','Tank, healer backup'],['heal','Healer'],['damage','Damage']],
    lean=[['survival','More survival',R],['damage','More threat and damage'],['mana','More mana']]),
  'hunter': dict(note='Set for you: Beast Mastery, solo with your pet tanking, damage in dungeons.', lvlDef=['solo'],
    spec=[['bm','Beast Mastery',R]], role=[['damage','Damage',R]],
@@ -133,6 +133,14 @@ def run(g, out):
         for sec in STEPS:
             sec['rows'] = [r for r in sec['rows'] if not (isinstance(r, list) and len(r) > 1 and str(r[1]) in drop)]
         s = lit.put(s, 'ENH', ENH); s = lit.put(s, 'DG', DG); s = lit.put(s, 'STEPS', STEPS)
+    if g == 'paladin':
+        STEPS = lit.get(s, 'STEPS')
+        STEPS[0]['nw'] = ('<b>Your talents: two ways, pick one.</b> '
+            '<b>1. Respec to Protection now (recommended):</b> a respec is cheap at your level. Your 15 Retribution points become Redoubt 5, Precision 3, Sacred Duty 2, Shield Specialization 2, '
+            "Templar's Bulwark 1 and Toughness 2, then one point per level down the Talents tab. You get Holy Shield at 31. "
+            '<b>2. Keep your 15 Retribution points:</b> no respec. Every new point goes into Protection: Redoubt 25–29, Precision 30–32, Sacred Duty 33–34, '
+            "Templar's Bulwark 35, Shield Specialization 36–37, Toughness 38–39. Holy Shield waits until 46, so holding threat is harder in the 30s.")
+        s = lit.put(s, 'STEPS', STEPS)
     if g in EDIT_ROWS:
         STEPS = lit.get(s, 'STEPS'); E = EDIT_ROWS[g]
         for sec in STEPS:
