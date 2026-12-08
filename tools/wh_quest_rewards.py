@@ -1,4 +1,8 @@
-"""Quest item rewards for the quests that Blizzard's Forever data and Warcraft Wiki don't cover, read from each
+"""Usage: python3 tools/wh_quest_rewards.py --todo            (prints the next 15 quest ids to read)
+       python3 tools/wh_quest_rewards.py --merge pages.json  (pages.json: {quest id: page HTML or its Rewards part,
+                                                               or "missing" for a quest page Wowhead doesn't have})
+Wowhead refuses GitHub's servers, so the pages are read in the built-in browser on Colin's computer by a scheduled
+task, 15 a run, 20 seconds apart. Quest item rewards for the quests that Blizzard's Forever data and Warcraft Wiki don't cover, read from each
 quest's Wowhead WoW Forever page. Slow and small on purpose (approved by Colin): at most 15 pages a run, one every
 20 seconds, and the run stops at the first refusal or bot check. Progress is kept in tools/wh_quest_rewards.json,
 so each run picks up where the last one stopped. Fills data/quest_rewards.json only where it has no items yet."""
@@ -33,20 +37,15 @@ def parse(page):
     return out
 
 
+import sys
+if '--todo' in sys.argv:
+    print(' '.join(todo[:PER_RUN])); sys.exit()
 done = 0
-for qid in todo[:PER_RUN]:
-    req = urllib.request.Request('https://www.wowhead.com/forever/quest=%s' % qid, headers={'User-Agent': UA, 'Accept-Language': 'en'})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            page = r.read().decode('utf-8', 'replace')
-    except urllib.error.HTTPError as e:
-        print('stopped: HTTP', e.code, 'on quest', qid); break
-    except Exception as e:
-        print('stopped:', e, 'on quest', qid); break
-    if 'WoW Forever' not in page[:5000] or re.search(r'cf-challenge|Just a moment', page[:5000]):
-        print('stopped: bot check or unexpected page on quest', qid); break
-    C[qid] = parse(page); done += 1
-    time.sleep(PACE)
+if '--merge' in sys.argv:
+    P = json.load(open(sys.argv[sys.argv.index('--merge') + 1]))
+    for qid, page in P.items():
+        C[str(qid)] = {'items': [], 'choice': [], 'names': [], 'missing': True} if page == 'missing' else parse(page if '>Rewards</h2>' in page else '>Rewards</h2>' + page)
+        done += 1
 json.dump(C, open(CACHE, 'w'), indent=0, ensure_ascii=False)
 added = 0
 for qid, v in C.items():

@@ -1,8 +1,6 @@
-name: Quest rewards from Wowhead (15 pages a run, 20 s apart)
+name: Quest rewards from Wowhead (runs only by hand; Wowhead refuses GitHub's servers)
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 */2 * * *'
 permissions:
   contents: write
 jobs:
