@@ -44,6 +44,13 @@ TYPE = {'271095': 'Dagger', '273827': 'Sword'}
 WEAR = {'5201': 18, '6911': 26, '7685': 33, '5193': 20, '5200': 20, '10410': 18, '9458': 32, '10399': 19,
         '1310': 18, '270017': 18, '4744': 37, '1557': 18, '270065': 36}
 ADD_STATS = {'279870': ['-3 Strength']}
+# Plan gaps found by the slot check (items already in each guide's own gear lists)
+ADD_STEPS = {
+    'paladin': {'34': [["Gear", 9538, "Ironforge quest Gnome Improvement. +10 Stamina and +3 Defense: your best tanking ring in the 30s"],
+                       ["Gear", 4114, "Stranglethorn quest Keep An Eye Out. Your plan had no cloak: this one replaces Wrangler's Cloak of Intellect"]]},
+    'warrior': {'33': [["Gear", 9538, "Ironforge quest Gnome Improvement. +10 Stamina and +3 Defense: your best tanking ring in the 30s"]]},
+    'druid': {'30': [["Gear", 7685, "Scarlet Monastery Library: Bloodmage Thalnos. +14 Spell Power, replaces Raptor's Gaze"]]},
+}
 
 
 def run(g, out):
@@ -80,6 +87,13 @@ def run(g, out):
         for sec in STEPS:
             sec['rows'] = [r for r in sec['rows'] if not (isinstance(r, list) and len(r) > 1 and str(r[1]) in drop)]
         s = lit.put(s, 'ENH', ENH); s = lit.put(s, 'DG', DG); s = lit.put(s, 'STEPS', STEPS)
+    if g in ADD_STEPS:
+        STEPS = lit.get(s, 'STEPS')
+        for sec in STEPS:
+            for r in ADD_STEPS[g].get(sec['lv'], []):
+                if not any(isinstance(x, list) and len(x) > 1 and x[1] == r[1] for x in sec['rows']):
+                    sec['rows'].append(r)
+        s = lit.put(s, 'STEPS', STEPS)
     open(out, 'w').write(s)
     return sorted(I[i][0] for i in drop)
 
