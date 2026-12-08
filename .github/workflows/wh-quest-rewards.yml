@@ -1,0 +1,24 @@
+name: Quest rewards from Wowhead (15 pages a run, 20 s apart)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */2 * * *'
+permissions:
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/wh_quest_rewards.py
+      - run: python3 tools/reward_items.py
+        env:
+          BLIZZ_ID: ${{ secrets.BLIZZ_ID }}
+          BLIZZ_SECRET: ${{ secrets.BLIZZ_SECRET }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/quest_rewards.json tools/wh_quest_rewards.json
+          git commit -m "Quest rewards from Wowhead" || true
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
