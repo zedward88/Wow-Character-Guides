@@ -247,7 +247,7 @@
       if (!root.isConnected) return;
       const cls = String(G.cls || '').toLowerCase(), pl = +G.level || 0;
       if (!gpM || gpKey !== cls) { const items = Object.assign({}, L ? L.items : {}); if (A) { for (const [id, c] of Object.entries(A.c)) items['c' + id] = c[3]; for (const [id, it] of Object.entries(A.qi)) items['q' + id] = it } gpM = bisMaker(G, { items }); gpKey = cls }
-      const M = gpM;
+      const M = gpM; const LOOTD = L;
       const mine = {}; (G.profs || []).forEach(p => { if (PSHORT[p.n]) mine[p.n] = +p.cur || 0 });
       const pctOf = (it, lvl) => { const r = M(it, lvl); return r && r.pct != null && !r.alt ? r : null };
       const craftFor = (sl, lvl, skip) => { if (!A) return null; let b = null; for (const [id, c] of Object.entries(A.c)) { const [prof, learn, src, it] = c; if (!(prof in mine) || id === skip || SLOTMAP[it.slot] !== sl || it.rl > lvl || it.rl < lvl - 12) continue; const r = pctOf(it, lvl); if (!r || r.pct < 60) continue; const eff = r.pct - (src === 'P' ? 10 : 0); if (!b || eff > b.eff) b = { id, prof, learn, src, it, pct: r.pct, eff } } return b };
@@ -298,6 +298,14 @@
         const QL = Object.values(QB).sort((a, b) => b.pct - a.pct);
         if (QL.length) { const d = document.createElement('div'); d.className = 'gpmk';
           d.innerHTML = `<div class="gpmkh">📜 Quest gear <span>(beats what you wear; hover for where to pick up the quest)</span></div>` + QL.map(c => `<span class="it"><span class="sl">${esc(c.sl)}</span> <a class="gcitem gq${c.it.q || 2}" data-gq="${c.id}" data-gqq="${c.q[0]}" data-gl="${pl}" href="https://www.wowhead.com/forever/item=${c.id}" target="_blank" rel="noopener">${esc(c.it.n)}</a> <span class="lv">Lv ${Math.max(c.it.rl || 0, c.q[3])}</span><br><span class="src">Quest: <a href="https://www.wowhead.com/forever/quest=${c.q[0]}" target="_blank" rel="noopener">${esc(c.q[1])}</a> (quest level ${c.q[2]}, needs ${c.q[3]}) · ${eqPct[c.sl] ? 'you wear ' + eqPct[c.sl] + '% BIS now' : 'fills an empty slot'}</span><span class="gp"><span class="gtag ${c.pct >= 100 ? 'top' : c.pct >= 85 ? 'gd' : ''}">${c.pct >= 100 ? 'BIS' : c.pct + '% BIS'} at ${pl}</span></span></span>`).join('');
+          bx.appendChild(d) }
+        // Dungeon gear: drops from Alliance-side dungeons at your level that beat what you wear
+        const DGN = {"hot": ["Hall of Thanes", [13, 18]], "dm": ["The Deadmines", [15, 26]], "stocks": ["The Stockade", [22, 30]], "bfd": ["Blackfathom Deeps", [22, 28]], "exc": ["Excavation Site: Wetlands", [24, 28]], "dal": ["City of Dalaran", [28, 33]], "gnome": ["Gnomeregan", [29, 38]], "smgy": ["Scarlet Monastery: Graveyard", [28, 32]], "smlib": ["Scarlet Monastery: Library", [33, 41]], "smarm": ["Scarlet Monastery: Armory", [32, 38]], "smcath": ["Scarlet Monastery: Cathedral", [35, 42]], "drown": ["The Drowned City", [35, 40]]}, QN = { POOR: 0, COMMON: 1, UNCOMMON: 2, RARE: 3, EPIC: 4 }; const DB = {};
+        if (LOOTD && LOOTD.d) for (const [dk, bosses] of Object.entries(LOOTD.d)) { const dn = DGN[dk]; if (!dn || dn[1][0] > pl + 2 || dn[1][1] < pl) continue;
+          for (const bo of bosses) for (const iid of bo.loot || []) { const it = LOOTD.items[iid]; const sl = it && SLOTMAP[it.slot]; if (!sl || (it.rl || 0) > pl + 2 || have.includes(it.n)) continue; const r = pctOf(it, Math.max(pl, it.rl || 0)); if (!r || r.pct < 60 || r.pct <= best(sl)) continue; if (!DB[sl] || r.pct > DB[sl].pct) DB[sl] = { id: iid, it, pct: r.pct, sl, dn, bo } } }
+        const DL = Object.values(DB).sort((a, b) => b.pct - a.pct);
+        if (DL.length) { const d = document.createElement('div'); d.className = 'gpmk';
+          d.innerHTML = `<div class="gpmkh">⚔️ Dungeon gear <span>(drops at your level that beat what you wear)</span></div>` + DL.map(c => `<span class="it"><span class="sl">${esc(c.sl)}</span> <a class="gcitem gq${QN[c.it.q] ?? 2}" href="https://www.wowhead.com/forever/item=${c.id}" target="_blank" rel="noopener">${esc(c.it.n)}</a> <span class="lv">Lv ${c.it.rl || '?'}</span><br><span class="src">${esc(c.dn[0])} (levels ${c.dn[1][0]}–${c.dn[1][1]}): ${esc(c.bo.n)}${c.bo.rare ? ' (rare, not always there)' : ''} · ${eqPct[c.sl] ? 'you wear ' + eqPct[c.sl] + '% BIS now' : 'fills an empty slot'}</span><span class="gp"><span class="gtag ${c.pct >= 100 ? 'top' : c.pct >= 85 ? 'gd' : ''}">${c.pct >= 100 ? 'BIS' : c.pct + '% BIS'} at ${pl}</span></span></span>`).join('');
           bx.appendChild(d) }
         // Gear others in your group can make for you (their profession, not yours)
         const GC = (window.GROUPCRAFT || []).filter(g => !(g[0] in mine)); const ob = {};
