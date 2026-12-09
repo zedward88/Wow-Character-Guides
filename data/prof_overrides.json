@@ -1,0 +1,4 @@
+{
+  "_note": "In-game corrections to the game-file recipe data (checked by Colin in game). Applied by tools/prof_db.py.",
+  "Totemic Leather Leggings": {"r": {"249410": 4}, "tool": "Tanning Rack", "src": "in game, Dec 8 2026"}
+}

@@ -28,8 +28,12 @@ for prof, L in RC.items():
 AHP = json.load(open('data/ah_prices.json'))['p']
 PATID = {(prof, r.get('i') or r['n']): r['p'][0] for prof, L in DB['p'].items() for r in L if r.get('p')}
 R = []; ids = set()
+try: OV = json.load(open('data/prof_overrides.json'))
+except FileNotFoundError: OV = {}
 for prof, L in PM['p'].items():
     for r in L:
+        o = OV.get(r['n'])
+        if o: r['r'] = [[a, o.get('r', {}).get(str(a), c)] for a, c in r['r']]
         pat = vend.get((prof, r['n'])) if r['s'] == 'V' else None
         ah = r.get('ah') or [0, 0]
         pid = PATID.get((prof, r['i'] or r['n'])) if r['s'] == 'P' else None

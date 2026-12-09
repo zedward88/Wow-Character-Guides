@@ -49,6 +49,17 @@ for v in P.values():
     for rec in v:
         pp = pats.get(rec['n'])
         if pp: rec['p'] = sorted(pp, key=lambda x: x[1])[0]
+# In-game corrections (data/prof_overrides.json): reagent counts by item id, and crafting stations like a Tanning Rack
+try: OV = json.load(open('data/prof_overrides.json'))
+except FileNotFoundError: OV = {}
+for v in P.values():
+    for rec in v:
+        o = OV.get(rec['n'])
+        if not o: continue
+        for iid, n in o.get('r', {}).items():
+            for rr in rec['r']:
+                if str(rr[0]) == iid: rr[1] = n
+        if o.get('tool'): rec['tool'] = o['tool']
 for v in P.values(): v.sort(key=lambda x: (x['c'][0], x['n']))
 json.dump({'build': B, 'p': P, 'items': items}, open('data/prof_db.json', 'w'), separators=(',', ':'))
 print(B, {k: len(v) for k, v in P.items()}, len(items))
