@@ -214,7 +214,7 @@ return `<section class="bracket"><div class="bh"><h2>${b.t}</h2><p>${b.d}</p></d
 const ids=a=>a.length?a.map(id=>`<span class="it">${link(id)}${badge(id)} <span class="src">${esc(I[id][2])}</span></span>`).join(''):'<span class="src">—</span>';
 const PL={"274601": 35, "279894": 10, "2041": 20, "270015": 15, "1302": 14, "1310": 18, "270019": 20, "6094": 14, "277204": 20, "281290": 25, "270033": 25, "3562": 25, "271716": 26, "4406": 25, "279879": 30, "270072": 38, "4107": 35, "9624": 33, "15456": 35, "270057": 35, "4109": 36, "2933": 31, "270053": 33, "281634": 35, "5193": 20, "5200": 20, "10410": 18, "872": 17, "888": 24, "1156": 17, "1319": 23, "1436": 15, "2036": 18, "2042": 20, "2169": 17, "2907": 18, "3431": 23, "3561": 24, "4724": 25, "5194": 18, "5201": 18, "5444": 17, "5613": 22, "6901": 24, "6902": 24, "6905": 24, "10399": 19, "10400": 17, "10401": 17, "10402": 17, "10403": 17, "252424": 10, "270227": 13, "270228": 13, "270231": 13, "270260": 13, "271097": 13, "273022": 26, "273026": 26, "273804": 22, "273805": 22, "273807": 24, "273825": 26, "277226": 25, "279870": 15, "279899": 13, "284715": 17, "1449": 20, "6911": 26, "270016": 18, "271095": 13, "271096": 13, "6903": 24, "270036": 25, "270261": 13, "273289": 17, "273827": 26, "1930": 17, "5191": 19, "5196": 17, "6743": 24, "11121": 24, "270256": 13, "273806": 22, "273839": 24, "273843": 24, "273824": 26, "1937": 17, "285292": 17, "5199": 17, "5192": 17, "5202": 19, "273298": 18, "5195": 17, "273808": 24, "2280": 22, "273809": 25, "273829": 26, "273819": 23, "273820": 23, "2942": 22, "2941": 22, "6908": 24, "3078": 24, "273840": 24, "1155": 24, "6904": 24, "6910": 26, "6909": 26, "2904": 11, "276695": 11};window.PLREF=PL;
 const wl=id=>(id in PL?PL[id]:I[id][7])||'';
-const OWN=new Set([]);
+const OWN=new Set(["14167", "286536", "270006", "14564", "10410", "6469", "2575", "4700", "10412", "15248", "1213"]);
 const badge=id=>{if(OWN.has(String(id)))return ' <span class="lv">Owned</span>';const v=wl(id);return v?` <span class="lv">Lv ${v}</span>`:''};
 const minLv=r=>Math.min(...[...(r.e||[]),...(r.h||[])].map(id=>wl(id)||99));
 const RV={};
@@ -448,12 +448,12 @@ window.fbSend=async e=>{e.preventDefault();const t=document.getElementById('fbt'
 </script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/quests.js?v=5"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/profroute.js?v=6"></script>
-<script src="https://zedward88.github.io/Wow-Character-Guides/dungeon-gp.js?v=15"></script>
+<script src="https://zedward88.github.io/Wow-Character-Guides/dungeon-gp.js?v=17"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/reagents-gp.js?v=2"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/profmoney.js?v=17"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/zone.js?v=28"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/talents.js"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/trainers.js"></script>
 <script>(()=>{const f=document.getElementById('fbx');if(!f)return;const l=f.querySelector('label');l.addEventListener('click',e=>{if(innerWidth<=700&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');setTimeout(()=>document.getElementById('fbt').focus(),0)}})})();</script>
-<script>window.HOWPLAY={"note": "Set for you: Beast Mastery, solo with your pet tanking, damage in dungeons.", "lvlDef": ["solo"], "spec": [["bm", "Beast Mastery", 1]], "role": [["damage", "Damage", 1]], "lean": [["damage", "More damage", 1], ["survival", "More survival"], ["mana", "More mana"]]};window.GROUPCRAFT=[]</script><script src="howplay.js?v=4"></script></body>
+<script>window.HOWPLAY={"note": "Set for you: Beast Mastery, solo with your pet tanking, damage in dungeons.", "lvlDef": ["solo"], "spec": [["bm", "Beast Mastery", 1]], "role": [["damage", "Damage", 1]], "lean": [["damage", "More damage", 1], ["survival", "More survival"], ["mana", "More mana"]]};window.GROUPCRAFT=[["Leatherworking", "Myfickle Pickle", 131], ["Blacksmithing", "Kylie", 124], ["Tailoring", "Nyxara", 100]];window.DGKEY="hunter"</script><script src="howplay.js?v=4"></script></body>
 </html>

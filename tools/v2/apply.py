@@ -180,7 +180,7 @@ def run(g, out):
         sp = lit.span(s, 'GW'); s = s[:sp[1]] + ';window.GWREF=GW' + s[sp[1]:]
         for n in ('TAL', 'STEPS', 'SRC', 'PL'):
             sp = lit.span(s, n); s = s[:sp[1]] + ';window.' + n + 'REF=' + n + s[sp[1]:]
-        s = s.replace('</body>', '<script>window.HOWPLAY=' + json.dumps(HOWPLAY[g], ensure_ascii=False) + ';window.GROUPCRAFT=' + json.dumps(groupcraft(g), ensure_ascii=False) + '</script><script src="howplay.js?v=4"></script></body>', 1)
+        s = s.replace('</body>', '<script>window.HOWPLAY=' + json.dumps(HOWPLAY[g], ensure_ascii=False) + ';window.GROUPCRAFT=' + json.dumps(groupcraft(g), ensure_ascii=False) + ';window.DGKEY=' + json.dumps(g) + '</script><script src="howplay.js?v=4"></script></body>', 1)
     open(out, 'w').write(s)
     return sorted(I[i][0] for i in drop)
 
