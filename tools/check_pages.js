@@ -1,0 +1,1 @@
+const fs=require('fs');for(const f of process.argv.slice(2)){const h=fs.readFileSync(f,'utf8');const re=/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g;let m,i=0,bad=0;while((m=re.exec(h))){i++;try{new Function(m[1])}catch(e){bad++;console.log(f,'block',i,e.message)}}console.log(f,i,'blocks',bad,'bad')}

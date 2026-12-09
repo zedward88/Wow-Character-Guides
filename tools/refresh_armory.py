@@ -33,5 +33,6 @@ s = s.replace(m.group(0), plan, 1)
 i = s.index('const I={'); j = s.index('\n};', i)
 have = set(re.findall(r'^(\w+):\[', s[i:j], re.M))
 add = ''.join('\n%s:%s,' % (g[8], J(g[:8] + ['https://www.wowhead.com/forever/item=%s' % g[8]])) for g in A['gear'].values() if str(g[8]) not in have)
+if add and not s[:j].rstrip().endswith((',', '{')): add = ',' + add  # the last entry may have no trailing comma
 s = s[:j] + add + s[j:]
 open(html, 'w').write(s); print('updated', html, 'level', A['level'])
