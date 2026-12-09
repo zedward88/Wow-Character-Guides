@@ -8,6 +8,15 @@ Z.update({'1637': 'Orgrimmar', '1584': 'Blackrock Depths', '721': 'Gnomeregan', 
 # Merchant's Favor vendors in Three Corners, Redridge (Alliance side), from Wowhead NPC tooltips
 FAV = {'Leatherworking': ['Daniel Stitchsong', 256734, 10.0, 72.5], 'Blacksmithing': ['Stondry Darkhammer', 256730, 10.4, 74.5],
        'Tailoring': ['Mivin Shadowweave', 256735, 10.0, 72.6], 'Engineering': ['Fritz Fizzle', 256733, 10.4, 74.4]}
+# Drop details read from Wowhead item pages (Dec 9 2026). Chances are Wowhead's sample counts.
+DETAIL = {
+ 252816: "A rare drop (about 1%) from dungeon bosses, including Old Serra'kis in Blackfathom Deeps and Bruegal Ironknuckle and Dextren Ward in the Stockade. Check the Auction House too",
+ 251342: "A rare drop (under 1%) from dungeon bosses, including Miner Johnson in the Deadmines (the rest are in Horde-side dungeons). Check the Auction House too",
+ 251344: "A rare drop (about 1%) from dungeon bosses, including Miner Johnson in the Deadmines (the rest are in Horde-side dungeons). Check the Auction House too",
+ 4299: "A rare world drop (under 1%) from hundreds of enemies, so check the Auction House",
+ 4300: "A rare world drop (under 1%) from hundreds of enemies, so check the Auction House",
+ 4346: "A rare world drop (under 1%) from hundreds of enemies, so check the Auction House",
+}
 RC = json.load(open('data/recipes.json'))
 VEND = {}
 for prof, L in RC.items():
@@ -40,7 +49,7 @@ for line in open('tools/pattern_src_raw.txt'):
         elif S == {'4'} or (S >= {'4'} and names and '2' not in S):
             kind = 'quest'; text = 'Quest reward' + (f": {names[0][0]}" if names else '')
         elif '2' in S and not names:
-            kind = 'world'; text = 'Random drop from many enemies (rare, check the Auction House)'
+            kind = 'world'; text = DETAIL.get(pid) or 'A rare drop (under 2%) from many different enemies, so check the Auction House'
         elif '2' in S and names:
             n = names[0]; zn = Z.get(n[2], '')
             kind = 'drop'; text = f"Drops from {n[0]}" + (f" in {zn}" if zn else '') + (' (a boss)' if n[3] else '')

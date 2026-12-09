@@ -6,7 +6,7 @@ import json, re, sys
 sys.path.insert(0, 'tools/v2'); import lit
 A = json.load(open('data/gear_alt.json')); PS = json.load(open('data/pattern_src.json'))
 WORD = {'favor': lambda p: p[1].replace('Buy it with', 'Pattern: buy it with'), 'vendor': lambda p: 'Pattern: ' + p[1][0].lower() + p[1][1:],
-        'drop': lambda p: 'Pattern: ' + p[1][0].lower() + p[1][1:], 'world': lambda p: 'Pattern: a rare random drop from many enemies, so check the Auction House',
+        'drop': lambda p: 'Pattern: ' + p[1][0].lower() + p[1][1:], 'world': lambda p: 'Pattern: ' + p[1][0].lower() + p[1][1:],
         'quest': lambda p: 'Pattern: ' + p[1][0].lower() + p[1][1:], 'mixed': lambda p: 'Pattern: ' + p[1][0].lower() + p[1][1:]}
 def where(iid):
     c = A['c'].get(str(iid))
