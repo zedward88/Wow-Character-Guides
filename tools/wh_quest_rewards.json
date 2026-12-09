@@ -299,5 +299,52 @@
 "items": [],
 "choice": [],
 "names": []
+},
+"1374": {
+"items": [],
+"choice": [],
+"names": []
+},
+"1375": {
+"items": [],
+"choice": [],
+"names": []
+},
+"1380": {
+"items": [],
+"choice": [
+6773,
+6774
+],
+"names": [
+"Kolkar Marauder Chain",
+"Traitor's Finger"
+]
+},
+"1381": {
+"items": [],
+"choice": [
+6788,
+6789
+],
+"names": [
+"Kolkar Hunter's Belt",
+"Ceremonial Centaur Blanket"
+]
+},
+"1642": {
+"items": [],
+"choice": [],
+"names": []
+},
+"1643": {
+"items": [],
+"choice": [],
+"names": []
+},
+"1644": {
+"items": [],
+"choice": [],
+"names": []
 }
 }
