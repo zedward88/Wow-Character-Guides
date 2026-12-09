@@ -15,8 +15,8 @@ ARM = {"name": A['name'], "level": A['level'], "race": A['race'], "cls": A['cls'
 def sub(pat, new):
     global s
     s2, n = re.subn(pat, lambda m: new, s, count=1, flags=re.S); assert n == 1, pat; s = s2
-sub(r'const ARM=\{.*?\};\n', 'const ARM=%s;\n' % J(ARM))
-sub(r'const ARMX=\{.*?\};\n', 'const ARMX=%s;\n' % J(A['armx']))
+sub(r'const ARM=\{.*?\}\s*;[ \t]*\n', 'const ARM=%s;\n' % J(ARM))
+sub(r'const ARMX=\{.*?\}\s*;[ \t]*\n', 'const ARMX=%s;\n' % J(A['armx']))
 if A.get('img') and not re.search(r'const ARM_IMG="data:', s): sub(r'const ARM_IMG="[^"]*";', 'const ARM_IMG="%s";' % A['img'])
 m = re.search(r'const OWN=new Set\((\[.*?\])\);', s, re.S)
 if m:
