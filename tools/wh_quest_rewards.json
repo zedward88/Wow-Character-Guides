@@ -199,5 +199,45 @@
 "Tiger Band",
 "Boar Signet"
 ]
+},
+"1187": {
+"items": [],
+"choice": [],
+"names": []
+},
+"1188": {
+"items": [],
+"choice": [],
+"names": []
+},
+"1200": {
+"items": [],
+"choice": [
+7001,
+7002,
+270031,
+270032
+],
+"names": [
+"Gravestone Scepter",
+"Arctic Buckler",
+"Dark Ritual Leggings",
+"Cultist's Armguards"
+]
+},
+"1206": {
+"items": [],
+"choice": [],
+"names": []
+},
+"1219": {
+"items": [],
+"choice": [],
+"names": []
+},
+"1252": {
+"items": [],
+"choice": [],
+"names": []
 }
 }
