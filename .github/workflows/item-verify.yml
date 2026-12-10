@@ -1,0 +1,21 @@
+name: Check item stats against WoW Forever (Wowhead tooltips, slow; no site changes)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/item_fix_ids.json']
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/wh_verify.py
+      - if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add tools/item_fix_lines.json
+          git commit -m "Item stat check: Wowhead Forever tooltip lines" || true
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
