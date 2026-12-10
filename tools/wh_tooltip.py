@@ -23,6 +23,9 @@ def parse(lines):
         if m: o['spd']='Speed '+m.group(1);continue
         m=re.match(r'^\((\d+(?:\.\d+)?) damage per second\)$',l)
         if m: o['dps']='('+m.group(1)+' damage per second)';continue
+        l=re.sub(r'Classes: .*$','',l).strip()
+        m=re.match(r'^Restores \+?(\d+) (mana|health) per 5 sec\.?$',l)
+        if m: o['spells'].append('Equip: Restores %s %s per 5 sec.'%(m.group(1),m.group(2)));continue
         m=re.match(r'^([+-]\d+) (.+)$',l)
         if m and not l.startswith('+ '): o['stats'].append(l);continue
         m=re.match(r'^Requires Level (\d+)$',l)
