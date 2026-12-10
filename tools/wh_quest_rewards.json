@@ -511,5 +511,41 @@
 "items": [],
 "choice": [],
 "names": []
+},
+"3000": {
+"items": [],
+"choice": [],
+"names": []
+},
+"3370": {
+"items": [],
+"choice": [
+10657,
+10658
+],
+"names": [
+"Talbar Mantle",
+"Quagmire Galoshes"
+]
+},
+"3741": {
+"items": [],
+"choice": [],
+"names": []
+},
+"4485": {
+"items": [],
+"choice": [],
+"names": []
+},
+"4486": {
+"items": [],
+"choice": [],
+"names": []
+},
+"4487": {
+"items": [],
+"choice": [],
+"names": []
 }
 }
