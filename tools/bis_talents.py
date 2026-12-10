@@ -41,13 +41,17 @@ RULES = {
   ['Vengeance', {'Crit%': ['x', 1.4], 'Critical Strike': ['x', 1.4]}, 'crits hit much harder'],
  ],
 }
+# Level rules: [from level, {stat: [op, value]}]. She Tickle leans damage for questing until 40, then shifts back toward survival.
+SURVK = ['Stamina', 'Armor', 'Bonus Armor', 'Defense', 'Dodge%', 'Parry%', 'Block%', 'Block Value', 'Dodge', 'Parry', 'Block']
+DMGK = ['Spell Power', 'Spell Damage', 'Holy Damage', 'Strength', 'MDPS', 'Crit%', 'Critical Strike']
+LVL = {'Paladin': [[40, dict([(k, ['x', 1.3]) for k in SURVK] + [(k, ['x', 0.8]) for k in DMGK])]]}
 GWL = ("const GWL=(k,lv)=>{let w=GW[k]||0;const T=window.TALREF||(typeof TAL!=='undefined'?TAL:[]);const L=+lv||+(typeof ARM!=='undefined'&&ARM.level)||1;"
-       "for(const r of TALW){const t=T.find(x=>x[1]===r[0]);if(!t||parseInt(t[0])>L)continue;const e=r[1][k];if(!e)continue;if(e[0]==='+')w+=e[1];else w*=e[1]}return w};")
+       "for(const r of TALW){const t=T.find(x=>x[1]===r[0]);if(!t||parseInt(t[0])>L)continue;const e=r[1][k];if(!e)continue;if(e[0]==='+')w+=e[1];else w*=e[1]}for(const r of TALV){if(L<r[0])continue;const e=r[1][k];if(!e)continue;if(e[0]==='+')w+=e[1];else w*=e[1]}return w};")
 for p in sys.argv[1:]:
     s = open(p).read()
     cls = re.search(r"window\.GEARCTX=\{[^;]*?cls:'([A-Za-z]+)'", s).group(1)
     rules = [[r[0], r[1]] for r in RULES.get(cls, [])]
-    blob = 'const TALW=' + json.dumps(rules, separators=(',', ':')) + ';' + GWL
+    blob = 'const TALW=' + json.dumps(rules, separators=(',', ':')) + ';const TALV=' + json.dumps(LVL.get(cls, []), separators=(',', ':')) + ';' + GWL
     if 'const TALW=' in s:
         s = re.sub(r"const TALW=.*?return w\};", lambda m: blob, s, count=1, flags=re.S)
     else:
