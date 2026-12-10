@@ -276,7 +276,15 @@ const GW={"label":"Stamina first, then Expertise and Hit (threat), then Defense 
 const GPARSE=t=>{const o={};const add=(k,v)=>o[k]=(o[k]||0)+v;
 (t[5]||[]).forEach(s=>{const m=String(s).match(/^\+?(-?\d+)\s+(.+)$/);if(m){let k=m[2].replace(/^to /,'');if(/All Resistances/.test(k))return;add(k,+m[1])}});
 (t[6]||[]).forEach(s=>{s=String(s);let m;
- if(m=s.match(/damage and healing done by magical spells and effects by up to (\d+)/i))add('Spell Power',+m[1]);
+ if(m=s.match(/healing done by up to (\d+) and damage done by up to (\d+)/i)){add('Spell Healing',+m[1]);add('Spell Damage',+m[2])}
+ else if(m=s.match(/damage and healing done by magical spells and effects by up to (\d+)/i))add('Spell Power',+m[1]);
+ else if(m=s.match(/healing done by spells and effects by up to (\d+)/i))add('Spell Healing',+m[1]);
+ else if(m=s.match(/damage done by magical spells and effects by up to (\d+)/i))add('Spell Damage',+m[1]);
+ else if(m=s.match(/damage done by (Fire|Frost|Shadow|Nature|Arcane|Holy) spells and effects by up to (\d+)/i))add(m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()+' Damage',+m[2]);
+ else if(m=s.match(/chance to hit with all spells and attacks by (\d+(?:\.\d+)?)%/i))add('Hit%',+m[1]);
+ else if(m=s.match(/Restores (\d+) mana per 5 sec/i))add('Mana every 5 sec',+m[1]);
+ else if(m=s.match(/Restores (\d+) health per 5 sec/i))add('Health every 5 sec',+m[1]);
+ else if(m=s.match(/^Equip: \+(\d+) Armor\.?$/i))add('Armor',+m[1]);
  else if(m=s.match(/Increases ranged attack power by (\d+)/i))add('Ranged Attack Power',+m[1]);
  else if(m=s.match(/Increases attack power by (\d+)/i))add('Attack Power',+m[1]);
  else if(m=s.match(/critical strike by (\d+)%/i))add('Crit%',+m[1]);
@@ -291,7 +299,7 @@ const GPARSE=t=>{const o={};const add=(k,v)=>o[k]=(o[k]||0)+v;
 });
 const a=String(t[4]||'');let m;if(m=a.match(/\(([\d.]+) damage per second\)/))o.DPS=+m[1];if(m=a.match(/(\d+) Armor/))add('Armor',+m[1]);if(m=a.match(/(\d+) Block/))add('Block Value',+m[1]);return o};
 const GSLOT={head:'Head',neck:'Neck',shoulder:'Shoulder',back:'Back',chest:'Chest',wrist:'Wrist',hand:'Hands',waist:'Waist',leg:'Legs',foot:'Feet',leftFinger:'Rings',rightFinger:'Rings',weapon:'Weapon',mainHand:'Weapon',offhand:'Shield',offHand:'Shield',ranged:'Ranged',trinket1:'Trinket',trinket2:'Trinket'};
-const GSC=(t,slot)=>{if(!t)return 0;const s=GPARSE(t);let v=0;for(const [k,x] of Object.entries(s)){if(k==='DPS')continue;v+=(GW[k]||0)*x}if(s.DPS)v+=s.DPS*(slot==='Ranged'?(GW.RDPS||0):(GW.MDPS||0));return Math.max(0,v)};
+const GPK=new Set(['Hit%','Crit%','Dodge%','Parry%','Block%','Hit','Critical Strike','Expertise','Dodge','Parry','Block','Haste','Defense']);const GLF=l=>Math.min(1,Math.pow(Math.max(1,+l||+(typeof ARM!=='undefined'&&ARM.level)||1)/60,1.5));const GSC=(t,slot,lv)=>{if(!t)return 0;const s=GPARSE(t);const f=GLF(lv);let v=0;for(const [k,x] of Object.entries(s)){if(k==='DPS')continue;v+=(GW[k]||0)*x*(GPK.has(k)?f:1)}if(s.DPS)v+=s.DPS*(slot==='Ranged'?(GW.RDPS||0):(GW.MDPS||0));return Math.max(0,v)};
 const GCAND=slot=>{const want=slot==='Rings'?['Rings','Ring']:slot==='Shield'?['Shield','Off-hand','Off hand']:[slot];const ids=new Set();(ENH[0]&&ENH[0].rows?ENH.flatMap(b=>b.rows):ENH).forEach(r=>{if(want.includes(r.s))['d','q','c','h'].forEach(k=>(r[k]||[]).forEach(id=>ids.add(String(id))))});return [...ids].filter(id=>I[id]&&(+wl(id)||0)<=ARM.level)};
 const gearPct=()=>{const eqBy={};for(const [k,t] of Object.entries(ARM.gear)){const sl=GSLOT[k];if(!sl)continue;(eqBy[sl]=eqBy[sl]||[]).push(t)}
 const slots=[...new Set(Object.values(GSLOT))];const rows=[];let have=0,best=0;
