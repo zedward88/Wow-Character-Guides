@@ -807,5 +807,46 @@
 "items": [],
 "choice": [],
 "names": []
+},
+"7043": {
+"items": [],
+"choice": [],
+"names": []
+},
+"7070": {
+"items": [],
+"choice": [
+17772,
+17773
+],
+"names": [
+"Zealous Shadowshard Pendant",
+"Prodigious Shadowshard Pendant"
+]
+},
+"7871": {
+"items": [],
+"choice": [],
+"names": []
+},
+"7887": {
+"items": [],
+"choice": [],
+"names": []
+},
+"7921": {
+"items": [],
+"choice": [],
+"names": []
+},
+"8155": {
+"items": [],
+"choice": [],
+"names": []
+},
+"8156": {
+"items": [],
+"choice": [],
+"names": []
 }
 }
