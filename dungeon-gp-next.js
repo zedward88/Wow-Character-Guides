@@ -450,7 +450,7 @@ const gcItem0 = it => `<div class="gcn q${it.q || 2}">${esc(it.n)}</div><div cla
       if (mode === 'mine') root.querySelectorAll('section.bracket').forEach(br => { if (br.dataset.gpw) return; const bs = br.querySelector('.boxes'); if (!bs) return;
         const hb = re => [...bs.children].find(bx => { const h = bx.querySelector(':scope > h3'); return h && re.test(h.textContent.trim()) });
         const gear = hb(/^\W*Gear\b/); if (!gear) return; br.dataset.gpw = 1;
-        const WB = [...bs.children].filter(bx => { const h = bx.querySelector(':scope > h3'); return h && /weapon/i.test(h.textContent) }); if (WB.length > 1) return; const own = WB[0] || null;
+        const WB = [...bs.children].filter(bx => { const h = bx.querySelector(':scope > h3'); return h && /weapon|bow, gun/i.test(h.textContent) }); if (WB.length > 1) return; const own = WB[0] || null;
         const WS = ['Weapon', 'Shield', 'Off hand', 'Ranged'];
         const slOf = el => el.dataset.gsl || ((el.querySelector(':scope > .sl') || {}).textContent || '').trim();
         const isW = el => { const s = slOf(el); return WS.includes(s) || s === 'Off hand' };
