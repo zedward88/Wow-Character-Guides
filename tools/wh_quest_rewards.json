@@ -923,5 +923,41 @@
 "items": [],
 "choice": [],
 "names": []
+},
+"8404": {
+"items": [],
+"choice": [],
+"names": []
+},
+"8400": {
+"items": [],
+"choice": [],
+"names": []
+},
+"8399": {
+"items": [],
+"choice": [],
+"names": []
+},
+"8405": {
+"items": [],
+"choice": [],
+"names": []
+},
+"92456": {
+"items": [],
+"choice": [
+279835,
+279836
+],
+"names": [
+"Vine Pruner's Cloak",
+"Thorn Protecting Girdle"
+]
+},
+"92432": {
+"items": [],
+"choice": [],
+"names": []
 }
 }
