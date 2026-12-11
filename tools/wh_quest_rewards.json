@@ -1077,5 +1077,47 @@
 "items": [],
 "choice": [],
 "names": []
+},
+"95737": {
+"items": [],
+"choice": [],
+"names": []
+},
+"95772": {
+"items": [],
+"choice": [],
+"names": []
+},
+"95787": {
+"items": [],
+"choice": [],
+"names": []
+},
+"95788": {
+"items": [],
+"choice": [],
+"names": []
+},
+"95789": {
+"items": [],
+"choice": [
+279882,
+279930
+],
+"names": [
+"Rusted Troll War Belt",
+"Saltseer's Helm"
+]
+},
+"95791": {
+"items": [],
+"choice": [
+279883,
+279884
+],
+"names": [
+"Mutinous Cuffs",
+"South Seas Shroud"
+]
 }
 }
