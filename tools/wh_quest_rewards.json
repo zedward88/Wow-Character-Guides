@@ -959,5 +959,55 @@
 "items": [],
 "choice": [],
 "names": []
+},
+"92457": {
+"items": [],
+"choice": [
+279837,
+279838
+],
+"names": [
+"Fallen Guard's Pendant",
+"Arcane Infused Rod"
+]
+},
+"92458": {
+"items": [],
+"choice": [
+279839,
+279840,
+279841
+],
+"names": [
+"Spellguard Pauldrons",
+"Renewing Footpads",
+"Defender of Dalaran"
+]
+},
+"92489": {
+"items": [],
+"choice": [
+251962,
+279849
+],
+"names": [
+"Violet Sash",
+"Runebound Gloves"
+]
+},
+"92753": {
+"items": [],
+"choice": [],
+"names": []
+},
+"93604": {
+"items": [],
+"choice": [],
+"names": []
+},
+"94373": {
+"items": [],
+"choice": [],
+"names": []
 }
 }
