@@ -251,7 +251,7 @@ const loadLoot = () => LOOT || (LOOT = Promise.all([fetch(BASE + 'data/dungeon_l
   const craftIdByName = n => { if (!ALTV) return ''; if (!ALTN) { ALTN = {}; for (const [id, c] of Object.entries(ALTV.c || {})) if (c[3] && !ALTN[c[3].n]) ALTN[c[3].n] = id } return ALTN[n] || '' };
   const mineNow = () => { const m = {}; ((window.GEARCTX || {}).profs || []).forEach(p => { if (PSHORT[p.n]) m[p.n] = +p.cur || 0 }); return m };
   // Where a craft lives in this guide: its row in the profession's leveling guide
-  const profRows = prof => { try { const P = (typeof PROF !== 'undefined' ? PROF : []).find(p => p.n === prof); return P ? JSON.stringify(P.rows || []) : '' } catch (e) { return '' } };
+  const profRows = prof => { try { const P = (window.PROFREF || []).find(p => p.n === prof); return P ? JSON.stringify(P.rows || []) : '' } catch (e) { return '' } };
   const openCraft = (id, a) => { const c = craftOf(id); if (!c) return false; const prof = c[0]; const tp = document.getElementById('t-prof');
     if (tp && profRows(prof).includes(',' + id + ',')) { try { localStorage.setItem('gprof', prof); localStorage.setItem('gprofsub', 'level') } catch (e) { } document.querySelectorAll('.gccmp,.gqpop,.gccard').forEach(x => x.style.display = 'none'); tp.click();
       let n = 0; const find = () => { const t = document.querySelector(`#main a.pmi[data-i="${id}"]`); if (!t) { if (++n < 15) setTimeout(find, 150); return } const row = t.closest('tr') || t; row.scrollIntoView({ block: 'center', behavior: 'smooth' }); row.classList.add('gflash'); setTimeout(() => row.classList.remove('gflash'), 2600) }; setTimeout(find, 150); return true }
