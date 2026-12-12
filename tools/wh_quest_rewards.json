@@ -1228,5 +1228,23 @@
 "Dwarven Tome",
 "Tomb Robber's Gloves"
 ]
+},
+"98815": {
+"items": [],
+"choice": [],
+"names": []
+},
+"98824": {
+"items": [],
+"choice": [
+271716,
+271767,
+271766
+],
+"names": [
+"Explorer's League Dustcover",
+"Healer's Staff",
+"Heavehammer"
+]
 }
 }
