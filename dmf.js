@@ -86,9 +86,12 @@
     if (lv < 6) route = `<li>You can visit from level 6. Come back then.</li>`;
     else if (!best || best.t < 2) route = `<li>Hand in the free voucher for 5 tickets. Below level 10 the only turn-ins pay 1 ticket each, so the bag is out of reach for now: save it for level 20.</li>`;
     else {
-      const opt = t => TURNINS.filter(r => r[0] === t).map(r => [r, how(r)]).sort((a, b) => a[1][0] - b[1][0])[0];
+      const AHP = { 2: 'Torn Bear Pelt', 3: 'Green Iron Bracers', 4: 'Vibrant Plume', 5: 'Dense Grinding Stone' };
+      const opt = t => { const L = TURNINS.filter(r => r[0] === t).map(r => [r, how(r)]).sort((a, b) => a[1][0] - b[1][0]); return L[0][1][0] <= 1 ? L[0] : L.find(x => x[0][2] === AHP[t]) || L[0] };
+      const alts = (t, p) => TURNINS.filter(r => r[0] === t && r !== p[0]).map(r => [r, how(r)]).filter(x => x[1][0] <= 1);
       const runs = t => { const T = TIERS[t - 1]; return T.cap ? Math.ceil((T.cap - 50) / 100) : 99 };
-      const line = (n, p, t) => `Turn in <b>${n} × ${p[0][5]} ${esc(p[0][2])}</b> (${n * p[0][5]} in all) to ${esc(p[0][1])}: ${n * TIERS[t - 1].tix} tickets. ${p[1][1]}.`;
+      const line = (n, p, t) => { const a = n > 1 ? alts(t, p) : []; const src = p[1][0] <= 1 ? p[1][1] + '.' : 'Buy them on the Auction House' + (p[0][7][0] === 'craft' ? ` or from a crafter (${esc(p[0][7][1])} ${p[0][7][2]})` : '') + '.';
+        return `Turn in <b>${n} × ${p[0][5]} ${esc(p[0][2])}</b> (${n * p[0][5]} in all) to ${esc(p[0][1])}: ${n * TIERS[t - 1].tix} tickets. ${src}` + (a.length ? ` You can mix in ${a.map(x => `${x[0][5]} × ${esc(x[0][2])} (${esc(x[0][1])})`).join(' or ')} for any of those ${n} turn-ins: ${a.map(x => x[1][1]).join('; ')}.` : '') };
       const hi = opt(best.t), n = Math.ceil(45 / best.tix);
       const fast = n <= runs(best.t) ? `<li>Hand in the free voucher: 5 tickets.</li><li>${line(n, hi, best.t)}</li><li>Buy the Darkmoon Storage Box from Gelvas Grimegate for 50. You'll have ${5 + n * best.tix - 50} left.</li>` : '';
       // A route built on what you make or farm yourself, when the top tier would all come from the Auction House
@@ -99,8 +102,8 @@
       else if (own && hi[1][0] > 1) route = `<li><b>Using what you make or farm:</b></li><ol>${own}</ol><li><b>Fastest, if you'd rather buy from the Auction House:</b></li><ol>${fast}</ol>`;
       else route = fast }
 
-    const rows = TURNINS.map(r => { const T = TIERS[r[0] - 1]; const ok = lv >= T.lv; const h = how(r); const mine = ok && h[0] <= 1;
-      return `<tr class="${mine ? 'cur' : ''}${ok ? '' : ' lock'}"><td class="lvl">${T.lv}+</td><td>${r[6] ? wh('quest', r[6], null, r[5] + ' × ' + r[2]) : esc(r[5] + ' × ' + r[2])}<br><span class="src">${esc(r[1])}</span></td><td><b>${T.tix}</b></td><td class="src">${T.cap ? 'until ' + T.cap : 'no limit'}</td><td class="src">${h[1]}</td></tr>` }).join('');
+    const rows = TURNINS.map(r => { const T = TIERS[r[0] - 1]; const ok = lv >= T.lv; const h = how(r); const old = r[0] === 1 && lv >= 10; const mine = ok && !old && h[0] <= 1;
+      return `<tr class="${mine ? 'cur' : ''}${ok ? '' : ' lock'}"><td class="lvl">${T.lv}+</td><td>${r[6] ? wh('quest', r[6], null, r[5] + ' × ' + r[2]) : esc(r[5] + ' × ' + r[2])}<br><span class="src">${esc(r[1])}</span></td><td><b>${T.tix}</b></td><td class="src">${T.cap ? 'until ' + T.cap : 'no limit'}</td><td class="src">${old ? '<span class="dmtag skip">Skip</span> closes your better turn-ins. ' : ''}${h[1]}</td></tr>` }).join('');
 
     const prizes = PRIZES.map(p => { const ok = lv >= p[4]; return `<tr class="${p[5] === 'get' ? 'cur' : ''}${ok ? '' : ' lock'}"><td class="lvl">${p[4]}+</td><td>${wh('item', p[1], p[2], p[0])}</td><td><b>${p[3]}</b></td><td><span class="dmtag ${p[5]}">${VERD[p[5]]}</span></td><td class="src">${esc(p[6])}</td></tr>` }).join('');
 
