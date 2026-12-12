@@ -77,7 +77,7 @@
         if (have != null) return [2, `${esc(s[1])} ${s[2]}: you have ${have}, ${s[2] - have} to go`];
         if (gm && gm[2] >= s[2]) return [1, `<span class="st q">${esc(gm[1])} makes it</span> (${esc(s[1])} ${s[2]})`];
         return [3, `${esc(s[1])} ${s[2]}, or buy it on the Auction House`] }
-      const near = s[1].filter(z => { const a = parseInt(z[1]); return lv >= a - 6 && lv <= a + 12 });
+      const near = s[1].filter(z => { const a = parseInt(z[1]); return lv >= a - 3 && lv <= a + 10 });
       return [near.length ? 1 : 3, (near.length ? '<span class="st h">Drops where you level</span> ' : '') + s[1].map(z => `${esc(z[0])} (${z[1]}, ${z[2]})`).join('; ')] };
 
     // The bag route for this level, starting from no Faire reputation and the free voucher (5 tickets, 50 reputation)
@@ -86,11 +86,18 @@
     if (lv < 6) route = `<li>You can visit from level 6. Come back then.</li>`;
     else if (!best || best.t < 2) route = `<li>Hand in the free voucher for 5 tickets. Below level 10 the only turn-ins pay 1 ticket each, so the bag is out of reach for now: save it for level 20.</li>`;
     else {
-      const pick = TURNINS.filter(r => r[0] === best.t).map(r => [r, how(r)]).sort((a, b) => a[1][0] - b[1][0])[0];
-      const n = Math.ceil(45 / best.tix); const max = best.cap ? Math.ceil((best.cap - 50) / 100) : 99;
-      if (n <= max) route = `<li>Hand in the free voucher: 5 tickets.</li><li>Turn in <b>${n} × ${pick[0][5]} ${esc(pick[0][2])}</b> (${n * pick[0][5]} in all) to ${esc(pick[0][1])}: ${n * best.tix} tickets. ${pick[1][1]}.</li><li>Buy the Darkmoon Storage Box from Gelvas Grimegate for 50. You'll have ${5 + n * best.tix - 50} left.</li>`;
-      else { const t3 = TURNINS.filter(r => r[0] === 3).map(r => [r, how(r)]).sort((a, b) => a[1][0] - b[1][0])[0];
-        route = `<li>Hand in the free voucher: 5 tickets.</li><li>Turn in <b>11 × 5 ${esc(pick[0][2])}</b> (55) to ${esc(pick[0][1])}: 44 tickets. ${pick[1][1]}.</li><li>That's 49, one short, and that quest closes after the 11th turn-in. The last ticket needs one level-20 turn-in, for example ${esc(t3[0][5] + ' ' + t3[0][2])} (8 tickets). So keep the pelts and do it all once you're 20.</li>` } }
+      const opt = t => TURNINS.filter(r => r[0] === t).map(r => [r, how(r)]).sort((a, b) => a[1][0] - b[1][0])[0];
+      const runs = t => { const T = TIERS[t - 1]; return T.cap ? Math.ceil((T.cap - 50) / 100) : 99 };
+      const line = (n, p, t) => `Turn in <b>${n} × ${p[0][5]} ${esc(p[0][2])}</b> (${n * p[0][5]} in all) to ${esc(p[0][1])}: ${n * TIERS[t - 1].tix} tickets. ${p[1][1]}.`;
+      const hi = opt(best.t), n = Math.ceil(45 / best.tix);
+      const fast = n <= runs(best.t) ? `<li>Hand in the free voucher: 5 tickets.</li><li>${line(n, hi, best.t)}</li><li>Buy the Darkmoon Storage Box from Gelvas Grimegate for 50. You'll have ${5 + n * best.tix - 50} left.</li>` : '';
+      // A route built on what you make or farm yourself, when the top tier would all come from the Auction House
+      let own = ''; const lo = [2, 3, 4].filter(t => t < best.t).map(t => [t, opt(t)]).filter(x => x[1][1][0] <= 1).pop();
+      if (lo) { const [t, p] = lo; const m = Math.min(runs(t), Math.ceil(45 / TIERS[t - 1].tix)); const got = 5 + m * TIERS[t - 1].tix; const need = 50 - got;
+        own = `<li>Hand in the free voucher: 5 tickets.</li><li>${line(m, p, t)}</li>` + (need > 0 ? `<li>Then one ${best.tix}-ticket turn-in for the last ${need}: ${line(1, hi, best.t)}</li>` : '') + `<li>Buy the bag for 50. Do the higher-tier turn-in last: the lower-tier quest closes as your reputation climbs.</li>` }
+      if (!fast && best.t === 2) route = `<li>Hand in the free voucher: 5 tickets.</li><li>${line(11, hi, 2)}</li><li>That's 49, one short, and that quest closes after the 11th turn-in. The last ticket needs one level-20 turn-in (8 tickets), so keep what you've collected and do it all once you're 20.</li>`;
+      else if (own && hi[1][0] > 1) route = `<li><b>Using what you make or farm:</b></li><ol>${own}</ol><li><b>Fastest, if you'd rather buy from the Auction House:</b></li><ol>${fast}</ol>`;
+      else route = fast }
 
     const rows = TURNINS.map(r => { const T = TIERS[r[0] - 1]; const ok = lv >= T.lv; const h = how(r); const mine = ok && h[0] <= 1;
       return `<tr class="${mine ? 'cur' : ''}${ok ? '' : ' lock'}"><td class="lvl">${T.lv}+</td><td>${r[6] ? wh('quest', r[6], null, r[5] + ' × ' + r[2]) : esc(r[5] + ' × ' + r[2])}<br><span class="src">${esc(r[1])}</span></td><td><b>${T.tix}</b></td><td class="src">${T.cap ? 'until ' + T.cap : 'no limit'}</td><td class="src">${h[1]}</td></tr>` }).join('');
