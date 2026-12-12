@@ -1119,5 +1119,66 @@
 "Mutinous Cuffs",
 "South Seas Shroud"
 ]
+},
+"95795": {
+"items": [],
+"choice": [
+271769,
+271768
+],
+"names": [
+"Daewyn's Girdle",
+"Songblade Stabilizer"
+]
+},
+"95809": {
+"items": [
+2459,
+280766
+],
+"choice": [
+1710,
+3827
+],
+"names": [
+"Greater Healing Potion",
+"Mana Potion",
+"Swiftness Potion",
+"Satchel of Potions"
+]
+},
+"95810": {
+"items": [],
+"choice": [],
+"names": []
+},
+"96243": {
+"items": [],
+"choice": [],
+"names": []
+},
+"96393": {
+"items": [],
+"choice": [
+279894,
+279895,
+279896
+],
+"names": [
+"Calibrated Blunderbuss",
+"Ironforge Greathammer",
+"Deepblaze"
+]
+},
+"96394": {
+"items": [],
+"choice": [
+279897,
+280095
+],
+"names": [
+"Dusty Belt",
+"Cryptwalker Bracers"
+]
 }
 }
