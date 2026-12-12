@@ -1180,5 +1180,53 @@
 "Dusty Belt",
 "Cryptwalker Bracers"
 ]
+},
+"96395": {
+"items": [],
+"choice": [
+279899,
+279900
+],
+"names": [
+"Catacomb Cloak",
+"Deepgrave Trousers"
+]
+},
+"97130": {
+"items": [],
+"choice": [],
+"names": []
+},
+"96773": {
+"items": [],
+"choice": [],
+"names": []
+},
+"98423": {
+"items": [],
+"choice": [],
+"names": []
+},
+"96800": {
+"items": [],
+"choice": [
+276898,
+276899
+],
+"names": [
+"Salve and Salvation",
+"Knucklebound Thimble"
+]
+},
+"96403": {
+"items": [],
+"choice": [
+279898,
+280096
+],
+"names": [
+"Dwarven Tome",
+"Tomb Robber's Gloves"
+]
 }
 }
