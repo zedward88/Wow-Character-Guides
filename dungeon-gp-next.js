@@ -383,7 +383,7 @@ const gcItem0 = it => `<div class="gcn q${it.q || 2}">${esc(it.n)}</div><div cla
         root._buildC = buildC;
         const show = btn => { const P = buildC(btn); if (!P) return; let { X, C, it0, sl, lvl, curName, wearName, br } = P; const ARMW = btn.dataset.wear !== undefined && wearName && C.some(c => c.n === wearName); const SUG = ARMW && curName !== wearName ? curName : ''; if (ARMW) curName = wearName;
           const ci = C.findIndex(c => c.n === curName); let top;
-          if (ci < 0) top = C.slice(0, 6); else { const better = C.slice(0, ci); const keep = better.length > 3 ? [better[0], ...better.slice(-2)] : better; top = [...keep, C[ci], ...C.slice(ci + 1, ci + 4)] }
+          if (ci < 0) top = C.slice(0, 6); else { const better = C.slice(0, ci); const keep = better.slice(0, 5); top = [...keep, C[ci], ...C.slice(ci + 1, ci + (keep.length >= 4 ? 2 : 4))] }
           if (SUG && !top.some(c => c.n === SUG)) { const sc = C.find(c => c.n === SUG); if (sc) { top.push(sc); top.sort((a, b) => b.pct - a.pct) } }
           if (!top.length) return;
           const how = c => c.ty === 'mypat' ? 'you can make it once you have the pattern (' + psShort(c.ppid) + ')' : c.ty === 'quest' ? 'a quest reward' : c.ty === 'mycraft' ? 'you can make it now' : c.ty === 'mycraftlater' ? `you can make it at ${esc(c.prof)} ${c.learn}` : c.ty === 'craft' ? `${esc(c.maker || 'someone with the profession')} can make it` : c.ty === 'dungeon' ? `${c.rare ? 'a rare boss in ' : 'drops in '}${DGN[c.dk] || 'a dungeon'}` : '';
