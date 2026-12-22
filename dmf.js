@@ -8,6 +8,13 @@
   const wh = (t, id, q, n) => `<a href="https://www.wowhead.com/forever/${t}=${id}" target="_blank" rel="noopener"${q != null ? ` class="q${q}"` : ''}>${esc(n)}</a>`;
   // Faire weeks (realm dates). Mulgore is Horde ground: on a PvP realm you get flagged there.
   const WEEKS = [['2026-11-09', '2026-11-15', 'Elwynn Forest'], ['2026-12-07', '2026-12-13', 'Mulgore'], ['2027-01-04', '2027-01-10', 'Elwynn Forest'], ['2027-02-08', '2027-02-14', 'Mulgore'], ['2027-03-08', '2027-03-14', 'Elwynn Forest'], ['2027-04-05', '2027-04-11', 'Mulgore']];
+  // Later months follow the published rule: the Monday after the first Saturday, for 7 days, alternating Elwynn / Mulgore each month.
+  const LISTED = WEEKS.length;
+  for (let y = 2027, m = 4; y === 2027; m++) { if (m > 11) break;
+    const sat = new Date(y, m, 1); while (sat.getDay() !== 6) sat.setDate(sat.getDate() + 1);
+    const a = new Date(sat); a.setDate(a.getDate() + 2); const b = new Date(a); b.setDate(b.getDate() + 6);
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    WEEKS.push([iso(a), iso(b), (y * 12 + m) % 2 === 0 ? 'Elwynn Forest' : 'Mulgore']) }
   const WHERE = { 'Elwynn Forest': 'just south of Goldshire (42, 69)', Mulgore: 'below Thunder Bluff, near the main lift (37, 38)' };
   // Reputation: every turn-in gives 100. Each tier's quest disappears once your Darkmoon reputation reaches its cut-off.
   const TIERS = [{ t: 1, lv: 1, tix: 1, cap: 500 }, { t: 2, lv: 10, tix: 4, cap: 1100 }, { t: 3, lv: 20, tix: 8, cap: 1700 }, { t: 4, lv: 30, tix: 12, cap: 2500 }, { t: 5, lv: 40, tix: 20, cap: 0 }];
@@ -51,7 +58,7 @@
   const SAYGE = [['Damage', '+10% damage', '1, then 1'], ['Agility', '+10% Agility', '3, then 3'], ['Strength', '+10% Strength', '3, then 2'], ['Stamina', '+10% Stamina', '3, then 1'], ['Intellect', '+10% Intellect', '2, then 2 (or 4, then 1)'], ['Spirit', '+10% Spirit', '2, then 1 (or 4, then 2)'], ['Armor', '+10% armor', '1, then 3 (or 4, then 3)'], ['Resistance', '+25 to all resistances', '1, then 2 (or 2, then 3)']];
   const SAYGE_FOR = { tank: ['Damage', 'Your holy or threat damage is your threat, so Damage helps you hold mobs while questing. Before a hard dungeon pull, Stamina (3, then 1) or Armor (1, then 3) keeps you up.'], heal: ['Intellect', 'More mana for healing. Pick Damage on days you\'re questing.'], damage: ['Damage', 'The biggest boost for questing and dungeons: it adds 10% to everything you hit with, spells included.'], solo: ['Damage', 'Kills go faster, which is what you want when you\'re questing on your own.'] };
 
-  const CSS = `.dmf .dmtag{font-size:11px;font-weight:800;border-radius:3px;padding:1px 6px;margin-left:4px;white-space:nowrap}.dmf .get{background:#3e9a28;color:#fff}.dmf .goal{background:#7d3fc2;color:#fff}.dmf .gamble{background:#d6a12a;color:#14110c}.dmf .skip{background:#8a8f99;color:#fff}.dmf .lock{opacity:.55}.dmf .route li{margin:4px 0}.dmf .route{padding:6px 34px 12px}`;
+  const CSS = `.dmf .dmtag{font-size:11px;font-weight:800;border-radius:3px;padding:1px 6px;margin-left:4px;white-space:nowrap}.dmf .get{background:#3e9a28;color:#fff}.dmf .goal{background:#7d3fc2;color:#fff}.dmf .gamble{background:#d6a12a;color:#14110c}.dmf .skip{background:#8a8f99;color:#fff}.dmf .lock{opacity:.55}.dmf .route li{margin:4px 0}.dmf .route{padding:6px 34px 12px}.dmf .dmnav{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.dmf .dmnav button{font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.dmf .dmnav button[aria-selected=true]{background:var(--acc,#7d3fc2);border-color:transparent;color:#fff}.dmf tr.past td{opacity:.5}`;
   const css = () => { if (document.getElementById('dmf-css')) return; const s = document.createElement('style'); s.id = 'dmf-css'; s.textContent = CSS; document.head.appendChild(s) };
   const day = s => new Date(s + 'T12:00:00');
   const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -111,7 +118,16 @@
     const sayge = SAYGE.map(s => `<tr class="${s[0] === sf[0] ? 'cur' : ''}"><td><b>${s[0]}</b>${s[0] === sf[0] ? ' <span class="st c">For you</span>' : ''}</td><td>${s[1]}</td><td class="src">${s[2]}</td></tr>`).join('');
 
     const bagNote = o.bags ? ` Your bags now: ${esc(o.bags)}.` : '';
-    root.innerHTML = `<div class="dmf">
+    const yr = WEEKS.filter(w => w[0] >= '2027-01-01' && w[0] < '2028-01-01');
+    const srow = (w, i) => { const past = new Date(w[1] + 'T23:59:00') < now, isNext = w === (cur || next), est = WEEKS.indexOf(w) >= LISTED;
+      return `<tr class="${isNext ? 'cur' : ''}${past ? ' past' : ''}"><td class="lvl">${day(w[0]).toLocaleDateString('en-US', { month: 'long' })}</td><td><b>${fmt(day(w[0]))}–${fmt(day(w[1]))}</b>${isNext ? ' <span class="st c">' + (cur ? 'On now' : 'Next') + '</span>' : ''}${est ? ' <span class="st h">By the rule</span>' : ''}</td><td><b>${esc(w[2])}</b><br><span class="src">${esc(WHERE[w[2]])}</span></td></tr>` };
+    const sched = `<section class="bracket"><div class="bh"><h2>2027 Faire dates and locations</h2><p>Monday to Sunday, realm time. It opens the Monday after the first Saturday of each month and alternates Elwynn Forest and Mulgore every month.</p></div>
+<table class="stack"><thead><tr><th>Month</th><th>Dates</th><th>Where</th></tr></thead><tbody>${yr.map(srow).join('')}</tbody></table></section>
+<div class="callout"><b>How sure are these?</b> January to April are the dates the WoW Forever Faire guides list. May to December, marked "By the rule", are worked out from that same rule and haven't been announced, so check closer to the date.</div>
+<div class="callout"><b>Getting there.</b> <b>Elwynn Forest:</b> ${esc(WHERE['Elwynn Forest'])}, a short ride from Stormwind. <b>Mulgore:</b> ${esc(WHERE.Mulgore)}. Elwynn is Alliance ground and Mulgore is Horde ground: on a PvP realm you're flagged in the other faction's zone and its guards will attack you, so go as a group. Sayge's buff lasts 2 hours, so take it last before you head out to level.</div>`;
+    const sub = localStorage.getItem('dmfsub') === 'sched' ? 'sched' : 'guide';
+    root.innerHTML = `<div class="dmf"><div class="dmnav" role="tablist"><button role="tab" data-dmp="guide" aria-selected="${sub === 'guide'}">🎪 Guide</button><button role="tab" data-dmp="sched" aria-selected="${sub === 'sched'}">📅 2027 schedule</button></div>
+<div data-dmpane="sched"${sub === 'sched' ? '' : ' hidden'}>${sched}</div><div data-dmpane="guide"${sub === 'guide' ? '' : ' hidden'}>
 <div class="callout">${open}${pvp(cur || next)} Once a month for a week, the Faire alternates between Elwynn Forest and Mulgore. Both factions can go.</div>
 <div class="callout"><b>You're level ${lv}. What's worth it for leveling:</b> the <b>14-slot Darkmoon Storage Box</b> (50 tickets) and <b>Sayge's +10% damage</b> buff, which is free every visit.${bagNote} Everything else is a gamble or a long-term goal.</div>
 <section class="bracket"><div class="bh"><h2>Your route to the bag</h2><p>Assumes you haven't turned anything in at the Faire yet. If you have, ask Yebb, Kerri, Rinling and Chronos which turn-ins they still offer.</p></div><ol class="route">${route}</ol></section>
@@ -130,6 +146,9 @@
 <li><b>Professor Thaddeus Paleo</b> sells a few potions and scrolls, and takes complete Darkmoon card decks (cards drop from level 45–60 mobs) for level-60 trinkets.</li>
 <li><b>Flik</b> sells the Tree Frog and Wood Frog pets. The Wood Frog has limited stock, and Flik walks around the grounds.</li>
 <li>The Faire's reputation only lowers the Faire's own vendor prices.</li></ol></section>
-<p class="src" style="padding:0 14px">Turn-ins, tickets, reputation, item stats and drop chances from Wowhead's WoW Forever database. Dates, Sayge's answers and the reputation cut-offs from the Warcraft Tavern, wowforever.be, conquestcapped.com and wow.gg WoW Forever Faire guides.</p></div>`;
+<p class="src" style="padding:0 14px">Turn-ins, tickets, reputation, item stats and drop chances from Wowhead's WoW Forever database. Dates, Sayge's answers and the reputation cut-offs from the Warcraft Tavern, wowforever.be, conquestcapped.com and wow.gg WoW Forever Faire guides.</p></div></div>`;
+    root.querySelectorAll('[data-dmp]').forEach(b => b.onclick = () => { const p = b.dataset.dmp; localStorage.setItem('dmfsub', p);
+      root.querySelectorAll('[data-dmp]').forEach(x => x.setAttribute('aria-selected', x === b));
+      root.querySelectorAll('[data-dmpane]').forEach(x => x.hidden = x.dataset.dmpane !== p) });
   };
 })();
