@@ -16,9 +16,11 @@
   const rec = k => (H[k].find(o => o[2]) || H[k][0])[0];
   let st = { spec: rec('spec'), role: rec('role'), lean: rec('lean'), lvl: H.lvlDef || ['solo'] };
   try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')) } catch (e) { }
+  const baseOf = () => (H.gw && H.gw[st.spec]) || BASE;
+  let TP0 = null;
   const mul = (keys, f) => keys.forEach(k => { if (GW[k] != null) GW[k] = +(GW[k] * f).toFixed(3); else if (f > 1 && HEAL.includes(k) && k !== 'Spirit') GW[k] = 0.5 * f });
   function apply() {
-    Object.keys(GW).forEach(k => { if (!(k in BASE)) delete GW[k] }); Object.assign(GW, JSON.parse(JSON.stringify(BASE)));
+    const B = baseOf(); Object.keys(GW).forEach(k => { if (!(k in B)) delete GW[k] }); Object.assign(GW, JSON.parse(JSON.stringify(B)));
     const roleMain = String(st.role).split('+')[0]; window.HPROLE = st.role;
     (ROLE[roleMain] || []).forEach(([k, f]) => mul(k, f));
     (LEAN[st.lean] || []).forEach(([k, f]) => mul(k, f));
@@ -26,7 +28,8 @@
     const lab = o => (H[o].find(x => x[0] === st[o]) || [, ''])[1];
     if (H.tal && H.tal[st.spec] && window.TALREF) window.TALREF.splice(0, window.TALREF.length, ...H.tal[st.spec]);
     if (H.nw && H.nw[st.spec] && window.STEPSREF && window.STEPSREF[0]) window.STEPSREF[0].nw = H.nw[st.spec];
-    GW.label = BASE.label + ' · tuned for: ' + lab('role') + ', ' + lab('lean');
+    const TP = window.TPLANREF; if (TP && H.tplan) { if (!TP0) TP0 = { label: TP.label, spec: TP.spec, src: TP.src, why: TP.why }; Object.assign(TP, TP0, H.tplan[st.spec] || {}) }
+    GW.label = B.label + ' · tuned for: ' + lab('role') + ', ' + lab('lean');
     if (window.GEARCTX) window.GEARCTX.label = GW.label;
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -51,7 +54,7 @@
     (st.lvl || []).forEach(w => { const n = (LV.find(x => x[0] === w) || [, w])[1]; if ((WITH[w] || []).length) ch.push('Leveling <b>' + esc(n.toLowerCase()) + '</b>: ' + esc(eff(WITH[w]))) });
     const lvlRules = TV.map(r => (L >= r[0] ? '<b>Now:</b> ' : '<b>From ' + r[0] + ':</b> ') + esc(r[2] || ''));
     return `<details class="hp-why" open><summary>How your gear is scored</summary><ul>
-      <li><b>Starting point for your spec:</b> ${esc(BASE.label || '')}.</li>
+      <li><b>Starting point for your spec:</b> ${esc(baseOf().label || '')}.</li>
       ${ch.length ? `<li><b>Your choices above:</b> ${ch.join('; ')}.</li>` : ''}
       ${have.length ? `<li><b>Your talents (at level ${L}):</b> ${have.map(x => esc(x[1]) + ' (' + esc(x[2]) + ')').join('; ')}.</li>` : ''}
       ${soon.length ? `<li><b>Coming with later talents:</b> ${soon.slice(0, 3).map(x => esc(x[1]) + ' at ' + x[0]).join(', ')}.</li>` : ''}
@@ -79,7 +82,7 @@
     const box = document.createElement('section'); box.className = 'hp'; lead.after(box);
     apply(); draw(box);
     box.addEventListener('change', e => {
-      const s = e.target.closest('select'); if (s) st[s.dataset.k] = s.value;
+      const s = e.target.closest('select'); if (s) { st[s.dataset.k] = s.value; if (s.dataset.k === 'spec') { const r = (H.specRole || {})[s.value]; st.role = r && H.role.some(o => o[0] === r) ? r : rec('role') } }
       if (e.target.type === 'checkbox') st.lvl = [...box.querySelectorAll('.hp-ck input:checked')].map(x => x.value);
       try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { }
       apply(); draw(box); redraw();
