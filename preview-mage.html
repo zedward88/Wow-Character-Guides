@@ -396,7 +396,7 @@ return `<section class="bracket farm"><div class="bh"><h2>Where to farm for ${es
 window.PROFREF=PROF;
 const PSN=()=>PROF.map(p=>p.n);
 const mfTab=()=>`<div class="callout"><b>New to this?</b> Merchant's Favor is a WoW Forever currency for buying special recipes. You earn it by filling Waylaid Crates with materials and turning them in.</div>`+crateTable();
-const profTabs=()=>{const names=PSN();let sel='';try{sel=localStorage.getItem('mprof')||''}catch(e){}if(!names.includes(sel))sel=names[0];
+const profTabs=()=>{try{((ARMX.prof&&[...(ARMX.prof.p||[]),...(ARMX.prof.s||[])])||[]).forEach(a=>{const p=PROF.find(x=>x.n===a[0]);if(p&&+a[2]>=+p.cur){p.cur=+a[2];p.cap=+a[3]}})}catch(e){console.warn('profsync',e)}const names=PSN();let sel='';try{sel=localStorage.getItem('mprof')||''}catch(e){}if(!names.includes(sel))sel=names[0];
 const bar=`<nav class="lvtabs" role="tablist" aria-label="Profession">${names.map(n=>{const p=PROF.find(x=>x.n===n);return `<button role="tab" aria-selected="${n===sel}" onclick="psub(this.dataset.n)" data-n="${esc(n)}">${esc(n)}${p?` <span class="n">${p.cur}/${p.cap}</span>`:''}</button>`}).join('')}</nav>`;
 if(sel==="Merchant's Favor")return `<div class="callout"><b>New to this?</b> Merchant's Favor is a WoW Forever currency for buying special recipes. You earn it by filling Waylaid Crates with materials and turning them in.</div>`+bar+crateTable();
 const keep=PROF.slice();PROF.length=0;PROF.push(keep.find(p=>p.n===sel));let body='';try{body=profTable()}finally{PROF.length=0;PROF.push(...keep)}
@@ -457,10 +457,10 @@ window.fbSend=async e=>{e.preventDefault();const t=document.getElementById('fbt'
 <script src="https://zedward88.github.io/Wow-Character-Guides/profroute.js?v=6"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/dungeon-gp-next.js?v=42x"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/reagents-gp.js?v=2"></script>
-<script src="https://zedward88.github.io/Wow-Character-Guides/profmoney.js?v=17"></script>
+<script src="profmoney-next.js?v=1"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/zone.js?v=28"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/talents.js"></script>
-<script src="https://zedward88.github.io/Wow-Character-Guides/trainers.js"></script>
+<script src="trainers-next.js?v=1"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/skills.js?v=1"></script>
 <script>(()=>{const f=document.getElementById('fbx');if(!f)return;const l=f.querySelector('label');l.addEventListener('click',e=>{if(innerWidth<=700&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');setTimeout(()=>document.getElementById('fbt').focus(),0)}})})();</script>
 <script>window.HOWPLAY={"note": "Set for you: Frost, AoE in group dungeons.", "lvlDef": ["solo"], "spec": [["frost", "Frost", 1], ["fire", "Fire"], ["arcane", "Arcane"]], "role": [["damage", "Damage (AoE)", 1]], "lean": [["damage", "More damage", 1], ["mana", "More mana"], ["survival", "More survival"]]};window.GROUPCRAFT=[["Leatherworking", "Myfickle Pickle", 131], ["Blacksmithing", "Kylie", 124], ["Engineering", "Tutoo", 95]];window.DGKEY="mage"</script><script src="dmf.js?v=4"></script><script src="howplay-next.js?v=1"></script></body>
