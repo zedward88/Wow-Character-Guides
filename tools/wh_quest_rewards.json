@@ -1246,5 +1246,16 @@
 "Healer's Staff",
 "Heavehammer"
 ]
+},
+"79008": {
+"items": [
+2459,
+3388
+],
+"choice": [],
+"names": [
+"Swiftness Potion",
+"Lesser Troll's Blood Elixir"
+]
 }
 }
