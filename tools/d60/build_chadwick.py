@@ -113,6 +113,9 @@ FS['rows'][-1:] = X['prof']['skin_farm']; FE['rows'].append(X['prof']['ench_farm
 # weights: Attack Power counts for bows and guns too; Careful Aim (level 48-52) turns Intellect into Attack Power
 g = get(s, 'GW'); g['Attack Power'] = 0.5; s = put(s, 'GW', g)
 sub('"stronger Aspects"]]', '"stronger Aspects"],["Careful Aim",{"Intellect":["+",0.5]},"Careful Aim turns Intellect into Attack Power"]]')
+# Forever tooltips write '1.0%' and 'with ranged weapons': count those lines too
+sub(r"""else if(m=s.match(/critical strike by (\d+)%/i))add('Crit%',+m[1]);""", r"""else if(m=s.match(/chance to get a critical strike(?: with (?!spells)[a-z ]+)? by (\d+(?:\.\d+)?)%/i))add('Crit%',+m[1]);""")
+sub(r"""else if(m=s.match(/chance to hit by (\d+(?:\.\d+)?)%/i))add('Hit%',+m[1]);""", r"""else if(m=s.match(/chance to hit(?: with (?!spells)[a-z ]+)? by (\d+(?:\.\d+)?)%/i))add('Hit%',+m[1]);""")
 # ---------- page text
 sub('<title>Beast Mastery Hunter Gear 10–39</title>', '<title>Farmer Chadwick: Beast Mastery Hunter Gear 40–60</title>')
 sub('<h1>Beast Mastery Hunter gear, levels 10–39</h1>', '<h1>Beast Mastery Hunter gear, levels 40–60</h1>')

@@ -10,3 +10,58 @@
 56|20190~Aspect of the Wild~2~38000;14305~Immolation Trap~5~38000;14266~Raptor Strike~8~38000;14280~Viper Sting~3~38000
 58|14322~Aspect of the Hawk~6~39000;14325~Hunter's Mark~4~39000;13555~Serpent Sting~8~39000;14271~Mongoose Bite~4~39000;1310786~Sniper Shot~3~39000;14295~Volley~3~39000
 60|20904~Aimed Shot~6~42000;14287~Arcane Shot~8~42000;14311~Freezing Trap~3~42000;13544~Mend Pet~7~42000;1293527~Summon Hawk~4~42000;20906~Trueshot Aura~5~42000;1299447~Aspect of the Beast~4~42000;15632~Distracting Shot~6~42000;14268~Wing Clip~3~42000
+## Shaman
+42|408344~Fire Nova~4~18000;10613~Windfury Totem~2~18000;8835~Grace of Air Totem~1~18000;10537~Fire Resistance Totem~2~18000
+44|10466~Lesser Healing Wave~4~19000;10392~Lightning Bolt~8~19000;10600~Nature Resistance Totem~2~19000;16315~Rockbiter Weapon~6~19000;10407~Stoneskin Totem~5~19000
+46|10472~Frost Shock~3~20000;10586~Magma Totem~3~20000;10496~Mana Spring Totem~3~20000;10622~Chain Heal~2~20000;16341~Flametongue Weapon~5~20000;15111~Windwall Totem~2~20000
+48|20776~Ancestral Spirit~4~20100;2860~Chain Lightning~3~20100;10413~Earth Shock~6~20100;10395~Healing Wave~8~20100;10431~Lightning Shield~6~20100;10427~Stoneclaw Totem~5~20100;10526~Flametongue Totem~3~20100;16355~Frostbrand Weapon~4~20100;17359~Mana Tide Totem~3~20100
+50|10462~Healing Stream Totem~4~20500;15207~Lightning Bolt~9~20500;10437~Searing Totem~5~20500;10486~Windfury Weapon~3~20500;1239242~Riptide~2~20500
+52|408345~Fire Nova~5~20600;10448~Flame Shock~5~20600;10467~Lesser Healing Wave~5~20600;10442~Strength of Earth Totem~4~20600;10614~Windfury Totem~3~20600
+54|10623~Chain Heal~3~20700;10479~Frost Resistance Totem~3~20700;16316~Rockbiter Weapon~7~20700;10408~Stoneskin Totem~6~20700
+56|10605~Chain Lightning~4~20800;10396~Healing Wave~9~20800;15208~Lightning Bolt~10~20800;10432~Lightning Shield~7~20800;10587~Magma Totem~4~20800;10497~Mana Spring Totem~4~20800;16342~Flametongue Weapon~6~20800;10627~Grace of Air Totem~2~20800;15112~Windwall Totem~3~20800
+58|10473~Frost Shock~4~30200;10428~Stoneclaw Totem~6~30200;10538~Fire Resistance Totem~3~30200;16387~Flametongue Totem~4~30200;16356~Frostbrand Weapon~5~30200;1325256~Mana Tide Totem~4~30200
+60|10414~Earth Shock~7~30300;10463~Healing Stream Totem~5~30300;10468~Lesser Healing Wave~6~30300;10438~Searing Totem~6~30300;16362~Windfury Weapon~4~30300;20777~Ancestral Spirit~5~30300;10601~Nature Resistance Totem~3~30300;1239243~Riptide~3~30300
+## Mage
+42|10156~Arcane Intellect~4~14000;10159~Cone of Cold~3~14000;10144~Conjure Food~5~14000;1240045~Ice Lance~4~14000;10169~Amplify Magic~3~14000;10148~Fireball~8~14000;8462~Frost Ward~3~14000;12524~Pyroblast~5~14000
+44|10185~Blizzard~4~15000;10179~Frostbolt~8~15000;13019~Blast Wave~3~15000;10191~Mana Shield~4~15000
+46|10201~Arcane Explosion~5~20000;13031~Ice Barrier~2~20000;22782~Mage Armor~2~20100;10197~Fire Blast~6~20000;10205~Scorch~5~20000
+48|10053~Conjure Mana Citrine~~20100;10215~Flamestrike~5~20100;1240046~Ice Lance~5~20100;10211~Arcane Missiles~6~20100;1326081~Arcane Wrath~3~20200;10173~Dampen Magic~4~20100;10149~Fireball~9~20100;12525~Pyroblast~6~20100
+50|10160~Cone of Cold~4~20300;10139~Conjure Water~6~20300;10180~Frostbolt~9~20300;1239699~Arcane Blast~4~20300;10223~Fire Ward~4~20300;1237312~Frostfire Bolt~2~20300;10219~Ice Armor~3~20300
+52|10186~Blizzard~5~20400;10145~Conjure Food~6~20400;13032~Ice Barrier~3~20400;13020~Blast Wave~4~20400;10177~Frost Ward~4~20400;10192~Mana Shield~5~20400;10206~Scorch~6~20400
+54|10202~Arcane Explosion~6~20600;10230~Frost Nova~4~20600;10170~Amplify Magic~4~20600;10199~Fire Blast~7~20600;10150~Fireball~10~20600;12526~Pyroblast~7~20600
+56|10157~Arcane Intellect~5~20800;10212~Arcane Missiles~7~20800;10216~Flamestrike~6~20800;10181~Frostbolt~10~20800;1240047~Ice Lance~6~20800
+58|10161~Cone of Cold~5~20900;10054~Conjure Mana Ruby~~20900;13033~Ice Barrier~4~20900;22783~Mage Armor~3~20900;10207~Scorch~7~20900
+60|1239700~Arcane Blast~5~30000;10187~Blizzard~6~30000;12826~Polymorph~4~30000;1326082~Arcane Wrath~4~30000;13021~Blast Wave~5~30000;10174~Dampen Magic~5~30000;10225~Fire Ward~5~30000;10151~Fireball~11~30000;1237313~Frostfire Bolt~3~30000;10220~Ice Armor~4~30000;10193~Mana Shield~6~30000;18809~Pyroblast~8~30000
+## Warrior
+42|11550~Battle Shout~5~30000;20616~Intercept~2~30000
+44|11555~Demoralizing Shout~4~31000;11584~Overpower~3~31000;11600~Revenge~4~31000
+46|11596~Sunder Armor~4~32000;11578~Charge~3~32000;20559~Mocking Blow~4~32000;11604~Slam~4~32000
+48|23892~Bloodthirst~2~33000;20661~Execute~4~33000;21551~Mortal Strike~2~33000;23923~Shield Slam~2~33000;11580~Thunder Clap~5~33000;11566~Heroic Strike~7~33000
+50|11609~Cleave~4~36000;1719~Recklessness~~36000;11573~Rend~6~36000
+52|11551~Battle Shout~6~39000;20617~Intercept~3~39000;1672~Shield Bash~3~39000
+54|23893~Bloodthirst~3~40000;11556~Demoralizing Shout~5~40000;21552~Mortal Strike~3~40000;11601~Revenge~5~40000;23924~Shield Slam~3~40000;7373~Hamstring~3~40000;11605~Slam~5~40000
+56|20662~Execute~5~42000;11567~Heroic Strike~8~42000;20560~Mocking Blow~5~42000
+58|11597~Sunder Armor~5~48000;11581~Thunder Clap~6~48000;6554~Pummel~2~48000
+60|23894~Bloodthirst~4~49000;20569~Cleave~5~49000;21553~Mortal Strike~4~49000;11585~Overpower~4~49000;11574~Rend~7~49000;23925~Shield Slam~4~49000
+## Paladin
+42|19837~Blessing of Might~5~16000;4987~Cleanse~~16000;19941~Flash of Light~4~16000;20421~Seal of Fury~5~16000;20291~Seal of Righteousness~6~16000;20307~Seal of the Crusader~5~16000
+44|19853~Blessing of Wisdom~4~17000;10312~Exorcism~4~17000;24275~Hammer of Wrath~1~17000;5569~Holy Strike~6~17000;19897~Frost Resistance Aura~2~17000
+46|10328~Holy Light~7~21000;10300~Retribution Aura~4~21000;6940~Blessing of Sacrifice~1~21000
+48|20772~Redemption~4~21000;20356~Seal of Wisdom~2~22000;19899~Fire Resistance Aura~2~22000;20929~Holy Shock~3~22000
+50|20923~Consecration~4~23000;10292~Devotion Aura~6~23000;1020~Divine Shield~2~23000;19942~Flash of Light~5~23000;2812~Holy Wrath~1~23000;10310~Lay on Hands~3~23000;20422~Seal of Fury~6~23000;20292~Seal of Righteousness~7~23000;20928~Holy Shield~3~23000;1311590~Light's Vigil~2~23000;20919~Seal of Command~4~23000;20348~Seal of Light~3~23000
+52|19838~Blessing of Might~6~24000;24274~Hammer of Wrath~2~24000;10332~Holy Strike~7~24000;25782~Greater Blessing of Might~1~24000;10313~Exorcism~5~24000;20308~Seal of the Crusader~6~24000;19896~Shadow Resistance Aura~3~24000;10326~Turn Undead~3~24000
+54|19854~Blessing of Wisdom~5~25000;10308~Hammer of Justice~4~25000;10329~Holy Light~8~25000;25894~Greater Blessing of Wisdom~1~25000;20729~Blessing of Sacrifice~2~25000
+56|10301~Retribution Aura~5~26000;19898~Frost Resistance Aura~3~26000;20930~Holy Shock~4~26000
+58|19943~Flash of Light~6~27000;20423~Seal of Fury~7~27000;20293~Seal of Righteousness~8~27000;20357~Seal of Wisdom~3~27000
+60|20924~Consecration~5~29000;10293~Devotion Aura~7~29000;10314~Exorcism~6~29000;24239~Hammer of Wrath~3~29000;10333~Holy Strike~8~29000;10318~Holy Wrath~2~29000;20773~Redemption~5~29000;20920~Seal of Command~5~29000;25898~Greater Blessing of Kings~~29000;19900~Fire Resistance Aura~3~29000;25916~Greater Blessing of Might~2~29000;25918~Greater Blessing of Wisdom~2~29000;1239570~Holy Shield~4~29000;1311595~Light's Vigil~3~29000;20349~Seal of Light~4~29000
+## Druid
+42|9747~Demoralizing Roar~4~11000;9749~Faerie Fire~3~11000;9745~Maul~5~11000;6787~Ravage~2~11000;9750~Regrowth~6~11000;414644~Lacerate~3~11000;8951~Starfire~4~11000
+44|22812~Barkskin~~14000;9758~Healing Touch~8~14000;1824~Rake~3~14000;9752~Rip~4~14000;9754~Swipe~4~14000;9756~Thorns~5~14000
+46|8983~Bash~3~16000;9821~Dash~2~16000;9839~Rejuvenation~8~16000;9833~Moonfire~8~16000;9823~Pounce~2~16000;9829~Shred~4~16000;8905~Wrath~7~16000
+48|9849~Claw~4~17000;22828~Ferocious Bite~4~17000;16813~Nature's Grasp~5~17000;9852~Entangling Roots~5~17000;9856~Regrowth~7~17000;1237950~Revive~4~17000
+50|9884~Mark of the Wild~6~18000;9880~Maul~6~18000;9866~Ravage~3~18000;17401~Hurricane~2~18000;24976~Insect Swarm~4~18000;1235826~Lacerate~4~18000;1238069~Primal Bite~2~18000;20747~Rebirth~4~18000;9875~Starfire~5~18000;9862~Tranquility~3~18000;1238214~Wild Growth~2~18000
+52|9898~Demoralizing Roar~5~23000;9894~Rip~5~23000;9892~Cower~3~23000;9834~Moonfire~9~23000;9840~Rejuvenation~9~23000
+54|9907~Faerie Fire~4~24000;9904~Rake~4~24000;9910~Thorns~6~24000;9857~Regrowth~8~24000;9830~Shred~5~24000;9901~Soothe Animal~3~24000;9908~Swipe~5~24000;9912~Wrath~8~24000
+56|22829~Ferocious Bite~5~25000;9889~Healing Touch~10~25000;9827~Pounce~3~25000
+58|9850~Claw~5~26000;9881~Maul~7~26000;9867~Ravage~4~26000;9853~Entangling Roots~6~26000;18658~Hibernate~3~26000;1235827~Lacerate~5~26000;9835~Moonfire~10~26000;17329~Nature's Grasp~6~26000;9841~Rejuvenation~10~26000;9876~Starfire~6~26000
+60|9885~Mark of the Wild~7~28000;9858~Regrowth~9~28000;9896~Rip~6~28000;17402~Hurricane~3~28000;24977~Insect Swarm~5~28000;1238070~Primal Bite~3~28000;9913~Prowl~3~28000;20748~Rebirth~5~28000;1237951~Revive~5~28000;9863~Tranquility~4~28000;1238215~Wild Growth~3~28000
