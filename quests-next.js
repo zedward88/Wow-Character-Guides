@@ -3,6 +3,10 @@
    Usage: questTab(element, {cls:'Mage', level:24, key:'m'}) */
 (function () {
   const BASE = 'https://zedward88.github.io/Wow-Character-Guides/';
+  /* map zoom helper (mapzoom.js), loaded once from the same folder as this file */
+  const MZBASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, '');
+  const mzReady = cb => { if (window.MZ) return cb(); (window.MZQ = window.MZQ || []).push(cb); if (!document.getElementById('mz-js') && MZBASE) { const s = document.createElement('script'); s.id = 'mz-js'; s.src = MZBASE + 'mapzoom.js?v=2'; s.onload = () => (window.MZQ || []).splice(0).forEach(f => f()); document.head.appendChild(s) } };
+  mzReady(() => { });
   const MAP = z => 'https://wow.zamimg.com/images/wow/classicplus/maps/enus/zoom/' + z + '.jpg';
   const WH = 'https://www.wowhead.com/forever/';
   let DATA = null, loading = null;
@@ -39,8 +43,8 @@
 .qg .hu{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:rgba(231,76,60,.08);border-left:4px solid #e67e22}.qg .hu ul{margin:4px 0 4px;padding-left:20px}.qg .hu li{margin:2px 0}.qg .hu a[data-go]{font-weight:700;cursor:pointer;text-decoration:underline}
 .qg .steps{margin:0 0 12px;padding-left:20px}.qg .steps li{margin:4px 0}
 .qg .map{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line,#ccd);background:#222}
-.qg .map img{display:block;width:100%;height:auto}.qg .map{cursor:zoom-in}.qg .map .zh{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;pointer-events:none}
-.qg .map.big{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(96vw,150vh);cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(0,0,0,.7)}.qg .map.big .ic{width:24px;height:24px}.qg .map.big .ic.big{width:38px;height:38px}
+.qg .map img{display:block;width:100%;height:auto}.qg .map .zh{position:absolute;left:8px;bottom:8px;z-index:6;background:rgba(20,17,12,.85);color:#ffd56a;border:1px solid #c9a24a;font:600 12px/1.2 system-ui,sans-serif;padding:6px 9px;border-radius:7px;cursor:pointer}
+.qg .map.big{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(96vw,150vh);box-shadow:0 0 0 100vmax rgba(0,0,0,.7)}.qg .map.big .ic{width:24px;height:24px}.qg .map.big .ic.big{width:38px;height:38px}
 .qg .ic{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 1.5px #000)}.qg .ic svg,.qg .li svg{width:100%;height:100%;display:block}
 .qg .ic.big{width:30px;height:30px;z-index:3}
 .qg .li{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:4px;filter:drop-shadow(0 0 1px #000)}
@@ -54,7 +58,7 @@
 .qg .qh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.qg .wh{display:inline-block;font-weight:700;font-size:14px;padding:6px 12px;border-radius:8px;background:#173d73;color:#fff;text-decoration:none;white-space:nowrap}.qg .wh:hover{background:#1d4f8f}
 .qg .empty{padding:18px;opacity:.75}
 .qg .note{font-size:13px;opacity:.8}
-.qg .rwi{display:inline-block;margin:2px 12px 2px 0}.qg .rw{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px}.qg .rw h4{margin:0 0 6px;font-size:15px}.qg .rw .row{margin:3px 0}.qg .rw a.it{font-weight:700;text-decoration:none;margin-right:10px;display:inline-block}.qg .cg{color:#c9a227;font-weight:700}.qg .cs{color:#8a8a8a;font-weight:700}.qg .cc{color:#b0683a;font-weight:700}
+.qg .rwi{display:inline-block;margin:2px 12px 2px 0}.qg .rw{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px}.qg .rw h4{margin:0 0 6px;font-size:15px}.qg .rw .row{margin:3px 0}.qg .rw a.it{display:inline-flex;align-items:center;gap:6px;background:#15171d;border:1px solid #3b404c;border-radius:6px;padding:2px 9px 2px 2px;margin:2px 8px 2px 0;font-weight:700;text-decoration:none;vertical-align:middle}.qg .rw a.it:hover{border-color:#8a8f9c}.qg .rw .wic{width:24px;height:24px;border-radius:4px;background:#2a2d35 center/cover no-repeat;border:1px solid currentColor;flex:none}.qg .rw .wq0{color:#9d9d9d}.qg .rw .wq1{color:#ffffff}.qg .rw .wq2{color:#1eff00}.qg .rw .wq3{color:#0070dd}.qg .rw .wq4{color:#a335ee}.qg .rw .wq5{color:#ff8000}.qg .rw .wq3 .wn{color:#3a9bff}.qtt{position:fixed}.qtt .tic{float:left;width:40px;height:40px;margin:-2px 8px 4px -2px;border-radius:5px;border:1px solid #6d7a99;background:#222 center/cover}.qtt .whtt table{border-collapse:collapse;width:auto}.qtt .whtt td,.qtt .whtt th{padding:0;vertical-align:top;text-align:left}.qtt .whtt .q0{color:#9d9d9d}.qtt .whtt .q1{color:#fff}.qtt .whtt .q2{color:#1eff00}.qtt .whtt .q3{color:#0070dd}.qtt .whtt .q4{color:#a335ee}.qtt .whtt .q5{color:#ff8000}.qtt .whtt .q{color:#ffd100}.qtt .whtt a{color:inherit;text-decoration:none}.qtt .whtt .whtt-sellprice,.qtt .whtt .moneygold,.qtt .whtt .moneysilver,.qtt .whtt .moneycopper{color:#ccc}.qtt .whtt b{font-weight:700}.qtt .whtt .indent{padding-left:0}.qg .cg{color:#c9a227;font-weight:700}.qg .cs{color:#8a8a8a;font-weight:700}.qg .cc{color:#b0683a;font-weight:700}
 .qtt{position:fixed;z-index:9999;max-width:300px;background:#0b1526;color:#eee;border:1px solid #6d7a99;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.5);display:none}`;
   const SVG = {
     start: '<svg viewBox="0 0 24 24"><path d="M10 2h4l-1 13h-2z" fill="#ffd200" stroke="#3a2a00" stroke-width="1.3"/><circle cx="12" cy="19.5" r="2.4" fill="#ffd200" stroke="#3a2a00" stroke-width="1.3"/></svg>',
@@ -113,6 +117,11 @@
     opt = opt || {};
     const K = 'q' + (opt.key || '');
     if (!document.getElementById('qg-css')) { const s = document.createElement('style'); s.id = 'qg-css'; s.textContent = CSS; document.head.appendChild(s) }
+    // Item names, quality and icons as WoW Forever shows them (Wowhead's Forever data), kept in this browser so each item is looked up once.
+    const WHK = 'whi_forever_v1'; let WHI = {}; try { WHI = JSON.parse(localStorage.getItem(WHK) || '{}') } catch (x) { }
+    const WHT = {}; const whGet = id => WHT[id] || (WHT[id] = fetch('https://nether.wowhead.com/forever/tooltip/item/' + id).then(r => r.ok ? r.json() : null).then(j => { if (j && j.name) { WHI[id] = [+j.quality || 0, String(j.icon || ''), j.name]; try { localStorage.setItem(WHK, JSON.stringify(WHI)) } catch (x) { } } return j }).catch(() => null));
+    const wfill = () => root.querySelectorAll('a.it.wpend').forEach(a => { a.classList.remove('wpend'); const id = a.dataset.it; whGet(id).then(() => { const w = WHI[id]; if (!w) return; a.className = 'it wq' + w[0]; const ic = a.querySelector('.wic'); if (ic && w[1]) ic.style.backgroundImage = `url(https://wow.zamimg.com/images/wow/icons/medium/${w[1]}.jpg)`; const nm = a.querySelector('.wn'); if (nm) nm.textContent = w[2] }) });
+    if (!root._wmo) { root._wmo = new MutationObserver(() => { clearTimeout(root._wt); root._wt = setTimeout(wfill, 30) }); root._wmo.observe(root, { childList: true, subtree: true }) }
     root.innerHTML = '<div class="empty">Loading quests…</div>';
     load().then(D => {
       const Z = D.zones, Q = D.q;
@@ -120,7 +129,8 @@
       const NAMES = {}; ids.forEach(i => { const n = Q[i].n; if (n && n.length > 6) (NAMES[n] = NAMES[n] || []).push(i) });
       const NAMEL = Object.keys(NAMES).sort((a, b) => b.length - a.length);
       const RW = D.rw.q, RI = D.rw.items;
-      const ilink = id => { const it = RI[id]; return it ? `<a class="it" data-it="${id}" href="${WH}item=${id}" target="_blank" rel="noopener" style="color:${QCL[it.q] || 'inherit'}">${esc(it.n)}</a>` : `<a class="it" href="${WH}item=${id}" target="_blank" rel="noopener">Item ${id}</a>` };
+      const QN = { POOR: 0, COMMON: 1, UNCOMMON: 2, RARE: 3, EPIC: 4, LEGENDARY: 5 };
+      const ilink = id => { const it = RI[id], w = WHI[id]; const q = w ? w[0] : it ? (QN[it.q] ?? 1) : 1; const n = w ? w[2] : it ? it.n : 'Item ' + id; const ic = w ? w[1] : ''; return `<a class="it wq${q}${w ? '' : ' wpend'}" data-it="${id}" href="${WH}item=${id}" target="_blank" rel="noopener"><span class="wic"${ic ? ` style="background-image:url(https://wow.zamimg.com/images/wow/icons/medium/${esc(ic)}.jpg)"` : ''}></span><span class="wn">${esc(n)}</span></a>` };
       const rewards = i => { const r = RW[i]; if (!r) return ''; const rows = [];
         const gt = id => window.gearTag && RI[id] && RI[id].slot && RI[id].slot !== 'Non-equippable' ? window.gearTag(RI[id]) : '';
         if (r.items && r.items.length) rows.push(`<div class="row"><b>You get:</b> ${r.items.map(id => `<span class="rwi">${ilink(id)}${gt(id)}</span>`).join('')}</div>`);
@@ -240,7 +250,7 @@ ${q.txt ? `<div class="sum">${esc(q.txt)}</div>` : ''}
 ${rewards(i)}
 ${q.tip && q.tip.length ? `<div class="hu"><b>Heads up</b><ul>${q.tip.map(t => `<li>${linkQ(esc(t), q)}</li>`).join('')}</ul><span class="note">From ${q.tsrc ? `<a href="${q.tsrc[1]}" target="_blank" rel="noopener">${esc(q.tsrc[0])}</a>` : `<a href="https://warcraft.wiki.gg/wiki/${encodeURIComponent((q.n || '').replace(/ /g, '_'))}" target="_blank" rel="noopener">Warcraft Wiki</a> (CC BY-SA)`}</span></div>` : ''}
 <ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>
-${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="${n === mz ? 'on' : ''}">${esc(x.l)}</button>`).join('')}</div><p class="note" style="margin:4px 0">${cap}</p><div class="map" title="Click to enlarge"><img src="${MAP(v.z)}" alt="Map of ${esc(zn(v.z))}" loading="lazy">${icons}<span class="zh">Click to enlarge</span></div>
+${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="${n === mz ? 'on' : ''}">${esc(x.l)}</button>`).join('')}</div><p class="note" style="margin:4px 0">${cap}</p><div class="map" data-zoom="" data-zoomkeep=".zh"><img src="${MAP(v.z)}" alt="Map of ${esc(zn(v.z))}" loading="lazy">${icons}<button type="button" class="zh">⛶ Bigger</button></div>
 <div class="legend"><span><span class="li">${SVG.start}</span>Start</span><span><span class="li">${SVG.end}</span>Hand in</span><span><span class="li">${SVG.kill}</span>Kill</span><span><span class="li">${SVG.loot}</span>Loot</span><span><span class="li">${SVG.use}</span>Click or use</span></div>` : ''}
 `;
       }
@@ -273,12 +283,14 @@ ${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="$
       fi.addEventListener('input', () => { search = fi.value; sel = ''; draw() });
       root.querySelector('.sub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; search = ''; fi.value = ''; sel = ''; draw() });
       root.querySelector('.list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel = b.dataset.q; mz = null; draw(); if (innerWidth < 600) root.querySelector('.det').scrollIntoView({ behavior: 'smooth' }) });
-      root.querySelector('.det').addEventListener('click', e => { const mp = e.target.closest('.map'); if (mp) { mp.classList.toggle('big'); const h = mp.querySelector('.zh'); if (h) h.textContent = mp.classList.contains('big') ? 'Click to close' : 'Click to enlarge'; return } const m = e.target.closest('[data-mz]'); if (m) { mz = +m.dataset.mz; root.querySelector('.det').innerHTML = detail(sel); return } const a = e.target.closest('[data-go]'); if (!a) return; const g = a.dataset.go, q = Q[g]; if (q.cat) { mode = q.cat === opt.cls ? 'class' : 'prof' } else { mode = 'zone'; zone = String(q.z) } search = ''; fi.value = ''; sel = g; mz = null; draw() });
+      root.querySelector('.det').addEventListener('click', e => { const zb = e.target.closest('.map .zh'); if (zb) { const mp = zb.closest('.map'); mp.classList.toggle('big'); zb.textContent = mp.classList.contains('big') ? '✕ Smaller' : '⛶ Bigger'; return } const m = e.target.closest('[data-mz]'); if (m) { mz = +m.dataset.mz; root.querySelector('.det').innerHTML = detail(sel); return } const a = e.target.closest('[data-go]'); if (!a) return; const g = a.dataset.go, q = Q[g]; if (q.cat) { mode = q.cat === opt.cls ? 'class' : 'prof' } else { mode = 'zone'; zone = String(q.z) } search = ''; fi.value = ''; sel = g; mz = null; draw() });
       if (!TT) { TT = document.createElement('div'); TT.className = 'qtt'; document.body.appendChild(TT) }
-      root.addEventListener('mouseover', e => { const a = e.target.closest('[data-it]'); if (!a || !RI[a.dataset.it]) return; TT.innerHTML = itemTip(RI[a.dataset.it]); TT.style.display = 'block' });
+      root.addEventListener('mouseover', e => { const a = e.target.closest('[data-it]'); if (!a) return; const id = a.dataset.it; const w = WHI[id]; const head = w && w[1] ? `<span class="tic" style="background-image:url(https://wow.zamimg.com/images/wow/icons/large/${esc(w[1])}.jpg)"></span>` : '';
+        if (RI[id]) { const it = Object.assign({}, RI[id]); if (w) it.q = Object.keys(QN).find(k => QN[k] === w[0]) || it.q; TT.innerHTML = head + itemTip(it); TT.style.display = 'block' }
+        whGet(id).then(j => { if (!j || !j.tooltip || !a.matches(':hover')) return; TT.innerHTML = head + `<div class="whtt">${String(j.tooltip).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/<a\b[^>]*>/gi, '<span>').replace(/<\/a>/gi, '</span>')}</div>`; TT.style.display = 'block' }) });
       root.addEventListener('mousemove', e => { if (TT.style.display !== 'block') return; let x = e.clientX + 14, y = e.clientY + 14; if (x + TT.offsetWidth > innerWidth - 8) x = e.clientX - TT.offsetWidth - 14; if (y + TT.offsetHeight > innerHeight - 8) y = innerHeight - TT.offsetHeight - 8; TT.style.left = x + 'px'; TT.style.top = y + 'px' });
       root.addEventListener('mouseout', e => { if (e.target.closest('[data-it]')) TT.style.display = 'none' });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') { const b = root.querySelector('.map.big'); if (b) b.click() } });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') { const b = root.querySelector('.map.big .zh'); if (b) b.click() } });
       draw();
     }).catch(() => { root.innerHTML = '<div class="empty">Could not load the quest list. Check your connection and try again.</div>' });
   };
