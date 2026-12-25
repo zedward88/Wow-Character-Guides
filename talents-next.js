@@ -63,8 +63,9 @@
     const nowPts = [0, 0, 0]; Object.entries(now).forEach(([n, r]) => { if (info[n]) nowPts[info[n].ti] += r });
     const specOf = steps => { const p = [0, 0, 0]; steps.forEach(s => info[s[1]] && p[info[s[1]].ti]++); return p };
     const expand = tal => { const o = []; (tal || []).forEach(([lv, n, c, t, note]) => { if (!c) return; const [a, z] = String(lv).split(/[–-]/).map(Number); for (let k = 0; k < c && a + k <= (z || a); k++) o.push([a + k, n, /^\d\/\d$/.test(note || '') ? '' : note]) }); return o };
-    const fromNow = first => { const o = []; let L = 10; Object.entries(now).filter(([n]) => info[n]).sort((a, c) => info[a[0]].ti - info[c[0]].ti || info[a[0]].r - info[c[0]].r).forEach(([n, r]) => { for (let k = 0; k < r && L < first; k++) o.push([L++, n, 'You already have this']) }); return o };
-    const builds = (opt.plans || []).map(b => { const x = Object.assign({ kind: 'plan' }, b); if (x.tal) x.steps = expand(x.tal); x.steps = (x.steps || []).filter(st => info[st[1]]); if (x.steps.length && x.steps[0][0] > 10) x.steps = fromNow(x.steps[0][0]).concat(x.steps); return x });
+    // Points the plan still adds are left out of "You already have this", so no talent goes past its maximum.
+    const fromNow = (first, steps) => { const later = {}; steps.forEach(st => { later[st[1]] = (later[st[1]] || 0) + 1 }); const o = []; let L = 10; Object.entries(now).filter(([n]) => info[n]).sort((a, c) => info[a[0]].ti - info[c[0]].ti || info[a[0]].r - info[c[0]].r).forEach(([n, r]) => { for (let k = 0; k < Math.min(r, info[n].m - (later[n] || 0)) && L < first; k++) o.push([L++, n, 'You already have this']) }); return o };
+    const builds = (opt.plans || []).map(b => { const x = Object.assign({ kind: 'plan' }, b); if (x.tal) x.steps = expand(x.tal); x.steps = (x.steps || []).filter(st => info[st[1]]); if (x.steps.length && x.steps[0][0] > 10) x.steps = fromNow(x.steps[0][0], x.steps).concat(x.steps); return x });
     (D.guides || []).forEach(g => builds.push(Object.assign({ kind: 'guide', label: g.spec + ' · ' + g.focus }, g)));
     D.popular.forEach(b => builds.push({ focus: b.focus || 'Most played',
       id: 'pop-' + b.spec, kind: 'pop', spec: b.spec, label: b.spec + ' · most popular', ends: b.ends,

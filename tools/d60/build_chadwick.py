@@ -135,7 +135,7 @@ i = s.index('const fix39=root=>{'); j = s.index('\nconst pick=', i); s = s[:i] +
 for a, b in (("'htab'", "'cw_tab'"), ("'hlvr'", "'cw_lvr'"), ("'hprof'", "'cw_prof'"), ("key:'h'}", "key:'cw'}"), ('key:"h"}', 'key:"cw"}'), ("key:'zhunter'", "key:'zcw'"), ("key:'hunter',gear", "key:'chadwick',gear")): sub(a, b, 0)
 i = s.index('<script>window.HOWPLAY='); j = s.index('</script>', i); s = s[:i] + '<script>window.HOWPLAY=' + json.dumps(X['howplay'], ensure_ascii=False) + ';window.GROUPCRAFT=[];window.DGKEY="chadwick"' + s[j:]
 s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/quests-next\.js\?v=\w+"></script>', '<script src="lvl60.js?v=1"></script>\n<script src="quests-next.js?v=10"></script>', s, count=1)
-s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/skills\.js\?v=\d+"></script>', '<script src="skills-next.js?v=1"></script>', s, count=1)
+s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/skills\.js\?v=\d+"></script>', '<script src="skills-next.js?v=2"></script>', s, count=1)
 s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/dungeon-gp-next\.js\?v=\w+"></script>', '<script src="dungeon-gp-next.js?v=44"></script>', s, count=1)
 sub('https://zedward88.github.io/Wow-Character-Guides/talents.js', 'talents-next.js?v=2')
 assert s.index('lvl60.js') < s.index('quests-next.js') and 'skills-next.js' in s

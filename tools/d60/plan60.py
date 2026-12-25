@@ -13,13 +13,13 @@ def tup(x, wear):
     if x.get('dps'): a = '|'.join(str(y) for y in (x.get('dmg') or '', x.get('spd') or '', x['dps']))
     q = x.get('q'); q = QN.get(q, q) if isinstance(q, str) else q
     return [x['n'], q, x.get('slot') or '', x.get('type') or '', a, x.get('stats') or [], x.get('spells') or [], wear]
-def pool(cls, usable, skip=()):
+def pool(cls, usable, skip=(), own=None):
     """id -> {it, slot, src: [(kind, level you can get it, text, sort)]}"""
     out = {}
     def add(i, it, kind, lv, txt, **k):
         i = int(i)
         if i in skip or not it or not it.get('n') or not usable(it): return
-        e = out.setdefault(i, {'it': it, 'slot': SLOT.get(it['slot'], it['slot']), 'src': []}); e['src'].append(dict(kind=kind, lv=lv, txt=txt, **k))
+        e = out.setdefault(i, {'it': it, 'slot': 'Shield' if it.get('type') == 'Shield' else SLOT.get(it['slot'], it['slot']), 'src': []}); e['src'].append(dict(kind=kind, lv=lv, txt=txt, **k))
     L0, L1 = J('data/dungeon_loot.json'), J('data/l60/dungeon_loot.json'); items = {**L0['items'], **L1['items']}
     fix = J('data/item_fix.json')['items']
     for i in items:
@@ -46,12 +46,13 @@ def pool(cls, usable, skip=()):
                 add(i, {**it, 'dmg': full.get('dmg'), 'spd': full.get('spd')}, 'q', min(lv, 60), '%s quest: %s' % (DN[dk][0] if dk in DN else Z.get(str(q.get('z')), ''), n), qid=qid, dk=dk, ql=ql)
         for i, c in A['c'].items():
             it = c[3]; full = IT.get(i) or {}
-            if 'pick' in str(full.get('bind') or ''): continue
+            if 'pick' in str(full.get('bind') or '') and c[0] != own: continue
             add(i, {**it, 'dmg': full.get('dmg'), 'spd': full.get('spd')}, 'c', max(it.get('rl') or 0, 1), '%s %d' % (c[0], c[1]), prof=c[0], learn=c[1], psrc=c[2])
     return out
 def score(js, ents):
     r = subprocess.run(['node', js], input=json.dumps(ents), capture_output=True, text=True, check=True); return json.loads(r.stdout)
-def picks(P, js, worn, BR, solo=True, gain=1.06):
+ORDER = ('Ranged', 'Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Rings', 'Trinket', 'Weapon')
+def picks(P, js, worn, BR, solo=True, gain=1.06, order=ORDER):
     S = {}
     def sc(i, lv):
         if (i, lv) not in S:
@@ -65,7 +66,7 @@ def picks(P, js, worn, BR, solo=True, gain=1.06):
         for sl, L in W.items():
             ws[sl] = sorted(score(js, [['%d' % n, t, hi] for n, t in enumerate(L)]).values(), reverse=True)
         rows = []
-        for sl in ('Ranged', 'Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Rings', 'Trinket', 'Weapon'):
+        for sl in order:
             n = 2 if sl in ('Rings', 'Trinket') else 1
             def base(track):
                 b = list(ws.get(sl, [])) + [sc(i, hi) for i in have['q'].get(sl, [])] + ([sc(i, hi) for i in have['d'].get(sl, [])] if track == 'd' else [])
