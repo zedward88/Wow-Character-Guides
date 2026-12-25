@@ -591,7 +591,7 @@ ${e0 ? `<p><b>Entrance:</b> ${esc(e0.zn)} ${e0.x}, ${e0.y} <button type="button"
         if (window.questChains) window.questChains().then(CH => { const seen = {}; body.querySelectorAll('.q[data-qr]').forEach(row => { const c = CH(row.dataset.qr); if (!c) return;
           const nm = row.querySelector('.qn'), f = c.fq;
           // Show the quest you actually do in the dungeon, and say it's part of a chain (tap it to see every step).
-          if (c.pos > 1 && f) { const g = f.g; const from = g ? (g.t === 'item' ? ` (it starts from the item <b>${esc(g.n)}</b>)` : ` from <b>${esc(g.n)}</b>${g.zn ? ', ' + esc(g.zn) : ''}`) : '';
+          if (c.pos > 1 && f) { const g = f.g; const from = g ? (g.t === 'item' ? `, which you get from the item <b>${esc(g.n)}</b>` : ` from <b>${esc(g.n)}</b>${g.zn ? ', ' + esc(g.zn) : ''}`) : '';
             const note = document.createElement('div'); note.className = 'gv chn'; note.innerHTML = `⛓ This is step ${c.pos} of a ${c.len}-step chain. It starts with <b>${esc(f.n)}</b>${from}. <b>Tap the quest name</b> to see every step and where to start.`;
             const gvd = row.querySelector('.gv'); if (gvd) gvd.after(note); else row.appendChild(note) }
           const t = document.createElement('span'); t.className = 'tag chq'; t.title = 'Part of a quest chain: tap the quest name to see every step'; t.textContent = c.pos > 1 ? `⛓ Chain quest: step ${c.pos} of ${c.len}` : `⛓ Chain quest: step 1 of ${c.len}`; (nm || row.querySelector('a')).after(t) }) }).catch(() => {});
