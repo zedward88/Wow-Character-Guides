@@ -17,7 +17,7 @@
   let st = { spec: rec('spec'), role: rec('role'), lean: rec('lean'), lvl: H.lvlDef || ['solo'] };
   try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')) } catch (e) { }
   const baseOf = () => (H.gw && H.gw[st.spec]) || BASE;
-  let TP0 = null;
+  let TP0 = null, ROT0 = null;
   const mul = (keys, f) => keys.forEach(k => { if (GW[k] != null) GW[k] = +(GW[k] * f).toFixed(3); else if (f > 1 && HEAL.includes(k) && k !== 'Spirit') GW[k] = 0.5 * f });
   function apply() {
     const B = baseOf(); Object.keys(GW).forEach(k => { if (!(k in B)) delete GW[k] }); Object.assign(GW, JSON.parse(JSON.stringify(B)));
@@ -28,6 +28,10 @@
     const lab = o => (H[o].find(x => x[0] === st[o]) || [, ''])[1];
     if (H.tal && H.tal[st.spec] && window.TALREF) window.TALREF.splice(0, window.TALREF.length, ...H.tal[st.spec]);
     if (H.nw && H.nw[st.spec] && window.STEPSREF && window.STEPSREF[0]) window.STEPSREF[0].nw = H.nw[st.spec];
+    // Rotations tab follows the spec too: H.rot[spec] = {note, rows} replaces the page's ROT (window.ROTREF).
+    const RR = window.ROTREF; if (RR && H.rot) { if (!ROT0) ROT0 = RR.slice(); const R = H.rot[st.spec]; RR.splice(0, RR.length, ...((R && R.rows) || ROT0)); window.ROTNOTE = (R && R.note) || null }
+    // Header tips (armor, stat priority, weapon) follow the spec: H.keys[spec] = [html, ...] fills the .keys .hk lines in order.
+    const HK = [...document.querySelectorAll('header .keys .hk')]; if (HK.length && H.keys) { HK.forEach(d => { if (d.dataset.h0 == null) d.dataset.h0 = d.innerHTML }); const K = H.keys[st.spec]; HK.forEach((d, i) => { d.innerHTML = K && K[i] != null ? K[i] : d.dataset.h0 }) }
     const TP = window.TPLANREF; if (TP && H.tplan) { if (!TP0) TP0 = { label: TP.label, spec: TP.spec, src: TP.src, why: TP.why }; Object.assign(TP, TP0, H.tplan[st.spec] || {}) }
     GW.label = B.label + ' · tuned for: ' + lab('role') + ', ' + lab('lean');
     if (window.GEARCTX) window.GEARCTX.label = GW.label;
@@ -71,7 +75,7 @@
       <div class="hp-row">${sel('spec', 'Spec (talents)')}${sel('role', 'In dungeons')}${sel('lean', 'Stat lean')}
       <fieldset class="hp-f"><span>Leveling</span><div class="hp-ck">${LV.map(([v, t]) => `<label><input type="checkbox" value="${v}"${(st.lvl || []).includes(v) ? ' checked' : ''}> ${t}</label>`).join('')}</div></fieldset></div>
       <p class="hp-now">You play: <b>${esc(lab('spec'))}</b> · <b>${esc(lab('role'))}</b> in dungeons · <b>${esc(lab('lean'))}</b> · leveling ${esc((st.lvl || []).map(v => (LV.find(x => x[0] === v) || [, v])[1].toLowerCase()).join(' + ') || 'solo')}.
-      ${!isRec('spec') ? ' <span class="hp-warn">' + (H.tal && H.tal[st.spec] ? 'The Talents tab and My plan now follow this choice.' : (window.L60 ? 'This is only to compare.' : 'One spec until 40: this is only to compare.') + ' The compare talent build is coming next.') + '</span>' : (window.L60 ? ' Talents: from level 40 you can keep two specs.' : ' Talents: one spec until 40; your gear covers your backup role.')}
+      ${!isRec('spec') ? ' <span class="hp-warn">' + (H.tal && H.tal[st.spec] ? 'The Talents, Rotations and My plan tabs now follow this choice.' : (window.L60 ? 'This is only to compare.' : 'One spec until 40: this is only to compare.') + ' The compare talent build is coming next.') + '</span>' : (window.L60 ? ' Talents: from level 40 you can keep two specs.' : ' Talents: one spec until 40; your gear covers your backup role.')}
       ${changed ? ' <button type="button" class="hp-reset">Back to Recommended</button>' : ''}</p>${why()}`;
   }
   function redraw() { const t = document.querySelector('[role=tab][aria-selected=true][id^="t-"]'); if (t) t.click() }
