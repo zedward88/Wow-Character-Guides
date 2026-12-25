@@ -1,0 +1,30 @@
+name: Level 40-60 data (data-60 branch only)
+on:
+  push:
+    branches: [data-60]
+    paths: ['tools/d60/*.txt', 'tools/d60/items60.json', 'tools/d60/quests60.json', 'tools/d60/fetch.py']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/d60/fetch.py
+        env:
+          BLIZZ_ID: ${{ secrets.BLIZZ_ID }}
+          BLIZZ_SECRET: ${{ secrets.BLIZZ_SECRET }}
+      - run: |
+          mkdir -p tools/d60/pages
+          while read -r name url; do
+            [ -z "$name" ] || [ -s "tools/d60/pages/$name.html" ] && continue
+            curl -sL -A "Mozilla/5.0" -o "tools/d60/pages/$name.html" -w "$name %{http_code} %{size_download}\n" "$url"
+            sleep 3
+          done < tools/d60/pages.txt
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f tools/d60
+          git commit -m "Level 40-60 data" || true
+          git pull --rebase origin data-60 && git push
