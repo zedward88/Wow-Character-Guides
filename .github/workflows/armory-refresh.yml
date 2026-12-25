@@ -1,0 +1,39 @@
+name: Armory refresh for every guide (daily)
+on:
+  workflow_dispatch:
+  push:
+    branches: [armory-action]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/armory_fetch.js /tmp/armory
+      - name: Update the guides
+        run: |
+          D="$(TZ=America/Los_Angeles date '+%b %-d, %Y')"
+          for j in /tmp/armory/*.json; do
+            g="$(basename "$j" .json).html"
+            python3 tools/refresh_armory.py "$g" "$j" "$D" || { echo "::warning::SKIPPED $g (refresh script failed)"; git checkout -- "$g"; }
+          done
+          bash tools/check_js.sh
+          git diff --stat -- '*.html'
+      - name: Save to the live site
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          for j in /tmp/armory/*.json; do git add "$(basename "$j" .json).html"; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily Armory refresh: all guides"
+          git checkout -- .
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory
+          path: /tmp/armory
