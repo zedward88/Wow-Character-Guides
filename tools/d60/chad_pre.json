@@ -1,0 +1,202 @@
+{
+ "13023": [
+  "Ranged",
+  "w",
+  "World drop. Warcraft Tavern's first pick before raids. It's rare, so watch the Auction House"
+ ],
+ "15296": [
+  "Ranged",
+  "w",
+  "World drop with random stats. Look for one with Agility on the Auction House"
+ ],
+ "18388": [
+  "Ranged",
+  "d",
+  "Dire Maul West: Prince Tortheldrin. A crossbow"
+ ],
+ "12653": [
+  "Ranged",
+  "d",
+  "Lower Blackrock Spire: Shadow Hunter Vosh'gajin. The easiest good bow to aim for"
+ ],
+ "280020": [
+  "Ranged",
+  "d",
+  "Shaper's Terrace: Thunderhoof. A gun, if you want to stay with guns"
+ ],
+ "252605": [
+  "Head",
+  "c",
+  "Leatherworking 300. Binds when equipped, so ask a leatherworker or check the Auction House"
+ ],
+ "18421": [
+  "Head",
+  "q",
+  "Dire Maul quest: The Treasure of the Shen'dralar"
+ ],
+ "271956": [
+  "Shoulder",
+  "q",
+  "Reputation: Theramore Expeditionary Force, Exalted"
+ ],
+ "18686": [
+  "Shoulder",
+  "d",
+  "Scholomance: Rattlegore"
+ ],
+ "12927": [
+  "Shoulder",
+  "d",
+  "Upper Blackrock Spire: Pyroguard Emberseer. +2% hit, so great if you're short on hit"
+ ],
+ "252483": [
+  "Chest",
+  "c",
+  "Leatherworking 300. Binds when equipped, so ask a leatherworker or check the Auction House"
+ ],
+ "12757": [
+  "Chest",
+  "q",
+  "Winterspring quest: Breastplate of Bloodthirst"
+ ],
+ "18530": [
+  "Chest",
+  "d",
+  "Dire Maul North: the tribute chest after King Gordok. No quest or crafter needed"
+ ],
+ "19587": [
+  "Wrist",
+  "q",
+  "Reputation: Silverwing Sentinels (Warsong Gulch), Exalted. Sold by Illiyana Moonblaze in Ashenvale"
+ ],
+ "18296": [
+  "Wrist",
+  "w",
+  "Drops from the satyrs in Dire Maul East, or the Auction House"
+ ],
+ "13211": [
+  "Wrist",
+  "d",
+  "Lower Blackrock Spire: Halycon. +1% hit"
+ ],
+ "15063": [
+  "Hands",
+  "c",
+  "Leatherworking 265. Needs Devilsaur Leather from Un'Goro, which you can skin yourself. Then ask a leatherworker"
+ ],
+ "18349": [
+  "Hands",
+  "d",
+  "Dire Maul West: Illyanna Ravenoak. +1% hit"
+ ],
+ "271948": [
+  "Hands",
+  "q",
+  "Reputation: Theramore Expeditionary Force, Exalted"
+ ],
+ "272397": [
+  "Waist",
+  "q",
+  "Sold by Pix Xizzix in Booty Bay for 100 Tarnished Undermine Real"
+ ],
+ "18393": [
+  "Waist",
+  "d",
+  "Dire Maul West: Tendris Warpwood"
+ ],
+ "15062": [
+  "Legs",
+  "c",
+  "Leatherworking 290. Needs Devilsaur Leather from Un'Goro, which you can skin yourself. Then ask a leatherworker"
+ ],
+ "22748": [
+  "Legs",
+  "q",
+  "Reputation: Silverwing Sentinels (Warsong Gulch), Exalted. Sold by Illiyana Moonblaze in Ashenvale"
+ ],
+ "13967": [
+  "Feet",
+  "d",
+  "Scholomance: Kirtonos the Herald. +1% hit"
+ ],
+ "280078": [
+  "Feet",
+  "d",
+  "Blackmaw Hold: Gortek the Apprentice (rare, not always up)"
+ ],
+ "15411": [
+  "Neck",
+  "q",
+  "Western Plaguelands quest: In Dreams. The end of the Tirion Fordring quest chain, and worth it"
+ ],
+ "22340": [
+  "Neck",
+  "d",
+  "Upper Blackrock Spire: Lord Valthalak (you need the Dungeon Set 2 quests to call him)"
+ ],
+ "13340": [
+  "Back",
+  "d",
+  "Stratholme (Undead): Baron Rivendare"
+ ],
+ "272414": [
+  "Back",
+  "q",
+  "Sold by Pix Xizzix in Booty Bay for 75 Tarnished Undermine Real"
+ ],
+ "272408": [
+  "Rings",
+  "q",
+  "Sold by Pix Xizzix in Booty Bay for 75 Tarnished Undermine Real. +1% hit"
+ ],
+ "260217": [
+  "Rings",
+  "q",
+  "Blackmaw Hold quest: Blackmaw Reclamation"
+ ],
+ "18500": [
+  "Rings",
+  "d",
+  "Dire Maul North: the tribute chest after King Gordok"
+ ],
+ "19325": [
+  "Rings",
+  "q",
+  "Reputation: Stormpike Guard (Alterac Valley), Exalted. +1% hit and crit"
+ ],
+ "17713": [
+  "Rings",
+  "d",
+  "Maraudon: Princess Theradras. You can get it from about level 48"
+ ],
+ "13965": [
+  "Trinket",
+  "q",
+  "Upper Blackrock Spire quest: General Drakkisath's Demise"
+ ],
+ "270275": [
+  "Trinket",
+  "q",
+  "The Hinterlands quest: Saving Sharpbeak. Three times as strong in forests and grassland"
+ ],
+ "280065": [
+  "Trinket",
+  "d",
+  "Blackmaw Hold: Blackmaw Behemoth"
+ ],
+ "279910": [
+  "Weapon",
+  "q",
+  "Shaper's Terrace quest: Mapping the Way Forward"
+ ],
+ "18520": [
+  "Weapon",
+  "d",
+  "Dire Maul North: King Gordok"
+ ],
+ "22314": [
+  "Weapon",
+  "d",
+  "Dire Maul East: Isalien (you need the Dungeon Set 2 quests to call her). Lots of Agility"
+ ]
+}

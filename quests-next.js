@@ -185,7 +185,7 @@
         const listHTML = r.length ? r.map(i => {
           const q = Q[i];
           return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${(search || mode !== 'zone' || !zone) && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${(c => c.length > 1 ? '<span class="chl" title="Part of a quest chain">⛓ ' + (c.indexOf(String(i)) + 1) + '/' + c.length + '</span>' : '')(chainOf(i))}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
-        }).join('') : `<div class="empty">${mode === 'class' && !search ? (opt.cls === 'Shaman' ? 'Alliance Shaman class quests are not in the quest database yet. Check with your class trainer, or search Wowhead.' : 'No ' + esc(opt.cls) + ' class quests in levels 10–40.') : 'No quests match.'}</div>`;
+        }).join('') : `<div class="empty">${mode === 'class' && !search ? (opt.cls === 'Shaman' ? 'Alliance Shaman class quests are not in the quest database yet. Check with your class trainer, or search Wowhead.' : 'No ' + esc(opt.cls) + ' class quests in levels 10–' + (window.L60 ? 60 : 40) + '.') : 'No quests match.'}</div>`;
         root.querySelector('.list').innerHTML = listHTML;
         root.querySelector('.det').innerHTML = detail(sel);
         root.querySelectorAll('.sub button').forEach(b => b.setAttribute('aria-selected', b.dataset.m === mode && !search));
@@ -272,7 +272,7 @@ ${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="$
 `;
       }
 
-      root.innerHTML = `<section class="bracket"><div class="bh"><h2>Quests</h2><p>Alliance quests for levels 10–40. Type a quest name, or pick a zone. With no zone picked, you see quests near your level in every zone. Click a quest to see what to do and where. Level colors work like in game: ${pl ? 'based on your level ' + pl + '.' : 'yellow is your level.'}</p></div>
+      root.innerHTML = `<section class="bracket"><div class="bh"><h2>Quests</h2><p>Alliance quests for levels 10–${window.L60 ? 60 : 40}. Type a quest name, or pick a zone. With no zone picked, you see quests near your level in every zone. Click a quest to see what to do and where. Level colors work like in game: ${pl ? 'based on your level ' + pl + '.' : 'yellow is your level.'}</p></div>
 <div class="qg">
  <div class="bar">
   <div class="fld"><label for="qfind">Find a quest</label><input type="text" id="qfind" placeholder="Type a quest name…" autocomplete="off"></div>

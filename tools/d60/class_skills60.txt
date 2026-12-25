@@ -1,0 +1,12 @@
+# Class spells you train at 42-60: Method.gg's WoW Forever class spell lists (Dec 24, 2026). level|spellId~name~rank~cost in copper;...
+## Hunter
+42|13553~Serpent Sting~6~22000;20909~Counterattack~3~22000
+44|20902~Aimed Shot~4~23000;14285~Arcane Shot~6~23000;13542~Mend Pet~5~23000;14316~Explosive Trap~2~23000;14270~Mongoose Bite~3~23000
+46|20043~Aspect of the Wild~1~28000;14304~Immolation Trap~4~28000;14327~Scare Beast~3~28000;14279~Viper Sting~2~28000
+48|14321~Aspect of the Hawk~5~29000;1293526~Summon Hawk~3~29000;14273~Disengage~3~29000;14265~Raptor Strike~7~29000;1310785~Sniper Shot~2~29000
+50|13554~Serpent Sting~7~30000;20905~Trueshot Aura~4~30000;19879~Track Dragonkin~~30000;1299446~Aspect of the Beast~3~30000;15631~Distracting Shot~5~30000;14294~Volley~2~30000
+52|20903~Aimed Shot~5~36000;14286~Arcane Shot~7~36000;13543~Mend Pet~6~36000
+54|20910~Counterattack~4~37000;14317~Explosive Trap~3~37000
+56|20190~Aspect of the Wild~2~38000;14305~Immolation Trap~5~38000;14266~Raptor Strike~8~38000;14280~Viper Sting~3~38000
+58|14322~Aspect of the Hawk~6~39000;14325~Hunter's Mark~4~39000;13555~Serpent Sting~8~39000;14271~Mongoose Bite~4~39000;1310786~Sniper Shot~3~39000;14295~Volley~3~39000
+60|20904~Aimed Shot~6~42000;14287~Arcane Shot~8~42000;14311~Freezing Trap~3~42000;13544~Mend Pet~7~42000;1293527~Summon Hawk~4~42000;20906~Trueshot Aura~5~42000;1299447~Aspect of the Beast~4~42000;15632~Distracting Shot~6~42000;14268~Wing Clip~3~42000

@@ -1,0 +1,938 @@
+{
+ "cards": {
+  "ammo40": [
+   "Accurate Slugs",
+   1,
+   "Ammo",
+   "",
+   "",
+   [
+    "Requires level 40"
+   ],
+   [
+    "Bullets for your gun, sold by gun and ammo vendors in cities"
+   ],
+   40,
+   "https://www.wowhead.com/forever/item=11284"
+  ],
+  "ammo51": [
+   "Ice Threaded Bullet",
+   1,
+   "Ammo",
+   "",
+   "",
+   [
+    "Requires level 51"
+   ],
+   [
+    "Sold by the Stormpike quartermaster in Alterac Mountains"
+   ],
+   51,
+   "https://www.wowhead.com/forever/item=19317"
+  ],
+  "ammo52": [
+   "Thorium Shells",
+   1,
+   "Ammo",
+   "",
+   "",
+   [
+    "Requires level 52"
+   ],
+   [
+    "Made by engineers. Buy them on the Auction House"
+   ],
+   52,
+   "https://www.wowhead.com/forever/item=15997"
+  ],
+  "pouch": [
+   "Thick Leather Ammo Pouch",
+   1,
+   "Ammo pouch",
+   "",
+   "",
+   [
+    "Requires level 40"
+   ],
+   [
+    "Equip: Increases ranged attack speed by 13%."
+   ],
+   40,
+   "https://www.wowhead.com/forever/item=8218"
+  ],
+  "bag14": [
+   "Runecloth Bag (14-slot)",
+   1,
+   "Bag",
+   "",
+   "",
+   [
+    "14 Slot Bag"
+   ],
+   [
+    "Made by tailors. Buy it on the Auction House"
+   ],
+   0,
+   "https://www.wowhead.com/forever/item=14046"
+  ],
+  "enc_boots": [
+   "Enchant Boots - Agility",
+   1,
+   "Enchant",
+   "",
+   "",
+   [],
+   [
+    "Permanently enchant boots to add Agility."
+   ],
+   0,
+   "https://www.wowhead.com/forever/search?q=Enchant+Boots+-+Agility"
+  ],
+  "enc_chest": [
+   "Enchant Chest - Stats",
+   1,
+   "Enchant",
+   "",
+   "",
+   [],
+   [
+    "Permanently enchant a chest piece to add to all stats."
+   ],
+   0,
+   "https://www.wowhead.com/forever/search?q=Enchant+Chest+-+Stats"
+  ],
+  "enc_gloves": [
+   "Enchant Gloves - Greater Agility",
+   1,
+   "Enchant",
+   "",
+   "",
+   [],
+   [
+    "Permanently enchant gloves to add Agility."
+   ],
+   0,
+   "https://www.wowhead.com/forever/search?q=Enchant+Gloves+-+Greater+Agility"
+  ],
+  "enc_2h": [
+   "Enchant 2H Weapon - Agility",
+   1,
+   "Enchant",
+   "",
+   "",
+   [],
+   [
+    "Permanently enchant a two-handed weapon to add Agility."
+   ],
+   0,
+   "https://www.wowhead.com/forever/search?q=Enchant+2H+Weapon+-+Agility"
+  ],
+  "enc_brace": [
+   "Enchant Bracer - Greater Agility",
+   1,
+   "Enchant",
+   "",
+   "",
+   [],
+   [
+    "Permanently enchant bracers to add Agility."
+   ],
+   0,
+   "https://www.wowhead.com/forever/search?q=Enchant+Bracer+-+Greater+Agility"
+  ],
+  "enc_bracer2": [
+   "Enchant Bracer - Superior Agility",
+   1,
+   "Enchant",
+   "",
+   "",
+   [],
+   [
+    "Permanently enchant bracers to add Agility."
+   ],
+   0,
+   "https://www.wowhead.com/forever/search?q=Enchant+Bracer+-+Superior+Agility"
+  ],
+  "enc_boots2": [
+   "Enchant Boots - Greater Agility",
+   1,
+   "Enchant",
+   "",
+   "",
+   [],
+   [
+    "Permanently enchant boots to add Agility."
+   ],
+   0,
+   "https://www.wowhead.com/forever/search?q=Enchant+Boots+-+Greater+Agility"
+  ],
+  "manaoil": [
+   "Lesser Mana Oil",
+   1,
+   "Enchanting",
+   "",
+   "",
+   [],
+   [
+    "1 Dream Dust, 1 Purple Lotus, 1 Crystal Vial"
+   ],
+   0,
+   "https://www.wowhead.com/forever/item=20747"
+  ],
+  "wizoil": [
+   "Wizard Oil",
+   1,
+   "Enchanting",
+   "",
+   "",
+   [],
+   [
+    "3 Illusion Dust, 2 Firebloom, 1 Crystal Vial"
+   ],
+   0,
+   "https://www.wowhead.com/forever/item=20750"
+  ],
+  "rod": [
+   "Runed Arcanite Rod",
+   1,
+   "Enchanting",
+   "",
+   "",
+   [],
+   [
+    "Needed for the best enchants"
+   ],
+   0,
+   "https://www.wowhead.com/forever/item=16207"
+  ],
+  "dedust": [
+   "Disenchant your old greens",
+   1,
+   "Enchanting",
+   "",
+   "",
+   [],
+   [
+    "Green gear from level 46 to 55 gives Dream Dust, and higher greens give Illusion Dust"
+   ],
+   0,
+   "https://www.wowhead.com/forever/spell=13262"
+  ],
+  "fa_art": [
+   "Quest: Triage (Artisan First Aid)",
+   1,
+   "First Aid",
+   "",
+   "",
+   [],
+   [
+    "Doctor Gustaf VanHowzen in Theramore. Save the wounded soldiers in time to pass"
+   ],
+   35,
+   "https://www.wowhead.com/forever/quest=6624"
+  ],
+  "hmage": [
+   "Heavy Mageweave Bandage",
+   1,
+   "First Aid",
+   "",
+   "",
+   [],
+   [
+    "2 Mageweave Cloth"
+   ],
+   0,
+   "https://www.wowhead.com/forever/item=8545"
+  ],
+  "runeband": [
+   "Runecloth Bandage",
+   1,
+   "First Aid",
+   "",
+   "",
+   [],
+   [
+    "1 Runecloth"
+   ],
+   0,
+   "https://www.wowhead.com/forever/item=14529"
+  ],
+  "hrune": [
+   "Heavy Runecloth Bandage",
+   1,
+   "First Aid",
+   "",
+   "",
+   [],
+   [
+    "2 Runecloth"
+   ],
+   0,
+   "https://www.wowhead.com/forever/item=14530"
+  ],
+  "dual": [
+   "Dual talent specs",
+   1,
+   "Talents",
+   "",
+   "",
+   [],
+   [
+    "From level 40 you can keep two talent specs and swap between them"
+   ],
+   40,
+   "https://www.wowhead.com/forever/guide/classes/hunter/pets"
+  ],
+  "growl": [
+   "Growl: new ranks at 40, 50 and 60",
+   1,
+   "Pet",
+   "Ability",
+   "",
+   [],
+   [
+    "Bought from a Pet Trainer. Keeps mobs on your pet instead of you"
+   ],
+   40,
+   "https://www.wowhead.com/forever/search?q=Growl"
+  ],
+  "petbite": [
+   "Teach Cocoa new Claw and Bite ranks",
+   1,
+   "Pet",
+   "Ability",
+   "",
+   [],
+   [
+    "Tame a beast that knows the higher rank, fight beside it for a few minutes, then teach it to your own pet"
+   ],
+   48,
+   "https://www.wowhead.com/forever/guide/classes/hunter/pets"
+  ],
+  "pet_bear60": [
+   "Tame a bear for Swipe",
+   1,
+   "Pet",
+   "Bear",
+   "",
+   [],
+   [
+    "Swipe hits several mobs at once, so your pet keeps them off you",
+    "Stable Cocoa at a Stable Master first"
+   ],
+   47,
+   "https://www.wowhead.com/forever/guide/classes/hunter/pets"
+  ],
+  "tranq": [
+   "Tranquilizing Shot",
+   1,
+   "Ability",
+   "",
+   "",
+   [],
+   [
+    "Learned from a book at 60. Raids want hunters to have it"
+   ],
+   60,
+   "https://www.wowhead.com/forever/search?q=Tranquilizing+Shot"
+  ],
+  "skinleather": [
+   "Devilsaur Leather",
+   1,
+   "Skinning",
+   "",
+   "",
+   [],
+   [
+    "Skinned from the devilsaurs in Un'Goro Crater"
+   ],
+   0,
+   "https://www.wowhead.com/forever/item=15417"
+  ]
+ },
+ "steps": {
+  "45": [
+   [
+    "Ranged",
+    "ammo40",
+    "The best bullets a vendor sells at your level. Keep a few stacks: you can't shoot without them"
+   ],
+   [
+    "Ranged",
+    "pouch",
+    "If you don't have it yet: a leatherworker makes it. Goes in a bag slot and makes you shoot 13% faster"
+   ],
+   [
+    "Pet",
+    "growl",
+    "If you skipped it at 40, buy it now. Pet trainers are next to the hunter trainers in Stormwind, Ironforge and Darnassus"
+   ],
+   [
+    "Pet",
+    "feed",
+    "A happy pet does more damage. Look for the green face next to Cocoa's portrait"
+   ],
+   [
+    "Bags",
+    "bag14",
+    "Your four 12-slot bags are fine. Swap to these one at a time when you have gold to spare"
+   ],
+   [
+    "Enchanting",
+    "enc_boots",
+    "You can make this now (skill 240). Annora in Uldaman teaches it, the same trainer who taught you Artisan"
+   ],
+   [
+    "Enchanting",
+    "enc_chest",
+    "You can make this now (skill 250), also from Annora. Put it on every new chest piece you plan to keep"
+   ],
+   [
+    "Enchanting",
+    "dedust",
+    "You get your own dust for free. Disenchant green quest rewards you don't wear"
+   ],
+   [
+    "First Aid",
+    "fa_art",
+    "You're at 225, the cap. Do this quest now so you can go on to 300"
+   ],
+   [
+    "First Aid",
+    "hmage",
+    "After the quest: from First Aid 240, the doctor in Theramore teaches it"
+   ],
+   [
+    "Cooking",
+    "6290",
+    "You're at 20. Cook these until 50. It's cheap and quick"
+   ],
+   [
+    "Fishing",
+    "6529",
+    "You're at 22. Fish in Stormwind or Elwynn until 75, and cook what you catch"
+   ]
+  ],
+  "46": [
+   [
+    "Enchanting",
+    "manaoil",
+    "Makes your last points from 252 to 270. The recipe is from Kania in Silithus. If that's too far, make Enchant Bracer - Greater Strength (Annora) until 270"
+   ],
+   [
+    "Pet",
+    "pet_bear60",
+    "Only if you want a pet that holds several mobs. Angerclaw Bears in Felwood are level 47 and 48. Cocoa is fine if you like Cocoa"
+   ]
+  ],
+  "48": [
+   [
+    "Pet",
+    "petbite",
+    "New Claw and Bite ranks are out there from 48 and again from 56"
+   ],
+   [
+    "Ranged",
+    "ammo40",
+    "Restock before you go to Un'Goro: there are few vendors there"
+   ]
+  ],
+  "50": [
+   [
+    "Pet",
+    "growl",
+    "Buy the level 50 rank at a pet trainer"
+   ],
+   [
+    "Ranged",
+    "ammo51",
+    "From level 51. A little better than city bullets"
+   ],
+   [
+    "Gear",
+    "skinleather",
+    "With 285 Skinning you can skin the devilsaurs in Un'Goro. They're level 54 to 55 elites, so bring friends or skin the ones other players kill. Save the leather for the Devilsaur gloves and legs"
+   ],
+   [
+    "First Aid",
+    "runeband",
+    "From First Aid 260. Runecloth drops from humanoids above level 50"
+   ]
+  ],
+  "52": [
+   [
+    "Ranged",
+    "ammo52",
+    "From level 52. The best bullets for normal play"
+   ],
+   [
+    "Enchanting",
+    "enc_gloves",
+    "At 270, once you have the formula. It's a rare drop, so check the Auction House"
+   ]
+  ],
+  "54": [
+   [
+    "Enchanting",
+    "wizoil",
+    "Makes your points from 275 to 295. The recipe is from Kania in Silithus"
+   ],
+   [
+    "First Aid",
+    "hrune",
+    "From First Aid 290"
+   ]
+  ],
+  "56": [
+   [
+    "Enchanting",
+    "rod",
+    "At 290. The recipe is from Lorelae Wintersong in Moonglade. You need it for the best enchants"
+   ],
+   [
+    "Pet",
+    "petbite",
+    "The last ranks of Claw and Bite. Teach them before you hit 60"
+   ]
+  ],
+  "58": [
+   [
+    "Enchanting",
+    "enc_2h",
+    "At 290, once you have the formula. The best enchant for your weapon"
+   ],
+   [
+    "Enchanting",
+    "enc_bracer2",
+    "At 295, once you have the formula. Check the Auction House"
+   ],
+   [
+    "Enchanting",
+    "enc_boots2",
+    "At 295, once you have the formula. Check the Auction House"
+   ]
+  ],
+  "60": [
+   [
+    "Pet",
+    "growl",
+    "The last rank, at 60"
+   ],
+   [
+    "Pet",
+    "tranq",
+    "Raids ask hunters for this. It calms angry bosses"
+   ],
+   [
+    "Bags",
+    "bag14",
+    "Raids take a lot of bag space: potions, food and ammo. Have all four at 14 slots or more"
+   ]
+  ]
+ },
+ "rot": [
+  {
+   "lv": "40–49",
+   "t": "Bestial Wrath and your hawks",
+   "nw": "Bestial Wrath at 40 (you have it). Aspect of the Pack and Volley at 40. Aimed Shot and Arcane Shot ranks at 44. Aspect of the Wild at 46. New ranks of Aspect of the Hawk and Summon Hawk at 48.",
+   "b": {
+    "Before the pull": [
+     "Aspect of the Hawk on",
+     "Hunter's Mark on the mob you want",
+     "Pet happy and at full health"
+    ],
+    "Single target": [
+     "Send your pet in and wait a second or two",
+     "Summon Hawk (you can have two hawks out)",
+     "Serpent Sting",
+     "Aimed Shot if the mob is far away and on your pet",
+     "Auto Shot between everything. Summon Hawk and Arcane Shot share a cooldown, so use Arcane Shot only when two hawks are already out"
+    ],
+    "Multiple mobs": [
+     "Pet on the first one, then Multi-Shot",
+     "Freezing Trap at your feet for the extra one",
+     "Intimidation to stun the mob that runs at you",
+     "If it goes wrong: Feign Death"
+    ],
+    "Your pet": [
+     "Bestial Wrath on hard mobs: your pet does 50% more damage for 18 sec",
+     "Mend Pet when its health is under half"
+    ],
+    "Mana": [
+     "On easy mobs just use Serpent Sting and Auto Shot",
+     "Drink every few fights"
+    ],
+    "In a dungeon": [
+     "Growl off, wait for the tank",
+     "Bestial Wrath and Rapid Fire together on bosses",
+     "Don't use Multi-Shot next to a trapped or sheeped mob"
+    ]
+   }
+  },
+  {
+   "lv": "50–59",
+   "t": "Bigger shots, longer fights",
+   "nw": "Serpent Sting, Volley and Aspect of the Beast ranks at 50, Track Dragonkin at 50. Aimed Shot, Arcane Shot and Mend Pet at 52. Aspect of the Hawk, Hunter's Mark and Serpent Sting at 58.",
+   "b": {
+    "Before the pull": [
+     "Aspect of the Hawk",
+     "Hunter's Mark",
+     "Track the kind of mob you're fighting"
+    ],
+    "Single target": [
+     "Pet in",
+     "Summon Hawk, and again when it's ready",
+     "Serpent Sting",
+     "Aimed Shot, then Auto Shot",
+     "Rapid Fire on anything that lives longer than 15 seconds"
+    ],
+    "Multiple mobs": [
+     "Multi-Shot",
+     "Volley when a tank or your pet holds four or more",
+     "Freezing Trap, then Feign Death if you need a second trap"
+    ],
+    "Your pet": [
+     "Bestial Wrath every time it's ready on bosses and elites",
+     "Call your pet back out of fire and poison"
+    ],
+    "Mana": [
+     "Your new Careful Aim talent makes Intellect add damage too, so mail with Intellect is good now",
+     "Skip Arcane Shot when mana is low"
+    ],
+    "In a dungeon": [
+     "Hit matters more: bosses are 2 or 3 levels above you",
+     "Kill what the tank is hitting",
+     "Feign Death early if you pull too much attention"
+    ]
+   }
+  },
+  {
+   "lv": "60",
+   "t": "Getting ready for raids",
+   "nw": "Last ranks of Aimed Shot, Arcane Shot, Mend Pet, Freezing Trap and Summon Hawk. Tranquilizing Shot from a book.",
+   "b": {
+    "Before the pull": [
+     "Hunter's Mark (one hunter does it for the raid)",
+     "Aspect of the Hawk",
+     "Food and potions"
+    ],
+    "Single target": [
+     "Pet in once the tank has the boss",
+     "Serpent Sting only if the raid lets you",
+     "Summon Hawk on cooldown",
+     "Aimed Shot right after an Auto Shot, so you don't delay it",
+     "Bestial Wrath and Rapid Fire together"
+    ],
+    "Multiple mobs": [
+     "Multi-Shot",
+     "Volley on big groups"
+    ],
+    "Your pet": [
+     "Watch its health: big bosses hurt everyone near them",
+     "Pull it back when the boss does something big"
+    ],
+    "Mana": [
+     "Mana potions in long fights",
+     "Feign Death, then drink, if you get out of combat"
+    ],
+    "In a dungeon": [
+     "Aim for extra hit from gear before anything else",
+     "Tranquilizing Shot when a boss gets angry (Enrage or Frenzy)"
+    ]
+   }
+  }
+ ],
+ "tal": [
+  [
+   "46–47",
+   "Lethal Attacks",
+   2,
+   "Marksmanship",
+   "+2% critical strike (you have 3 of 5 points)"
+  ],
+  [
+   "48–52",
+   "Careful Aim",
+   5,
+   "Marksmanship",
+   "Your Intellect adds Attack Power. Mail with Intellect gets much better after this"
+  ],
+  [
+   "53–54",
+   "Rapid Killing",
+   2,
+   "Marksmanship",
+   "Rapid Fire comes back sooner"
+  ],
+  [
+   "55–56",
+   "Hawk Eye",
+   2,
+   "Marksmanship",
+   "Shoot from farther away (you have 1 of 3 points)"
+  ],
+  [
+   "57–60",
+   "Mortal Shots",
+   4,
+   "Marksmanship",
+   "Your critical shots hit harder"
+  ]
+ ],
+ "plan": {
+  "checked": "Dec 24, 2026",
+  "level": 45,
+  "zones": "Tanaris, The Hinterlands, Feralas, Searing Gorge or Azshara (quests around level 43 to 48)",
+  "next": "Uldaman, Zul'Farrak or Krol'dok Stronghold",
+  "bags": "12 · 12 · 12 · 12",
+  "now": "",
+  "prof": ""
+ },
+ "cats": {
+  "Gear": "#4aa3ff",
+  "Ranged": "#3be02a",
+  "Melee": "#e0a03b",
+  "Pet": "#c08bff",
+  "Bags": "#9fb3c8",
+  "Enchanting": "#f0c25a",
+  "Cooking": "#ff9a52",
+  "First Aid": "#ff6b6b",
+  "Fishing": "#5ac8d8"
+ },
+ "groups": [
+  [
+   "Bow, gun and ammo",
+   [
+    "Ranged"
+   ]
+  ],
+  [
+   "Melee weapon",
+   [
+    "Melee"
+   ]
+  ],
+  [
+   "Gear",
+   [
+    "Gear"
+   ]
+  ],
+  [
+   "Your pet",
+   [
+    "Pet"
+   ]
+  ],
+  [
+   "Bags",
+   [
+    "Bags"
+   ]
+  ],
+  [
+   "Enchanting",
+   [
+    "Enchanting"
+   ]
+  ],
+  [
+   "Cooking, First Aid & Fishing",
+   [
+    "Cooking",
+    "First Aid",
+    "Fishing"
+   ]
+  ]
+ ],
+ "crate_mine": [
+  "leather",
+  "hide"
+ ],
+ "crate_note": "Best for you: Artisan Textiles (level 35 crates), 20 Thick Leather or 20 Rugged Leather, because you skin anyway. Artisan Curiosities take 20 Dream Dust, which you get from disenchanting.",
+ "lead": "Gear, pet, talents and professions for Farmer Chadwick, level 40 to 60: quests, dungeons and crafts, plus pre-raid gear at 60. Hover an item (tap on a phone) to see its stats.",
+ "first": [
+  "This is the first 40–60 guide to be made.",
+  "If something isn't working or looks wrong, please say so in the feedback box. Your feedback is appreciated, and it makes the next guides better."
+ ],
+ "keys": [
+  "<b>Mail or leather.</b> You can wear mail now, but leather with more Agility still wins sometimes.",
+  "<b>Priority:</b> your gun or bow &gt; Hit &gt; Agility &gt; Crit &gt; Attack Power &gt; Intellect.",
+  "<b>Trinkets:</b> both slots are empty. The easiest first one is Emblem of Slamming from Overlord Mugg in Krol'dok Stronghold, which you can wear now."
+ ],
+ "footer": "Stats come from Blizzard's WoW Forever item data and Wowhead's WoW Forever item database, checked Dec 24, 2026. Dungeon drops, boss tips and the pre-raid list are cross-checked against Warcraft Tavern's WoW Forever guides; talents against Icy Veins and Mobalytics; quests from Questie's WoW Forever data; Enchanting route from wow-professions.com.",
+ "pre": {
+  "enh": "<div class=\"callout\"><b>New to this?</b> Each item sits at the level you can wear it. Quest rewards with no level sit about two levels below the quest's level, when you can do it on your own. Pick the range you're in below, then look across the row. The tag under each item says where it comes from: Dungeon, Quest, World drop or Craft (another player makes it).</div><div class=\"callout\"><b>What to look for:</b> a gun or bow with more damage per second first. Then Agility, Hit and Crit. From level 48 your Careful Aim talent makes Intellect worth taking too.</div>",
+  "rot": "<div class=\"callout\"><b>New to this?</b> A rotation is just the order you press your buttons.</div>",
+  "tal": "<div class=\"callout\"><b>New to this?</b> Each level gives you one talent point. Press N to open talents, then click the talent shown for your level.</div>",
+  "dg": "<div class=\"callout\"><b>New to this?</b> Dungeons are in level order. You need a group of five, and each boss drops one or two items, so you may need more than one run. The Dungeon guide tab has the way there, a tip for every boss and the quests to pick up first.</div>"
+ },
+ "tplan": {
+  "id": "plan",
+  "label": "Beast Mastery · your plan",
+  "spec": "Beast Mastery",
+  "src": {
+   "n": "Icy Veins' and Mobalytics' Beast Mastery Hunter builds",
+   "u": "https://mobalytics.gg/wow-forever/beast-mastery-hunter-build-guides",
+   "d": "You keep every point you have; the next 15 go into Marksmanship"
+  },
+  "why": [
+   "Your Beast Mastery tree already has Bestial Wrath, the big one.",
+   "The last 15 points go into Marksmanship because it makes your own shots crit more and hit harder.",
+   "No reset needed."
+  ]
+ },
+ "talnote": "<div class=\"callout\"><b>You keep the 36 points you have</b> and the next 15 go into Marksmanship. Your next point is at level 46. <div class=\"note\">Right now: ${esc(ARM.spec)}</div></div>",
+ "howplay": {
+  "note": "Set for you: Beast Mastery, solo with your pet tanking, damage in dungeons.",
+  "lvlDef": [
+   "solo"
+  ],
+  "spec": [
+   [
+    "bm",
+    "Beast Mastery",
+    1
+   ]
+  ],
+  "role": [
+   [
+    "damage",
+    "Damage",
+    1
+   ]
+  ],
+  "lean": [
+   [
+    "damage",
+    "More damage",
+    1
+   ],
+   [
+    "survival",
+    "More survival"
+   ],
+   [
+    "mana",
+    "More mana"
+   ]
+  ]
+ },
+ "prof": {
+  "skin": "You're at 285, so you can skin almost everything. The last 15 points come from beasts around level 48 and up: Un'Goro, Felwood and Winterspring. Devilsaur Leather from Un'Goro is worth a lot, and you want it for your own gloves and legs.",
+  "skin_farm": [
+   [
+    "225-285",
+    "Thick Leather",
+    [
+     [
+      "Feralas / Tanaris / The Hinterlands",
+      "Wolves, bears, cats and hyenas",
+      40,
+      50
+     ]
+    ],
+    "You're past this for skill points, but Thick Leather still sells and fills Merchant's Favor crates."
+   ],
+   [
+    "285-300",
+    "Rugged Leather",
+    [
+     [
+      "Un'Goro Crater",
+      "Raptors, gorillas and diemetradons. Devilsaurs give Devilsaur Leather",
+      48,
+      55
+     ],
+     [
+      "Felwood",
+      "Angerclaw bears and Felpaw wolves",
+      48,
+      55
+     ],
+     [
+      "Winterspring",
+      "Bears, cats and chimaeras",
+      53,
+      60
+     ]
+    ],
+    "This is your range now (285)."
+   ]
+  ],
+  "ench": "You're at 252 and already Artisan (Annora, in Uldaman). You get your own dust by disenchanting green quest rewards, so 300 is close. Route from wow-professions.com's WoW Forever guide.",
+  "ench_gath": [
+   [
+    "200-201",
+    "Runed Truesilver Rod ×1",
+    "A blacksmith makes the rod.",
+    "1 Truesilver Rod, 1 Black Pearl, 1 Greater Mystic Essence, 1 Vision Dust"
+   ],
+   [
+    "201-225",
+    "Lesser Wizard Oil ×25, then Enchant Cloak - Greater Defense ×5",
+    "Artisan is only taught by Annora in Uldaman (level 35).",
+    "Oil: 1 Vision Dust, 2 Stranglethorn Seed, 1 Leaded Vial. Cloak: 1 Vision Dust each"
+   ],
+   [
+    "225-250",
+    "Enchant Gloves - Agility ×37",
+    "",
+    "1 Vision Dust each"
+   ],
+   [
+    "250-270",
+    "Lesser Mana Oil ×26 (or Enchant Bracer - Greater Strength ×23)",
+    "Oil recipe: Kania, upstairs in the inn in Silithus. The bracer enchant needs no trip.",
+    "Oil: 1 Dream Dust, 1 Purple Lotus, 1 Crystal Vial. Bracer: 1 Dream Dust, 2 Lesser Nether Essence"
+   ],
+   [
+    "270-275",
+    "Enchant Shield - Greater Stamina ×5",
+    "Formula: Mythrin'dir, Darnassus.",
+    "6 Dream Dust each"
+   ],
+   [
+    "275-295",
+    "Wizard Oil ×26 (or the shield enchant ×23)",
+    "Recipe: Kania, Silithus.",
+    "3 Illusion Dust, 2 Firebloom, 1 Crystal Vial each"
+   ],
+   [
+    "295-299",
+    "Enchant Shield - Greater Stamina ×8",
+    "",
+    "6 Dream Dust each"
+   ],
+   [
+    "299-300",
+    "Runed Arcanite Rod ×1",
+    "Recipe: Lorelae Wintersong, Moonglade.",
+    "1 Arcanite Rod, 1 Golden Pearl, 10 Illusion Dust, 4 Greater Eternal Essence, 4 Small Brilliant Shard, 2 Large Brilliant Shard"
+   ]
+  ],
+  "ench_how": "Enchanting materials come from breaking items apart with Disenchant: green items give dust and essences, blue items give shards. Keep every green quest reward and drop you don't wear, and disenchant it.",
+  "ench_farm": [
+   "225-300",
+   "Dream Dust, Illusion Dust, Eternal Essences",
+   [
+    [
+     "Green quest rewards",
+     "Every green you don't wear, from level 45 zones and up",
+     45,
+     60,
+     "Dream Dust, Illusion Dust"
+    ],
+    [
+     "Dungeon greens",
+     "Uldaman, Zul'Farrak and Maraudon",
+     45,
+     55,
+     "Dream Dust"
+    ]
+   ],
+   "This is your range now (252)."
+  ],
+  "fish": "You're at 22. Fish in the Stormwind canals or Elwynn until 75, then train Journeyman. Cook what you catch: it levels Cooking at the same time."
+ }
+}
