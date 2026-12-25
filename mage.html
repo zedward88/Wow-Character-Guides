@@ -394,7 +394,7 @@ const farmHTML=n=>{const f=FARM[n];if(!f)return '';const P=PROF.find(p=>p.n===n)
 return `<section class="bracket farm"><div class="bh"><h2>Where to farm for ${esc(n)}</h2><p><b>How:</b> ${esc(f.how)}</p></div><table class="stack"><thead><tr><th>Skill</th><th>What you need</th><th>Best places</th><th>Note</th></tr></thead><tbody>${f.rows.map(r=>{const [a,b]=rng(r[0]);const here=cur>=a&&cur<b,done=cur>=b;return `<tr class="${here?'cur':''}" style="${done?'opacity:.55':''}"><td class="lvl">${r[0]}${done?' <span class="lv">Done</span>':here?' <span class="lv">You</span>':''}</td><td><b>${esc(r[1])}</b></td><td>${(()=>{const spot=s=>{const ok=s[2]==null||lv>=s[2]-3;const tag=s[2]==null?'':`<span class="fl ${ok?'ok':'later'}">${ok?'Level '+s[2]+'–'+s[3]:'Later: level '+s[2]+'+'}</span>`;return `<div class="fs">${f.craft?`<span class="fp">${esc(s[0])}</span>`:`<b>${esc(s[0])}</b>`} ${tag}<div class="src">${esc(s[1])}</div></div>`};if(!f.craft)return r[2].map(spot).join('');const g={};r[2].forEach(s=>{const k=s[4]||r[1];(g[k]=g[k]||[]).push(s)});return Object.entries(g).map(([k,a])=>`<div class="fm"><b>${esc(k)}</b>${a.filter(x=>x[0]!=='Auction House').map(spot).join('')}<div class="falt">${altSrc(k)}</div></div>`).join('')})()}</td><td class="src">${esc(r[3])}</td></tr>`}).join('')}</tbody></table></section>`};
 const PSN=()=>PROF.map(p=>p.n);
 const mfTab=()=>`<div class="callout"><b>New to this?</b> Merchant's Favor is a WoW Forever currency for buying special recipes. You earn it by filling Waylaid Crates with materials and turning them in.</div>`+crateTable();
-const profTabs=()=>{const names=PSN();let sel='';try{sel=localStorage.getItem('mprof')||''}catch(e){}if(!names.includes(sel))sel=names[0];
+const profTabs=()=>{try{((ARMX.prof&&[...(ARMX.prof.p||[]),...(ARMX.prof.s||[])])||[]).forEach(a=>{const p=PROF.find(x=>x.n===a[0]);if(p&&+a[2]>=+p.cur){p.cur=+a[2];p.cap=+a[3]}})}catch(e){console.warn('profsync',e)}const names=PSN();let sel='';try{sel=localStorage.getItem('mprof')||''}catch(e){}if(!names.includes(sel))sel=names[0];
 const bar=`<nav class="lvtabs" role="tablist" aria-label="Profession">${names.map(n=>{const p=PROF.find(x=>x.n===n);return `<button role="tab" aria-selected="${n===sel}" onclick="psub(this.dataset.n)" data-n="${esc(n)}">${esc(n)}${p?` <span class="n">${p.cur}/${p.cap}</span>`:''}</button>`}).join('')}</nav>`;
 if(sel==="Merchant's Favor")return `<div class="callout"><b>New to this?</b> Merchant's Favor is a WoW Forever currency for buying special recipes. You earn it by filling Waylaid Crates with materials and turning them in.</div>`+bar+crateTable();
 const keep=PROF.slice();PROF.length=0;PROF.push(keep.find(p=>p.n===sel));let body='';try{body=profTable()}finally{PROF.length=0;PROF.push(...keep)}
@@ -453,12 +453,12 @@ window.fbSend=async e=>{e.preventDefault();const t=document.getElementById('fbt'
 </script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/quests.js?v=5"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/profroute.js?v=6"></script>
-<script src="https://zedward88.github.io/Wow-Character-Guides/dungeon-gp.js?v=32"></script>
+<script src="https://zedward88.github.io/Wow-Character-Guides/dungeon-gp.js?v=33"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/reagents-gp.js?v=2"></script>
-<script src="https://zedward88.github.io/Wow-Character-Guides/profmoney.js?v=17"></script>
+<script src="https://zedward88.github.io/Wow-Character-Guides/profmoney.js?v=18"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/zone.js?v=28"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/talents.js?v=2"></script>
-<script src="https://zedward88.github.io/Wow-Character-Guides/trainers.js"></script>
+<script src="https://zedward88.github.io/Wow-Character-Guides/trainers.js?v=2"></script>
 <script src="https://zedward88.github.io/Wow-Character-Guides/skills.js?v=1"></script>
 <script>(()=>{const f=document.getElementById('fbx');if(!f)return;const l=f.querySelector('label');l.addEventListener('click',e=>{if(innerWidth<=700&&!f.classList.contains('open')){e.preventDefault();f.classList.add('open');setTimeout(()=>document.getElementById('fbt').focus(),0)}})})();</script>
 <script>window.HOWPLAY={"note": "Set for you: Frost, AoE in group dungeons.", "lvlDef": ["solo"], "spec": [["frost", "Frost", 1], ["fire", "Fire"], ["arcane", "Arcane"]], "role": [["damage", "Damage (AoE)", 1]], "lean": [["damage", "More damage", 1], ["mana", "More mana"], ["survival", "More survival"]]};window.GROUPCRAFT=[["Leatherworking", "Myfickle Pickle", 131], ["Blacksmithing", "Kylie", 124], ["Engineering", "Tutoo", 95]];window.DGKEY="mage"</script><script src="dmf.js?v=4"></script><script src="howplay.js?v=6"></script></body>

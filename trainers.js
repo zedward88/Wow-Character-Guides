@@ -17,6 +17,7 @@
   const RULE = { 2: 'skill 50 and level 10', 3: 'skill 125 and level 20', 4: 'skill 200 and level 35' };
   const CAPITAL = { 'Ironforge': 0, 'Stormwind': 1, 'Darnassus': 2 };
   const CSS = `
+.trn.trx{padding:8px 12px;margin:8px 0 10px}.trn.trx .nx{margin:0}.trn .trall{margin-left:6px}
 .trn{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line,#ccd);border-radius:12px;background:var(--panel,#fff)}
 .trn h3{margin:0 0 4px;font-size:16px}.trn .nx{margin:0 0 8px}
 
@@ -49,8 +50,23 @@
     'First Aid': { 3: { book: 'Expert First Aid - Under Wraps', item: 16084, who: { n: 'Deneb Walker', sub: 'Sells the Expert First Aid book', z: 45, zn: 'Arathi Highlands (Stromgarde)', x: 26.97, y: 58.83, id: 2805 } }, 4: { quest: 'Triage', qid: 6624, lv: 35, who: { n: 'Doctor Gustaf VanHowzen', sub: 'Gives the Artisan First Aid quest', z: 15, zn: 'Dustwallow Marsh (Theramore)', x: 67.76, y: 48.97, id: 12939 } } },
     'Fishing': { 3: { book: 'Expert Fishing - The Bass and You', item: 16083, lv: 20, who: { n: 'Old Man Heming', sub: 'Sells the Expert Fishing book', z: 33, zn: 'Stranglethorn Vale (Booty Bay)', x: 27.42, y: 77.16, id: 2626 } }, 4: { quest: 'Nat Pagle, Angler Extreme', qid: 6607, lv: 35, who: { n: 'Nat Pagle', sub: 'Gives the Artisan Fishing quest', z: 15, zn: 'Dustwallow Marsh', x: 58.61, y: 60.06, id: 12919 } } } };
   const secHow = (p, r) => { const x = SEC[p] && SEC[p][r]; if (!x) return ''; return x.book ? `${RANKS[r]} ${esc(p)} isn't taught by trainers. At skill ${INFO[r][0]}${x.lv ? ' and level ' + x.lv : ''}, buy the book <a href="https://www.wowhead.com/forever/item=${x.item}" target="_blank" rel="noopener"><b>${esc(x.book)}</b></a> from <b>${esc(x.who.n)}</b> in ${esc(x.who.zn)} and read it.` : `${RANKS[r]} ${esc(p)} isn't taught by trainers. At skill ${INFO[r][0]} and level ${x.lv}, do the quest <a href="https://www.wowhead.com/forever/quest=${x.qid}" target="_blank" rel="noopener"><b>${esc(x.quest)}</b></a> from <b>${esc(x.who.n)}</b> in ${esc(x.who.zn)}.` };
+  // Short "next rank" box shown on every section of a profession (the full list stays on Where to train).
+  function fillMini(el, p, cur, cap, list) {
+    const need = nextRank(cap), craft = CRAFT.includes(p); let lvl = 0; try { lvl = (typeof ARM !== 'undefined' && ARM.level) || 0 } catch (e) { }
+    const all = `<button type="button" class="trall">All ${esc(p)} trainers →</button>`;
+    if (!need) { el.innerHTML = `<p class="nx">📍 <b>You have the top rank of ${esc(p)}</b> (${cur}/${cap}). ${all}</p>`; return }
+    const [sk, lv] = INFO[need]; const ready = cur >= sk && (!lvl || lvl >= lv);
+    const when = ready ? `<b>You can get it now.</b>` : `At skill ${sk}${lv > 1 ? ' and level ' + lv : ''} (you're at ${cur}${lvl ? ', level ' + lvl : ''}).`;
+    const sec = SEC[p] && SEC[p][need];
+    let how, who;
+    if (sec) { how = secHow(p, need); who = sec.who }
+    else { const t = list.find(t => !craft || rankOf(t.sub) >= need) || list[0]; who = t; how = t ? `Train it with <b>${esc(t.n)}</b> (${esc(t.sub)}) in ${esc(t.zn)}${craft ? '' : ', or any city trainer'}.` : 'Ask a city guard for the nearest trainer.' }
+    const pin = who ? ` <button type="button" class="mpb2" data-v='${esc(JSON.stringify(who))}'>📍 Map</button>` : '';
+    el.innerHTML = `<p class="nx">📍 <b>Next: ${RANKS[need]} ${esc(p)}</b>, up to ${INFO[need][2]} skill. ${when} ${how}${pin} ${all}</p>`;
+  }
   function fill(el) {
     const p = el.dataset.p, cur = +el.dataset.cur || 0, cap = +el.dataset.cap || 75;
+    if (el.dataset.mini) { fillMini(el, p, cur, cap, DATA.filter(t => t.p === p).sort((a, b) => ((CAPITAL[a.zn] ?? 9) - (CAPITAL[b.zn] ?? 9)) || a.zn.localeCompare(b.zn))); return }
     const list = DATA.filter(t => t.p === p).sort((a, b) => ((CAPITAL[a.zn] ?? 9) - (CAPITAL[b.zn] ?? 9)) || a.zn.localeCompare(b.zn));
     if (!list.length) { el.innerHTML = `<h3>📍 Where to train ${esc(p)}</h3><p class="note">No Alliance trainer spots in the data yet. Ask a city guard: they can mark trainers on your map.</p>`; return }
     const need = nextRank(cap), craft = CRAFT.includes(p);
@@ -103,6 +119,7 @@ ${pick.length ? `<table class="rtb"><thead><tr><th>Skill</th><th>Recipe</th><th>
     document.body.appendChild(m);
   }
   document.addEventListener('click', e => {
+    const ta = e.target.closest('.trn .trall'); if (ta) { try { localStorage.setItem('gprofsub', 'train') } catch (x) { } if (window.pmRe) window.pmRe(); else { const t = document.getElementById('t-prof'); if (t) t.click() } return }
     const rb = e.target.closest('.rcb'); if (rb) { const el = rb.closest('.trn'); loadRec().then(() => recipes(rb.dataset.p, +el.dataset.cur || 0, +el.dataset.cap || 75, 'now')); return }
     const b2 = e.target.closest('.trn .mpb2'); if (b2) { popup(JSON.parse(b2.dataset.v)); return }
     const b = e.target.closest('.trn [data-tr]'); if (b && DATA) { popup(DATA[+b.dataset.tr]); return }
@@ -112,6 +129,7 @@ ${pick.length ? `<table class="rtb"><thead><tr><th>Skill</th><th>Recipe</th><th>
   const obs = new MutationObserver(() => { const els = document.querySelectorAll('.trn[data-p]:not([data-done])'); if (!els.length) return; Promise.all([load(), loadRec().catch(() => null)]).then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) });
   function start() { if (!document.getElementById('trn-css')) { const s = document.createElement('style'); s.id = 'trn-css'; s.textContent = CSS; document.head.appendChild(s) } obs.observe(document.body, { childList: true, subtree: true }); obs.takeRecords(); const els = document.querySelectorAll('.trn[data-p]:not([data-done])'); if (els.length) Promise.all([load(), loadRec().catch(() => null)]).then(() => els.forEach(el => { el.dataset.done = 1; fill(el) })) }
   window.trainerMap = t => popup(t);
+  window.trainerNext = (p, P) => `<div class="trn trx" data-mini="1" data-p="${esc(p)}" data-cur="${P && P.cur || 0}" data-cap="${P && P.cap || 75}"><p class="note">📍 Loading where to train…</p></div>`;
   window.trainerBox = (p, P) => `<div class="trn" data-p="${esc(p)}" data-cur="${P && P.cur || 0}" data-cap="${P && P.cap || 75}"><h3>📍 Where to train ${esc(p)}</h3><p class="note">Loading trainers…</p></div>`;
   if (document.body) start(); else addEventListener('DOMContentLoaded', start);
 })();
