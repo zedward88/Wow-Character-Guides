@@ -71,9 +71,10 @@
   const KIND = { kill: 'kill', credit: 'kill', use: 'use', collect: 'loot' };
   const KLABEL = { kill: 'Kill', loot: 'Loot', use: 'Click / use' };
 
+  let HOW = null;   // item id: one line on where a quest item comes from when no enemy or object is listed (levels 1-60 data)
   function load() {
     if (DATA) return Promise.resolve(DATA);
-    if (!loading) loading = Promise.all([fetch(BASE + (window.QUESTS_JSON || 'quests.json')).then(r => r.json()), fetch(BASE + 'data/quest_rewards.json').then(r => r.ok ? r.json() : null).catch(() => null), fetch(BASE + 'data/dungeons.json').then(r => r.ok ? r.json() : []).catch(() => []), fetch(BASE + 'data/routes.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([d, rw, dg, rt]) => { d.rw = rw || { q: {}, items: {} }; d.dg = dg || []; d.routes = rt || {}; DATA = d; return d });
+    if (!loading) loading = Promise.all([fetch(BASE + (window.QUESTS_JSON || 'quests.json')).then(r => r.json()), fetch(BASE + 'data/quest_rewards.json').then(r => r.ok ? r.json() : null).catch(() => null), fetch(BASE + 'data/dungeons.json').then(r => r.ok ? r.json() : []).catch(() => []), fetch(BASE + 'data/routes.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([d, rw, dg, rt]) => { d.rw = rw || { q: {}, items: {} }; d.dg = dg || []; d.routes = rt || {}; DATA = d; HOW = d.how || null; return d });
     return loading;
   }
   const QC = { POOR: '#9d9d9d', COMMON: '#e8e8e8', UNCOMMON: '#1eff00', RARE: '#0070dd', EPIC: '#a335ee', LEGENDARY: '#ff8000' };
@@ -94,6 +95,7 @@
     if (o.do === 'use') return (o.txt || 'Use ' + o.n);
     if (o.do === 'collect') {
       const f = (o.from || []).map(x => x.n).filter((v, i, a) => a.indexOf(v) === i);
+      if (!f.length && HOW) return 'Collect ' + o.n + ' (' + (HOW[o.id] || 'no source listed yet') + ')';
       return 'Collect ' + o.n + (f.length ? ' (from ' + f.slice(0, 4).join(', ') + (f.length > 4 ? ', …' : '') + ')' : '');
     }
     return o.n;
@@ -241,7 +243,7 @@
             const dn = [...new Set(srcs.filter(x => x.dun).map(x => x.dun))];
             if (fq.length) steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}. You get it as the reward from another quest: ${fq.map(x => `<b>${esc(x.qn)}</b>, from <b>${esc(x.n)}</b> in ${esc(zn(x.z))}${at(x)}`).join(', or ')}. <b>Pick that quest up first</b>: what you need for it won't drop or can't be looted without it.${where}`);
             else if (fv.length) steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}. Buy it from a vendor: ${fv.slice(0, 3).map(x => `<b>${esc(x.n)}</b> in ${esc(zn(x.z))}${at(x)}`).join(', ')}${fv.length > 3 ? ' and others' : ''}.${where}`);
-            else steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}${f.length ? ', from ' + esc(f.slice(0, 5).join(', ')) + (f.length > 5 ? ' and more' : '') : ''}${dn.length ? ' inside ' + esc(dn.join(' and ')) : ''}.${where}`);
+            else steps.push(`<span class="li">${SVG.loot}</span><b>Collect:</b> ${esc(o.n)}${f.length ? ', from ' + esc(f.slice(0, 5).join(', ')) + (f.length > 5 ? ' and more' : '') : HOW && !dn.length ? '. ' + esc(HOW[o.id] || 'No source listed yet') : ''}${dn.length ? ' inside ' + esc(dn.join(' and ')) : ''}.${where}`);
           } else if (o.do === 'kill' || o.do === 'credit') steps.push(`<span class="li">${SVG.kill}</span><b>Kill:</b> ${esc(o.txt || o.n)}.${where}`);
           else steps.push(`<span class="li">${SVG.use}</span><b>Do:</b> ${esc(o.txt || 'Use ' + o.n)}.${where}`);
         });

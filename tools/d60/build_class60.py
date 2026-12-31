@@ -4,7 +4,7 @@ import json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 sys.path.insert(0, R + 'tools/v2'); sys.path.insert(0, R + 'tools/d60')
 from lit import get, put
-from plan60 import pool, picks, tup, J, score
+from plan60 import pool, picks, tup, J, score, bop, HORDE, SPEC
 from build_items import norm
 from talents60 import extend
 import classes60 as K, rot60
@@ -49,8 +49,35 @@ def build(c):
         if sl in ('Neck', 'Finger', 'Back', 'Trinket'): return True
         return t in K.WEAP[c].get(sl, ())
     I, ENH, A = get(s, 'I'), get(s, 'ENH'), get(s, 'ARM')
-    drop = set(map(int, J('data/l60/gear_alt.json')['drop']))
-    P = pool(CLS, usable, drop | {18282, 18283, 19043, 18951, 13209}, own=K.OWN[c])
+    # Horde-only quest rewards that slipped into the 10-39 plan
+    CR = {**J('data/gear_alt.json')['c'], **J('data/l60-next/gear_alt.json')['c']}
+    # and crafts that bind when picked up, from a profession this character doesn't have: nobody can hand those over
+    nogo = {int(i) for i in I if i.isdigit() and i in CR and CR[i][0] != K.OWN[c] and bop(int(i))}
+    bad = (set(HORDE) | nogo) - {int(g[8]) for g in (A.get('gear') or {}).values() if len(g) > 8 and str(g[8]).isdigit()}
+    gone = [I[str(i)][0] for i in bad if str(i) in I]
+    if nogo: print(c, 'only the crafter can wear:', sorted(gone))
+    SKILL = {x['n']: x['cur'] for x in get(s, 'PROF')}
+    STEPS0 = [dict(x, rows=[r for r in x['rows'] if r[1] not in bad and str(r[1]) not in set(map(str, bad))]) for x in get(s, 'STEPS')]
+    for x in STEPS0:
+        for r in x['rows']:
+            for n_ in gone:
+                if len(r) > 2 and n_ in r[2]:
+                    t_ = re.sub(r"(?:Better than|Skip if you have|Only if you can't get) the %s(?:\. |\.?$)" % re.escape(n_), '', r[2]); t_ = K.RETEXT.get(str(r[1]), t_) if n_ in t_ else t_
+                    r[2] = t_.strip()
+                    if n_ in r[2]: print("LEFT", c, r[1], I[str(r[1])][0], "|", r[2], "||", n_)
+    for i in bad: I.pop(str(i), None)
+    for b in (ENH if ENH and 'rows' in ENH[0] else [{'rows': ENH}]):
+        for r_ in b['rows']:
+            for k in 'dqcw':
+                if r_.get(k): r_[k] = [i for i in r_[k] if i not in bad]
+    DG0 = get(s, 'DG')
+    for d in DG0:
+        for r_ in d['rows']:
+            for k in 'eh':
+                if r_.get(k): r_[k] = [i for i in r_[k] if i not in bad]
+        d['rows'] = [r_ for r_ in d['rows'] if r_.get('e') or r_.get('h')]
+    drop = set(map(int, J('data/l60-next/gear_alt.json')['drop']))
+    P = pool(CLS, usable, drop | {18282, 18283, 19043, 18951, 13209} | K.SKIP.get(c, set()), own=K.OWN[c], role=K.ROLE.get(c))
     flat = not (ENH and 'rows' in ENH[0]); rows0 = ENH if flat else [r for b in ENH for r in b['rows']]
     worn, seen = [], set()
     for r in rows0:
@@ -65,6 +92,7 @@ def build(c):
     order = [x for x in K.SLOTS if x in {e['slot'] for e in P.values()}]
     G = picks(P, None, worn, [(a, a + 1) for a in range(40, 60, 2)], order=order)
     SRC, PL = get(s, 'SRC'), get(s, 'PL'); NEW, E2 = {}, {}
+    for i in bad: SRC.pop(str(i), None); PL.pop(str(i), None)
     def need(i, src, lv):
         x = full(i, P)
         if not x: print(c, 'NO DATA', i, src); return False
@@ -72,16 +100,37 @@ def build(c):
         if lv and lv > (x.get('rl') or 0): PL.setdefault(str(i), lv)
         return True
     def enh(sl, k, i): r = E2.setdefault(sl, {}); i in r.get(k, []) or r.setdefault(k, []).append(i)
-    def craft(e):
-        if e['prof'] == K.OWN[c]: return '%s %d. You can make this yourself' % (e['prof'], e['learn'])
-        return '%s %d. Ask %s, or check the Auction House' % (e['prof'], e['learn'], K.CRAFTER[e['prof']])
+    def craft(e, i):
+        """Craft line: who can make it, from what skill, which specialization, and where the recipe comes from."""
+        own = e['prof'] == K.OWN[c]; sp = SPEC.get(i); t = '%s %d' % (e['prof'], e['learn']); mine = K.SPEC.get(c)
+        if own and not (sp and mine and sp[1] in (1, 3) and mine not in sp[0]):
+            t += '. ' + ('You can make this yourself' if e['learn'] <= SKILL.get(e['prof'], 0) else 'You can make this yourself once you reach %d' % e['learn'])
+            if e.get('pt'): t += ' · recipe: ' + e['pt'][0].lower() + e['pt'][1:]
+            if bop(i): t += ' · only you can wear it'
+        else: t += '. ' + ('Not your specialization, so check the Auction House' if own else 'Ask %s, or check the Auction House' % K.CRAFTER[e['prof']])
+        if sp: t += ' · ' + {1: 'needs %s', 2: 'needed a %s specialization in the original game. Not confirmed for WoW Forever', 3: 'probably needs %s, going by its name'}[sp[1]] % sp[0].replace(' (Blacksmithing)', '')
+        return t
     cat = lambda sl: K.CAT[c].get(sl, 'Gear')
-    STEPS, listed = [], set(); any_ = [x for x in get(s, 'STEPS') if x['lv'] == 'Any']; old = [x for x in get(s, 'STEPS') if x['lv'] != 'Any']
+    STEPS, listed = [], set(); any_ = [x for x in STEPS0 if x['lv'] == 'Any']; old = [x for x in STEPS0 if x['lv'] != 'Any']
     nl, nz, nd = K.NOW[c]; pn = get(s, 'PLAN')
     if not nl <= A['level'] <= nl + 3: print(c, 'UPDATE K.NOW: level is', A['level'])
     pn['zones'], pn['next'] = nz, nd; s = put(s, 'PLAN', pn)
     lvn = A['level']; at = max([int(x['lv']) for x in old if int(x['lv']) <= lvn], default=0)
     old = [x for x in old if int(x['lv']) >= at]   # steps start at the character's level now
+    # an item belongs in the step where you can wear it, not a few levels before
+    LV = [int(x['lv']) for x in old] + [40]
+    for n, x in enumerate(old):
+        top = LV[n + 1] - 1; keep = []
+        for r_ in x['rows']:
+            t_ = I.get(str(r_[1])) or []; rl = t_[7] if len(t_) > 7 and str(r_[1]).isdigit() and isinstance(t_[7], int) else 0
+            if rl > max(top, LV[n] + 1):
+                to = next((y for m, y in enumerate(old) if m > n and LV[m + 1] - 1 >= rl), None)
+                if to: to['rows'].insert(0, r_); print(c, 'moved', t_[0], 'from', x['lv'], 'to', to['lv']); continue
+            if rl > LV[n] + 1 and not re.search(r'wear (it|this) at|\bat %d\b|\(%d\)|level %d' % (rl, rl, rl), r_[2] if len(r_) > 2 else ''): r_ = r_[:2] + [(r_[2] if len(r_) > 2 else '').rstrip('. ') + '. Wear it at %d' % rl]
+            keep.append(r_)
+        x['rows'] = keep
+    old = [x for x in old if x['rows']]
+    for x in old: x['t'] = x['t'].replace('Ice Block, the Sacrificial Sword and', 'Ice Block and').replace('Starfire and new leather', 'Starfire and new gear')
     for x in old: x['t'] = re.sub(r'^Right now: (.)', lambda m: 'Level %s: ' % x['lv'] + m.group(1), x['t'])
     best = {}
     for b in G:
@@ -89,7 +138,7 @@ def build(c):
         for sl, kind, i, lv, txt, v, base in b['rows']:
             if i in listed: continue
             e = next(x for x in P[i]['src'] if x['txt'] == txt)
-            if kind == 'c': txt = craft(e)
+            if kind == 'c': txt = craft(e, i)
             if not need(i, txt, lv): continue
             listed.add(i); enh(sl, kind, i); rep = best.get(sl)
             rows.append([cat(sl), i, txt + ('. Replaces %s' % rep if rep else '')])
@@ -102,9 +151,13 @@ def build(c):
         x = full(i, P)
         if not x: print(c, 'NO DATA', i, t); continue
         sl = sl or ('Shield' if x.get('type') == 'Shield' else BOLT.get(x['slot'], x['slot']))
+        if i in P and not re.search('Reputation|Sold by|Set 2|tickets', t):   # our own source line is newer than the list's
+            d_ = [x_ for x_ in P[i]['src'] if x_['kind'] == 'd'] if 'satyrs' not in t else []; boe = 'Binds when equipped' in t
+            if d_ and t and d_[0]['txt'].split(' (')[0] not in t: print(c, 'PRE text', I.get(str(i), [x['n']])[0], '|', t, '->', d_[0]['txt']); t = d_[0]['txt'] + ('. Binds when equipped, so check the Auction House too' if boe else '')
+        if t and SPEC.get(i) and not re.search('needs|needed|specializ', t): t = t.rstrip('. ') + ' · ' + {1: 'needs ', 2: 'needed in the original game: ', 3: 'probably needs '}[SPEC[i][1]] + SPEC[i][0].replace(' (Blacksmithing)', '')
         if not t:
             if i not in P: print(c, 'NO SOURCE', i, x['n']); continue
-            e = P[i]['src'][0]; k = e['kind']; t = craft(e) if k == 'c' else e['txt']
+            e = P[i]['src'][0]; k = e['kind']; t = craft(e, i) if k == 'c' else e['txt']
         k = k or ('q' if any(w in t for w in ('quest', 'Reputation', 'Sold by', 'tickets')) else 'w' if 'World drop' in t or 'trash' in t else 'c' if t.startswith('Blacksmithing') else 'd')
         if need(i, t, 60 if k == 'q' and i not in P else 0): pr.append((K.SLOTS.index(sl) if sl in K.SLOTS else 99, [cat(sl), i, t])); enh(sl, k, i)
     pr = [r for _, r in sorted(pr, key=lambda r: r[0])]
@@ -118,13 +171,13 @@ def build(c):
                 for k, v in r.items(): q[k] = (q.get(k) or []) + [i for i in v if i not in (q.get(k) or [])]
     else: ENH.append({'t': 'Wear at 40–60', 'd': '', 'rows': [{'s': sl, **E2[sl]} for sl in K.SLOTS if sl in E2]})
     # by dungeon
-    DG = get(s, 'DG'); L0, L1 = J('data/dungeon_loot.json')['d'], J('data/l60/dungeon_loot.json')['d']; LL = {**L0, **L1}; used = {int(i) for i in NEW}
+    DG = DG0; L0, L1 = J('data/dungeon_loot.json')['d'], J('data/l60-next/dungeon_loot.json')['d']; LL = {**L0, **L1}; used = {int(i) for i in NEW}
     two = c not in ('shaman', 'paladin'); wp = lambda i: two and cat(('Shield' if I[str(i)][3] == 'Shield' else BOLT.get(I[str(i)][2], I[str(i)][2]))) != 'Gear' and (c != 'hunter' or I[str(i)][2].startswith('Ranged'))
-    for d in [x for x in J('data/dungeon_guides.json')['d'] if x['k'] == 'ulda'] + J('data/l60/dungeon_guides.json')['d']:
+    for d in [x for x in J('data/dungeon_guides.json')['d'] if x['k'] == 'ulda'] + J('data/l60-next/dungeon_guides.json')['d']:
         rows = []
         def row(b, ids):
             if ids: rows.append({'b': b, 'e': [i for i in ids if not wp(i)], **({'h': [i for i in ids if wp(i)]} if two or any(wp(i) for i in ids) else {})})
-        for b in LL[d['k']]: row(b['n'] + (' (rare)' if b['rare'] else ''), [i for i in b['loot'] if i in used])
+        for b in LL[d['k']]: row(b['n'] + (' (rare)' if b['rare'] else ''), [i for i in b['loot'] + [x_ for x_ in b.get('shared') or [] if d['k'] == 'scholo'] if i in used])
         for q in d['quests']: row('Quest: ' + q['n'], [i for i in used if i in P and any(x.get('qid') == q['id'] for x in P[i]['src'])])
         if rows: DG.append({'t': d['n'], 'lv': '%d–%d%s · %s' % (*d['lv'], ' · new in WoW Forever' if d['forever'] else '', d['entrance'][0]['zn']), 'rows': rows})
     s = put(s, 'I', I); s = put(s, 'SRC', SRC); s = put(s, 'PL', PL); s = put(s, 'ENH', ENH); s = put(s, 'DG', DG); s = put(s, 'STEPS', old + STEPS + any_)
@@ -146,11 +199,12 @@ def build(c):
     if 'Levels ${b*10}–${b*10+9} <span' in s: sub('Levels ${b*10}–${b*10+9} <span', '${b===6?"Level 60":`Levels ${b*10}–${b*10+9}`} <span')
     s = s.replace('checked Dec', 'checked Dec', 1)
     i = s.rindex('<footer'); s = s[:i] + re.sub(r'\n?</footer>', " Levels 40–60: dungeon drops, quests and crafts from Blizzard's and Wowhead's WoW Forever item data and Questie; pre-raid gear from %s gear lists (Dec 24, 2026).\n</footer>" % K.PRE_SRC[c], s[i:], count=1)
-    for old_, new in (('quests-next', '<script src="lvl60.js?v=2"></script>\n<script src="quests-next.js?v=11"></script>'), ('skills', '<script src="skills-next.js?v=2"></script>'), ('dungeon-gp-next', '<script src="dungeon-gp-next.js?v=44"></script>')):
+    for old_, new in (('quests-next', '<script src="lvl60-next.js?v=4"></script>\n<script src="quests-next.js?v=12"></script>'), ('skills', '<script src="skills-next.js?v=2"></script>'), ('dungeon-gp-next', '<script src="dungeon-gp-next.js?v=45"></script>')):
         s, n = re.subn(r'<script src="(?:https://zedward88\.github\.io/Wow-Character-Guides/)?%s\.js\?v=\w+"></script>' % old_, new, s, count=1); assert n == 1, (c, old_)
     s = re.sub(r'(?:https://zedward88\.github\.io/Wow-Character-Guides/)?talents(?:-next)?\.js(?:\?v=\w+)?"', 'talents-next.js?v=3"', s, count=1)
+    s = s.replace('trainers-next.js?v=1', 'trainers-next.js?v=2')
     sub("DG.map(dtable).join('')", "DG.map(dtable).join('')+`<div id=\"dgrest\" data-key=\"%s\" data-have=\"${DG.map(d=>d.t).join('|').replace(/\"/g,'&quot;')}\"></div>`" % c)
-    assert s.index('lvl60.js') < min(s.index(x) for x in ('quests-next.js', 'dungeon-gp-next.js', 'zone-next.js', 'skills-next.js'))
+    assert s.index('lvl60-next.js') < min(s.index(x) for x in ('quests-next.js', 'dungeon-gp-next.js', 'zone-next.js', 'skills-next.js'))
     open(out, 'w').write(s); print(c, {x['lv']: len(x['rows']) for x in STEPS}, 'dungeons', len(DG), 'items', len(I))
 if __name__ == '__main__':
     for c in sys.argv[1:] or ['shaman', 'paladin', 'hunter', 'mage', 'warrior', 'druid']: build(c)

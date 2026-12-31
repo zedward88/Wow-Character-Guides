@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 sys.path.insert(0, R + 'tools/v2'); sys.path.insert(0, R + 'tools/d60')
 from lit import get, put, span
-from plan60 import pool, picks, tup, J, QN, SLOT
+from plan60 import pool, picks, tup, J, QN, SLOT, SPEC, bop
 AJ, JS = sys.argv[1], sys.argv[2]
 A = json.load(open(AJ)); s = open(R + 'preview-hunter.html').read(); mage = open(R + 'preview-mage.html').read(); sham = open(R + 'preview-shaman.html').read()
 WHU = 'https://www.wowhead.com/forever/item=%s'
@@ -21,9 +21,9 @@ def usable(x):
 GS = {'head': 'Head', 'neck': 'Neck', 'shoulder': 'Shoulder', 'back': 'Back', 'chest': 'Chest', 'wrist': 'Wrist', 'hand': 'Hands', 'waist': 'Waist', 'leg': 'Legs', 'foot': 'Feet', 'leftFinger': 'Rings', 'rightFinger': 'Rings', 'weapon': 'Weapon', 'ranged': 'Ranged'}
 worn = [(GS[k], g[:8]) for k, g in A['gear'].items() if k in GS]
 own = {int(g[8]) for g in A['gear'].values()}
-drop = set(map(int, J('data/l60/gear_alt.json')['drop'])); RAIDMAT = {18282, 18283, 19043}
+drop = set(map(int, J('data/l60-next/gear_alt.json')['drop'])); RAIDMAT = {18282, 18283, 19043}
 SKIP = own | drop | RAIDMAT | {18951, 276337, 11815, 13209}
-P = pool('Hunter', usable, SKIP)
+P = pool('Hunter', usable, SKIP, own='Enchanting', role='melee')
 LV = A['level']  # gear and level advice runs from this level to 60; everything else covers every level
 BR = [(LV, LV | 1)] + [(b, b + 1) for b in range((LV | 1) + 1, 60, 2)]
 worn = [w for w in worn if w[1][0] != 'Carrot on a Stick']  # riding only
@@ -59,8 +59,11 @@ for b in G:
     for sl, kind, i, lv, txt, v, base in b['rows']:
         e = next(x for x in P[i]['src'] if x['txt'] == txt)
         if kind == 'c': txt = '%s %d. Ask %s or check the Auction House' % (e['prof'], e['learn'], {'Leatherworking': 'a leatherworker', 'Blacksmithing': 'a blacksmith', 'Engineering': 'an engineer', 'Tailoring': 'a tailor'}[e['prof']])
+        if kind == 'c' and i in SPEC: txt += ' · ' + {1: 'needs %s', 2: 'needed a %s specialization in the original game. Not confirmed for WoW Forever', 3: 'probably needs %s, going by its name'}[SPEC[i][1]] % SPEC[i][0].replace(' (Blacksmithing)', '')
         if i in listed: continue
         if not need(i, txt, lv): continue
+        w_ = max(ITEMS[str(i)][7] or 0, PLV.get(str(i), 0))
+        if w_ > b['lv'][0]: txt += '. Wear it at %d' % w_
         listed.add(i); enh(sl, kind, i); rep = cur.get(sl) or []
         if sl == 'Trinket' and len(rep) < 2: note = 'Fills an empty trinket slot'
         elif rep: note = 'Replaces %s' % rep[-1 if sl in ('Rings', 'Trinket') else 0]
@@ -71,6 +74,13 @@ for b in G:
     STEPS.append({'lv': str(b['lv'][0]), 't': TITLE[b['lv'][0]], 'rows': rows})
 pr = []
 for i, (sl, kind, txt) in PRE.items():
+    n_ = int(i)
+    if n_ in P and not re.search('Reputation|Sold by|Set 2|satyrs|World drop', txt):   # our own source line is newer than the list's
+        k_ = next((x for x in P[n_]['src'] if x['kind'] == kind), None)
+        if k_ is None: print('PRE kind', i, kind, txt, '->', [x['txt'] for x in P[n_]['src']])
+        elif kind in 'dq' and k_['txt'].split(' (')[0] not in txt: print('PRE text', txt, '->', k_['txt']); txt = k_['txt'] + ('. ' + txt.split('. ', 1)[1] if '. ' in txt else '')
+    elif n_ not in P and kind != 'w' and not re.search('Reputation|Sold by|Set 2', txt): print('PRE not in our data', i, txt)
+    if kind == 'c' and n_ in SPEC: txt = txt.rstrip('. ') + ' · ' + ('needs ' if SPEC[n_][1] == 1 else 'probably needs ') + SPEC[n_][0]
     if need(int(i), txt.split('. ')[0], 60 if kind in 'qc' or 'Exalted' in txt else 0): pr.append([{'Ranged': 'Ranged', 'Weapon': 'Melee'}.get(sl, 'Gear'), int(i), txt]); enh(sl, kind, int(i))
 STEPS.append({'lv': '60', 't': TITLE[60], 'rows': pr})
 # ---------- extra steps and the little cards they use
@@ -84,14 +94,14 @@ for st in STEPS:
 SO = ['Ranged', 'Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Rings', 'Trinket', 'Weapon']
 ENHL = [{'t': '', 'd': '', 'rows': [{'s': sl, **ENH[sl]} for sl in SO if sl in ENH]}]
 # ---------- by dungeon
-DG = []; L0, L1 = J('data/dungeon_loot.json')['d'], J('data/l60/dungeon_loot.json')['d']
-GD = [x for x in J('data/dungeon_guides.json')['d'] + J('data/l60/dungeon_guides.json')['d'] if x['lv'][1] >= LV]
+DG = []; L0, L1 = J('data/dungeon_loot.json')['d'], J('data/l60-next/dungeon_loot.json')['d']
+GD = [x for x in J('data/dungeon_guides.json')['d'] + J('data/l60-next/dungeon_guides.json')['d'] if x['lv'][1] >= LV]
 used = set(map(int, ITEMS.keys() & {str(i) for i in P} | {i for i in PRE}))
 lr = lambda i: ITEMS[str(i)][2].startswith('Ranged')
 for d in GD:
     rows = []
     for b in {**L0, **L1}[d['k']]:
-        ids = [i for i in b['loot'] if i in used]
+        ids = [i for i in b['loot'] + (b.get('shared') or [] if d['k'] == 'scholo' else []) if i in used]
         if ids: rows.append({'b': b['n'] + (' (rare)' if b['rare'] else ''), 'e': [i for i in ids if not lr(i)], 'h': [i for i in ids if lr(i)]})
     for q in d['quests']:
         ids = [i for i in used if i in P and any(x.get('qid') == q['id'] for x in P[i]['src'])]
@@ -138,12 +148,13 @@ sub('Levels ${b*10}–${b*10+9} <span', '${b===6?"Level 60":`Levels ${b*10}–${
 i = s.index('const fix39=root=>{'); j = s.index('\nconst pick=', i); s = s[:i] + 'const fix39=()=>{};' + s[j:]
 for a, b in (("'htab'", "'cw_tab'"), ("'hlvr'", "'cw_lvr'"), ("'hprof'", "'cw_prof'"), ("key:'h'}", "key:'cw'}"), ('key:"h"}', 'key:"cw"}'), ("key:'zhunter'", "key:'zcw'"), ("key:'hunter',gear", "key:'chadwick',gear")): sub(a, b, 0)
 i = s.index('<script>window.HOWPLAY='); j = s.index('</script>', i); s = s[:i] + '<script>window.HOWPLAY=' + json.dumps(X['howplay'], ensure_ascii=False) + ';window.GROUPCRAFT=[];window.DGKEY="chadwick"' + s[j:]
-s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/quests-next\.js\?v=\w+"></script>', '<script src="lvl60.js?v=2"></script>\n<script src="quests-next.js?v=11"></script>', s, count=1)
+s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/quests-next\.js\?v=\w+"></script>', '<script src="lvl60-next.js?v=4"></script>\n<script src="quests-next.js?v=12"></script>', s, count=1)
 s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/skills\.js\?v=\d+"></script>', '<script src="skills-next.js?v=2"></script>', s, count=1)
-s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/dungeon-gp-next\.js\?v=\w+"></script>', '<script src="dungeon-gp-next.js?v=44"></script>', s, count=1)
+s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/dungeon-gp-next\.js\?v=\w+"></script>', '<script src="dungeon-gp-next.js?v=45"></script>', s, count=1)
+s = s.replace('trainers-next.js?v=1', 'trainers-next.js?v=2')
 sub('https://zedward88.github.io/Wow-Character-Guides/talents.js', 'talents-next.js?v=3')
 sub("DG.map(dtable).join('')", "DG.map(dtable).join('')+`<div id=\"dgrest\" data-key=\"chadwick\" data-have=\"${DG.map(d=>d.t).join('|').replace(/\"/g,'&quot;')}\"></div>`")
-assert s.index('lvl60.js') < s.index('quests-next.js') and 'skills-next.js' in s
+assert s.index('lvl60-next.js') < s.index('quests-next.js') and 'skills-next.js' in s
 open(R + 'preview-farmer-chadwick.html', 'w').write(s)
 subprocess.run([sys.executable, R + 'tools/refresh_armory.py', R + 'preview-farmer-chadwick.html', AJ, X['plan']['checked']], check=True)
 print({x['lv']: len(x['rows']) for x in STEPS}, 'dungeons', len(DG), 'items', len(I))

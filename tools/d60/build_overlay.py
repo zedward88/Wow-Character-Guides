@@ -1,4 +1,4 @@
-"""Build data/l60/*.json: the level 40-60 additions to the shared guide data. lvl60.js merges them into the live files
+"""Build data/l60-next/*.json: the level 40-60 additions to the shared guide data. lvl60.js merges them into the live files
 in the browser, so guides that don't load lvl60.js are not affected.
 Usage: python3 tools/d60/build_overlay.py <questiedb pickle from qdb.py> <questiedb dir>
 Reads tools/d60/out.json (Blizzard quest rewards + items) and tools/d60/wh.json (Wowhead Forever tooltips), wt.json (Forever dungeon drops)."""
@@ -6,6 +6,10 @@ import json, pickle, re, sys, os
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 sys.path.insert(0, R + 'tools/d60')
 from dungeons60 import D60
+import fixes60 as F, sources60 as SO
+for x in D60:   # bosses the review found missing
+    for after, row in F.BOSSES.get(x['k'], []): x['b'].insert(next(j for j, b in enumerate(x['b']) if b[0] == after) + 1, row)
+    for b in x['b']: b[1] = F.TIPS.get((x['k'], b[0]), b[1])
 d = pickle.load(open(sys.argv[1], 'rb')); I, N, Q, O = d['item'], d['npc'], d['quest'], d['object']
 J = lambda f: json.load(open(R + f))
 ZE = {}
@@ -95,18 +99,27 @@ def repeat(q):
     f = q.get('specialFlags') or 0
     return 'REPEATABLE' in f if isinstance(f, str) else bool(f & 1)
 Q[95250].update(startedBy=[[265701]], finishedBy=[[265701]])  # Captain Truman, inside the Ruins of Lordaeron: missing in QuestieDB
+for k, (st, en) in F.QUESTS.items(): Q[k]['_s'], Q[k]['_e'] = st, en
+NOTSOD = {79945, 81766, 81944, 84377}   # Season of Discovery quests on the wiki
+WK = {}
+try: WK = {int(k): v for k, v in J('tools/d60/wiki_starts.json').items()}   # quest givers read from warcraft.wiki.gg
+except FileNotFoundError: pass
+for k, v in WK.items():
+    if k in Q and '_s' not in Q[k] and k not in NOTSOD and not Q[k].get('startedBy'):
+        mk = lambda L: [ref(t, i) if i else {'t': t, 'id': 0, 'n': n} for t, i, n in L]
+        Q[k]['_s'], Q[k]['_e'], Q[k]['_w'] = mk(v['s']), mk(v.get('e') or []), 1
 QOUT = {}
 for k, q in Q.items():
-    if str(k) in HAVE or not q.get('name') or not q.get('startedBy') or not ally(q): continue
+    if str(k) in HAVE or not q.get('name') or not (q.get('startedBy') or q.get('_s')) or not ally(q): continue
     lv = q.get('questLevel') or 0
-    if not 1 <= lv <= 60 or (q.get('requiredLevel') or 0) > 60 or repeat(q): continue
-    if (lv < 40 or 76000 <= k < 90000) and str(k) not in SEEN: continue
+    if not 1 <= lv <= 60 or (q.get('requiredLevel') or 0) > 60 or (repeat(q) and k not in F.RINGREP): continue
+    if (lv < 40 or 76000 <= k < 90000) and str(k) not in SEEN and not q.get('_w'): continue
     z = zid(q.get('zoneOrSort'))
     if z in ('sortKeys.INVASION', 'zoneIDs.CRAFTING'): continue
     if isinstance(z, str) or z is None: z = 0
     if z in SKIPZ or (z < 0 and z not in OKNEG): continue
     if re.search(r'<|UNUSED|DEPRECATED|\bTEST\b|\[PH\]|^REUSE', q['name'], re.I): continue
-    s = refs(q['startedBy']); e = refs(q.get('finishedBy'))
+    s = refs(q.get('startedBy')) or q.get('_s') or []; e = refs(q.get('finishedBy')) or q.get('_e') or []
     if not s: continue
     zone = z if z > 0 else (s[0].get('z') or next((y['z'] for y in e if y.get('z')), 0))
     if zone in (1637, 1638, 1497, 14, 215): continue  # Horde places
@@ -121,7 +134,7 @@ for k, q in Q.items():
             r = ref('item', x[0]); src = I.get(x[0]) or {}; fr = []
             for t, kk in (('npc', 'npcDrops'), ('obj', 'objectDrops'), ('npc', 'vendors')):
                 L = src.get(kk) or []
-                if isinstance(L, list): fr += [ref(t, y, zone) for y in L[:6] if isinstance(y, int)]
+                if isinstance(L, list): fr += [ref(t, y, zone) | ({'t': 'vendor'} if kk == 'vendors' else {}) for y in L[:6] if isinstance(y, int) and not (kk == 'vendors' and (N.get(y) or {}).get('friendlyToFaction') == 'H')]
             r.update(do='collect'); r['from'] = [f for f in fr if f['n']]; o.append(r)
     o = [x for x in o if x['n']]
     pre = [x for x in (q.get('preQuestSingle') or []) + (q.get('preQuestGroup') or []) if isinstance(x, int)]
@@ -142,22 +155,48 @@ print('quests dropped for unknown zone:', [(k, QOUT[k]['n'], QOUT[k]['z']) for k
 for k in drop: del QOUT[k]
 ALLQ = {**HAVE, **QOUT}
 zones = {str(k): v for k, v in ZN.items() if str(k) not in OQ['zones']}
-json.dump({'q': QOUT, 'zones': zones}, open(R + 'data/l60/quests.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+PMON = {}   # item id -> (profession, skill): what players can make
+for p, L in J('data/prof_money.json')['p'].items():
+    for r in L: PMON.setdefault(r['i'], (p, r['l']))
+for p, L in J('data/prof_db.json')['p'].items():
+    for r in L:
+        if r.get('i') and r.get('l'): PMON.setdefault(r['i'], (p, r['l']))
+try: WHOW = {int(k): v for k, v in J('tools/d60/wiki_items.json').items()}   # quest item sources read from warcraft.wiki.gg
+except FileNotFoundError: WHOW = {}
+HOW, GAP = {}, []
+DROPS = {}
+for dk, B in {**L0['d'], **{k: [{'n': b, 'loot': L} for b, L in B.items()] for k, B in J('tools/d60/need60.json').items()}}.items():
+    for b in B:
+        for i in b['loot']: DROPS.setdefault(i, 'Drops from %s in %s' % (b['n'], next((x['n'] for x in D60 if x['k'] == dk), 'a dungeon')))
+for k, q in ALLQ.items():
+    for o in q.get('o') or []:
+        if o.get('do') != 'collect' or o.get('from') or str(o['id']) in HOW: continue
+        t = SO.how(q, o, I, PMON, WHOW.get(o['id']) or DROPS.get(o['id']), Q)
+        if t: HOW[str(o['id'])] = t
+        else: GAP.append((int(k), q['n'], q['l'], o['id'], o['n'], (q.get('txt') or '')[:150]))
+print('quest items with a source line', len(HOW), 'still without', len({g[3] for g in GAP}), 'of them at 40+', len({g[3] for g in GAP if g[2] >= 40}))
+json.dump(GAP, open('/tmp/gap.json', 'w'))
+json.dump({'q': QOUT, 'zones': zones, 'how': HOW}, open(R + 'data/l60-next/quests.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 # ---------- quest rewards
-rq = {}; ri = {}
+rq = {}; ri = {}; fix = {k: v for k, v in J('tools/d60/rewards60.json').items() if k in ALLQ}   # gear rewards the review found missing
+for k, v in J('tools/d60/wiki_rewards.json').items():
+    if k in ALLQ and k not in fix and not (76000 <= int(k) < 84000) and k not in RW['q'] and not ((out['q'].get(k) or {}).get('items') or (out['q'].get(k) or {}).get('choice')): fix[k] = v
+for v in fix.values():
+    for w in ('items', 'choice'):
+        for i in [i for i in v[w] if i not in IT]: print('reward without item details', i); v[w].remove(i)
 for k in ALLQ:
-    r = out['q'].get(k)
-    if not r or k in RW['q']: continue
+    r = fix.get(k) or out['q'].get(k)
+    if not r or (k in RW['q'] and k not in fix): continue
     rq[k] = r
     for i in r['items'] + r['choice']:
         if i in IT and str(i) not in RW['items']: ri[str(i)] = {kk: IT[i].get(kk) for kk in ('n', 'q', 'slot', 'type', 'bind', 'armor', 'dmg', 'spd', 'dps', 'stats', 'spells', 'req', 'desc', 'icon')}
-json.dump({'q': rq, 'items': ri}, open(R + 'data/l60/quest_rewards.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'q': rq, 'items': ri, 'fix': fix}, open(R + 'data/l60-next/quest_rewards.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 # ---------- quest givers
 Zn = {**OQ['zones'], **{str(k): v for k, v in ZN.items()}}; qg = {}
 for k, q in QOUT.items():
     s = q['s'][0]; p = (s.get('p') or [[0, 0]])[0]
     if s.get('z'): qg[k] = [q['n'], q['l'], q['r'], s['n'], Zn.get(str(s['z']), ''), s['z'], p[0], p[1], s['id'], (q['txt'] or '')[:140]]
-json.dump(qg, open(R + 'data/l60/quest_givers.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(qg, open(R + 'data/l60-next/quest_givers.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 # ---------- dungeon guides + loot
 byname = {}
 for i, n in N.items(): byname.setdefault((n.get('name') or '').lower(), []).append(i)
@@ -169,6 +208,11 @@ MULTI = {'The six troll mini-bosses': ["Gasher", "Mijan", "Zolo", "Zul'Lor", "Lo
          'Warder Stilgiss': ['Warder Stilgiss', 'Verek'], 'Warchief Rend Blackhand': ['Warchief Rend Blackhand']}
 WTB = {'Zarla Ober': 'Zarla Ober and Blazeroar'}
 DG, LD, LI, miss = [], {}, {}, {}
+try: FL60 = J('tools/d60/floors60.json')   # floor maps with boss spots (floors60.py)
+except FileNotFoundError: FL60 = {}
+FLSRC = "Maps: Wowhead (Cataclysm Classic dungeon maps). Boss spots: worked out from the original game's spawn points, so in WoW Forever a boss can stand somewhere else. Bosses we weren't sure about say 'Not on map'"
+NEED = {}   # drops the review found missing: dungeon -> boss -> ids (tools/d60/need60.json)
+for k, B in J('tools/d60/need60.json').items(): NEED[k] = {b: L for b, L in B.items()}
 def lit(i):
     x = IT[i]; return {k: x.get(k) for k in ('n', 'q', 'slot', 'type', 'bind', 'armor', 'dmg', 'spd', 'dps', 'stats', 'spells', 'req', 'ilvl', 'sell', 'unique', 'cls', 'icon', 'rl') if x.get(k) not in (None, '')} | {'stats': x['stats'], 'spells': x['spells']}
 for x in D60:
@@ -185,11 +229,23 @@ for x in D60:
             for i in drops.get(n, []):
                 dd = I[i].get('npcDrops'); same = [y for y in dd if y in nids]
                 if i not in L and i in IT and IT[i].get('slot') in EQ and len(dd) - len(same) <= 3 and QN.get(IT[i].get('q'), 0) >= 2 and (not hard or 'pick' in str(IT[i].get('bind'))): L.append(i)
+        for n in F.NPCS.get(nm, []) if not nids else []:
+            for i in drops.get(n, []):
+                if i in IT and len(I[i].get('npcDrops') or []) <= 4 and i not in L: L.append(i)
+        L += [i for i in F.ADD.get(x['k'], {}).get(nm, []) + NEED.get(x['k'], {}).get(nm, []) if i not in L]
+        L = [i for i in L if i not in F.DROP.get(x['k'], {}).get(nm, [])]
+        nf = [i for i in L if i not in IT]   # we know it drops, but have no item details yet
         L = [i for i in L if i in IT and IT[i].get('slot') in EQ and IT[i]['rl'] <= 60 and IT[i]['n']]
+        SH = [i for i in F.SHARED.get(x['k'], {}).get(nm, []) if i in IT and i not in L]
+        for i in SH: LI[str(i)] = lit(i)
         for i in L: LI[str(i)] = lit(i)
         miss[x['k']] = miss.get(x['k'], 0) + (not L)
-        loot.append({'i': j + 1, 'n': nm, 'opt': opt, 'rare': rare, 'loot': L, 'shared': [], 'nf': []})
-    T = [i for i in hard.get('Trash', []) if i in IT and IT[i].get('slot') in EQ]
+        loot.append({'i': j + 1, 'n': nm, 'opt': opt, 'rare': rare, 'loot': L, 'shared': SH, 'nf': nf})
+    for key, label in F.CHESTS.get(x['k'], []):
+        L = NEED[x['k']][key]; loot.append({'i': len(loot) + 1, 'n': label, 'opt': False, 'rare': False, 'loot': [i for i in L if i in IT], 'shared': [], 'nf': [i for i in L if i not in IT]})
+        for i in loot[-1]['loot']: LI[str(i)] = lit(i)
+    got = {i for b in loot for i in b['loot'] + b['shared'] + b['nf']}
+    T = [i for i in dict.fromkeys(hard.get('Trash', []) + NEED.get(x['k'], {}).get('Trash', [])) if i in IT and IT[i].get('slot') in EQ and i not in got]
     if T:
         loot.append({'i': len(loot) + 1, 'n': 'Trash mobs', 'opt': True, 'rare': False, 'loot': T, 'shared': [], 'nf': []})
         for i in T: LI[str(i)] = lit(i)
@@ -199,15 +255,16 @@ for x in D60:
     for k, q in ALLQ.items():
         inz = q['z'] in ids or any(y.get('z') in ids for y in q['o']) or any(f.get('z') in ids for y in q['o'] for f in y.get('from') or [])
         hits = any(y['id'] in bn for y in q['o'] if y['t'] == 'npc') or any(f['id'] in bn for y in q['o'] for f in y.get('from') or [] if len(y.get('from') or []) <= 3)
-        if x.get('wing') and not hits: continue
-        if not (inz or hits): continue
+        if int(k) not in F.WINGQ.get(x['k'], ()):
+            if x.get('wing') and not hits: continue
+            if not (inz or hits): continue
         s = q['s'][0]; g = {'n': s['n'], 't': s['t'], 'z': s.get('z'), 'zn': Zn.get(str(s.get('z'))), 'p': (s.get('p') or [None])[0]}
         qs.append({'id': int(k), 'n': q['n'], 'l': q['l'], 'r': q['r'], 'side': 'both' if Q.get(int(k), {}).get('requiredRaces') in (None, 0) else 'A', 'cls': q['cat'] if q['cat'] in CLS.values() else None, 'json': True, 'giver': g, 'before': g['z'] not in ids, 'pre': [{'id': p, 'n': ALLQ[str(p)]['n']} for p in q['pre'] if str(p) in ALLQ]})
     if x['k'] == 'rol':  # all four start inside: an item you find there, or Captain Truman
         for y in qs: y['before'] = False
     qs.sort(key=lambda y: (y['cls'] is not None, y['l'], y['id']))
     ent = [{'z': e[0], 'zn': Zn[str(e[0])], 'x': e[1], 'y': e[2]} for e in x.get('ent') or [[440, 38.7, 20.1]]]
-    DG.append({'k': x['k'], 'n': x['n'], 'z': x['z'], 'ids': x['ids'], 'lv': x['lv'], 'lvsrc': 'warcrafttavern WoW Forever list', 'forever': bool(x.get('fw')), 'wing': False, 'entrance': ent, 'entsrc': 'QuestieDB' if not x.get('fw') else 'warcrafttavern', 'how': x['how'], 'route': None if x['k'] in ('rfc', 'rol') else ROUTES.get(str(ent[0]['z'])), 'map': None if x.get('fw') else x['z'], 'bosses': bosses, 'quests': qs})
+    DG.append({'k': x['k'], 'n': x['n'], 'z': x['z'], 'ids': x['ids'], 'lv': x['lv'], 'lvsrc': 'warcrafttavern WoW Forever list', 'forever': bool(x.get('fw')), 'wing': False, 'entrance': ent, 'entsrc': 'QuestieDB' if not x.get('fw') else 'warcrafttavern', 'how': x['how'], 'route': None if x['k'] in ('rfc', 'rol') else ROUTES.get(str(ent[0]['z'])), 'map': None if x.get('fw') else x['z'], 'bosses': bosses, 'quests': qs, **({'walk': F.ROUTE[x['k']][1], 'imap': [F.MAPURL % m for m in F.ROUTE[x['k']][0]]} if x['k'] in F.ROUTE else {}), **({'fl': FL60[x['k']], 'pinsrc': FLSRC} if x['k'] in FL60 else {})})
     print(x['k'], 'bosses', len(bosses), 'no loot', [b['n'] for b in loot if not b['loot']], 'items', sum(len(b['loot']) for b in loot), 'quests', len(qs))
 # Dungeons already in the live data: add the quests it lacks
 OD = {x['k']: x for x in J('data/dungeon_guides.json')['d']}; ADD = {}
@@ -218,8 +275,34 @@ for k0 in [k for k, x in OD.items() if not k.startswith('sm')]:
         s = q['s'][0]; g = {'n': s['n'], 't': s['t'], 'z': s.get('z'), 'zn': Zn.get(str(s.get('z'))), 'p': (s.get('p') or [None])[0]}
         qs.append({'id': int(k), 'n': q['n'], 'l': q['l'], 'r': q['r'], 'side': 'A', 'cls': q['cat'] if q['cat'] in CLS.values() else None, 'json': True, 'giver': g, 'before': g['z'] not in ids, 'pre': [{'id': p, 'n': ALLQ[str(p)]['n']} for p in q['pre'] if str(p) in ALLQ]})
     if qs: ADD[k0] = qs; print('more quests for', k0, [(y['n'], y['l']) for y in qs])
-json.dump({'d': DG, 'add': ADD}, open(R + 'data/l60/dungeon_guides.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-json.dump({'d': LD, 'items': LI}, open(R + 'data/l60/dungeon_loot.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+BO = {}
+EXTRA = {'rfd': ('Glutton', {'n': 'Plaguemaw the Rotting', 'tip': 'A quilboar outside the main path. Clear the ones around him first.', 'opt': True, 'id': 7356, 'lv': [40, 40], 'xy': None}),
+         'drown': ('Umbra', {'n': "Zin'aka", 'tip': 'Rare. The game data has this one, but no guide says yet where it stands or what it drops.', 'opt': True, 'id': 263742, 'lv': None, 'xy': None, 'mv': ['r', 'Rare: not every run.']})}
+for k, (after, row) in EXTRA.items():
+    B = list(OD[k]['bosses'])
+    if any(b['n'] == row['n'] for b in B): continue
+    B.insert(next(j for j, b in enumerate(B) if b['n'] == after) + 1, row); BO[k] = B
+for k in ('ulda', 'rfd', 'drown', 'dm', 'rfk', 'sfk'):
+    B = [dict(b, loot=list(b['loot'])) for b in L0['d'][k]]; new = NEED.get(k, {})
+    if k == 'ulda':   # Baelog, Eric and Olaf are the Lost Dwarves
+        d3 = [b for b in B if b['n'] in ('Baelog', 'Eric "The Swift"', 'Olaf')]; ld = next(b for b in B if b['n'] == 'The Lost Dwarves')
+        for b in d3: ld['loot'] += [i for i in b['loot'] if i not in ld['loot']]; ld['shared'] = list(dict.fromkeys(ld['shared'] + b['shared'])); B.remove(b)
+    for b in B:
+        for i in new.get(b['n'], []):
+            if i in IT and i not in b['loot']: b['loot'].append(i); LI[str(i)] = lit(i)
+            elif i not in IT: b['nf'] = list(dict.fromkeys(b['nf'] + [i]))
+    order = [b['n'] for b in BO.get(k, OD[k]['bosses'])]
+    for b in B:
+        if b['n'] in order: b['i'] = order.index(b['n']) + 1
+    if k == 'drown': B.append({'i': order.index("Zin'aka") + 1, 'n': "Zin'aka", 'opt': True, 'rare': True, 'loot': [], 'shared': [], 'nf': []})
+    B.sort(key=lambda b: (b['i'] is None, b['i'] or 0))
+    got = {i for b in B for i in b['loot']}; T = [i for i in new.get('Trash', []) if i in IT and i not in got]
+    if T:
+        B.append({'i': None, 'n': 'Trash mobs', 'opt': True, 'rare': False, 'loot': T, 'shared': [], 'nf': []})
+        for i in T: LI[str(i)] = lit(i)
+    LD[k] = B
+json.dump({'d': DG, 'add': ADD, 'bosses': BO}, open(R + 'data/l60-next/dungeon_guides.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'d': LD, 'items': LI}, open(R + 'data/l60-next/dungeon_loot.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 # ---------- crafted and quest gear (same shape as data/gear_alt.json)
 def item(x):
     if not x or x.get('slot') not in EQ: return None
@@ -245,14 +328,28 @@ for p in ('Blacksmithing', 'Leatherworking', 'Tailoring', 'Engineering'):
 GQ, GI = {}, {}
 RAIDQ = {7490, 7491, 7495, 7496, 7781, 7782, 7784, 7787, 7202, 7203, 7181, 7182, 7141, 7142, 7162, 7163, 7164, 7165, 7166, 7167, 7168, 7169, 7170, 7171, 7172, 7848, 8183}  # raid heads and Alterac Valley
 for k, q in ALLQ.items():
-    r = out['q'].get(k) or RW['q'].get(k)
+    r = fix.get(k) or out['q'].get(k) or RW['q'].get(k)
     for i in (r['items'] + r['choice']) if r else []:
-        if (str(i) in G0['qi'] and k in HAVE) or int(k) in RAIDQ or 8500 <= int(k) <= 9300: continue  # 8500-9300: Ahn'Qiraj, Naxxramas and old Dungeon Set 2 quests
+        if (str(i) in G0['qi'] and k in HAVE and k not in fix) or int(k) in RAIDQ or 8500 <= int(k) <= 9300: continue  # 8500-9300: Ahn'Qiraj, Naxxramas and old Dungeon Set 2 quests
         it = item(IT.get(i))
         if not it or it['rl'] > 60: continue
         GI[str(i)] = it; GQ.setdefault(str(i), []).append([int(k), q['n'], q['l'], q['r'], q['cls']])
 DROP = [i for i, c in G0['c'].items() if c[3]['rl'] >= 40 and sod(i, c[5])]
-json.dump({'c': C, 'q': GQ, 'qi': GI, 'drop': DROP}, open(R + 'data/l60/gear_alt.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+# recipe sources and trainers for the craft cards
+BN = {}
+for x in DG + list(OD.values()):
+    for b in x['bosses']:
+        nm = re.sub(r':.*| \(.*', '', x['n']) if not x['k'].startswith('sm') else 'Scarlet Monastery'
+        for q in MULTI.get(b['n'], [b['n']]): BN[q] = nm
+for b in ('Baelog', 'Eric "The Swift"', 'Olaf'): BN[b] = 'Uldaman'
+def spot(sp): return spots(sp)
+PS2 = SO.patterns({**{k: v for k, v in G0['c'].items() if k not in DROP}, **C}, PSRC, I, N, Q, zid, Zn, BN, spot)
+json.dump(PS2, open(R + 'data/l60-next/pattern_src.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+from collections import Counter
+print('recipe sources', Counter(v[0] for v in PS2.values()))
+TR = SO.trainer_rows(J('data/l60-next/trainers.json'))
+sys.path.insert(0, R + 'tools/d60'); from plan60 import bop
+json.dump({'c': C, 'q': GQ, 'qi': GI, 'drop': DROP, 'tr': TR, 'spec': J('tools/d60/specs60.json'), 'bop': [int(i) for i in {**G0['c'], **C} if bop(int(i))]}, open(R + 'data/l60-next/gear_alt.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('quests', len(QOUT), 'rewards', len(rq), 'crafts', len(C), 'quest gear', len(GI), 'wowhead items', len(WH))
 
 # ---------- class skills 42-60 (tools/d60/class_skills60.txt, same line format as tools/class_spells_raw.txt)
@@ -269,5 +366,5 @@ for ln in open(R + 'tools/d60/class_skills60.txt'):
         if n in TAL: e['f'] = 'talent'
         sp.append(e)
     cur.append({'l': int(lv), 's': sp, 't': sum(e['c'] for e in sp if 'f' not in e), 'pt': 0})
-json.dump({'c': CS}, open(R + 'data/l60/class_skills.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'c': CS}, open(R + 'data/l60-next/class_skills.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('class skills', {k: len(v) for k, v in CS.items()})
