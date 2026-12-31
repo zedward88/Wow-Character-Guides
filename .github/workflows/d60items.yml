@@ -2,7 +2,7 @@ name: Missing item details (data-items branch only)
 on:
   push:
     branches: [data-items]
-    paths: ['tools/d60/wh60.json']
+    paths: ['tools/d60/wh60.json', 'tools/d60/wiki_q.json']
 permissions:
   contents: write
 jobs:
@@ -12,9 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/d60/wh.py
+      - run: python3 tools/d60/wiki60.py
+      - run: pip install -q pillow && python3 tools/d60/mapshape.py
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add tools/d60/wh.json
+          git add tools/d60/wh.json tools/d60/wiki_quests.json tools/d60/mapshape.json
           git commit -m "Missing item details"
           git push origin HEAD:data-items
