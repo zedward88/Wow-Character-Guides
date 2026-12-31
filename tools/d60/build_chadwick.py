@@ -1,4 +1,4 @@
-"""Build preview-farmer-chadwick.html (level 45-60) from preview-hunter.html.
+"""Build preview-farmer-chadwick.html (gear from the character's level to 60, general info 1-60) from preview-hunter.html.
 Usage: python3 tools/d60/build_chadwick.py <armory json from tools/armory_extract.js> <gear-weights scorer js>"""
 import json, os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
@@ -24,7 +24,9 @@ own = {int(g[8]) for g in A['gear'].values()}
 drop = set(map(int, J('data/l60/gear_alt.json')['drop'])); RAIDMAT = {18282, 18283, 19043}
 SKIP = own | drop | RAIDMAT | {18951, 276337, 11815, 13209}
 P = pool('Hunter', usable, SKIP)
-BR = [(45, 45), (46, 47), (48, 49), (50, 51), (52, 53), (54, 55), (56, 57), (58, 59)]
+LV = A['level']  # gear and level advice runs from this level to 60; everything else covers every level
+BR = [(LV, LV | 1)] + [(b, b + 1) for b in range((LV | 1) + 1, 60, 2)]
+worn = [w for w in worn if w[1][0] != 'Carrot on a Stick']  # riding only
 G = picks(P, JS, worn, BR)
 WH = {int(k): v for k, v in J('tools/d60/wh.json').items()}; OUT = {int(k): v for k, v in J('tools/d60/out.json')['i'].items()}
 # Pre-raid gear at 60: Warcraft Tavern's WoW Forever ranged hunter pre-raid list (Alliance picks), checked against our item data. id: (slot, kind, source)
@@ -44,7 +46,8 @@ def need(i, src, lv):
     ITEMS[str(i)] = tup(x, x.get('rl') or 0) + [WHU % i]; SRCT.setdefault(str(i), src)
     if lv and lv > (x.get('rl') or 0): PLV.setdefault(str(i), lv)
     return True
-TITLE = {45: 'Right now: fill your empty slots', 46: "Levels 46–47: Maraudon and Zul'Farrak", 48: 'Levels 48–49: a better gun', 50: "Levels 50–51: Un'Goro and the Sunken Temple", 52: 'Levels 52–53: Blackrock Depths', 54: 'Levels 54–55: Winterspring and the Plaguelands', 56: 'Levels 56–57: getting ready for 60', 58: 'Levels 58–59: the last dungeons', 60: 'Level 60: gear to start raiding'}
+TITLE = {46: "Levels 46–47: Maraudon and Zul'Farrak", 48: 'Levels 48–49: a better gun', 50: "Levels 50–51: Un'Goro and the Sunken Temple", 52: 'Levels 52–53: Blackrock Depths', 54: 'Levels 54–55: Winterspring and the Plaguelands', 56: 'Levels 56–57: getting ready for 60', 58: 'Levels 58–59: the last dungeons', 60: 'Level 60: gear to start raiding'}
+TITLE[LV] = 'Right now: the best upgrades you can get'
 nameof = lambda i: ITEMS[str(i)][0]
 WORNN = {}
 for sl, t in worn: WORNN.setdefault(sl, []).append(t[0])
@@ -82,7 +85,7 @@ SO = ['Ranged', 'Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', '
 ENHL = [{'t': '', 'd': '', 'rows': [{'s': sl, **ENH[sl]} for sl in SO if sl in ENH]}]
 # ---------- by dungeon
 DG = []; L0, L1 = J('data/dungeon_loot.json')['d'], J('data/l60/dungeon_loot.json')['d']
-GD = [x for x in J('data/dungeon_guides.json')['d'] if x['k'] == 'ulda'] + J('data/l60/dungeon_guides.json')['d']
+GD = [x for x in J('data/dungeon_guides.json')['d'] + J('data/l60/dungeon_guides.json')['d'] if x['lv'][1] >= LV]
 used = set(map(int, ITEMS.keys() & {str(i) for i in P} | {i for i in PRE}))
 lr = lambda i: ITEMS[str(i)][2].startswith('Ranged')
 for d in GD:
@@ -105,7 +108,8 @@ s = re.sub(r'const CRATE_NOTE="[^"]*"', lambda m: 'const CRATE_NOTE=' + json.dum
 s = re.sub(r'const OWN=new Set\(\[.*?\]\)', 'const OWN=new Set([])', s, count=1)
 PH = {p['n']: p for p in get(s, 'PROF')}
 sk = next(p for p in get(sham, 'PROF') if p['n'] == 'Skinning'); en = next(p for p in get(mage, 'PROF') if p['n'] == 'Enchanting')
-sk.update(cur=285, cap=300, note=X['prof']['skin']); en.update(cur=252, cap=300, note=X['prof']['ench']); en['gath'] = [g for g in en['gath'] if int(g[0].split('-')[0]) < 200] + X['prof']['ench_gath']
+SKL = {x[0]: x[2] for x in A['armx']['prof']['p'] + A['armx']['prof']['s']}
+sk.update(cur=SKL['Skinning'], cap=300, note=X['prof']['skin']); en.update(cur=SKL['Enchanting'], cap=300, note=X['prof']['ench']); en['gath'] = [g for g in en['gath'] if int(g[0].split('-')[0]) < 200] + X['prof']['ench_gath']
 ck, fa, fi = PH['Cooking'], PH['First Aid'], PH['Fishing']; ck.update(cur=20, cap=75); fa.update(cur=225, cap=225); fi.update(cur=22, cap=75, note=X['prof']['fish'])
 s = put(s, 'PROF', [sk, en, ck, fa, fi])
 F = get(s, 'FARM'); F = {k: v for k, v in F.items() if k in ('Cooking', 'First Aid', 'Fishing')}; FS = get(sham, 'FARM')['Skinning']; FE = get(mage, 'FARM')['Enchanting']
@@ -117,8 +121,8 @@ sub('"stronger Aspects"]]', '"stronger Aspects"],["Careful Aim",{"Intellect":["+
 sub(r"""else if(m=s.match(/critical strike by (\d+)%/i))add('Crit%',+m[1]);""", r"""else if(m=s.match(/chance to get a critical strike(?: with (?!spells)[a-z ]+)? by (\d+(?:\.\d+)?)%/i))add('Crit%',+m[1]);""")
 sub(r"""else if(m=s.match(/chance to hit by (\d+(?:\.\d+)?)%/i))add('Hit%',+m[1]);""", r"""else if(m=s.match(/chance to hit(?: with (?!spells)[a-z ]+)? by (\d+(?:\.\d+)?)%/i))add('Hit%',+m[1]);""")
 # ---------- page text
-sub('<title>Beast Mastery Hunter Gear 10–39</title>', '<title>Farmer Chadwick: Beast Mastery Hunter Gear 40–60</title>')
-sub('<h1>Beast Mastery Hunter gear, levels 10–39</h1>', '<h1>Beast Mastery Hunter gear, levels 40–60</h1>')
+sub('<title>Beast Mastery Hunter Gear 10–39</title>', '<title>Farmer Chadwick: Beast Mastery Hunter Guide to 60</title>')
+sub('<h1>Beast Mastery Hunter gear, levels 10–39</h1>', '<h1>Beast Mastery Hunter guide to level 60</h1>')
 s = re.sub(r'<p class="lead">.*?</p>', lambda m: '<div class="first60"><b>%s</b> %s</div>\n    <p class="lead">%s</p>' % (X['first'][0], X['first'][1], X['lead']), s, count=1, flags=re.S)
 sub('</style>', '.first60{margin:12px 0 4px;padding:11px 14px;border:2px solid #f0c25a;border-radius:10px;background:#fff6dc;color:#3a2a00;font-size:15px;line-height:1.45;max-width:70ch}\n</style>')
 s = re.sub(r'<div class="keys">.*?</div>\s*</div>\s*</div>\s*</div></header>', lambda m: '<div class="keys">\n' + ''.join('      <div>%s</div>\n' % k for k in X['keys']) + '    </div>\n  </div>\n</div></header>', s, count=1, flags=re.S)
@@ -134,11 +138,12 @@ sub('Levels ${b*10}–${b*10+9} <span', '${b===6?"Level 60":`Levels ${b*10}–${
 i = s.index('const fix39=root=>{'); j = s.index('\nconst pick=', i); s = s[:i] + 'const fix39=()=>{};' + s[j:]
 for a, b in (("'htab'", "'cw_tab'"), ("'hlvr'", "'cw_lvr'"), ("'hprof'", "'cw_prof'"), ("key:'h'}", "key:'cw'}"), ('key:"h"}', 'key:"cw"}'), ("key:'zhunter'", "key:'zcw'"), ("key:'hunter',gear", "key:'chadwick',gear")): sub(a, b, 0)
 i = s.index('<script>window.HOWPLAY='); j = s.index('</script>', i); s = s[:i] + '<script>window.HOWPLAY=' + json.dumps(X['howplay'], ensure_ascii=False) + ';window.GROUPCRAFT=[];window.DGKEY="chadwick"' + s[j:]
-s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/quests-next\.js\?v=\w+"></script>', '<script src="lvl60.js?v=1"></script>\n<script src="quests-next.js?v=10"></script>', s, count=1)
+s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/quests-next\.js\?v=\w+"></script>', '<script src="lvl60.js?v=2"></script>\n<script src="quests-next.js?v=11"></script>', s, count=1)
 s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/skills\.js\?v=\d+"></script>', '<script src="skills-next.js?v=2"></script>', s, count=1)
 s = re.sub(r'<script src="https://zedward88\.github\.io/Wow-Character-Guides/dungeon-gp-next\.js\?v=\w+"></script>', '<script src="dungeon-gp-next.js?v=44"></script>', s, count=1)
-sub('https://zedward88.github.io/Wow-Character-Guides/talents.js', 'talents-next.js?v=2')
+sub('https://zedward88.github.io/Wow-Character-Guides/talents.js', 'talents-next.js?v=3')
+sub("DG.map(dtable).join('')", "DG.map(dtable).join('')+`<div id=\"dgrest\" data-key=\"chadwick\" data-have=\"${DG.map(d=>d.t).join('|').replace(/\"/g,'&quot;')}\"></div>`")
 assert s.index('lvl60.js') < s.index('quests-next.js') and 'skills-next.js' in s
 open(R + 'preview-farmer-chadwick.html', 'w').write(s)
-subprocess.run([sys.executable, R + 'tools/refresh_armory.py', R + 'preview-farmer-chadwick.html', AJ, 'Dec 24, 2026'], check=True)
+subprocess.run([sys.executable, R + 'tools/refresh_armory.py', R + 'preview-farmer-chadwick.html', AJ, X['plan']['checked']], check=True)
 print({x['lv']: len(x['rows']) for x in STEPS}, 'dungeons', len(DG), 'items', len(I))

@@ -2,6 +2,21 @@
 Boss order and mechanics checked against Warcraft Tavern's WoW Forever dungeon guides (Dec 2026).
 b rows: [name, tip] or [name, tip, 1] (optional / rare / summoned). 'npc' overrides which QuestieDB name(s) hold the loot."""
 D60 = [
+ dict(k='rfc', n='Ragefire Chasm', z=2437, ids=[2437], lv=[13, 18], ent=[[1637, 52.8, 49.6]],
+  how='Inside Orgrimmar, the Horde capital, in the Cleft of Shadow. Alliance players can go in, but you have to get past the city guards, and all of its quests are for the Horde. The Hall of Thanes in Ironforge is the Alliance dungeon for these levels.',
+  b=[['Oggleflint', 'In a small room on the right, soon after you go in. Kill his two helpers first.'],
+     ['Taragaman the Hungerer', 'On the middle platform. His punch throws the tank into the air, so keep your back away from the lava.'],
+     ['Jergosh the Invoker', 'At the back of the main level with two helpers. Kill them first and interrupt Immolate.'],
+     ['Bazzalan', 'At the end of the upper level with two helpers. He poisons the tank: cleanse it if you can.']]),
+ dict(k='rol', n='Ruins of Lordaeron', z=16611, ids=[16611], lv=[15, 22], fw=1, ent=[[1497, 72.4, 11.6]],
+  how='New in WoW Forever. In the ruins above the Undercity: go through the front gate, stay out of the keep, and look left for the stairs up to the entrance. Alliance: take the boat from Menethil Harbor to Southshore, follow the road west into Silverpine Forest, then north into Tirisfal Glades. This close to the city you can be attacked by Horde players, so go straight inside.',
+  b=[['Witherfang', 'Patrols near the entrance with small spiders. Kill the spiders first. Her poison on the tank can be cleansed.'],
+     ['The Baron', 'Tank him with your back to a wall because he knocks people back. Ranged players spread out, melee stand behind him.'],
+     ['Viktor the Vile', 'Click the campfire in the fireplace of the burned house. Five waves of enemies come before him, so save mana.', 1],
+     ['The Abandoned', 'Click the statue with red eyes in the courtyard. Three waves come first. Interrupt Drain Life.', 1],
+     ['Bjork', 'Patrols in the northwest. While his Anti-Magic Shield is up, spells do nothing: use weapon attacks or wait.'],
+     ["Rath'mael", 'Last boss, in the fenced graveyard. Clear around him, interrupt Flamestrike and keep everyone but the tank away.'],
+     ['Lordaeron Captain', 'Rare, not always up. He is friendly to the Alliance, so only the Horde can kill him.', 1]]),
  dict(k='krol', n="Krol'dok Stronghold", z=16842, ids=[16842], lv=[40, 47], fw=1, ent=[[16591, 37.5, 37.5]],
   how='New in WoW Forever. The entrance is a cave on the north side of the Riverglades, just west of the big fortress gates.',
   b=[['Slavecrusher Grox', "Clear the arena around him before you pull. He stuns, and guards can join in."],

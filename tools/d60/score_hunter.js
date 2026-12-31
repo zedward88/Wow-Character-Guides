@@ -27,5 +27,5 @@ const a=String(t[4]||'');let m;if(m=a.match(/\(([\d.]+) damage per second\)/))o.
 
 const PK=new Set(['Hit%','Crit%','Dodge%','Parry%','Hit','Critical Strike','Haste']);
 const P=JSON.parse(require('fs').readFileSync(0,'utf8'));const o={};
-for(const [id,t,lv] of P){const s=GPARSE(t);const f=Math.min(1,Math.pow(lv/60,1.5));let v=0;for(const [k,x] of Object.entries(s)){if(k==='DPS')continue;let w=GW[k]||0;if(k==='Intellect'&&lv>=52)w+=0.5;v+=w*x*(PK.has(k)?f:1)}if(s.DPS)v+=s.DPS*(/^Ranged/.test(t[2])?4:0.4);o[id]=Math.round(v*10)/10}
+for(const [id,t,lv] of P){const s=GPARSE(t);const f=Math.min(1,Math.pow(lv/60,1.5));let v=0;for(const [k,x] of Object.entries(s)){if(k==='DPS')continue;let w=GW[k]||0;if(k==='Intellect'&&lv>=52)w+=0.1*Math.min(5,lv-51);/* Careful Aim: 1 point at 52, all 5 at 56 */v+=w*x*(PK.has(k)?f:1)}if(s.DPS)v+=s.DPS*(/^Ranged/.test(t[2])?4:0.4);o[id]=Math.round(v*10)/10}
 console.log(JSON.stringify(o));

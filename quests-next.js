@@ -17,6 +17,7 @@
 .qg{display:grid;gap:14px}
 .qg .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .qg .fld{display:flex;flex-direction:column;gap:4px;position:relative}
+.qg .fld select{font:inherit;padding:9px 10px;border:1px solid var(--line,#ccd);border-radius:10px;background:#fff;color:inherit;max-width:170px}
 .qg .fld label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute,#667)}
 .qg input[type=text]{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line,#ccd);min-width:230px;background:var(--panel,#fff);color:var(--ink,#123)}
 .qg .dd{position:absolute;top:100%;left:0;right:0;z-index:20;max-height:280px;overflow:auto;background:var(--panel,#fff);border:1px solid var(--line,#ccd);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:none}
@@ -159,6 +160,7 @@
       const pl = opt.level || 0;
       let mode = store(K + 'mode') || 'zone';
       let zone = '';
+      let band = window.L60 ? store(K + 'band') || 'near' : 'near'; // level range on the 1-60 guides: near, all, or '10-19'
       let sel = store(K + 'sel') || '';
       let search = '';
       // zones with counts
@@ -174,6 +176,7 @@
         else if (mode === 'class') r = classQ;
         else if (mode === 'prof') r = profQ;
         else if (zone) r = ids.filter(i => Q[i].z == zone && !Q[i].cat);
+        else if (band !== 'near') { const [a, b] = band === 'all' ? [0, 99] : band.split('-').map(Number); r = ids.filter(i => !Q[i].cat && (Q[i].l || 0) >= a && (Q[i].l || 0) <= b) }
         else r = ids.filter(i => !Q[i].cat && (!pl || (Q[i].l >= pl - 2 && Q[i].l <= pl + 3)));
         return r.sort((a, b) => Q[a].l - Q[b].l || (Q[a].n || '').localeCompare(Q[b].n || ''));
       }
@@ -185,7 +188,7 @@
         const listHTML = r.length ? r.map(i => {
           const q = Q[i];
           return `<button data-q="${i}" class="${i === sel ? 'on' : ''}"><span class="lv ${colour(q.l, pl)}">${q.l}</span><span>${qname(i)}${(search || mode !== 'zone' || !zone) && q.z && Z[q.z] ? ' <span class="note">· ' + esc(Z[q.z]) + '</span>' : ''}${q.cat ? '<span class="tagc">' + esc(q.cat) + '</span>' : ''}${(c => c.length > 1 ? '<span class="chl" title="Part of a quest chain">⛓ ' + (c.indexOf(String(i)) + 1) + '/' + c.length + '</span>' : '')(chainOf(i))}${((RW[i] && RW[i].xp) || q.xp) ? '<span class="xp"> · ' + ((RW[i] && RW[i].xp) || q.xp).toLocaleString() + ' XP</span>' : ''}</span></button>`
-        }).join('') : `<div class="empty">${mode === 'class' && !search ? (opt.cls === 'Shaman' ? 'Alliance Shaman class quests are not in the quest database yet. Check with your class trainer, or search Wowhead.' : 'No ' + esc(opt.cls) + ' class quests in levels 10–' + (window.L60 ? 60 : 40) + '.') : 'No quests match.'}</div>`;
+        }).join('') : `<div class="empty">${mode === 'class' && !search ? (opt.cls === 'Shaman' ? 'Alliance Shaman class quests are not in the quest database yet. Check with your class trainer, or search Wowhead.' : 'No ' + esc(opt.cls) + ' class quests in levels ' + (window.L60 ? '1–60' : '10–40') + '.') : 'No quests match.'}</div>`;
         root.querySelector('.list').innerHTML = listHTML;
         root.querySelector('.det').innerHTML = detail(sel);
         root.querySelectorAll('.sub button').forEach(b => b.setAttribute('aria-selected', b.dataset.m === mode && !search));
@@ -272,11 +275,12 @@ ${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="$
 `;
       }
 
-      root.innerHTML = `<section class="bracket"><div class="bh"><h2>Quests</h2><p>Alliance quests for levels 10–${window.L60 ? 60 : 40}. Type a quest name, or pick a zone. With no zone picked, you see quests near your level in every zone. Click a quest to see what to do and where. Level colors work like in game: ${pl ? 'based on your level ' + pl + '.' : 'yellow is your level.'}</p></div>
+      root.innerHTML = `<section class="bracket"><div class="bh"><h2>Quests</h2><p>Alliance quests for levels ${window.L60 ? '1–60. Type a quest name, or pick a zone to see every quest there. With no zone picked, choose a level range: it starts on quests near your level' : '10–40. Type a quest name, or pick a zone. With no zone picked, you see quests near your level in every zone'}. Click a quest to see what to do and where. Level colors work like in game: ${pl ? 'based on your level ' + pl + '.' : 'yellow is your level.'}</p></div>
 <div class="qg">
  <div class="bar">
   <div class="fld"><label for="qfind">Find a quest</label><input type="text" id="qfind" placeholder="Type a quest name…" autocomplete="off"></div>
   <div class="fld"><label for="qzone">Zone (optional)</label><input type="text" id="qzone" placeholder="All zones near your level" autocomplete="off"><div class="dd" id="qzdd"></div></div>
+  ${window.L60 ? `<div class="fld"><label for="qband">Level</label><select id="qband">${[['near', 'Near my level'], ['all', 'All levels, 1–60'], ['1-9', '1–9'], ['10-19', '10–19'], ['20-29', '20–29'], ['30-39', '30–39'], ['40-49', '40–49'], ['50-60', '50–60']].map(o => `<option value="${o[0]}"${o[0] === band ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></div>` : ''}
   <div class="sub" role="tablist"><button data-m="zone">By zone</button><button data-m="class">${esc(opt.cls || 'Class')} quests</button><button data-m="prof">Profession quests</button></div>
  </div>
  <div class="cols"><div class="list"></div><div class="det"></div></div>
@@ -298,6 +302,7 @@ ${v ? `<div class="mtabs">${views.map((x, n) => `<button data-mz="${n}" class="$
       if (opt.single) { root.classList.add('qsingle'); search = Q[opt.single] ? Q[opt.single].n : ''; fi.value = search; sel = String(opt.single); mz = null; draw() }
       else { window.questOpen = openQ; if (window.__qOpen) { const id = window.__qOpen; window.__qOpen = null; setTimeout(() => openQ(id), 0) } }
       fi.addEventListener('input', () => { search = fi.value; sel = ''; draw() });
+      const bs = root.querySelector('#qband'); if (bs) bs.addEventListener('change', () => { band = bs.value; store(K + 'band', band); zone = ''; zi.value = ''; mode = 'zone'; search = ''; fi.value = ''; sel = ''; draw() });
       root.querySelector('.sub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; search = ''; fi.value = ''; sel = ''; draw() });
       root.querySelector('.list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel = b.dataset.q; mz = null; draw(); if (innerWidth < 600) root.querySelector('.det').scrollIntoView({ behavior: 'smooth' }) });
       root.querySelector('.det').addEventListener('click', e => { const zb = e.target.closest('.map .zh'); if (zb) { const mp = zb.closest('.map'); mp.classList.toggle('big'); zb.textContent = mp.classList.contains('big') ? '✕ Smaller' : '⛶ Bigger'; return } const m = e.target.closest('[data-mz]'); if (m) { mz = +m.dataset.mz; root.querySelector('.det').innerHTML = detail(sel); return } const a = e.target.closest('[data-go]'); if (!a) return; const g = a.dataset.go, q = Q[g]; if (q.cat) { mode = q.cat === opt.cls ? 'class' : 'prof' } else { mode = 'zone'; zone = String(q.z) } search = ''; fi.value = ''; sel = g; mz = null; draw() });

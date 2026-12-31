@@ -42,3 +42,13 @@ TALK = {
     'Improved Revive Pet': 'Brings your pet back faster and cheaper', 'Endurance Training': 'More health and armor for your pet', 'Unleashed Fury': 'Your pet and hawk hit harder', 'Ferocity': 'Your pet and hawk crit 10% more', 'Bestial Discipline': 'Your pet attacks more often, and half your mana regeneration keeps going while you shoot', 'Intimidation': 'Your pet stuns the mob for 3 seconds', 'Frenzy': 'Your pet attacks 30% faster after a crit', 'Bestial Wrath': 'Your pet does 50% more damage for 18 seconds. The big one', 'Lethal Attacks': 'More critical strikes', 'Careful Aim': 'Your Intellect adds Attack Power',
     'Toughness': 'More armor from items', 'Anticipation': 'More Defense', 'Reckoning': 'Blocks and crits against you can give you extra attacks', 'Iron Creed': 'Holy Strike holds attention better and makes you take 6% less damage', 'Shieldsworn': 'Holy Strike comes back 4 seconds sooner and uses your shield', 'Sanctified Judgement': 'Judgement can give some mana back',
 }
+
+# What to do now, by the character's level on Dec 31, 2026 (level, zones, next dungeon). The builder stops if a character has moved more than 3 levels past it.
+NOW = {
+ 'shaman': (30, 'Wetlands, Ashenvale or Duskwood', 'City of Dalaran or Gnomeregan'),
+ 'paladin': (30, 'Wetlands, Ashenvale or Duskwood with your Shaman partner', 'City of Dalaran or Gnomeregan'),
+ 'hunter': (34, 'Stranglethorn Vale, Desolace or Thousand Needles', 'Scarlet Monastery or The Drowned City with your group'),
+ 'mage': (25, 'Duskwood, Wetlands or Ashenvale', 'Blackfathom Deeps or the Excavation Site with your group'),
+ 'warrior': (36, 'Stranglethorn Vale, Desolace or the Riverglades', 'The Drowned City or Scarlet Monastery: Armory with your group'),
+ 'druid': (20, 'Redridge Mountains, Darkshore or Ashenvale', 'Deadmines now, Blackfathom Deeps from 22'),
+}

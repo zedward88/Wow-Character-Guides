@@ -351,11 +351,11 @@
   ]
  },
  "steps": {
-  "45": [
+  "52": [
    [
     "Ranged",
-    "ammo40",
-    "The best bullets a vendor sells at your level. Keep a few stacks: you can't shoot without them"
+    "ammo52",
+    "From level 52, so you can use them now. The best bullets for normal play"
    ],
    [
     "Ranged",
@@ -365,7 +365,12 @@
    [
     "Pet",
     "growl",
-    "If you skipped it at 40, buy it now. Pet trainers are next to the hunter trainers in Stormwind, Ironforge and Darnassus"
+    "If you skipped the level 50 rank, buy it now. Pet trainers are next to the hunter trainers in Stormwind, Ironforge and Darnassus"
+   ],
+   [
+    "Pet",
+    "petbite",
+    "New Claw and Bite ranks are out there from 48 and again from 56"
    ],
    [
     "Pet",
@@ -373,19 +378,34 @@
     "A happy pet does more damage. Look for the green face next to Cocoa's portrait"
    ],
    [
+    "Pet",
+    "pet_bear60",
+    "Only if you want a pet that holds several mobs. Angerclaw Bears in Felwood are level 47 and 48. Cocoa is fine if you like Cocoa"
+   ],
+   [
     "Bags",
     "bag14",
     "Your four 12-slot bags are fine. Swap to these one at a time when you have gold to spare"
    ],
    [
+    "Gear",
+    "skinleather",
+    "Your Skinning is 300, so you can skin the devilsaurs in Un'Goro. They're level 54 to 55 elites: bring friends or skin the ones other players kill. Save the leather for the Devilsaur gloves and legs"
+   ],
+   [
     "Enchanting",
-    "enc_boots",
-    "You can make this now (skill 240). Annora in Uldaman teaches it, the same trainer who taught you Artisan"
+    "manaoil",
+    "Makes your last points from 267 to 270. The recipe is from Kania in Silithus. If that's too far, make Enchant Bracer - Greater Strength (Annora) until 270"
    ],
    [
     "Enchanting",
     "enc_chest",
-    "You can make this now (skill 250), also from Annora. Put it on every new chest piece you plan to keep"
+    "You can make this (skill 250), from Annora in Uldaman. Put it on every new chest piece you plan to keep"
+   ],
+   [
+    "Enchanting",
+    "enc_gloves",
+    "At 270, once you have the formula. It's a rare drop, so check the Auction House"
    ],
    [
     "Enchanting",
@@ -403,6 +423,11 @@
     "After the quest: from First Aid 240, the doctor in Theramore teaches it"
    ],
    [
+    "First Aid",
+    "runeband",
+    "From First Aid 260. Runecloth drops from humanoids above level 50"
+   ],
+   [
     "Cooking",
     "6290",
     "You're at 20. Cook these until 50. It's cheap and quick"
@@ -411,64 +436,6 @@
     "Fishing",
     "6529",
     "You're at 22. Fish in Stormwind or Elwynn until 75, and cook what you catch"
-   ]
-  ],
-  "46": [
-   [
-    "Enchanting",
-    "manaoil",
-    "Makes your last points from 252 to 270. The recipe is from Kania in Silithus. If that's too far, make Enchant Bracer - Greater Strength (Annora) until 270"
-   ],
-   [
-    "Pet",
-    "pet_bear60",
-    "Only if you want a pet that holds several mobs. Angerclaw Bears in Felwood are level 47 and 48. Cocoa is fine if you like Cocoa"
-   ]
-  ],
-  "48": [
-   [
-    "Pet",
-    "petbite",
-    "New Claw and Bite ranks are out there from 48 and again from 56"
-   ],
-   [
-    "Ranged",
-    "ammo40",
-    "Restock before you go to Un'Goro: there are few vendors there"
-   ]
-  ],
-  "50": [
-   [
-    "Pet",
-    "growl",
-    "Buy the level 50 rank at a pet trainer"
-   ],
-   [
-    "Ranged",
-    "ammo51",
-    "From level 51. A little better than city bullets"
-   ],
-   [
-    "Gear",
-    "skinleather",
-    "With 285 Skinning you can skin the devilsaurs in Un'Goro. They're level 54 to 55 elites, so bring friends or skin the ones other players kill. Save the leather for the Devilsaur gloves and legs"
-   ],
-   [
-    "First Aid",
-    "runeband",
-    "From First Aid 260. Runecloth drops from humanoids above level 50"
-   ]
-  ],
-  "52": [
-   [
-    "Ranged",
-    "ammo52",
-    "From level 52. The best bullets for normal play"
-   ],
-   [
-    "Enchanting",
-    "enc_gloves",
-    "At 270, once you have the formula. It's a rare drop, so check the Auction House"
    ]
   ],
   "54": [
@@ -532,47 +499,9 @@
  },
  "rot": [
   {
-   "lv": "40–49",
-   "t": "Bestial Wrath and your hawks",
-   "nw": "Bestial Wrath at 40 (you have it). Aspect of the Pack and Volley at 40. Aimed Shot and Arcane Shot ranks at 44. Aspect of the Wild at 46. New ranks of Aspect of the Hawk and Summon Hawk at 48.",
-   "b": {
-    "Before the pull": [
-     "Aspect of the Hawk on",
-     "Hunter's Mark on the mob you want",
-     "Pet happy and at full health"
-    ],
-    "Single target": [
-     "Send your pet in and wait a second or two",
-     "Summon Hawk (you can have two hawks out)",
-     "Serpent Sting",
-     "Aimed Shot if the mob is far away and on your pet",
-     "Auto Shot between everything. Summon Hawk and Arcane Shot share a cooldown, so use Arcane Shot only when two hawks are already out"
-    ],
-    "Multiple mobs": [
-     "Pet on the first one, then Multi-Shot",
-     "Freezing Trap at your feet for the extra one",
-     "Intimidation to stun the mob that runs at you",
-     "If it goes wrong: Feign Death"
-    ],
-    "Your pet": [
-     "Bestial Wrath on hard mobs: your pet does 50% more damage for 18 sec",
-     "Mend Pet when its health is under half"
-    ],
-    "Mana": [
-     "On easy mobs just use Serpent Sting and Auto Shot",
-     "Drink every few fights"
-    ],
-    "In a dungeon": [
-     "Growl off, wait for the tank",
-     "Bestial Wrath and Rapid Fire together on bosses",
-     "Don't use Multi-Shot next to a trapped or sheeped mob"
-    ]
-   }
-  },
-  {
    "lv": "50–59",
    "t": "Bigger shots, longer fights",
-   "nw": "Serpent Sting, Volley and Aspect of the Beast ranks at 50, Track Dragonkin at 50. Aimed Shot, Arcane Shot and Mend Pet at 52. Aspect of the Hawk, Hunter's Mark and Serpent Sting at 58.",
+   "nw": "Serpent Sting, Volley, Aspect of the Beast and Track Dragonkin ranks at 50. Aimed Shot, Arcane Shot and Mend Pet ranks at 52. Aspect of the Hawk, Hunter's Mark and Serpent Sting at 58.",
    "b": {
     "Before the pull": [
      "Aspect of the Hawk",
@@ -596,7 +525,7 @@
      "Call your pet back out of fire and poison"
     ],
     "Mana": [
-     "Your new Careful Aim talent makes Intellect add damage too, so mail with Intellect is good now",
+     "Once Careful Aim is full at 56, Intellect adds damage too, so mail with Intellect is good",
      "Skip Arcane Shot when mana is low"
     ],
     "In a dungeon": [
@@ -644,46 +573,32 @@
  ],
  "tal": [
   [
-   "46–47",
-   "Lethal Attacks",
-   2,
-   "Marksmanship",
-   "+2% critical strike (you have 3 of 5 points)"
-  ],
-  [
-   "48–52",
+   "53–56",
    "Careful Aim",
-   5,
+   4,
    "Marksmanship",
-   "Your Intellect adds Attack Power. Mail with Intellect gets much better after this"
+   "Your Intellect adds Attack Power (you have 1 of 5 points). Mail with Intellect gets better after this"
   ],
   [
-   "53–54",
+   "57–58",
    "Rapid Killing",
    2,
    "Marksmanship",
    "Rapid Fire comes back sooner"
   ],
   [
-   "55–56",
-   "Hawk Eye",
+   "59–60",
+   "Improved Stings",
    2,
    "Marksmanship",
-   "Shoot from farther away (you have 1 of 3 points)"
-  ],
-  [
-   "57–60",
-   "Mortal Shots",
-   4,
-   "Marksmanship",
-   "Your critical shots hit harder"
+   "Serpent Sting hits harder"
   ]
  ],
  "plan": {
-  "checked": "Dec 24, 2026",
-  "level": 45,
-  "zones": "Tanaris, The Hinterlands, Feralas, Searing Gorge or Azshara (quests around level 43 to 48)",
-  "next": "Uldaman, Zul'Farrak or Krol'dok Stronghold",
+  "checked": "Dec 31, 2026",
+  "level": 52,
+  "zones": "Un'Goro Crater, Felwood, Western Plaguelands, Winterspring or Burning Steppes (quests around level 50 to 55)",
+  "next": "Blackrock Depths or the Sunken Temple, then Dire Maul East from 54",
   "bags": "12 · 12 · 12 · 12",
   "now": "",
   "prof": ""
@@ -750,19 +665,19 @@
   "hide"
  ],
  "crate_note": "Best for you: Artisan Textiles (level 35 crates), 20 Thick Leather or 20 Rugged Leather, because you skin anyway. Artisan Curiosities take 20 Dream Dust, which you get from disenchanting.",
- "lead": "Gear, pet, talents and professions for Farmer Chadwick, level 40 to 60: quests, dungeons and crafts, plus pre-raid gear at 60. Hover an item (tap on a phone) to see its stats.",
+ "lead": "Gear, talents and rotation for Farmer Chadwick, from level 52 to 60, plus pre-raid gear at 60. Dungeons, quests, zones and professions cover every level, 1 to 60. Hover an item (tap on a phone) to see its stats.",
  "first": [
-  "This is the first 40–60 guide to be made.",
+  "This is the first guide that goes all the way to level 60.",
   "If something isn't working or looks wrong, please say so in the feedback box. Your feedback is appreciated, and it makes the next guides better."
  ],
  "keys": [
-  "<b>Mail or leather.</b> You can wear mail now, but leather with more Agility still wins sometimes.",
+  "<b>Mail or leather.</b> Wear whichever has more Agility. Leather still wins sometimes.",
   "<b>Priority:</b> your gun or bow &gt; Hit &gt; Agility &gt; Crit &gt; Attack Power &gt; Intellect.",
-  "<b>Trinkets:</b> both slots are empty. The easiest first one is Emblem of Slamming from Overlord Mugg in Krol'dok Stronghold, which you can wear now."
+  "<b>Trinkets:</b> Carrot on a Stick only makes your mount faster. Swap it for a fighting trinket before dungeons and bosses."
  ],
- "footer": "Stats come from Blizzard's WoW Forever item data and Wowhead's WoW Forever item database, checked Dec 24, 2026. Dungeon drops, boss tips and the pre-raid list are cross-checked against Warcraft Tavern's WoW Forever guides; talents against Icy Veins and Mobalytics; quests from Questie's WoW Forever data; Enchanting route from wow-professions.com.",
+ "footer": "Stats come from Blizzard's WoW Forever item data and Wowhead's WoW Forever item database, checked Dec 31, 2026. Dungeon drops, boss tips and the pre-raid list are cross-checked against Warcraft Tavern's WoW Forever guides; talents against Icy Veins and Mobalytics; quests from Questie's WoW Forever data; Enchanting route from wow-professions.com.",
  "pre": {
-  "enh": "<div class=\"callout\"><b>New to this?</b> Each item sits at the level you can wear it. Quest rewards with no level sit about two levels below the quest's level, when you can do it on your own. Pick the range you're in below, then look across the row. The tag under each item says where it comes from: Dungeon, Quest, World drop or Craft (another player makes it).</div><div class=\"callout\"><b>What to look for:</b> a gun or bow with more damage per second first. Then Agility, Hit and Crit. From level 48 your Careful Aim talent makes Intellect worth taking too.</div>",
+  "enh": "<div class=\"callout\"><b>New to this?</b> Each item sits at the level you can wear it. Quest rewards with no level sit about two levels below the quest's level, when you can do it on your own. Pick the range you're in below, then look across the row. The tag under each item says where it comes from: Dungeon, Quest, World drop or Craft (another player makes it).</div><div class=\"callout\"><b>What to look for:</b> a gun or bow with more damage per second first. Then Agility, Hit and Crit. Once your Careful Aim talent is full at 56, Intellect is worth taking too.</div>",
   "rot": "<div class=\"callout\"><b>New to this?</b> A rotation is just the order you press your buttons.</div>",
   "tal": "<div class=\"callout\"><b>New to this?</b> Each level gives you one talent point. Press N to open talents, then click the talent shown for your level.</div>",
   "dg": "<div class=\"callout\"><b>New to this?</b> Dungeons are in level order. You need a group of five, and each boss drops one or two items, so you may need more than one run. The Dungeon guide tab has the way there, a tip for every boss and the quests to pick up first.</div>"
@@ -772,17 +687,17 @@
   "label": "Beast Mastery · your plan",
   "spec": "Beast Mastery",
   "src": {
-   "n": "Icy Veins' and Mobalytics' Beast Mastery Hunter builds",
-   "u": "https://mobalytics.gg/wow-forever/beast-mastery-hunter-build-guides",
-   "d": "You keep every point you have; the next 15 go into Marksmanship"
+   "n": "Icy Veins Beast Mastery leveling guide",
+   "u": "https://www.icy-veins.com/wow-forever/beast-mastery-hunter-leveling",
+   "d": "You keep every point you have; the last 8 go into Marksmanship"
   },
   "why": [
-   "Your Beast Mastery tree already has Bestial Wrath, the big one.",
-   "The last 15 points go into Marksmanship because it makes your own shots crit more and hit harder.",
+   "Your Beast Mastery tree is done, with Bestial Wrath at the end.",
+   "The last 8 points go into Marksmanship: more Attack Power, and Rapid Fire more often.",
    "No reset needed."
   ]
  },
- "talnote": "<div class=\"callout\"><b>You keep the 36 points you have</b> and the next 15 go into Marksmanship. Your next point is at level 46. <div class=\"note\">Right now: ${esc(ARM.spec)}</div></div>",
+ "talnote": "<div class=\"callout\"><b>You keep the 43 points you have</b> and the last 8 go into Marksmanship. Your next point is at level 53. <div class=\"note\">Right now: ${esc(ARM.spec)}</div></div>",
  "howplay": {
   "note": "Set for you: Beast Mastery, solo with your pet tanking, damage in dungeons.",
   "lvlDef": [
@@ -819,7 +734,7 @@
   ]
  },
  "prof": {
-  "skin": "You're at 285, so you can skin almost everything. The last 15 points come from beasts around level 48 and up: Un'Goro, Felwood and Winterspring. Devilsaur Leather from Un'Goro is worth a lot, and you want it for your own gloves and legs.",
+  "skin": "You're at 300, the top. You can skin everything. Devilsaur Leather from Un'Goro is worth a lot, and you want it for your own gloves and legs.",
   "skin_farm": [
    [
     "225-285",
@@ -857,10 +772,10 @@
       60
      ]
     ],
-    "This is your range now (285)."
+    "The best leather to farm now that you're at 300."
    ]
   ],
-  "ench": "You're at 252 and already Artisan (Annora, in Uldaman). You get your own dust by disenchanting green quest rewards, so 300 is close. Route from wow-professions.com's WoW Forever guide.",
+  "ench": "You're at 267 and already Artisan (Annora, in Uldaman). You get your own dust by disenchanting green quest rewards, so 300 is close. Route from wow-professions.com's WoW Forever guide.",
   "ench_gath": [
    [
     "200-201",
@@ -931,7 +846,7 @@
      "Dream Dust"
     ]
    ],
-   "This is your range now (252)."
+   "This is your range now (267)."
   ],
   "fish": "You're at 22. Fish in the Stormwind canals or Elwynn until 75, then train Journeyman. Cook what you catch: it levels Cooking at the same time."
  }

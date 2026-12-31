@@ -13,7 +13,7 @@ for l in open(sys.argv[2] + '/src/corrections/enum/zones.lua'):
     m = re.match(r'\s+([A-Z_0-9]+)\s*=\s*(\d+)', l)
     if m: ZE.setdefault(m[1], int(m[2]))
 zid = lambda z: ZE.get(z[8:]) if isinstance(z, str) and z.startswith('zoneIDs.') else z
-OQ = J('quests-next.json'); HAVE = OQ['q']; out = J('tools/d60/out.json'); RW = J('data/quest_rewards.json'); L0 = J('data/dungeon_loot.json'); G0 = J('data/gear_alt.json')
+OQ = J('quests.json'); HAVE = OQ['q']; out = J('tools/d60/out.json'); RW = J('data/quest_rewards.json'); L0 = J('data/dungeon_loot.json'); G0 = J('data/gear_alt.json')
 ROUTES = J('data/routes.json')
 QN = {'POOR': 0, 'COMMON': 1, 'UNCOMMON': 2, 'RARE': 3, 'EPIC': 4, 'LEGENDARY': 5}
 NQ = {v: k for k, v in QN.items()}
@@ -30,8 +30,11 @@ def norm(x):
     m = re.search(r'(\d+)', str(x.get('req') or '')); x['rl'] = int(m[1]) if m else 0
     return x
 # Blizzard's quest data leaves some rewards out: QuestieDB knows them
+# Quests that real players have picked up (Questie's play data): tells old Season of Discovery quests and cut quests apart from live ones
+SEEN = set(re.findall(r'(?m)^        \[(\d+)\] = \{', open(sys.argv[2] + '/src/corrections/Forever/traces/foreverQuestTraces.lua').read()))
 for i, x in I.items():
     for k in x.get('questRewards') or [] if isinstance(x.get('questRewards'), list) else []:
+        if str(k) in SEEN and (Q.get(k) or {}).get('questLevel', 99) < 40 and str(k) not in RW['q']: out['q'].setdefault(str(k), {'xp': 0, 'items': [], 'choice': []})
         r = out['q'].get(str(k))
         if r and i not in r['items'] + r['choice']: r['choice'].append(i)
 IT = {int(i): norm(x) for i, x in out['i'].items()}
@@ -53,7 +56,7 @@ PROF = {164: 'Blacksmithing', 165: 'Leatherworking', 171: 'Alchemy', 182: 'Herba
 def ally(q):
     r = q.get('requiredRaces')
     if r in (None, 0): return True
-    if isinstance(r, str): return 'HORDE' not in r
+    if isinstance(r, str): return r == 'raceIDs.NONE' or any(a in r for a in ('ALLIANCE', 'HUMAN', 'DWARF', 'GNOME', 'NIGHT_ELF'))
     return bool(int(r) & 1101)
 def classes(q):
     c = q.get('requiredClasses')
@@ -91,18 +94,22 @@ def refs(L, pz=None):
 def repeat(q):
     f = q.get('specialFlags') or 0
     return 'REPEATABLE' in f if isinstance(f, str) else bool(f & 1)
+Q[95250].update(startedBy=[[265701]], finishedBy=[[265701]])  # Captain Truman, inside the Ruins of Lordaeron: missing in QuestieDB
 QOUT = {}
 for k, q in Q.items():
     if str(k) in HAVE or not q.get('name') or not q.get('startedBy') or not ally(q): continue
     lv = q.get('questLevel') or 0
-    if not 40 <= lv <= 60 or (q.get('requiredLevel') or 0) > 60 or repeat(q): continue
+    if not 1 <= lv <= 60 or (q.get('requiredLevel') or 0) > 60 or repeat(q): continue
+    if (lv < 40 or 76000 <= k < 90000) and str(k) not in SEEN: continue
     z = zid(q.get('zoneOrSort'))
+    if z in ('sortKeys.INVASION', 'zoneIDs.CRAFTING'): continue
     if isinstance(z, str) or z is None: z = 0
     if z in SKIPZ or (z < 0 and z not in OKNEG): continue
     if re.search(r'<|UNUSED|DEPRECATED|\bTEST\b|\[PH\]|^REUSE', q['name'], re.I): continue
     s = refs(q['startedBy']); e = refs(q.get('finishedBy'))
     if not s: continue
-    zone = z if z > 0 else (s[0].get('z') or 0)
+    zone = z if z > 0 else (s[0].get('z') or next((y['z'] for y in e if y.get('z')), 0))
+    if zone in (1637, 1638, 1497, 14, 215): continue  # Horde places
     ob = q.get('objectives') or []; ob = ob + [None] * 6 if isinstance(ob, list) else [None] * 6
     o = []
     for x in ob[0] or []:
@@ -125,8 +132,9 @@ for k, q in Q.items():
     QOUT[str(k)] = {'n': q['name'], 'l': lv, 'r': q.get('requiredLevel') or 0, 'z': zone, 'cls': cl, 'txt': tx, 's': s, 'e': e, 'o': o, 'pre': pre, 'next': q.get('nextQuestInChain'), 'xp': rw.get('xp') or 0, 'rep': False, 'trig': tr, 'cat': cat}
 ZN = {47: 'The Hinterlands', 361: 'Felwood', 618: 'Winterspring', 490: "Un'Goro Crater", 1377: 'Silithus', 2557: 'Dire Maul', 1417: 'The Sunken Temple', 1477: 'The Sunken Temple', 4: 'Blasted Lands', 16: 'Azshara', 41: 'Deadwind Pass',
       1584: 'Blackrock Depths', 1585: 'Blackrock Depths', 1583: 'Blackrock Spire', 2057: 'Scholomance', 2017: 'Stratholme', 616: 'Mount Hyjal', 16554: 'Blackmaw Hold', 16651: "Shen'dralas", 16591: 'Riverglades', 16842: "Krol'dok Stronghold",
-      16620: 'Alcaz Island Prison', 16667: "The Shaper's Terrace", 16985: "The Shaper's Terrace", 1176: "Zul'Farrak", 1337: 'Uldaman', 16550: 'The Drowned City', 16560: 'City of Dalaran', 16848: 'Elderwild'}
-ALIAS = {978: 1176, 1517: 1337, 1216: 16, 1769: 361, 35: 33, 'x': 0, 2079: 15, 976: 440, 1477: 1417, 1585: 1584, 16985: 16667, 1116: 357, 702: 141, 25: 46, 2317: 440, 987: 440, 348: 47, 2839: 46, 2837: 41}
+      16620: 'Alcaz Island Prison', 16667: "The Shaper's Terrace", 16985: "The Shaper's Terrace", 1176: "Zul'Farrak", 1337: 'Uldaman', 16550: 'The Drowned City', 16560: 'City of Dalaran', 16848: 'Elderwild', 16593: 'Zephras Isle', 16611: 'Ruins of Lordaeron', 2437: 'Ragefire Chasm', 16732: 'Excavation Site: Wetlands', 16919: 'Hall of Thanes', 16544: 'City of Dalaran'}
+ALIAS = {978: 1176, 1517: 1337, 1216: 16, 1769: 361, 35: 33, 'x': 0, 2079: 15, 976: 440, 1477: 1417, 1585: 1584, 16985: 16667, 1116: 357, 702: 141, 25: 46, 2317: 440, 987: 440, 348: 47, 2839: 46, 2837: 41,
+         188: 141, 132: 1, 77: 1, 9: 12, 24: 12, 87: 12}
 KZ = set(map(int, OQ['zones'])) | set(ZN)
 for q in QOUT.values(): q['z'] = ALIAS.get(q['z'], q['z'])
 drop = {k for k, q in QOUT.items() if q['z'] not in KZ}
@@ -195,19 +203,21 @@ for x in D60:
         if not (inz or hits): continue
         s = q['s'][0]; g = {'n': s['n'], 't': s['t'], 'z': s.get('z'), 'zn': Zn.get(str(s.get('z'))), 'p': (s.get('p') or [None])[0]}
         qs.append({'id': int(k), 'n': q['n'], 'l': q['l'], 'r': q['r'], 'side': 'both' if Q.get(int(k), {}).get('requiredRaces') in (None, 0) else 'A', 'cls': q['cat'] if q['cat'] in CLS.values() else None, 'json': True, 'giver': g, 'before': g['z'] not in ids, 'pre': [{'id': p, 'n': ALLQ[str(p)]['n']} for p in q['pre'] if str(p) in ALLQ]})
+    if x['k'] == 'rol':  # all four start inside: an item you find there, or Captain Truman
+        for y in qs: y['before'] = False
     qs.sort(key=lambda y: (y['cls'] is not None, y['l'], y['id']))
     ent = [{'z': e[0], 'zn': Zn[str(e[0])], 'x': e[1], 'y': e[2]} for e in x.get('ent') or [[440, 38.7, 20.1]]]
-    DG.append({'k': x['k'], 'n': x['n'], 'z': x['z'], 'ids': x['ids'], 'lv': x['lv'], 'lvsrc': 'warcrafttavern WoW Forever list', 'forever': bool(x.get('fw')), 'wing': False, 'entrance': ent, 'entsrc': 'QuestieDB' if not x.get('fw') else 'warcrafttavern', 'how': x['how'], 'route': ROUTES.get(str(ent[0]['z'])), 'map': None if x.get('fw') else x['z'], 'bosses': bosses, 'quests': qs})
+    DG.append({'k': x['k'], 'n': x['n'], 'z': x['z'], 'ids': x['ids'], 'lv': x['lv'], 'lvsrc': 'warcrafttavern WoW Forever list', 'forever': bool(x.get('fw')), 'wing': False, 'entrance': ent, 'entsrc': 'QuestieDB' if not x.get('fw') else 'warcrafttavern', 'how': x['how'], 'route': None if x['k'] in ('rfc', 'rol') else ROUTES.get(str(ent[0]['z'])), 'map': None if x.get('fw') else x['z'], 'bosses': bosses, 'quests': qs})
     print(x['k'], 'bosses', len(bosses), 'no loot', [b['n'] for b in loot if not b['loot']], 'items', sum(len(b['loot']) for b in loot), 'quests', len(qs))
-# Uldaman is in the live data already: add its higher-level quests
+# Dungeons already in the live data: add the quests it lacks
 OD = {x['k']: x for x in J('data/dungeon_guides.json')['d']}; ADD = {}
-for k0 in ('ulda',):
+for k0 in [k for k, x in OD.items() if not k.startswith('sm')]:
     ids = set(OD[k0]['ids']); has = {q['id'] for q in OD[k0]['quests']}; qs = []
     for k, q in QOUT.items():
         if int(k) in has or not (q['z'] in ids or any(y.get('z') in ids for y in q['o']) or any(f.get('z') in ids for y in q['o'] for f in y.get('from') or [])): continue
         s = q['s'][0]; g = {'n': s['n'], 't': s['t'], 'z': s.get('z'), 'zn': Zn.get(str(s.get('z'))), 'p': (s.get('p') or [None])[0]}
         qs.append({'id': int(k), 'n': q['n'], 'l': q['l'], 'r': q['r'], 'side': 'A', 'cls': q['cat'] if q['cat'] in CLS.values() else None, 'json': True, 'giver': g, 'before': g['z'] not in ids, 'pre': [{'id': p, 'n': ALLQ[str(p)]['n']} for p in q['pre'] if str(p) in ALLQ]})
-    ADD[k0] = qs
+    if qs: ADD[k0] = qs; print('more quests for', k0, [(y['n'], y['l']) for y in qs])
 json.dump({'d': DG, 'add': ADD}, open(R + 'data/l60/dungeon_guides.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'d': LD, 'items': LI}, open(R + 'data/l60/dungeon_loot.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 # ---------- crafted and quest gear (same shape as data/gear_alt.json)

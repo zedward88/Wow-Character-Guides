@@ -77,6 +77,12 @@ def build(c):
         return '%s %d. Ask %s, or check the Auction House' % (e['prof'], e['learn'], K.CRAFTER[e['prof']])
     cat = lambda sl: K.CAT[c].get(sl, 'Gear')
     STEPS, listed = [], set(); any_ = [x for x in get(s, 'STEPS') if x['lv'] == 'Any']; old = [x for x in get(s, 'STEPS') if x['lv'] != 'Any']
+    nl, nz, nd = K.NOW[c]; pn = get(s, 'PLAN')
+    if not nl <= A['level'] <= nl + 3: print(c, 'UPDATE K.NOW: level is', A['level'])
+    pn['zones'], pn['next'] = nz, nd; s = put(s, 'PLAN', pn)
+    lvn = A['level']; at = max([int(x['lv']) for x in old if int(x['lv']) <= lvn], default=0)
+    old = [x for x in old if int(x['lv']) >= at]   # steps start at the character's level now
+    for x in old: x['t'] = re.sub(r'^Right now: (.)', lambda m: 'Level %s: ' % x['lv'] + m.group(1), x['t'])
     best = {}
     for b in G:
         rows = []
@@ -140,9 +146,10 @@ def build(c):
     if 'Levels ${b*10}–${b*10+9} <span' in s: sub('Levels ${b*10}–${b*10+9} <span', '${b===6?"Level 60":`Levels ${b*10}–${b*10+9}`} <span')
     s = s.replace('checked Dec', 'checked Dec', 1)
     i = s.rindex('<footer'); s = s[:i] + re.sub(r'\n?</footer>', " Levels 40–60: dungeon drops, quests and crafts from Blizzard's and Wowhead's WoW Forever item data and Questie; pre-raid gear from %s gear lists (Dec 24, 2026).\n</footer>" % K.PRE_SRC[c], s[i:], count=1)
-    for old_, new in (('quests-next', '<script src="lvl60.js?v=1"></script>\n<script src="quests-next.js?v=10"></script>'), ('skills', '<script src="skills-next.js?v=2"></script>'), ('dungeon-gp-next', '<script src="dungeon-gp-next.js?v=44"></script>')):
+    for old_, new in (('quests-next', '<script src="lvl60.js?v=2"></script>\n<script src="quests-next.js?v=11"></script>'), ('skills', '<script src="skills-next.js?v=2"></script>'), ('dungeon-gp-next', '<script src="dungeon-gp-next.js?v=44"></script>')):
         s, n = re.subn(r'<script src="(?:https://zedward88\.github\.io/Wow-Character-Guides/)?%s\.js\?v=\w+"></script>' % old_, new, s, count=1); assert n == 1, (c, old_)
     s = re.sub(r'(?:https://zedward88\.github\.io/Wow-Character-Guides/)?talents(?:-next)?\.js(?:\?v=\w+)?"', 'talents-next.js?v=3"', s, count=1)
+    sub("DG.map(dtable).join('')", "DG.map(dtable).join('')+`<div id=\"dgrest\" data-key=\"%s\" data-have=\"${DG.map(d=>d.t).join('|').replace(/\"/g,'&quot;')}\"></div>`" % c)
     assert s.index('lvl60.js') < min(s.index(x) for x in ('quests-next.js', 'dungeon-gp-next.js', 'zone-next.js', 'skills-next.js'))
     open(out, 'w').write(s); print(c, {x['lv']: len(x['rows']) for x in STEPS}, 'dungeons', len(DG), 'items', len(I))
 if __name__ == '__main__':
