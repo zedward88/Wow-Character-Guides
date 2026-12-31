@@ -1,0 +1,22 @@
+name: Read one Armory page (data-60 branch only)
+on:
+  push:
+    branches: [data-60]
+    paths: ['tools/d60/arm/farmer-chadwick.html']
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tools/d60/arm/tools && cp tools/armory_extract.js tools/d60/arm/tools/
+          cd tools/d60/arm && node ../../armory_fetch.js "$PWD/out" && rm -r tools
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f tools/d60/arm
+          git commit -m "Armory page read" || true
+          git pull --rebase origin data-60 && git push
