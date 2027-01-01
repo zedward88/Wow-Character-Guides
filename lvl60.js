@@ -2,20 +2,22 @@
    the lower quests and dungeons the 10-39 data lacks, loot and crafted gear (data/l60/, built by tools/d60/build_overlay.py) to the shared data files as they load.
    Guides that don't load this file keep their level 10-39 data. */
 (function () {
-  const BASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, ''), V = '2', real = window.fetch.bind(window), X = {};
-  const extra = n => X[n] || (X[n] = real(BASE + 'data/l60/' + n + '.json?v=' + V).then(r => r.ok ? r.json() : null).catch(() => null));
+  const BASE = (document.currentScript && document.currentScript.src || '').replace(/[^/]*$/, ''), V = '5', DIR = 'data/l60/', real = window.fetch.bind(window), X = {};
+  const extra = n => X[n] || (X[n] = real(BASE + DIR + n + '.json?v=' + V).then(r => r.ok ? r.json() : null).catch(() => null));
   const MERGE = {
-    quests: (a, b) => { Object.assign(a.q, b.q); Object.assign(a.zones, b.zones) },
-    quest_rewards: (a, b) => { a.q = Object.assign({}, b.q, a.q); a.items = Object.assign({}, b.items, a.items) },
+    quests: (a, b) => { Object.assign(a.q, b.q); Object.assign(a.zones, b.zones); a.how = b.how },
+    quest_rewards: (a, b) => { a.q = Object.assign({}, b.q, a.q, b.fix || {}); a.items = Object.assign({}, b.items, a.items) },
     quest_givers: (a, b) => { for (const k in b) if (!a[k]) a[k] = b[k] },
-    dungeon_guides: (a, b) => { a.d = a.d.concat(b.d); for (const d of a.d) if (b.add[d.k]) d.quests = d.quests.concat(b.add[d.k]) },
+    dungeon_guides: (a, b) => { a.d = a.d.concat(b.d); for (const d of a.d) if (b.bosses && b.bosses[d.k]) d.bosses = b.bosses[d.k]; for (const d of a.d) if (b.add[d.k]) d.quests = d.quests.concat(b.add[d.k]) },
     dungeon_loot: (a, b) => { Object.assign(a.d, b.d); a.items = Object.assign({}, b.items, a.items) },
-    gear_alt: (a, b) => { for (const i of b.drop || []) delete a.c[i]; Object.assign(a.c, b.c); a.qi = Object.assign({}, b.qi, a.qi); for (const k in b.q) a.q[k] = (a.q[k] || []).concat(b.q[k].filter(x => !(a.q[k] || []).some(y => y[0] === x[0]))) },
+    trainers: (a, b) => { a.length = 0; a.push(...b) },
+    pattern_src: (a, b) => { Object.assign(a, b) },
+    gear_alt: (a, b) => { if (b.tr) a.tr = b.tr; a.spec = b.spec; a.bop = b.bop; for (const i of b.drop || []) delete a.c[i]; Object.assign(a.c, b.c); a.qi = Object.assign({}, b.qi, a.qi); for (const k in b.q) a.q[k] = (a.q[k] || []).concat(b.q[k].filter(x => !(a.q[k] || []).some(y => y[0] === x[0]))) },
     class_skills: (a, b) => { for (const c in b.c) { const L = a.c[c] && a.c[c].levels; if (!L) continue; let run = L[L.length - 1].run; for (const x of b.c[c]) { run += x.t; L.push(Object.assign({ run }, x)) } } }
   };
   window.fetch = (u, o) => {
-    const m = /(?:^|\/)(quests|quest_rewards|quest_givers|dungeon_guides|dungeon_loot|gear_alt|class_skills)(?:-next)?\.json/.exec(String(u && u.url || u));
-    if (!m || /\/l60\//.test(String(u && u.url || u))) return real(u, o);
+    const m = /(?:^|\/)(quests|quest_rewards|quest_givers|dungeon_guides|dungeon_loot|gear_alt|class_skills|trainers|pattern_src)(?:-next)?\.json/.exec(String(u && u.url || u));
+    if (!m || /\/l60(?:-next)?\//.test(String(u && u.url || u))) return real(u, o);
     return Promise.all([real(u, o), extra(m[1])]).then(([r, b]) => !r.ok || !b ? r : r.json().then(a => { MERGE[m[1]](a, b); return { ok: true, status: 200, json: () => Promise.resolve(a) } }));
   };
   // Short names and level ranges, read by the dungeon and gear script: key: [name, short name, level range, word to spot in a source line]
